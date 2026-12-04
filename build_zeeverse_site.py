@@ -169,7 +169,7 @@ def audio_cue(media, seconds, locale):
     }
 
 
-def normalize_links(tokens, dates, locale, report_path, transcript_dates, transcripts, media, images_root, used_images):
+def normalize_links(tokens, dates, locale, report_path, transcript_dates, transcripts, media, images_root, used_images, image_base=None):
     for token in tokens:
         links = []
         for child in token.children or []:
@@ -209,9 +209,11 @@ def normalize_links(tokens, dates, locale, report_path, transcript_dates, transc
                     candidate = (report_path.parent / unquote(target.path)).resolve()
                     if candidate.is_relative_to(images_root) and candidate.is_file() \
                             and candidate.suffix.lower() in IMAGE_EXTENSIONS:
-                        rel = "images/" + candidate.relative_to(images_root).as_posix()
+                        sub_rel = candidate.relative_to(images_root).as_posix()
+                        rel = "images/" + sub_rel
                         used_images[rel] = candidate
-                        child.attrSet("src", ("../" if locale == "zh" else "") + rel)
+                        src = (image_base + sub_rel) if image_base else (("images/" if locale == "en" else "../images/") + sub_rel)
+                        child.attrSet("src", src)
                         child.attrSet("loading", "lazy")
                     else:
                         child.type = "text"
@@ -453,7 +455,7 @@ def archive_page(locale, entries, report_text, transcript_index_src):
     return html_page(locale, "index.html", f"{SITE_NAME} · {words['archive_title']}", contents)
 
 
-def build(reports, output, embed_origin=None, media_base=None):
+def build(reports, output, embed_origin=None, media_base=None, image_base=None):
     inputs = {}
     for path in reports.glob("Zeeverse-AMA-*.md"):
         name = REPORT_FILE.fullmatch(path.name)
@@ -522,7 +524,7 @@ def build(reports, output, embed_origin=None, media_base=None):
                 raise ValueError(f"Empty report: {path}")
             tokens = markdown.parse(original)
             media = recording_url(day, subdirectory=(locale == "zh"))
-            normalize_links(tokens, dates, locale, path, transcript_dates, transcripts, media, images_root, used_images)
+            normalize_links(tokens, dates, locale, path, transcript_dates, transcripts, media, images_root, used_images, image_base)
             report_text[day] = search_text(tokens)
             body, headings, source_title, meta = render_report(markdown, tokens, locale)
             names = [name for _, name in headings]
@@ -632,6 +634,7 @@ def main():
     cli.add_argument("--output", type=Path, default=PROJECT / "dist")
     cli.add_argument("--embed-origin", help="Surf origin for synchronizing the embedded archive's address")
     cli.add_argument("--media-base", help="Published audio directory URL, used when a report is embedded")
+    cli.add_argument("--image-base", help="Published image directory URL, used when a report is embedded")
     args = cli.parse_args()
     if args.embed_origin:
         parsed = urlsplit(args.embed_origin)
@@ -639,12 +642,14 @@ def main():
                 or parsed.path not in ("", "/") or parsed.query or parsed.fragment:
             cli.error("--embed-origin must be an HTTP(S) origin such as https://archive.surf.computer")
         args.embed_origin = f"{parsed.scheme}://{parsed.netloc}"
-    if args.media_base:
-        parsed = urlsplit(args.media_base)
-        if parsed.scheme not in ("https", "http") or not parsed.hostname or parsed.username or parsed.query or parsed.fragment:
-            cli.error("--media-base must be an HTTP(S) directory URL")
-        args.media_base = args.media_base.rstrip("/") + "/"
-    build(args.reports.resolve(), args.output.resolve(), args.embed_origin, args.media_base)
+    for flag, attr in (("--media-base", "media_base"), ("--image-base", "image_base")):
+        value = getattr(args, attr)
+        if value:
+            parsed = urlsplit(value)
+            if parsed.scheme not in ("https", "http") or not parsed.hostname or parsed.username or parsed.query or parsed.fragment:
+                cli.error(f"{flag} must be an HTTP(S) directory URL")
+            setattr(args, attr, value.rstrip("/") + "/")
+    build(args.reports.resolve(), args.output.resolve(), args.embed_origin, args.media_base, args.image_base)
 
 
 if __name__ == "__main__":
