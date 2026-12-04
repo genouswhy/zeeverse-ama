@@ -1,6 +1,6 @@
 # Zeeverse-AMA 报告索引
 
-这里收录 2026 年归档的 26 期 Zeeverse Community Call，含两种语言的总结与对应转录。
+这里收录 2026 年归档的 27 期 Zeeverse Community Call，含两种语言的总结与对应转录。
 
 [英文报告](en/) · [转录原文](transcription/)
 
@@ -32,3 +32,4 @@
 | [2026-10-22](Zeeverse-AMA-2026-10-22.md) | Forge 与 Great Tree、世界 Boss、万圣节与 FOREST | [原始转录](transcription/2026-10-22.txt) |
 | [2026-11-05](Zeeverse-AMA-2026-11-05.md) | 地图改造、随行 Zee 被动、采集工具、平衡与 Windows Harness | [原始转录](transcription/2026-11-05.txt) |
 | [2026-11-19](Zeeverse-AMA-2026-11-19.md) | 采集成功率、寻路与世界 Boss、Zee 限铸与宝图经济 | [逐句转录](transcription/2026-11-19.md) |
+| [2026-12-03](Zeeverse-AMA-2026-12-03.md) | Heist 回归与装备平衡、地图实机与三仓库、Mulcher 与 Taming 二期 | [逐句转录](transcription/2026-12-03.md) |
