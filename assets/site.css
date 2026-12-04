@@ -301,7 +301,35 @@ button, input { font: inherit; }
 .report-body :is(h2, h3) + p:has(> .audio-cue:only-child) { margin-top: -.3rem; }
 .report-body pre { overflow: auto; padding: .85rem; background: var(--soft); border-radius: 8px; }
 .report-body code { font: .88em var(--mono); background: var(--soft); border-radius: 4px; padding: .05em .28em; }
-.report-body img { max-width: 100%; height: auto; }
+.report-body img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.report-body p:has(> img:only-child),
+.report-body p:has(> img + img) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: flex-start;
+  margin: 1.35rem 0 .45rem;
+}
+.report-body p:has(> img + img) > img {
+  flex: 0 1 auto;
+  max-height: 36rem;
+  width: auto;
+}
+.report-body p:has(> img) + p > em:only-child {
+  display: block;
+  color: var(--muted);
+  font-size: .88rem;
+  font-style: normal;
+  line-height: 1.55;
+  margin-top: -.45rem;
+}
 .report-body hr { border: 0; border-top: 1px solid var(--line); margin: 2.4rem 0 1.1rem; }
 .source-ref, .report-body hr + p { color: var(--muted); }
 .table-scroll { overflow-x: auto; margin: 1.4rem 0; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }

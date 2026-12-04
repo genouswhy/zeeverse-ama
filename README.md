@@ -12,6 +12,7 @@ A bilingual archive of Zeeverse community calls, with the original English trans
 | English recap | reports/en/Zeeverse-AMA-YYYY-MM-DD.md |
 | 原始转录 | reports/transcription/YYYY-MM-DD.txt（也支持 .md） |
 | 完整录音的 MP3 播放版 | reports/audio/YYYY-MM-DD.mp3 |
+| 主持人分享配图（可选） | reports/images/YYYY-MM-DD/*.webp（中文用 `images/YYYY-MM-DD/...`，英文用 `../images/YYYY-MM-DD/...`） |
 
 报告里的时间链接用 `[03:45](#t=225)`。把时间放在主题标题下和引文署名旁，`#t=` 后是从本期录音开头算起的秒数。中英文报告使用同一组位置。转录稿单独成行的 `[03:45]` 也会成为回听入口。
 
