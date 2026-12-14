@@ -207,3 +207,10 @@ footer h2{font-size:2rem}
   :lang(en) .rail a{font-size:clamp(.69rem,3.1vw,.84rem)}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#today{padding-bottom:0}
+.before{display:grid;grid-template-columns:1fr 1fr;gap:6%;margin:2.4rem 0}
+.before>div{border-top:1px solid var(--line);padding-top:1.3rem}
+.before a{display:inline-block;font-size:.92rem;color:var(--jade);margin-top:1rem;font-weight:700}
+.bridge{padding:1.2rem;background:#e6eade;border-left:3px solid var(--jade);font-size:1.15rem;font-weight:700;max-width:none}
+@media(max-width:800px){.before{grid-template-columns:1fr;gap:1.6rem}.rail a{font-size:.8rem}}
+@media(max-width:480px){.rail a{font-size:.76rem}:lang(en) .rail a{font-size:clamp(.63rem,2.81vw,.82rem)}}
