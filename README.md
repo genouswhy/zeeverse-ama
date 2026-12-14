@@ -2,6 +2,14 @@
 
 A bilingual archive of Zeeverse community calls, with the original English transcripts. [Read the archive](https://genouswhy.github.io/zeeverse-ama/) · [Browse the source reports](reports/README.md)
 
+## Community proposal · 玩家提案
+
+**Heist · The Vault Altar**　[English](https://genouswhy.github.io/zeeverse-ama/heist/en.html) · [让面具守住金库](https://genouswhy.github.io/zeeverse-ama/heist/)
+
+The interactive proposal uses public Mask traits and illustrative combat rules. It runs locally in the browser and never connects to a wallet.
+
+专题源码在 [heist/](heist/)。中英文页面共用样式、试配逻辑和图像。构建时会自动加入站点和离线包，独立于 AMA 期数、转录和搜索。试配只在浏览器里运行，所有战斗规则和概率均为社区提案。
+
 ## 更新一期
 
 用同一个 AMA 日期命名文件。文本使用 UTF-8。
