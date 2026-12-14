@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Vault Altar · A Heist proposal — Zeeverse AMA</title>
+<meta name="description" content="Try six Genesis Masks and 22 items in a community proposal for rotating squads, defensive tactics and offerings in Zeeverse Heist.">
+<meta name="theme-color" content="#0b1720">
+<meta property="og:image" content="https://genouswhy.github.io/zeeverse-ama/heist/art/heist0.webp">
+<meta property="og:title" content="Heist · The Vault Altar">
+<link rel="alternate" hreflang="zh-CN" href="index.html">
+<link rel="stylesheet" href="vault.css">
+<script defer src="vault.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="top"><div class="wrap mast">
+<a class="brand" href="../index.html"><svg viewBox="0 0 36 36" width="30" height="30" aria-hidden="true"><path d="M18 1 34 12 29 26 18 35 7 26 2 12ZM2 12l9 3 7-7 7 7 9-3M11 15l4 10 3 3 3-3 4-10M7 18l5 3M29 18l-5 3" stroke="currentColor" stroke-width="2" fill="none"/></svg>Zeeverse <small>AMA</small></a>
+<div class="tools"><a href="../index.html">← Archive</a><a class="lang" href="index.html" hreflang="zh-CN">中文</a></div>
+</div></header>
+<main id="main">
+<div class="hero">
+<img src="art/heist0.webp" fetchpriority="high" alt="">
+<div class="wrap"><div class="opening">
+<div class="eyebrow"><i></i> Community proposal &nbsp; / &nbsp; 2026.12.14</div>
+<h1><small>HEIST</small>The Vault Altar</h1>
+<p>The same raiders are back. Will the same plan work twice? Make them think again with six Zee, one Mask and an offering.</p>
+<div class="cta"><a class="button" href="#masks">Try the altar ↓</a><a class="listen" href="../transcripts/2026-12-03.html#t-135"><span aria-hidden="true">▶</span> Hear the call · 02:15</a></div>
+</div></div>
+</div>
+<nav aria-label="Chapters"><div class="wrap rail">
+<a href="#squads"><span>01 &nbsp;</span>Squads</a><a href="#masks"><span>02 &nbsp;</span>Masks</a><a href="#offer"><span>03 &nbsp;</span>Offerings</a><a href="#orders"><span>04 &nbsp;</span>Defense</a><a href="#weeks"><span>05 &nbsp;</span>Weeks</a><a href="#notes">Sources<span> ↗</span></a>
+</div></nav>
+<section class="paper" id="squads"><div class="wrap">
+<div class="intro"><div><div class="eyebrow">01 &nbsp; / &nbsp; THE REMATCH</div>
+<h2>A familiar rival. A different trio.</h2></div>
+<p>Heist returned in 1.20.0 with a search that widens from nearby League Points. A wider field helps, but a fixed defense still invites the same counter every time.</p></div>
+<div class="callout"><span>Player idea</span> These rules, recipes and numbers are proposals. The interactive examples run locally. No login or assets are involved.</div>
+<div class="duo">
+<div class="visual"><img src="art/scene2.webp" loading="lazy" alt="Characters facing a woodland encounter"><small>Official video still · Team up</small></div>
+<div><h3>Build the combos before the draw</h3>
+<p>Register six Zee on each side and arrange four trios. Each Zee appears twice. Two squads may share at most one individual. Separate Zee of the same species are allowed. Each side draws one squad with equal odds. Synergies survive the draw without becoming guaranteed.</p>
+<p>A blind draw gives 20 possible trios per side. Here you trade that breadth for four teams with a plan. Try drawing both sides below.</p></div></div>
+<div class="draw">
+<div class="headrow"><div><small>Sample draw · 4 × 4</small><h3>Same pool, next encounter</h3></div><button class="button" id="redraw" type="button">Draw again ↻</button></div>
+<div class="match" aria-live="polite"><div id="away"></div><em>VS</em><div id="home"></div></div>
+<details><summary>See all squads and probabilities</summary><div id="pools"></div><p>Each squad has a 25% chance. Independent draws give 16 pairings at 6.25% each. Repeats are possible. Leaving a real match would keep the same draw.</p></details>
+</div>
+<div class="columns">
+<div><h4>Level 99 for everyone</h4><p>Scale to Lv.99 inside Heist. Preserve rarity, evolution and set choices, with a cap on raw gear stats. Weekly loaner Zee and starter gear fill gaps for new players.</p></div>
+<div><h4>Lock before scouting</h4><p>Lock rosters, gear and defense orders at match confirmation. Reveal the weekly rule, vault style and last three defending teams. An optional scout scroll reveals one Zee. Only the offering can still change.</p></div>
+<div><h4>Tune the defender bonus</h4><p>Start the first test with a 20% defender stat bonus. Revisit it by rank after improving auto play. Save vault loadouts separately from dungeon and everyday teams.</p></div>
+</div>
+</div></section>
+<section id="masks"><div class="wrap">
+<div class="eyebrow">02 &nbsp; / &nbsp; GENESIS MASKS</div>
+<h2>One vault, one guardian</h2>
+<p class="lead">The original Land concept tied altar blessings to Genesis Mask traits. A vault could test a smaller version today. Pick an actual Mask and explore what it could protect.</p>
+<div class="gallery" id="gallery" role="group" aria-label="Select a Mask"></div>
+<div class="maskview" id="maskview" aria-live="polite"></div>
+<details class="rulebook"><summary>How do the eight current fields work?</summary>
+<div class="columns"><div><h4>Identity</h4><p>Nation suggests a style and Background colors the altar. We propose recovery for Sinoru, retaliation for Chayara and protection for Takanuwa.</p></div>
+<div><h4>Trigger and effect</h4><p>Body and Crown suggest a tactic. Face, Mouth and Nose narrow the trigger and target. Each sample has one curated passive, usable once per battle.</p></div>
+<div><h4>Special</h4><p>An empty value grants nothing. A verified Special could unlock a sidegrade or a visual effect. Unknown combinations fall back to a basic blessing. Shaman Rank, XP and Spirit stay separate.</p></div></div>
+<p>All six OpenSea pages showed nan under Special. We treat it as empty. Current traits such as Ruby, Inferno and Necromancer still count under the official Shaman Rank rules. Collection rank grants no attack power here.</p>
+</details>
+</div></section>
+<section id="offer"><div class="wrap">
+<div class="eyebrow">03 &nbsp; / &nbsp; THE OFFERING</div>
+<h2>Choose what to offer</h2>
+<p class="lead">Use the Mask above to design a defense offering. Ingredients determine the effect family and relics change the odds of an advanced option. Try the same fish with another Mask.</p>
+<div class="altar">
+<div class="shelf">
+<div class="step"><b>1</b><h3>Ingredient</h3><span>Pick one of 14</span></div>
+<div id="family" class="toggle"></div>
+<div class="items" id="ingredients"></div>
+<div class="step"><b>2</b><h3>Relic vessel</h3><span>Optional</span></div>
+<div class="items" id="vessels"></div>
+<div class="step"><b>3</b><h3>Catalyst</h3><span>Optional</span></div>
+<div id="catalysts" class="toggle"></div>
+</div>
+<aside class="result"><div class="eyebrow">Your loadout</div><div id="recipe" aria-live="polite"></div>
+<button type="button" id="roll" class="button">Simulate an offering ✦</button>
+<div aria-live="polite" id="outcome"></div>
+<p class="fine">Local preview only. No wallet or items required.</p></aside>
+</div>
+<details class="rulebook"><summary>Odds, costs and offline defense</summary>
+<p>Base odds of seeing an advanced choice are 10%. From Chipped Mug to Primordial Vessel the eight trial rates are 12%, 15%, 18%, 22%, 26%, 30%, 35% and 40%. A matching Mask adds 10 percentage points, capped at 50%. Illustrative rates only.</p>
+<p>The base choice is always available. A successful roll adds a conditional alternative. Pick one. Copper Ore extends a recipe by one fight. Spirit Logs lets you switch the ingredient once. Neither adds direct damage.</p>
+<p>In the proposed game, confirmation consumes one of each chosen item. Attackers may skip. Defenders set preferences, stock and a daily limit in advance, defaulting to zero spend. An empty reserve falls back to a free blessing. A Mask is only bound. Repeated rolls are for this demo only.</p>
+</details>
+<div class="feature"><img loading="lazy" src="art/scene3.webp" alt="A character beside a forge"><div><small>Official video still · Crafting</small>
+<h3>Sell the relic or save it?</h3>
+<p>Relics have a fixed coin value at the merchant. An Offering Jar becomes a real choice when it also fits the altar. Cooking, Herbalism and Soulcrafting each supply a different kind of effect.</p>
+<p>A later test could turn duplicate gear into fragments that keep a set’s theme. Direct sacrifice of rare equipment stays out of the first trial.</p></div></div>
+</div></section>
+<section class="paper" id="orders"><div class="wrap">
+<div class="eyebrow">04 &nbsp; / &nbsp; DEFENSE ORDERS</div>
+<h2>Who calls the play while you’re away?</h2>
+<p class="lead">Two Ronin taunting together split incoming hits and risk leaving the next round exposed. Give the defense three priorities, including when to hold a skill.</p>
+<div class="duo">
+<div><div id="actors" class="toggle"></div><ol id="rules" aria-live="polite"></ol><p class="fine">Check orders from the top on each turn. Apply the first legal match, then fall back to a default legal move if none apply.</p></div>
+<div class="visual"><img src="art/scene4.webp" loading="lazy" alt="A party gathers at a glowing shrine"><small>Official video still · Exploration</small></div></div>
+<details class="example"><summary>Worked example · How two Ronin take turns</summary><p>Suppose you draw two Ronin and Zoomba, bind #129 and offer a Potion of Fortuity. The first Ronin taunts and loses 1,000 HP, reflecting an extra 150. The second sees the active cover and waits. If you rolled and chose the advanced effect, the first dodge also triggers a counter. The second Ronin takes over when the first taunt ends.</p></details>
+<div class="rematch"><div><small>Report</small><h3>Find the turning point</h3><p>Show turn order, target, HP, shields, status and the order that fired. Jump to the moment the second Ronin committed its taunt.</p></div><span>→</span>
+<div><small>Practice</small><h3>Invite the same team back</h3><p>Keep a snapshot of the last attacking team and gear. Change one order, rerun the matchup and compare defense rates over several trials. No tickets, points or HRT change hands.</p></div></div>
+</div></section>
+<section id="weeks"><div class="wrap">
+<div class="eyebrow">05 &nbsp; / &nbsp; WEEKLY MODIFIERS</div>
+<h2>Next week, the slowest Zee goes first</h2>
+<p class="lead">Borrow weekly modifiers from the original Forge. Announce one shared rule in advance so a Zee usually left on the bench can lead a squad.</p>
+<div class="calendar">
+<div><small>W 01</small><h3>Reverse order</h3><p>Lower SPD moves first each round. Speed boosts now carry a cost.</p></div>
+<div><small>W 02</small><h3>Drought</h3><p>Halve healing. Try shields or burst damage while keeping a cleanse ready.</p></div>
+<div><small>W 03</small><h3>Daybreak</h3><p>Clear the oldest debuff on each Zee at round start. Timing a stun matters more.</p></div>
+<div><small>W 04</small><h3>Silence</h3><p>Basic attacks only in round one. Rethink when to charge, taunt and protect.</p></div>
+</div></div></section>
+<div class="land"><img loading="lazy" src="art/land0.webp" alt="Land concept art above the clouds"></div>
+<section class="paper" id="trial"><div class="wrap">
+<div class="eyebrow">06 &nbsp; / &nbsp; FIELD TEST</div>
+<h2>One vault as a test for Land</h2>
+<div class="columns"><div><h4>01 · Break the pattern</h4><p>Test roster rotation and level parity against fixed teams. By rank, track how much attackers gain on repeat visits and how many lineups actually see play.</p></div>
+<div><h4>02 · Test counterplay</h4><p>Add orders, Masks and weekly rules separately. Compare loaner and owned Masks with identical equipment. Check first-turn wins, control chains and reflected damage.</p></div>
+<div><h4>03 · Price the choice</h4><p>Start with free trial supplies. Track win rates, item use and net HRT by offering tier. Tighten the cap if high-tier offerings become mandatory.</p></div></div>
+<blockquote>Winning the rematch should mean you learned something from the first fight.</blockquote>
+</div></section>
+<footer id="notes"><div class="wrap">
+<div class="eyebrow">FIELD NOTES &nbsp; / &nbsp; 2026.12.14</div>
+<h2>Calls, rules and artwork</h2>
+<div class="refs">
+<div><h4>From the archive</h4>
+<a href="../transcripts/2026-01-22.html#t-937">01.22 · 15:37 &nbsp; A holder asks about Land and Masks</a>
+<a href="../2026-10-22.html">10.22 &nbsp; Shaman Rank and prior bonuses</a>
+<a href="../transcripts/2026-12-03.html#t-135">12.03 · 02:15 &nbsp; Jackal asks for Heist ideas</a>
+</div>
+<div><h4>Design background</h4>
+<a href="https://zeeverse.com/news/1-20-0-release-notes">Heist · 1.20.0 ↗</a>
+<a href="https://zeeverse.com/news/zeeverse-website-update-shaman-ranks-collector-profile-more">Shaman Rank · 2026.10 ↗</a>
+<a href="https://zeeverse.medium.com/lands-genesis-masks-blessings-tribal-gameplay-1431cbb7943c">Land · Blessings &amp; Tribes ↗</a>
+<a href="https://zeeverse.medium.com/zeeverse-the-forge-916c8c8d8f2a">The Forge · Weekly Modifiers ↗</a>
+</div>
+<div><h4>Visual credits</h4>
+<a href="https://opensea.io/collection/zeeverse-masks">OpenSea · Genesis Masks ↗</a>
+<a href="https://zeeverse.medium.com/zeeverse-heist-mode-5ba319d9c30c">Cover · Heist Mode ↗</a>
+<a href="https://zeeverse.medium.com/lands-genesis-masks-blessings-tribal-gameplay-1431cbb7943c">Island · Land ↗</a>
+<a href="https://zeeverse.com/">Official homepage stills ↗</a>
+<div><a href="https://gamedocs.zeeverse.com/gameplay/skills/soulcrafting">Souls</a> · <a href="https://gamedocs.zeeverse.com/gameplay/skills/herbalism">Potions</a> · <a href="https://gamedocs.zeeverse.com/gameplay/skills/cooking">Fish</a> · <a href="https://gamedocs.zeeverse.com/economy/relics">Relics</a></div>
+</div></div>
+<p class="fine">Further inspiration from <a href="https://www.pokemon.com/static-assets/content-assets/cms2/pdf/play-pokemon/rules/play-pokemon-pokemon-go-tournament-handbook-en.pdf#page=11">Pokémon GO</a> · <a href="https://raid-support.plarium.com/hc/en-us/articles/4402193642642-Saved-Teams-Skill-Instructions">RAID</a> · <a href="https://unicornoverlord.atlus.com/">Unicorn Overlord</a> · <a href="https://hearthstone.blizzard.com/en-us/news/24119592/announcing-battlegrounds-season-8">Battlegrounds</a> · <a href="https://support.splinterlands.com/hc/en-us/articles/9123215350548-List-of-Splinterlands-Modifiers">Splinterlands</a>.</p>
+<div class="end"><p>Independent player proposal. All game art, Mask artwork and stills belong to their respective rights holders.</p><a href="#top">↑ Top</a></div>
+</div></footer>
+</main>
+</body>
+</html>

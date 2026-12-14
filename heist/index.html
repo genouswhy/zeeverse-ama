@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>让面具守住金库 · Heist 社区提案 — Zeeverse AMA</title>
+<meta name="description" content="试配六张新版 Genesis Mask 和二十二件图鉴道具。一次关于轮换阵容、离线防守与金库祭坛的玩家提案。">
+<meta name="theme-color" content="#0b1720">
+<meta property="og:image" content="https://genouswhy.github.io/zeeverse-ama/heist/art/heist0.webp">
+<meta property="og:title" content="Heist · 让面具守住金库">
+<link rel="alternate" hreflang="en" href="en.html">
+<link rel="stylesheet" href="vault.css">
+<script defer src="vault.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header id="top"><div class="wrap mast">
+<a class="brand" href="../zh/index.html"><svg viewBox="0 0 36 36" width="30" height="30" aria-hidden="true"><path d="M18 1 34 12 29 26 18 35 7 26 2 12ZM2 12l9 3 7-7 7 7 9-3M11 15l4 10 3 3 3-3 4-10M7 18l5 3M29 18l-5 3" stroke="currentColor" stroke-width="2" fill="none"/></svg>Zeeverse <small>AMA</small></a>
+<div class="tools"><a href="../zh/index.html">← 返回档案</a><a class="lang" href="en.html" hreflang="en">EN</a></div>
+</div></header>
+<main id="main">
+<div class="hero">
+<img src="art/heist0.webp" fetchpriority="high" alt="">
+<div class="wrap"><div class="opening">
+<div class="eyebrow"><i></i> 玩家提案 &nbsp; / &nbsp; 2026.12.14</div>
+<h1><small>HEIST</small>让面具守住金库</h1>
+<p>昨晚攻破你金库的那支队伍，今天再来一次，还能赢吗？六只 Zee、一张面具、一份献祭，给老对手出一道新题。</p>
+<div class="cta"><a class="button" href="#masks">试配金库祭坛 ↓</a><a class="listen" href="../transcripts/2026-12-03.html#t-135"><span aria-hidden="true">▶</span> 听 AMA 原声 · 02:15</a></div>
+</div></div>
+</div>
+<nav aria-label="章节"><div class="wrap rail">
+<a href="#squads"><span>01 &nbsp;</span>阵容</a><a href="#masks"><span>02 &nbsp;</span>面具</a><a href="#offer"><span>03 &nbsp;</span>献祭</a><a href="#orders"><span>04 &nbsp;</span>防守</a><a href="#weeks"><span>05 &nbsp;</span>周规则</a><a href="#notes">资料<span> ↗</span></a>
+</div></nav>
+<section class="paper" id="squads"><div class="wrap">
+<div class="intro"><div><div class="eyebrow">01 &nbsp; / &nbsp; THE REMATCH</div>
+<h2>熟悉的对手，未知的三人组</h2></div>
+<p>1.20.0 让 Heist 回归，匹配会从相近积分向外扩展。找到更多对手以后，还有一个问题。只要防守三人组固定，进攻方就能反复使用同一种解法。</p></div>
+<div class="callout"><span>社区构想</span> 下文的规则、配方和数值均供讨论。这里的互动只在浏览器本地演示，无需登录，无资产操作。</div>
+<div class="duo">
+<div class="visual"><img src="art/scene2.webp" loading="lazy" alt="林地中并肩作战的角色"><small>官网视频截帧 · 组队场景</small></div>
+<div><h3>把随机性留给对手，把配合留给自己</h3>
+<p>攻守分别登记六只 Zee，配成四套三人阵容。每只恰好入选两次，任意两套最多共享一只。同种 Zee 可用不同个体入队。双方各等概率抽一套，保住搭配，也让关键组合无法场场出现。</p>
+<p>如果从六只里直接抽三只，单方有 20 种结果。这里主动缩到 4 套，换来每套都有战术。下方两队都按这一规则抽签。</p></div></div>
+<div class="draw">
+<div class="headrow"><div><small>阵容试抽 · 4 × 4</small><h3>同样的六只，再遇一次</h3></div><button class="button" id="redraw" type="button">再抽一局 ↻</button></div>
+<div class="match" aria-live="polite"><div id="away"></div><em>VS</em><div id="home"></div></div>
+<details><summary>查看双方四套预设阵容和抽取概率</summary><div id="pools"></div><p>每队抽中率 25%。双方独立抽取，16 种组合各占 6.25%。连续两次可能抽到同一队。正式对局一旦确认匹配，退出也不重抽。</p></details>
+</div>
+<div class="columns">
+<div><h4>先拉齐等级</h4><p>仅在 Heist 内重算至 Lv.99。保留稀有度、进化、装备和套装搭配，装备的基础属性设上限。新手可以用每周免费借用的 Zee 和基础装备补足六只。</p></div>
+<div><h4>先锁定，再侦察</h4><p>确认匹配就锁定双方阵容池、装备和防守指令。公开本周环境、金库流派和最近三次守军。可选侦察卷轴只揭示一只出战 Zee，进攻方只能调整献祭。</p></div>
+<div><h4>给防守留出空间</h4><p>首轮保留 20% 防守面板加成作为测试起点。改进自动出招后，再按分段胜率调整。独立的金库配置不占用玩家地牢或日常组队。</p></div>
+</div>
+</div></section>
+<section id="masks"><div class="wrap">
+<div class="eyebrow">02 &nbsp; / &nbsp; GENESIS MASKS</div>
+<h2>一座金库，一张守护面具</h2>
+<p class="lead">Land 曾规划把 Genesis Mask 绑定到祭坛，用特质决定祝福。在金库里先试一个小版本。选一张真实面具，看看它能守住什么。</p>
+<div class="gallery" id="gallery" role="group" aria-label="选择一张面具"></div>
+<div class="maskview" id="maskview" aria-live="polite"></div>
+<details class="rulebook"><summary>八个新版字段怎样参与玩法？</summary>
+<div class="columns"><div><h4>身份与外观</h4><p>Nation 决定可选流派，Background 决定祭坛配色。Sinoru 偏恢复，Chayara 偏反击，Takanuwa 偏守护。三个方向都是提案。</p></div>
+<div><h4>条件与效果</h4><p>Body、Crown 提供战术主题，Face、Mouth、Nose 细化触发条件和目标。每张面具最多激活一项被动，每战限一次。六张试配样本按整组特质设计。</p></div>
+<div><h4>稀有特质</h4><p>无有效值就不加成。明确的 Special 可解锁等强度变体或视觉特效。未收录的组合使用通用祝福。试配不改变 Shaman Rank、XP 或 Spirit。</p></div></div>
+<p>这六张面具的 OpenSea 页面均将 Special 显示为 nan，按空值处理。战斗效果只参考这批新版字段。官方列出的 Ruby、Inferno、Necromancer 等特质仍按 Shaman Rank 规则计分，藏品排名不决定攻击力。</p>
+</details>
+</div></section>
+<section id="offer"><div class="wrap">
+<div class="eyebrow">03 &nbsp; / &nbsp; THE OFFERING</div>
+<h2>献祭什么，就改变什么</h2>
+<p class="lead">带着上面选好的面具，配一份守库献祭。材料决定效果方向，遗物决定抽到进阶选项的机会。看看同样一条鱼，放在不同祭坛会发生什么。</p>
+<div class="altar">
+<div class="shelf">
+<div class="step"><b>1</b><h3>选主材料</h3><span>14 选 1</span></div>
+<div id="family" class="toggle"></div>
+<div class="items" id="ingredients"></div>
+<div class="step"><b>2</b><h3>选遗物容器</h3><span>可选</span></div>
+<div class="items" id="vessels"></div>
+<div class="step"><b>3</b><h3>加催化剂</h3><span>可选</span></div>
+<div id="catalysts" class="toggle"></div>
+</div>
+<aside class="result"><div class="eyebrow">试配结果</div><div id="recipe" aria-live="polite"></div>
+<button type="button" id="roll" class="button">模拟一次献祭 ✦</button>
+<div aria-live="polite" id="outcome"></div>
+<p class="fine">纯演示，不连接钱包，不消耗任何道具。</p></aside>
+</div>
+<details class="rulebook"><summary>概率、消耗和离线防守怎么算？</summary>
+<p>无遗物时，获得进阶候选的基础概率为 10%。从 Chipped Mug 到 Primordial Vessel，八档试验值依次是 12%、15%、18%、22%、26%、30%、35%、40%。同系共鸣再加 10 个百分点，上限 50%。这些是演示值，未按市场价格校准。</p>
+<p>每次可选基础效果，抽中进阶时多一个有条件的替代效果。任选其一，不能叠加。Copper Ore 让同一配方多用一战，Spirit Logs 允许改选一次主材料方向。两种催化剂不增加单次伤害。</p>
+<p>真实玩法中，每次确认后才消耗所选材料各一份。进攻方可放弃献祭。防守方事先设好偏好、库存和每日上限，默认零消耗，用尽后自动回到免费祝福。面具只绑定，不销毁。演示可反复点选，正式对局不允许靠退出重抽。</p>
+</details>
+<div class="feature"><img loading="lazy" src="art/scene3.webp" alt="角色在锻炉边工作"><div><small>官网视频截帧 · 制作</small>
+<h3>卖给商人，还是留在祭坛？</h3>
+<p>Relics 原本可以卖给商人换取金币。让 Offering Jar 成为可选的容器，意味着每件遗物都有了另一种用途。烹饪、草药学、制魂也能分别提供恢复、属性和战术效果。</p>
+<p>后续可试验把重复装备分解为套装碎片，保留原来特效的主题。首版不开放稀有装备直接献祭。</p></div></div>
+</div></section>
+<section class="paper" id="orders"><div class="wrap">
+<div class="eyebrow">04 &nbsp; / &nbsp; DEFENSE ORDERS</div>
+<h2>你下线后，谁来决定这一手？</h2>
+<p class="lead">双 Ronin 第一轮同时嘲讽，会分散受击，也会让下一轮缺少掩护。防守者可以预先写下三条指令，让队伍知道什么时候该忍住技能。</p>
+<div class="duo">
+<div><div id="actors" class="toggle"></div><ol id="rules" aria-live="polite"></ol><p class="fine">每次行动从上到下检查，只执行第一条满足条件且合法的指令。若均不满足，就用默认合法动作。</p></div>
+<div class="visual"><img src="art/scene4.webp" loading="lazy" alt="队伍在红色祭坛前集结"><small>官网视频截帧 · 探索场景</small></div></div>
+<details class="example"><summary>实战推演示例 · 双 Ronin 怎么错开嘲讽？</summary><p>假设开出双 Ronin 加 Zoomba，祭坛绑定 #129，献祭 Potion of Fortuity。第一只 Ronin 嘲讽，受击实际失去 1,000 HP，荆棘反击额外反弹 150。第二只检测到已有掩护，保留嘲讽。若抽中并选了进阶效果，第一次成功闪避还能反击。直到第一层嘲讽消失，第二只才接手。</p></details>
+<div class="rematch"><div><small>战报</small><h3>看清哪一步失守</h3><p>逐手标出行动顺序、目标、剩余血量、护盾、状态与触发的指令。点一下就能找到第二只 Ronin 交出嘲讽的那一轮。</p></div><span>→</span>
+<div><small>演练</small><h3>把那支进攻队请回来</h3><p>保留上次进攻者的阵容和装备快照。改一条指令再演练，比较多次模拟中守住金库的比例。演练不扣门票，不改积分，不转移 HRT。</p></div></div>
+</div></section>
+<section id="weeks"><div class="wrap">
+<div class="eyebrow">05 &nbsp; / &nbsp; WEEKLY MODIFIERS</div>
+<h2>下周，轮到慢的 Zee 先手</h2>
+<p class="lead">从过去的 Forge 借来每周变化的战斗环境。每周提前公布一条，双方共同生效。让一只平时坐板凳的 Zee 也有当主角的机会。</p>
+<div class="calendar">
+<div><small>W 01</small><h3>逆行</h3><p>每轮按 SPD 从低到高行动。速度加成也有代价。</p></div>
+<div><small>W 02</small><h3>旱季</h3><p>治疗量减半。试试护盾或速攻，保留净化作为解控手段。</p></div>
+<div><small>W 03</small><h3>破晓</h3><p>每轮开始解除最早施加的一项减益，控制时机更关键。</p></div>
+<div><small>W 04</small><h3>静默</h3><p>首轮只能普攻。重新安排蓄力、嘲讽和保护的先后顺序。</p></div>
+</div></div></section>
+<div class="land"><img loading="lazy" src="art/land0.webp" alt="云层之上的 Land 概念岛屿"></div>
+<section class="paper" id="trial"><div class="wrap">
+<div class="eyebrow">06 &nbsp; / &nbsp; FIELD TEST</div>
+<h2>先拿一座金库试验 Land</h2>
+<div class="columns"><div><h4>第一轮 · 能否破局</h4><p>先只测轮换阵容和等级拉齐。对照固定队，按分段比较同一对手首次和重复进攻的胜率差，并记录实战阵容的多样性。</p></div>
+<div><h4>第二轮 · 谁能守住</h4><p>逐项加入指令、面具和周规则。对比同装备下借用面具与自有面具的防守表现，检查先手、连控和反伤是否失衡。</p></div>
+<div><h4>第三轮 · 献祭是否值得</h4><p>先用免费试用材料。追踪不同档位的胜率、道具消耗和净 HRT 变化。如果高档献祭成为参战必需品，就收紧上限。</p></div></div>
+<blockquote>能赢下第二场，应该是因为你看懂了第一场。</blockquote>
+</div></section>
+<footer id="notes"><div class="wrap">
+<div class="eyebrow">FIELD NOTES &nbsp; / &nbsp; 2026.12.14</div>
+<h2>原声、规则与图片来源</h2>
+<div class="refs">
+<div><h4>社区原声</h4>
+<a href="../transcripts/2026-01-22.html#t-937">01.22 · 15:37 &nbsp; 玩家询问 Land 和 Mask 权益</a>
+<a href="../zh/2026-10-22.html">10.22 &nbsp; Shaman Rank 与旧面具奖励</a>
+<a href="../transcripts/2026-12-03.html#t-135">12.03 · 02:15 &nbsp; Jackal 征集 Heist 建议</a>
+</div>
+<div><h4>设计背景</h4>
+<a href="https://zeeverse.com/news/1-20-0-release-notes">Heist · 1.20.0 ↗</a>
+<a href="https://zeeverse.com/news/zeeverse-website-update-shaman-ranks-collector-profile-more">Shaman Rank · 2026.10 ↗</a>
+<a href="https://zeeverse.medium.com/lands-genesis-masks-blessings-tribal-gameplay-1431cbb7943c">Land · Blessings &amp; Tribes ↗</a>
+<a href="https://zeeverse.medium.com/zeeverse-the-forge-916c8c8d8f2a">The Forge · Weekly Modifiers ↗</a>
+</div>
+<div><h4>图鉴与素材</h4>
+<a href="https://opensea.io/collection/zeeverse-masks">OpenSea · Genesis Masks ↗</a>
+<a href="https://zeeverse.medium.com/zeeverse-heist-mode-5ba319d9c30c">封面 · Heist Mode ↗</a>
+<a href="https://zeeverse.medium.com/lands-genesis-masks-blessings-tribal-gameplay-1431cbb7943c">岛屿 · Land ↗</a>
+<a href="https://zeeverse.com/">官网预告视频截帧 ↗</a>
+<div><a href="https://gamedocs.zeeverse.com/gameplay/skills/soulcrafting">Souls</a> · <a href="https://gamedocs.zeeverse.com/gameplay/skills/herbalism">Potions</a> · <a href="https://gamedocs.zeeverse.com/gameplay/skills/cooking">Fish</a> · <a href="https://gamedocs.zeeverse.com/economy/relics">Relics</a></div>
+</div></div>
+<p class="fine">玩法灵感来自 <a href="https://www.pokemon.com/static-assets/content-assets/cms2/pdf/play-pokemon/rules/play-pokemon-pokemon-go-tournament-handbook-en.pdf#page=11">Pokémon GO</a> · <a href="https://raid-support.plarium.com/hc/en-us/articles/4402193642642-Saved-Teams-Skill-Instructions">RAID</a> · <a href="https://unicornoverlord.atlus.com/">Unicorn Overlord</a> · <a href="https://hearthstone.blizzard.com/en-us/news/24119592/announcing-battlegrounds-season-8">Battlegrounds</a> · <a href="https://support.splinterlands.com/hc/en-us/articles/9123215350548-List-of-Splinterlands-Modifiers">Splinterlands</a>.</p>
+<div class="end"><p>独立玩家提案，与官方公告分开收录。游戏画面、道具与面具作品版权归原权利人。</p><a href="#top">↑ 回到顶部</a></div>
+</div></footer>
+</main>
+</body>
+</html>

@@ -432,12 +432,16 @@ def archive_page(locale, entries, report_text, transcript_index_src):
         groups.append(f'<section class="month"><h2>{label} <span class="month-count">{len(rows)}</span></h2>'
                       f'<ul class="entries">{"".join(rows)}</ul></section>')
     search_index = json.dumps(report_text, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
+    feature = ("../heist/index.html", "社区提案", "Heist · 让面具守住金库") if locale == "zh" else (
+        "heist/en.html", "Community proposal", "Heist · The Vault Altar"
+    )
     contents = f"""<main class="wrap archive" id="main">
 <section class="hero">
   <p class="kicker">Zeeverse · Community Call</p>
   <h1>{words["archive_title"]}</h1>
   <p class="intro">{words["intro"]}</p>
   <dl class="archive-stats">{stats}</dl>
+  <a class="feature-link" href="{feature[0]}"><span>{feature[1]}</span>{feature[2]} <b aria-hidden="true">→</b></a>
 </section>
 <div class="filter" id="filter" data-transcript-index="{transcript_index_src}" hidden>
   <label class="search-field">
@@ -548,6 +552,14 @@ def build(reports, output, embed_origin=None, media_base=None, image_base=None):
             files[prefix + filename] = html_page(locale, filename, f"{day} · {SITE_NAME}", article, article=True)
         transcript_index_src = ("../" if prefix else "") + index_src
         files[prefix + "index.html"] = archive_page(locale, entries, report_text, transcript_index_src)
+
+    # Community features are separate from dated calls, transcripts and search.
+    feature = PROJECT / "heist"
+    for name in ("index.html", "en.html", "vault.css", "vault.js"):
+        files[f"heist/{name}"] = (feature / name).read_text(encoding="utf-8")
+    for path in sorted((feature / "art").iterdir()):
+        if path.suffix in {".avif", ".webp"}:
+            files[f"heist/art/{path.name}"] = path.read_bytes()
 
     if embed_origin:
         files["surf-bridge.js"] = (PROJECT / "surf-bridge.js").read_text(encoding="utf-8")
