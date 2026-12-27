@@ -1217,6 +1217,91 @@ tbody tr:last-child td { border-bottom: 0; }
   white-space: nowrap;
 }
 .sim-btn-primary { background: var(--green); color: var(--pill-ink); }
+
+/* ---------- Zeedex Follower Life-Skill Perks ---------- */
+.zee-perk-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .36rem;
+  padding: .42rem .6rem;
+  border-radius: 10px;
+  background: var(--soft);
+  border: 1px solid var(--line-soft);
+}
+.zee-perk-lbl {
+  font-size: .74rem;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: .02em;
+  margin-right: .15rem;
+}
+.perk-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: .24rem;
+  padding: .18rem .52rem;
+  border-radius: 999px;
+  border: 1px solid rgba(34, 120, 74, .32);
+  background: rgba(34, 120, 74, .11);
+  color: var(--green);
+  font-size: .78rem;
+  font-weight: 600;
+  cursor: pointer;
+  line-height: 1.35;
+  transition: filter .15s ease, background .15s ease;
+}
+.perk-pill:hover { filter: brightness(0.95); }
+.perk-pill.is-locked {
+  border-style: dashed;
+  border-color: var(--line);
+  background: var(--surface);
+  color: var(--muted);
+}
+.perk-pill.is-mount {
+  border-color: rgba(180, 118, 30, .35);
+  background: rgba(180, 118, 30, .10);
+  color: var(--warn-ink, #8a5600);
+}
+[data-theme="dark"] .perk-pill {
+  border-color: rgba(96, 200, 144, .35);
+  background: rgba(96, 200, 144, .14);
+  color: #8ee5b3;
+}
+[data-theme="dark"] .perk-pill.is-locked {
+  border-color: var(--line);
+  background: var(--surface);
+  color: var(--muted);
+}
+[data-theme="dark"] .perk-pill.is-mount {
+  border-color: rgba(235, 178, 82, .35);
+  background: rgba(235, 178, 82, .14);
+  color: #f4c87a;
+}
+.perk-zee-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .32rem;
+}
+.perk-zee-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: .16rem .48rem;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: .78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.perk-zee-chip:hover { border-color: var(--green); color: var(--green); }
+.perk-zee-chip.is-evo2 { border-style: dashed; }
+.perk-zee-chip.is-note { cursor: default; color: var(--muted); background: var(--soft); }
+.perk-kind-yield { background: rgba(34, 120, 74, .12); color: var(--green); }
+.perk-kind-save { background: rgba(43, 125, 233, .12); color: #2468c8; }
+[data-theme="dark"] .perk-kind-yield { background: rgba(96, 200, 144, .16); color: #8ee5b3; }
+[data-theme="dark"] .perk-kind-save { background: rgba(108, 174, 255, .16); color: #9ec8ff; }
 .sim-btn-primary:hover { filter: brightness(1.08); }
 .sim-btn-accent { background: var(--surface); color: var(--green); border-color: var(--green); }
 .sim-btn-accent:hover { background: var(--hover); }

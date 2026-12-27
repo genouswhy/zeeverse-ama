@@ -72,6 +72,7 @@
     const zTabButtons = Array.from(zeedexApp.querySelectorAll("[data-ztab]"));
     const zTabPanels = {
       species: document.getElementById("zpanel-species"),
+      perks: document.getElementById("zpanel-perks"),
       matchups: document.getElementById("zpanel-matchups"),
     };
     const showZTab = (name) => {
@@ -80,6 +81,20 @@
     };
     zTabButtons.forEach((b) => b.addEventListener("click", () => showZTab(b.dataset.ztab)));
     if (location.hash === "#matchups") showZTab("matchups");
+    else if (location.hash === "#perks") showZTab("perks");
+
+    const PERK_BY_KEY = Object.fromEntries((DATA.follower_perks || []).map((p) => [p.key, p]));
+    const perkLabel = (key) => {
+      const p = PERK_BY_KEY[key];
+      if (!p) return key;
+      return isZh ? `${p.icon || ""} ${p.zh} ${p.key}`.trim() : `${p.icon || ""} ${p.key}`.trim();
+    };
+    const perkTitle = (key) => {
+      const p = PERK_BY_KEY[key];
+      if (!p) return "";
+      const cap = p.kind === "yield" ? "25%" : "20%";
+      return isZh ? `${p.zh}（Lv.99 最高 ${cap}）：${p.desc_zh}` : `${p.key} (up to ${cap} at Lv.99): ${p.en}`;
+    };
 
     // Single-source stat curve & Trait Power-Up engine shared with Battle Simulator (battle-sim-engine.js)
     const Eng = globalThis.ZeeBattleEngine;
@@ -142,7 +157,7 @@
     };
 
     const state = {
-      q: "", element: "all", role: "all", acq: "all",
+      q: "", element: "all", role: "all", acq: "all", perk: "all",
       globalLv: 1, cardLevels: {},
       globalTraits: emptyTraits(), cardTraits: {},
       compare: [],
@@ -303,6 +318,31 @@
     bindPills("filter-element", "element");
     bindPills("filter-role", "role");
     bindPills("filter-acq", "acq");
+    bindPills("filter-perk", "perk");
+
+    function selectPerkFilter(perkKey) {
+      state.perk = perkKey || "all";
+      const box = document.getElementById("filter-perk");
+      if (box) {
+        for (const b of box.querySelectorAll("button[data-val]")) {
+          b.setAttribute("aria-pressed", String(b.dataset.val === state.perk));
+        }
+      }
+      showZTab("species");
+      renderZees();
+      document.getElementById("filter-perk")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    const zParams = new URLSearchParams(location.search);
+    if (zParams.get("perk") && (PERK_BY_KEY[zParams.get("perk")] || zParams.get("perk") === "mount")) {
+      state.perk = zParams.get("perk");
+      const box = document.getElementById("filter-perk");
+      if (box) {
+        for (const b of box.querySelectorAll("button[data-val]")) {
+          b.setAttribute("aria-pressed", String(b.dataset.val === state.perk));
+        }
+      }
+    }
 
     if (searchInput) {
       searchInput.addEventListener("input", () => {
@@ -429,6 +469,120 @@
         altImg.setAttribute("alt", stats.stage === "evo1" ? (z.evo2 || z.name) : z.name);
         altImg.setAttribute("title", stats.stage === "evo1" ? `EVO2: ${z.evo2}` : `EVO1: ${z.name}`);
       }
+      const evo2PerkPill = cardEl.querySelector("[data-evo2-perk]");
+      if (evo2PerkPill) {
+        const unlocked = stats.level >= 51;
+        evo2PerkPill.classList.toggle("is-locked", !unlocked);
+        const pk = evo2PerkPill.dataset.evo2Perk;
+        evo2PerkPill.textContent = unlocked
+          ? perkLabel(pk)
+          : `${perkLabel(pk)} (${isZh ? "Lv.51 二阶" : "EVO2 Lv.51"})`;
+      }
+    }
+
+    function buildZeePerkStrip(z, level) {
+      const fp = z.follower_perks;
+      if (!fp) return null;
+      const strip = el("div", { class: "zee-perk-strip" }, [
+        el("span", { class: "zee-perk-lbl", text: isZh ? "随从被动" : "Follower" }),
+      ]);
+      if (fp.mode === "mount") {
+        strip.append(
+          el("button", {
+            type: "button",
+            class: "perk-pill is-mount",
+            title: isZh ? "官方 1.18.2 规则：可骑乘 Zee 不提供副职业被动，随行提供骑乘移速" : "Official v1.18.2 rule: mountable Zees provide mount speed instead of life-skill perks",
+            text: isZh ? "🐎 可骑乘坐骑 · 无副职业被动" : "🐎 Rideable Mount · No Skill Perk",
+            onclick: () => selectPerkFilter("mount"),
+          })
+        );
+        return strip;
+      }
+      for (const pk of fp.evo1 || []) {
+        strip.append(
+          el("button", {
+            type: "button",
+            class: "perk-pill",
+            title: perkTitle(pk),
+            text: perkLabel(pk),
+            onclick: () => selectPerkFilter(pk),
+          })
+        );
+      }
+      for (const pk of fp.evo2 || []) {
+        const unlocked = level >= 51;
+        strip.append(
+          el("button", {
+            type: "button",
+            class: `perk-pill${unlocked ? "" : " is-locked"}`,
+            "data-evo2-perk": pk,
+            title: perkTitle(pk),
+            text: unlocked ? perkLabel(pk) : `${perkLabel(pk)} (${isZh ? "Lv.51 二阶" : "EVO2 Lv.51"})`,
+            onclick: () => selectPerkFilter(pk),
+          })
+        );
+      }
+      return strip;
+    }
+
+    function renderPerksReferenceTable() {
+      const tbody = document.getElementById("zee-perks-tbody");
+      if (!tbody || !DATA.follower_perks) return;
+      tbody.replaceChildren(
+        ...DATA.follower_perks.map((p) => {
+          const matching = [];
+          for (const z of DATA.species) {
+            const fp = z.follower_perks || {};
+            if ((fp.evo1 || []).includes(p.key)) {
+              matching.push({ z, evo2Only: false });
+            } else if ((fp.evo2 || []).includes(p.key)) {
+              matching.push({ z, evo2Only: true });
+            }
+          }
+          const isYield = p.kind === "yield";
+          const capText = isYield
+            ? (isZh ? `产出类 · 最高 ${p.max_pct}%` : `Extra Yield · ≤${p.max_pct}%`)
+            : (isZh ? `省料类 · 最高 ${p.max_pct}%` : `Save Input · ≤${p.max_pct}%`);
+          return el("tr", {}, [
+            el("td", {}, el("button", {
+              type: "button",
+              class: "perk-pill",
+              text: isZh ? `${p.icon || ""} ${p.zh} (${p.key})` : `${p.icon || ""} ${p.key}`,
+              onclick: () => selectPerkFilter(p.key),
+            })),
+            el("td", {}, el("span", {
+              class: `badge ${isYield ? "perk-kind-yield" : "perk-kind-save"}`,
+              text: capText,
+            })),
+            el("td", { text: isZh ? p.desc_zh : p.en }),
+            el("td", {}, el("div", { class: "perk-zee-list" }, [
+              ...(p.key === "Crafting"
+                ? [el("span", {
+                    class: "perk-zee-chip is-note",
+                    title: isZh ? "未进化基础狐狸自带制作被动" : "Unevolved Fox carries Crafting",
+                    text: isZh ? "Lapsa (未进化)" : "Lapsa (Base)",
+                  })]
+                : []),
+              ...matching.map(({ z, evo2Only }) => {
+                const label = evo2Only && z.evo2 && z.evo2 !== z.name
+                  ? `${z.name} → ${z.evo2} (${isZh ? "二阶" : "EVO2"})`
+                  : z.name;
+                return el("button", {
+                  type: "button",
+                  class: `perk-zee-chip${evo2Only ? " is-evo2" : ""}`,
+                  text: label,
+                  onclick: () => {
+                    if (evo2Only && state.globalLv < 51) {
+                      state.cardLevels[z.id] = 51;
+                    }
+                    selectPerkFilter(p.key);
+                  },
+                });
+              }),
+            ])),
+          ]);
+        })
+      );
     }
 
     function renderZees() {
@@ -438,8 +592,24 @@
         if (state.role !== "all" && z.role !== state.role) return false;
         if (state.acq === "standard" && z.acquisition !== "standard") return false;
         if (state.acq === "rare" && z.acquisition === "standard") return false;
+        if (state.perk !== "all") {
+          const fp = z.follower_perks || {};
+          if (state.perk === "mount") {
+            if (fp.mode !== "mount") return false;
+          } else {
+            const allP = [...(fp.evo1 || []), ...(fp.evo2 || [])];
+            if (!allP.includes(state.perk)) return false;
+          }
+        }
         if (q) {
-          const hay = [z.name, z.evo2, z.element, ELEM_ZH[z.element] || "", z.role, ROLE_ZH[z.role] || "", z.note_en, z.note_zh, ...(z.abilities || [])].join(" ").toLowerCase();
+          const fp = z.follower_perks || {};
+          const perkTokens = fp.mode === "mount"
+            ? ["mount", "rideable", "坐骑", "骑乘"]
+            : [...(fp.evo1 || []), ...(fp.evo2 || [])].flatMap((pk) => {
+                const info = PERK_BY_KEY[pk];
+                return info ? [pk, info.zh, info.en, info.desc_zh] : [pk];
+              });
+          const hay = [z.name, z.evo2, z.element, ELEM_ZH[z.element] || "", z.role, ROLE_ZH[z.role] || "", z.note_en, z.note_zh, ...perkTokens, ...(z.abilities || [])].join(" ").toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -519,6 +689,7 @@
                 onclick: () => toggleCompare(z.id),
               }),
             ]),
+            buildZeePerkStrip(z, curLv),
             hasStats(stats)
               ? el("div", { class: "zee-lv-bar" }, [
                   el("div", { class: "zee-lv-head" }, [
@@ -598,6 +769,7 @@
 
     syncGlobalLevelUI();
     renderGlobalTraitsUI();
+    renderPerksReferenceTable();
     renderCompare();
     renderZees();
   }
@@ -611,7 +783,6 @@
     const tabPanels = {
       sets: document.getElementById("panel-sets"),
       catalog: document.getElementById("panel-catalog"),
-      perks: document.getElementById("panel-perks"),
     };
     const showTab = (name) => {
       for (const b of tabButtons) b.setAttribute("aria-selected", String(b.dataset.tab === name));
@@ -620,8 +791,7 @@
     tabButtons.forEach((b) => b.addEventListener("click", () => showTab(b.dataset.tab)));
 
     const params = new URLSearchParams(location.search);
-    if (location.hash === "#perks") showTab("perks");
-    else if (params.get("q") || location.hash === "#catalog") showTab("catalog");
+    if (params.get("q") || location.hash === "#catalog") showTab("catalog");
 
     const normSearch = (s) =>
       String(s || "").normalize("NFKC").replace(/[‘’]/g, "'").replace(/[–—]/g, "-").replace(/\s+/g, " ").trim().toLowerCase();
@@ -678,18 +848,6 @@
         targetCard.classList.add("is-targeted");
         targetCard.scrollIntoView({ behavior: "smooth", block: "center" });
       }
-    }
-
-    const perksBody = document.getElementById("perks-body");
-    if (perksBody) {
-      perksBody.replaceChildren(
-        ...DATA.gear.follower_perks.map((p) =>
-          el("tr", {}, [
-            el("td", {}, el("strong", { text: isZh ? `${p.zh} (${p.key})` : p.key })),
-            el("td", { text: isZh ? p.desc_zh : p.en }),
-          ])
-        )
-      );
     }
 
     // 408 Items Filterable Table

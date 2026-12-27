@@ -222,6 +222,60 @@ EXTRA_ZEES = [
     },
 ]
 
+# Official 10 Follower Life-Skill Perks (Update 1.18.2 + v1.21.2 localization keys).
+# Scaling: grows every 10 Zee levels; extra-yield perks reach 25% at Lv.99, saving perks reach 20% at Lv.99.
+FOLLOWER_PERKS: list[dict] = [
+    {"key": "Woodcutting", "zh": "伐木", "icon": "🪓", "kind": "yield", "max_pct": 25, "en": "Chance to get an extra log", "desc_zh": "砍树时有概率额外获得一根原木"},
+    {"key": "Mining", "zh": "采矿", "icon": "⛏️", "kind": "yield", "max_pct": 25, "en": "Chance to get an extra ore", "desc_zh": "挖矿时有概率额外获得一块矿石"},
+    {"key": "Fishing", "zh": "钓鱼", "icon": "🎣", "kind": "yield", "max_pct": 25, "en": "Chance to get an extra fish", "desc_zh": "钓鱼时有概率额外钓获一条鱼"},
+    {"key": "Cooking", "zh": "烹饪", "icon": "🍳", "kind": "yield", "max_pct": 25, "en": "Chance to cook two fish at once", "desc_zh": "烹饪时有概率一次烤出两条鱼"},
+    {"key": "Soulcrafting", "zh": "制魂", "icon": "🔮", "kind": "yield", "max_pct": 25, "en": "Chance for an Empty Soul to give double Souls", "desc_zh": "制魂时有概率让空虚的灵魂产出双倍灵魂"},
+    {"key": "Farming", "zh": "农业", "icon": "🌱", "kind": "save", "max_pct": 20, "en": "Chance to keep your seed after harvesting", "desc_zh": "收获作物时有概率返还种子"},
+    {"key": "Herbalism", "zh": "草药学", "icon": "🧪", "kind": "save", "max_pct": 20, "en": "Chance to keep the secondary ingredient when brewing", "desc_zh": "炼药时有概率保留副材料"},
+    {"key": "Crafting", "zh": "制作", "icon": "🔨", "kind": "save", "max_pct": 20, "en": "Chance to keep secondary materials", "desc_zh": "制作时有概率保留辅助材料"},
+    {"key": "Shamanism", "zh": "萨满教", "icon": "✨", "kind": "save", "max_pct": 20, "en": "Chance for a spell to cost no Souls", "desc_zh": "施放萨满法术时有概率不消耗灵魂"},
+    {"key": "Firemaking", "zh": "生火", "icon": "🔥", "kind": "save", "max_pct": 20, "en": "Chance to save a log", "desc_zh": "生火时有概率不消耗原木"},
+]
+
+# Official per-Zee Follower Perks (Update 1.18.2 official breakdown + Update 1.21.0 Moku/Molko + Update 1.7.3 mounts).
+# mode:
+#   - "evo_split": Evo 1 provides evo1[0], Lv.51 Evo 2 unlocks evo2[0] (both active once evolved)
+#   - "innate_dual": both perks active natively (evolved Foxes from Lapsa [Crafting], plus Genesis/Ronin non-mounts)
+#   - "mount": rideable mount Zee (no life-skill perk; provides mount travel speed instead)
+ZEE_FOLLOWER_PERKS: dict[str, dict] = {
+    # 11 Standard Evo1 + Evo2 lines
+    "taka": {"mode": "evo_split", "evo1": ["Woodcutting"], "evo2": ["Farming"]},
+    "drax": {"mode": "evo_split", "evo1": ["Woodcutting"], "evo2": ["Firemaking"]},
+    "trumpy": {"mode": "evo_split", "evo1": ["Fishing"], "evo2": ["Woodcutting"]},
+    "chomp": {"mode": "evo_split", "evo1": ["Fishing"], "evo2": ["Cooking"]},
+    "squill": {"mode": "evo_split", "evo1": ["Fishing"], "evo2": ["Herbalism"]},
+    "gongo": {"mode": "evo_split", "evo1": ["Farming"], "evo2": ["Herbalism"]},
+    "zoomba": {"mode": "evo_split", "evo1": ["Herbalism"], "evo2": ["Mining"]},
+    "chaka": {"mode": "evo_split", "evo1": ["Firemaking"], "evo2": ["Cooking"]},
+    "hotpot": {"mode": "evo_split", "evo1": ["Cooking"], "evo2": ["Mining"]},
+    "rako": {"mode": "evo_split", "evo1": ["Soulcrafting"], "evo2": ["Shamanism"]},
+    "moku": {"mode": "evo_split", "evo1": ["Farming"], "evo2": ["Firemaking"]},
+    # 6 Evolved Foxes (unevolved Lapsa carries Crafting alone)
+    "fipsa": {"mode": "innate_dual", "evo1": ["Crafting", "Cooking"], "evo2": [], "base_form": "Lapsa"},
+    "wapsa": {"mode": "innate_dual", "evo1": ["Crafting", "Fishing"], "evo2": [], "base_form": "Lapsa"},
+    "grapsa": {"mode": "innate_dual", "evo1": ["Crafting", "Farming"], "evo2": [], "base_form": "Lapsa"},
+    "gaisma": {"mode": "innate_dual", "evo1": ["Crafting", "Herbalism"], "evo2": [], "base_form": "Lapsa"},
+    "kosma": {"mode": "innate_dual", "evo1": ["Crafting", "Shamanism"], "evo2": [], "base_form": "Lapsa"},
+    "tumsa": {"mode": "innate_dual", "evo1": ["Crafting", "Soulcrafting"], "evo2": [], "base_form": "Lapsa"},
+    # 5 High-tier non-mount Zees
+    "inaji": {"mode": "innate_dual", "evo1": ["Mining", "Woodcutting"], "evo2": []},
+    "sacred-inaji": {"mode": "innate_dual", "evo1": ["Mining", "Woodcutting"], "evo2": []},
+    "inti": {"mode": "innate_dual", "evo1": ["Shamanism", "Farming"], "evo2": []},
+    "yutu": {"mode": "innate_dual", "evo1": ["Shamanism", "Crafting"], "evo2": []},
+    "karu": {"mode": "innate_dual", "evo1": ["Soulcrafting", "Mining"], "evo2": []},
+    # 5 Rideable Mount Zees (official 1.18.2 rule: mountable Zees get no life-skill perks)
+    "curve-llama": {"mode": "mount", "evo1": [], "evo2": []},
+    "funky-curve-llama": {"mode": "mount", "evo1": [], "evo2": []},
+    "matoka": {"mode": "mount", "evo1": [], "evo2": []},
+    "niska": {"mode": "mount", "evo1": [], "evo2": []},
+    "shukti": {"mode": "mount", "evo1": [], "evo2": []},
+}
+
 # Exact Trait Power-Up scaling table (Lv.0..20) matching live Zeeverse attribute power-ups.
 # HP/DMG/DEF: 0.5%/lv (1-8), +0.75%/lv (9-12), +1%/lv (13-16), +2%/lv (17-19), 20% at Lv.20
 # CRIT (relative scale on base CRIT): round4(pct * 2.5) -> Lv.10=13.75%, Lv.20=50.0%
@@ -371,6 +425,8 @@ def export_zees(source_root: Path) -> dict:
             }
         )
     zees.extend(EXTRA_ZEES)
+    for z in zees:
+        z["follower_perks"] = dict(ZEE_FOLLOWER_PERKS[z["id"]])
     return {
         "verified_patch": "1.21.2",
         "verified_date": "2026-12-27",
@@ -383,6 +439,14 @@ def export_zees(source_root: Path) -> dict:
             "evo2_mult": 1.1,
         },
         "trait_power_up": TRAIT_POWER_UP_CURVE,
+        "follower_perks": FOLLOWER_PERKS,
+        "follower_perk_rules": {
+            "step_levels": 10,
+            "yield_max_pct": 25,
+            "save_max_pct": 20,
+            "lapsa_base_perk": "Crafting",
+            "source_patch": "1.18.2 / 1.21.0",
+        },
         "localization_notes": [
             {
                 "zee": "Squill (Bouncing Bubble)",
@@ -764,18 +828,6 @@ def export_gear() -> dict:
         "verified_date": "2026-12-27",
         "sets": sets,
         "key_items": key_items,
-        "follower_perks": [
-            {"key": "Cooking", "zh": "烹饪", "en": "Chance to cook two fish at once", "desc_zh": "有概率一次烤出两条鱼"},
-            {"key": "Crafting", "zh": "制作", "en": "Chance to keep secondary materials", "desc_zh": "制作时有概率保留辅助材料"},
-            {"key": "Farming", "zh": "农业", "en": "Chance to keep the seed at harvest", "desc_zh": "收获作物时有概率返还种子"},
-            {"key": "Firemaking", "zh": "生火", "en": "Chance to save a log", "desc_zh": "生火时有概率不消耗原木"},
-            {"key": "Fishing", "zh": "钓鱼", "en": "Chance of an extra fish", "desc_zh": "钓鱼时有概率额外钓获一条鱼"},
-            {"key": "Herbalism", "zh": "草药学", "en": "Chance to keep secondary ingredient when brewing", "desc_zh": "炼药时有概率保留副材料"},
-            {"key": "Mining", "zh": "采矿", "en": "Chance of an extra ore", "desc_zh": "挖矿时有概率额外获得一块矿石"},
-            {"key": "Shamanism", "zh": "萨满教", "en": "Chance that a spell costs no souls", "desc_zh": "施放萨满法术时有概率不消耗灵魂"},
-            {"key": "Soulcrafting", "zh": "制魂", "en": "Chance that an Empty Soul yields double souls", "desc_zh": "空虚的灵魂有概率产出双倍灵魂"},
-            {"key": "Woodcutting", "zh": "伐木", "en": "Chance of an extra log", "desc_zh": "砍树时有概率额外获得一根原木"},
-        ],
     }
 
 
@@ -2031,6 +2083,32 @@ def audit_consistency(payloads: dict[str, dict]) -> None:
             top3_elems = [zees_by_id[z["id"]]["element"] for z in (b.get("zees") or [])[:3] if z["id"] in zees_by_id]
             if len(top3_elems) == 3 and len(set(top3_elems)) != 3:
                 errors.append(f"builds.json {b['id']}: Bird Person Set first-3 Zees have duplicate elements {top3_elems}")
+
+    # 3b. Follower perks completeness & key integrity in zees.json
+    valid_perk_keys = {p["key"] for p in payloads["zees.json"].get("follower_perks", [])}
+    if len(valid_perk_keys) != 10:
+        errors.append(f"zees.json follower_perks expected 10 keys, got {len(valid_perk_keys)}")
+    perk_coverage: dict[str, int] = {k: 0 for k in valid_perk_keys}
+    for zid, z in zees_by_id.items():
+        fp = z.get("follower_perks")
+        if not isinstance(fp, dict) or fp.get("mode") not in ("evo_split", "innate_dual", "mount"):
+            errors.append(f"zees.json {zid}: missing or invalid follower_perks")
+            continue
+        p1, p2 = fp.get("evo1") or [], fp.get("evo2") or []
+        for pk in p1 + p2:
+            if pk not in valid_perk_keys:
+                errors.append(f"zees.json {zid}: unknown follower perk {pk}")
+            else:
+                perk_coverage[pk] += 1
+        if fp["mode"] == "evo_split" and (len(p1) != 1 or len(p2) != 1):
+            errors.append(f"zees.json {zid}: evo_split expects 1 evo1 + 1 evo2 perk, got {p1} + {p2}")
+        elif fp["mode"] == "innate_dual" and (len(p1) != 2 or len(p2) != 0):
+            errors.append(f"zees.json {zid}: innate_dual expects 2 evo1 perks, got {p1} + {p2}")
+        elif fp["mode"] == "mount" and (p1 or p2):
+            errors.append(f"zees.json {zid}: mount must have 0 life-skill perks, got {p1} + {p2}")
+    for pk, cnt in perk_coverage.items():
+        if cnt < 2:
+            errors.append(f"zees.json follower perk {pk}: unexpectedly low coverage ({cnt})")
 
     # 4. Battle simulator cross-reference checks
     if "battle_sim.json" in payloads:

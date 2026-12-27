@@ -1022,6 +1022,20 @@ def zeedex_db_page(locale: str, zees_data: dict, elements_data: dict, media_mani
         f'{"<span class=\"elem-dot\" style=\"background:" + color + "\"></span>" if color else ""}{label}</button>'
         for val, label, color in elem_buttons
     )
+    perk_buttons = [
+        '<button type="button" class="pill-btn" data-val="all" aria-pressed="true">'
+        + ("全部" if is_zh else "All")
+        + "</button>"
+    ] + [
+        f'<button type="button" class="pill-btn" data-val="{escape(p["key"])}" aria-pressed="false">'
+        f'{p.get("icon", "")} {escape(p["zh"] if is_zh else p["key"])}</button>'
+        for p in zees_data.get("follower_perks", [])
+    ] + [
+        '<button type="button" class="pill-btn" data-val="mount" aria-pressed="false">'
+        + ("🐎 坐骑（无被动）" if is_zh else "🐎 Mounts (None)")
+        + "</button>"
+    ]
+    perk_html = "".join(perk_buttons)
     note_sep = "：" if is_zh else ": "
     loc_notes = "".join(
         f'<li><strong>{escape(n["zee"])}</strong>{note_sep}{escape(n["zh"] if is_zh else n["en"])}</li>'
@@ -1029,27 +1043,28 @@ def zeedex_db_page(locale: str, zees_data: dict, elements_data: dict, media_mani
     )
     return f"""<main class="wrap tool-page" id="main">
 <section class="hero">
-  <div class="hero-top"><p class="kicker">Zeeverse · {"Zee 全图鉴 & 属性克制" if is_zh else "Interactive Zeedex & Elements"}</p>
+  <div class="hero-top"><p class="kicker">Zeeverse · {"Zee 全图鉴、随从被动与属性克制" if is_zh else "Interactive Zeedex, Follower Perks & Elements"}</p>
   <span class="patch-pill">v{CURRENT_PATCH} · {zees_data["count"]} Zees</span></div>
-  <h1>{"Zee 全图鉴、实机原画与 7 属性克制盘" if is_zh else "Zeedex Artwork, Stats Compare & 7-Element Wheel"}</h1>
-  <p class="intro">{"收录全部 27 种 Zee 的一阶/二阶实机原画、Lv.1–99 独立等级滑块面板与双宠对比，同时内置 7 属性双向克制盘与鸟人套配队检测。" if is_zh else "Browse all 27 Zees with real EVO1/EVO2 portraits, per-Zee Lv.1–99 stat sliders, and side-by-side comparison, plus the integrated 7-element matchup wheel and Bird Set squad checker."}</p>
+  <h1>{"Zee 全图鉴、随从副职业被动与 7 属性克制盘" if is_zh else "Zeedex Artwork, Follower Perks & 7-Element Wheel"}</h1>
+  <p class="intro">{"收录全部 27 种 Zee 的一阶/二阶实机原画、Lv.1–99 等级与 4 词条加点面板、官方完整随从副职业被动（支持按采集/制造技能一键筛选），以及 7 属性双向克制盘。" if is_zh else "Browse all 27 Zees with real EVO1/EVO2 portraits, Lv.1–99 & 4-Trait Power Up stats, official per-Zee follower life-skill perks (filterable by skill), and the 7-element matchup wheel."}</p>
 </section>
 
 <div id="zeedex-app">
   <div class="report-tabs" role="tablist" id="zeedex-tabs">
     <button type="button" role="tab" data-ztab="species" aria-selected="true">{f"Zee 全图鉴与对比 ({zees_data['count']})" if is_zh else f"All Zees & Compare ({zees_data['count']})"}</button>
+    <button type="button" role="tab" data-ztab="perks" aria-selected="false">{"10 项随从被动速查" if is_zh else "10 Follower Perks"}</button>
     <button type="button" role="tab" data-ztab="matchups" aria-selected="false">{"7 属性克制盘 & 鸟人套检测" if is_zh else "Element Wheel & Bird Set"}</button>
   </div>
 
   <section id="zpanel-species">
     <div class="alert-banner info">
-      {"💡 图鉴说明：默认显示 Lv.1 纯裸装基础面板（不含装备与驯服加成）；支持全球或单宠拖动 Lv.1–99 等级滑块与 4 词条 Power Up（Lv.0–20）实时查看叠加面板，Lv.51 自动计入二阶 +10% 跃升并切换进化原画。需要叠加 7 槽装备进行 3v3/5v5 自动实战推演，可直达「战斗模拟」页。" if is_zh else "💡 Zeedex Note: Defaults to Lv.1 naked base stats (excluding gear & Taming). Adjust the global or per-Zee Lv.1–99 slider and 4-Trait Power Up (Lv.0–20) controls to inspect live stats; Lv.51 applies the +10% EVO2 boost and swaps EVO2 portraits. For 7-slot gear panels & 3v3/5v5 auto-battle simulations, try the Battle Simulator."}
+      {"💡 图鉴说明：默认显示 Lv.1 纯裸装基础面板（不含装备与驯服加成）；拖动 Lv.1–99 滑块至 Lv.51 自动计入二阶 +10% 跃升、切换进化原画并点亮第 2 项随从副职业被动。需要叠加 7 槽装备进行 3v3/5v5 实战推演，可直达「战斗模拟」页。" if is_zh else "💡 Zeedex Note: Defaults to Lv.1 naked base stats (excluding gear & Taming). Dragging any slider to Lv.51+ applies the +10% EVO2 boost, swaps EVO2 portraits, and unlocks the 2nd follower life-skill perk. For 7-slot gear panels & 3v3/5v5 simulations, use the Battle Simulator."}
     </div>
     <section class="controls-panel">
       <div class="filter-row">
         <label class="search-field" style="max-width:26rem">
           <span class="magnifier" aria-hidden="true"></span>
-          <input id="zee-search" type="search" placeholder="{"搜宠物名、二阶进化名或技能关键词…" if is_zh else "Search Zee name, evo2 name, or ability…"}">
+          <input id="zee-search" type="search" placeholder="{"搜宠物名、二阶进化名、技能或随从副职业（如挖矿/钓鱼）…" if is_zh else "Search Zee, evo2, ability, or follower perk (e.g. Mining, Fishing)…"}">
         </label>
         <span id="zee-count" class="status"></span>
       </div>
@@ -1065,6 +1080,7 @@ def zeedex_db_page(locale: str, zees_data: dict, elements_data: dict, media_mani
         <button type="button" class="pill-btn" data-val="standard" aria-pressed="false">{"仅看常规蛋池" if is_zh else "Standard Pool"}</button>
         <button type="button" class="pill-btn" data-val="rare" aria-pressed="false">{"活动 / 限量 / Boss" if is_zh else "Rare / Event / Boss"}</button>
       </div>
+      <div class="filter-row" id="filter-perk"><span class="filter-label">{"随从被动" if is_zh else "Follower"}</span>{perk_html}</div>
       <div class="global-lv-bar">
         <span class="filter-label">{"全局等级" if is_zh else "Global Lv."}</span>
         <strong id="zee-global-lv-val" class="zee-lv-tag" style="min-width:6.8rem">{"Lv.1 (一阶)" if is_zh else "Lv.1 (EVO1)"}</strong>
@@ -1097,6 +1113,27 @@ def zeedex_db_page(locale: str, zees_data: dict, elements_data: dict, media_mani
     </section>
 
     <div id="zee-grid" class="zee-grid"></div>
+  </section>
+
+  <section id="zpanel-perks" class="portal-section" hidden>
+    <h2>{"10 项随从副职业被动与对应 Zee 速查表（仅设为随从时生效）" if is_zh else "10 Follower Life-Skill Perks & Matching Zees (Active Follower Only)"}</h2>
+    <p style="color:var(--muted)">
+      {"依据官方 Update 1.18.2 与 1.21.0（Moku/Molko）规则：常规 Zee 一阶自带第 1 项被动，进化至 Lv.51 二阶后解锁第 2 项；触发概率每 10 级成长一次，Lv.99 时产出类最高 25%（额外产出照常给技能 XP），省料类最高 20%。点击表格中任意副职业或 Zee 可直接跳转筛选。" if is_zh else "Verified against official Update 1.18.2 & 1.21.0 (Moku/Molko): standard Zees grant Perk 1 at EVO1 and unlock Perk 2 at Lv.51 EVO2. Trigger chance scales every 10 Zee levels up to 25% at Lv.99 for extra-yield perks (extra items still award XP) and 20% at Lv.99 for material/soul-saving perks. Click any skill to filter the Zeedex."}
+    </p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr>
+          <th>{"副职业方向" if is_zh else "Skill"}</th>
+          <th>{"类型 / Lv.99 上限" if is_zh else "Type / Lv.99 Cap"}</th>
+          <th>{"触发效果" if is_zh else "Effect"}</th>
+          <th>{"提供该被动的 Zee" if is_zh else "Zees Providing This Perk"}</th>
+        </tr></thead>
+        <tbody id="zee-perks-tbody"></tbody>
+      </table>
+    </div>
+    <div class="alert-banner info" style="margin-top:1.1rem">
+      {"🐎 特殊说明：① 未进化的 Lapsa 自带「制作 (Crafting)」单一被动，进化为 6 系狐狸（Fipsa / Wapsa / Grapsa / Gaisma / Kosma / Tumsa）后同时保有 Crafting + 对应第二被动；② 5 只可骑乘坐骑 Zee（Curve Llama、Funky Curve Llama、Matoka、Niska、Shukti）按官方规则不提供生活副职业被动，随行时提供大世界骑乘加速。" if is_zh else "🐎 Special Rules: (1) Unevolved Lapsa carries Crafting alone; its 6 evolved Fox forms (Fipsa, Wapsa, Grapsa, Gaisma, Kosma, Tumsa) keep Crafting plus their element's 2nd perk. (2) All 5 rideable mounts (Curve Llama, Funky Curve Llama, Matoka, Niska, Shukti) carry mount travel speed instead of life-skill perks."}
+    </div>
   </section>
 
   <section id="zpanel-matchups" class="portal-section" hidden>
@@ -1157,14 +1194,13 @@ def items_db_page(locale: str, items_data: dict, gear_data: dict, media_manifest
   <div class="hero-top"><p class="kicker">Zeeverse · {"装备与全量物品库" if is_zh else "Gear Sets & Official Items DB"}</p>
   <span class="patch-pill">v{CURRENT_PATCH} · {n_items} Items</span></div>
   <h1>{f"9 大套装、1.21 核心装备与 {n_items} 官方物品速查" if is_zh else f"9 Official Sets, v1.21 Gear & {n_items} Official Items"}</h1>
-  <p class="intro">{f"集合 1.21.0 装备平衡实盘口径（标出游戏内滞后文案）、10 项随从生活被动，以及 {n_items} 件官方目录物品精确检索。" if is_zh else f"Live v1.21.0+ set & weapon rules (flagging lagged client text), all 10 follower skill perks, and searchable catalog of all {n_items} official items."}</p>
+  <p class="intro">{f"集合 1.21.0 装备平衡实盘口径（标出游戏内滞后文案）、萨满收藏家等级加成，以及 {n_items} 件官方目录物品精确检索。" if is_zh else f"Live v1.21.0+ set & weapon rules (flagging lagged client text), Shaman Collector Rank bonus, and searchable catalog of all {n_items} official items."}</p>
 </section>
 
 <div id="items-app">
   <div class="report-tabs" role="tablist">
     <button type="button" role="tab" data-tab="sets" aria-selected="true">{"9 套套装与核心装备" if is_zh else "Sets & Key Gear"}</button>
     <button type="button" role="tab" data-tab="catalog" aria-selected="false">{f"全部物品目录 ({items_data['count']})" if is_zh else f"All Items ({items_data['count']})"}</button>
-    <button type="button" role="tab" data-tab="perks" aria-selected="false">{"10 项随从被动 & 收藏加成" if is_zh else "Follower Perks & Rank"}</button>
   </div>
 
   <section id="panel-sets" class="portal-section">
@@ -1175,6 +1211,9 @@ def items_db_page(locale: str, items_data: dict, gear_data: dict, media_manifest
     <div id="sets-grid" class="gear-grid" style="margin-top:.8rem"></div>
     <h2 style="margin-top:2.2rem">{"1.21.0 核心武器、盾牌与特殊面具速查" if is_zh else "Key Weapons, Off-Hands & Masks (v1.21.0 Updated)"}</h2>
     <div id="key-gear-grid" class="gear-grid" style="margin-top:.8rem"></div>
+    <div class="alert-banner info" style="margin-top:1.5rem">
+      {f'🏅 <strong>萨满收藏家等级加成（Shaman Collector Rank）</strong>：持有 Genesis Mask、Land 等收藏品可同步提升战斗 XP 与 Spirit 获取，最高段位 Obsidian 可达 <strong>+100%</strong>。想查询 10 项随从生活副职业被动与对应 Zee？已迁至 <a href="zees.html#perks">Zee 全图鉴 · 随从被动 ↗</a>。' if is_zh else '🏅 <strong>Shaman Collector Rank Bonus</strong>: Holding Genesis Masks, Lands, and collectibles boosts both combat XP and Spirit gains—up to <strong>+100%</strong> at Obsidian rank. Looking for the 10 Follower Life-Skill Perks and which Zee grants each skill? Browse <a href="zees.html#perks">Zeedex · Follower Perks ↗</a>.'}
+    </div>
   </section>
 
   <section id="panel-catalog" class="portal-section" hidden>
@@ -1205,20 +1244,6 @@ def items_db_page(locale: str, items_data: dict, gear_data: dict, media_manifest
         </tr></thead>
         <tbody id="item-tbody"></tbody>
       </table>
-    </div>
-  </section>
-
-  <section id="panel-perks" class="portal-section" hidden>
-    <h2>{"10 项随从副职业被动词条（仅设为随从时生效）" if is_zh else "10 Follower Life-Skill Perks (Active While Set as Follower)"}</h2>
-    <p style="color:var(--muted)">{"多数 Zee 一阶自带 1 项生活被动，进化后解锁第 2 项；触发概率每 10 级提高，Lv.99 最高 25%。" if is_zh else "Most EVO1 Zees hold 1 perk and unlock a 2nd upon evolution; trigger rate scales every 10 levels up to 25% at Lv.99."}</p>
-    <div class="table-scroll">
-      <table>
-        <thead><tr><th>{"副职业方向" if is_zh else "Skill"}</th><th>{"触发效果" if is_zh else "Effect"}</th></tr></thead>
-        <tbody id="perks-body"></tbody>
-      </table>
-    </div>
-    <div class="alert-banner info" style="margin-top:1.2rem">
-      {"🏅 萨满收藏家等级加成（Shaman Collector Rank）：持有 Genesis Mask、Land 等收藏品可同步提升战斗 XP 与 Spirit 获取，最高段位 Obsidian 可达 +100%。" if is_zh else "🏅 Shaman Collector Rank Bonus: Holding Genesis Masks, Lands, and collectibles boosts both XP and Spirit gains—up to +100% at Obsidian rank."}
     </div>
   </section>
 </div>

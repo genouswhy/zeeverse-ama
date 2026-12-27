@@ -102,6 +102,105 @@
       38
     ]
   },
+  "follower_perks": [
+    {
+      "key": "Woodcutting",
+      "zh": "伐木",
+      "icon": "🪓",
+      "kind": "yield",
+      "max_pct": 25,
+      "en": "Chance to get an extra log",
+      "desc_zh": "砍树时有概率额外获得一根原木"
+    },
+    {
+      "key": "Mining",
+      "zh": "采矿",
+      "icon": "⛏️",
+      "kind": "yield",
+      "max_pct": 25,
+      "en": "Chance to get an extra ore",
+      "desc_zh": "挖矿时有概率额外获得一块矿石"
+    },
+    {
+      "key": "Fishing",
+      "zh": "钓鱼",
+      "icon": "🎣",
+      "kind": "yield",
+      "max_pct": 25,
+      "en": "Chance to get an extra fish",
+      "desc_zh": "钓鱼时有概率额外钓获一条鱼"
+    },
+    {
+      "key": "Cooking",
+      "zh": "烹饪",
+      "icon": "🍳",
+      "kind": "yield",
+      "max_pct": 25,
+      "en": "Chance to cook two fish at once",
+      "desc_zh": "烹饪时有概率一次烤出两条鱼"
+    },
+    {
+      "key": "Soulcrafting",
+      "zh": "制魂",
+      "icon": "🔮",
+      "kind": "yield",
+      "max_pct": 25,
+      "en": "Chance for an Empty Soul to give double Souls",
+      "desc_zh": "制魂时有概率让空虚的灵魂产出双倍灵魂"
+    },
+    {
+      "key": "Farming",
+      "zh": "农业",
+      "icon": "🌱",
+      "kind": "save",
+      "max_pct": 20,
+      "en": "Chance to keep your seed after harvesting",
+      "desc_zh": "收获作物时有概率返还种子"
+    },
+    {
+      "key": "Herbalism",
+      "zh": "草药学",
+      "icon": "🧪",
+      "kind": "save",
+      "max_pct": 20,
+      "en": "Chance to keep the secondary ingredient when brewing",
+      "desc_zh": "炼药时有概率保留副材料"
+    },
+    {
+      "key": "Crafting",
+      "zh": "制作",
+      "icon": "🔨",
+      "kind": "save",
+      "max_pct": 20,
+      "en": "Chance to keep secondary materials",
+      "desc_zh": "制作时有概率保留辅助材料"
+    },
+    {
+      "key": "Shamanism",
+      "zh": "萨满教",
+      "icon": "✨",
+      "kind": "save",
+      "max_pct": 20,
+      "en": "Chance for a spell to cost no Souls",
+      "desc_zh": "施放萨满法术时有概率不消耗灵魂"
+    },
+    {
+      "key": "Firemaking",
+      "zh": "生火",
+      "icon": "🔥",
+      "kind": "save",
+      "max_pct": 20,
+      "en": "Chance to save a log",
+      "desc_zh": "生火时有概率不消耗原木"
+    }
+  ],
+  "follower_perk_rules": {
+    "step_levels": 10,
+    "yield_max_pct": 25,
+    "save_max_pct": 20,
+    "lapsa_base_perk": "Crafting",
+    "source_patch": "1.18.2 / 1.21.0"
+  },
   "localization_notes": [
     {
       "zee": "Squill (Bouncing Bubble)",
@@ -148,7 +247,15 @@
       "abilities": [
         "Smite - Smashes the target with radiant energy, dealing damage and stealing their buffs. Cannot steal stealth. Ability Power: 144",
         "The Beginning - Shifts the battle to a primordial state, damaging all enemy Zee and removing their buffs. Ability Power: 69"
-      ]
+      ],
+      "follower_perks": {
+        "mode": "innate_dual",
+        "evo1": [
+          "Shamanism",
+          "Farming"
+        ],
+        "evo2": []
+      }
     },
     {
       "id": "yutu",
@@ -178,7 +285,15 @@
       "abilities": [
         "North Star - Shoots a star that bounces randomly between enemy Zee, dealing damage on each bounce. Stuns the first Zee hit. Total bounce count = alive enemy team size - 1. Each subsequent bounce deals 15% less damage. Ability Power: 65",
         "Cosmic Tempest - Transports the battle to the astral plane, summoning a tempest that damages all enemy Zee and applies DoT for 2 turns. Ability Power: 52"
-      ]
+      ],
+      "follower_perks": {
+        "mode": "innate_dual",
+        "evo1": [
+          "Shamanism",
+          "Crafting"
+        ],
+        "evo2": []
+      }
     },
     {
       "id": "karu",
@@ -208,7 +323,15 @@
       "abilities": [
         "Devour - Summons a portal from its dimension to strike an enemy, healing for 50% of the damage dealt. Ability Power: 95",
         "The End - Transports the battle to a void of finality, dealing damage to all enemy Zee and healing for 50% of the total damage dealt. Ability Power: 43"
-      ]
+      ],
+      "follower_perks": {
+        "mode": "innate_dual",
+        "evo1": [
+          "Soulcrafting",
+          "Mining"
+        ],
+        "evo2": []
+      }
     },
     {
       "id": "sacred-inaji",
@@ -238,7 +361,15 @@
       "abilities": [
         "Transcendence - taunts all enemies, halves incoming damage, and reflects the other half while stacking up 1 Power Surge charge for each hit. Passive ability: Inaji gains 1 Power Surge stack whenever healed",
         "Empyrean Echo (CD 2) - teleports between enemies in a Flash of celestial Fury, striking one plus 1 extra target per Power Surge stack; each hit grants a shield worth 50 % of the damage dealt. Consumes all Power Surge stacks after casting."
-      ]
+      ],
+      "follower_perks": {
+        "mode": "innate_dual",
+        "evo1": [
+          "Mining",
+          "Woodcutting"
+        ],
+        "evo2": []
+      }
     },
     {
       "id": "funky-curve-llama",
@@ -268,7 +399,12 @@
       "abilities": [
         "Shapeshifter - For one turn, transforms into a chosen enemy Zee. Ability Power: Copies",
         "Monty's Box - Ll hides in a mystery box. Opponent has to find the correct box. Guessing correct does damage to Ll. Guessing wrong does damage to opponent and reduces cooldown to Shapeshifter ability. Ability Power: 74"
-      ]
+      ],
+      "follower_perks": {
+        "mode": "mount",
+        "evo1": [],
+        "evo2": []
+      }
     },
     {
       "id": "niska",
@@ -298,7 +434,12 @@
       "abilities": [
         "Egg-cite - Rolls 1–3 eggs at an enemy Zee, dealing damage and lowering their DEF by 20% on every hit. Each subsequent impact deals 15% less damage. Ability Power: 67",
         "Deluge-ional - Summons a powerful deluge, damaging all enemy Zee and reducing their DMG by 20% for 1 turn. Ability Power: 55"
-      ]
+      ],
+      "follower_perks": {
+        "mode": "mount",
+        "evo1": [],
+        "evo2": []
+      }
     },
     {
       "id": "matoka",
@@ -328,7 +469,12 @@
       "abilities": [
         "Seeing Red - Charges at an enemy Zee with fury, dealing damage and stunning them for 1 turn. Ability Power: 110",
         "Rain Fire - Summons a meteor shower, damaging all enemy Zee and applying Burn for 2 turns. Ability Power: 58"
-      ]
+      ],
+      "follower_perks": {
+        "mode": "mount",
+        "evo1": [],
+        "evo2": []
+      }
     },
     {
       "id": "shukti",
@@ -358,7 +504,12 @@
       "abilities": [
         "Forest's Kiss - Strikes the enemy with its tongue, dealing damage and healing for 50% of the damage dealt. Can hit up to 3 times. 70% chance to hit 2 times, 15% for each 1 and 3. Ability Power: 68",
         "Amphibian Assault - Calls forth the spirits of the forest to attack all enemy Zee, reducing their DEF by 20%. Ability Power: 55"
-      ]
+      ],
+      "follower_perks": {
+        "mode": "mount",
+        "evo1": [],
+        "evo2": []
+      }
     },
     {
       "id": "inaji",
@@ -388,7 +539,15 @@
       "abilities": [
         "Transcendence - taunts all enemies, halves incoming damage, and reflects the other half while stacking up 1 Power Surge charge for each hit. Passive ability: Inaji gains 1 Power Surge stack whenever healed",
         "Empyrean Echo (CD 2) - teleports between enemies in a Flash of celestial Fury, striking one plus 1 extra target per Power Surge stack; each hit grants a shield worth 50 % of the damage dealt. Consumes all Power Surge stacks after casting."
-      ]
+      ],
+      "follower_perks": {
+        "mode": "innate_dual",
+        "evo1": [
+          "Mining",
+          "Woodcutting"
+        ],
+        "evo2": []
+      }
     },
     {
       "id": "curve-llama",
@@ -418,7 +577,12 @@
       "abilities": [
         "Shapeshifter - For one turn, transforms into a chosen enemy Zee. Ability Power: Copies",
         "Monty's Box - Ll hides in a mystery box. Opponent has to find the correct box. Guessing correct does damage to Ll. Guessing wrong does damage to opponent and reduces cooldown to Shapeshifter ability. Ability Power: 74"
-      ]
+      ],
+      "follower_perks": {
+        "mode": "mount",
+        "evo1": [],
+        "evo2": []
+      }
     },
     {
       "id": "fipsa",
@@ -448,7 +612,16 @@
       "abilities": [
         "Multi-attack - Shoots out a projectile that has a chance to hit up to 3 times. Evolution: Each hit adds a charge. At three charges Evolution abilities gain \"Empowered\" status. Ability Power: 60 • Hit chance: 1 - 15%; 2 - 70%; 3 - 15%",
         "Roasted - Shoots a fireball towards enemy Zee and applies Burn effect for 2 turns. Empowered: +20% damage and Stuns for 1 turn. Power: 89"
-      ]
+      ],
+      "follower_perks": {
+        "mode": "innate_dual",
+        "evo1": [
+          "Crafting",
+          "Cooking"
+        ],
+        "evo2": [],
+        "base_form": "Lapsa"
+      }
     },
     {
       "id": "wapsa",
@@ -478,7 +651,16 @@
       "abilities": [
         "Multi-attack - Shoots out a projectile that has a chance to hit up to 3 times. Evolution: Each hit adds a charge. At three charges Evolution abilities gain \"Empowered\" status. Ability Power: 60 • Hit chance: 1 - 15%; 2 - 70%; 3 - 15%",
         "Bounce Back - Shoots a water projectile that randomly bounces between enemy Zee. Empowered: +20% damage and applies Silence for 1 turn. Power: 55"
-      ]
+      ],
+      "follower_perks": {
+        "mode": "innate_dual",
+        "evo1": [
+          "Crafting",
+          "Fishing"
+        ],
+        "evo2": [],
+        "base_form": "Lapsa"
+      }
     },
     {
       "id": "grapsa",
@@ -508,7 +690,16 @@
       "abilities": [
         "Multi-attack - Shoots out a projectile that has a chance to hit up to 3 times. Evolution: Each hit adds a charge. At three charges Evolution abilities gain \"Empowered\" status. Ability Power: 60 • Hit chance: 1 - 15%; 2 - 70%; 3 - 15%",
         "Roots Global - Shoots multiple grass projectiles that damages all enemy Zee. Empowered: +20% damage and removes Stealth. Power: 62"
-      ]
+      ],
+      "follower_perks": {
+        "mode": "innate_dual",
+        "evo1": [
+          "Crafting",
+          "Farming"
+        ],
+        "evo2": [],
+        "base_form": "Lapsa"
+      }
     },
     {
       "id": "gaisma",
@@ -538,7 +729,16 @@
       "abilities": [
         "Multi-attack - Shoots out a projectile that has a chance to hit up to 3 times. Evolution: Each hit adds a charge. At three charges Evolution abilities gain \"Empowered\" status. Ability Power: 60 • Hit chance: 1 - 15%; 2 - 70%; 3 - 15%",
         "Flash Bang - Shoots a light projectile that bounces between enemies. Empowered: +20% damage and applies Blind. Power: 45"
-      ]
+      ],
+      "follower_perks": {
+        "mode": "innate_dual",
+        "evo1": [
+          "Crafting",
+          "Herbalism"
+        ],
+        "evo2": [],
+        "base_form": "Lapsa"
+      }
     },
     {
       "id": "tumsa",
@@ -568,7 +768,16 @@
       "abilities": [
         "Multi-attack - Shoots out a projectile that has a chance to hit up to 3 times. Evolution: Each hit adds a charge. At three charges Evolution abilities gain \"Empowered\" status. Ability Power: 60 • Hit chance: 1 - 15%; 2 - 70%; 3 - 15%",
         "Lights Out - Shoots multiple dark projectiles that damages all enemies. Empowered: +20% damage and applies Wounded for 2 turns. Power: 48"
-      ]
+      ],
+      "follower_perks": {
+        "mode": "innate_dual",
+        "evo1": [
+          "Crafting",
+          "Soulcrafting"
+        ],
+        "evo2": [],
+        "base_form": "Lapsa"
+      }
     },
     {
       "id": "kosma",
@@ -598,7 +807,16 @@
       "abilities": [
         "Multi-attack - Shoots out a projectile that has a chance to hit up to 3 times. Evolution: Each hit adds a charge. At three charges Evolution abilities gain \"Empowered\" status. Ability Power: 60 • Hit chance: 1 - 15%; 2 - 70%; 3 - 15%",
         "Comet - Shoots a cosmic projectile and applies Burn for 2 turns. Empowered: +20% damage and applies Curse for 2 turns. Power: 89"
-      ]
+      ],
+      "follower_perks": {
+        "mode": "innate_dual",
+        "evo1": [
+          "Crafting",
+          "Shamanism"
+        ],
+        "evo2": [],
+        "base_form": "Lapsa"
+      }
     },
     {
       "id": "chomp",
@@ -629,7 +847,16 @@
         "Fishy Business - Chomp shoots bouncing projectile towards a target that does damage and stuns the first target, then bounces on to the next. Only first target gets stunned. Total bounce count = alive enemy team size - 1. Ability Power: 95",
         "Tricky Tooth - Crunch submerges into the water becoming untargetable for 1 turn and buffs its damage for 50% for 1 turn. Ability Power: -",
         "Chompion's Bite - Chomp bites its target with great power doing damage and leaving a Debuff reducing targets defence by 50% for 1 turn."
-      ]
+      ],
+      "follower_perks": {
+        "mode": "evo_split",
+        "evo1": [
+          "Fishing"
+        ],
+        "evo2": [
+          "Cooking"
+        ]
+      }
     },
     {
       "id": "gongo",
@@ -660,7 +887,16 @@
         "Rejuvenating Spines - Gongo applies HoT effect to a friendly Zee for 2 turns and increases targets attack by 50% for 1 turn. Ability Power: 0.094",
         "Thorny Storm - Gongo does damage to all enemies and removes buff effects (if possible), heals all teammates and removes debuff effects (if possible)",
         "Groove Vibe - Tango applies shield to one target. Whoever does damage to the shield is stunned for 1 turn. Ability Power: 0.11"
-      ]
+      ],
+      "follower_perks": {
+        "mode": "evo_split",
+        "evo1": [
+          "Farming"
+        ],
+        "evo2": [
+          "Herbalism"
+        ]
+      }
     },
     {
       "id": "taka",
@@ -691,7 +927,16 @@
         "Seeds of Destruction - Taka does damage to the whole enemy team and removes Buffs (if possible).",
         "Baaad Mood - Taka strikes target 2 times, both times dealing damage. Each successful hit reduces targets damage the next attack by 25%.",
         "Rock Whisperer - Tonka buffs itself giving 50% more damage and creating a shield absorbing incoming damage. Buff lasts until the shield is broken or buff is removed with an ability."
-      ]
+      ],
+      "follower_perks": {
+        "mode": "evo_split",
+        "evo1": [
+          "Woodcutting"
+        ],
+        "evo2": [
+          "Farming"
+        ]
+      }
     },
     {
       "id": "zoomba",
@@ -722,7 +967,16 @@
         "Bee Positive! - Zoomba heals the whole team for 10.7% of its max HP and removes debuff effects (if possible). Ability Power: 0.107",
         "Bee Sweet! - Zoomba shields the whole friendly team absorbing incoming damage and gives DEF buff for 1 turn. Each shield explodes in 3 turns, unless destroyed, dealing remaining shield value as AoE damage to enemy team.",
         "Bee Gone! - Zuulu throws honey at enemy, blinding the target for 3 turns. While Blind debuff is active target takes Burn damage at the start of the turn and has a 30% chance to miss with offensive attacks and abilities. Ability Power: 123"
-      ]
+      ],
+      "follower_perks": {
+        "mode": "evo_split",
+        "evo1": [
+          "Herbalism"
+        ],
+        "evo2": [
+          "Mining"
+        ]
+      }
     },
     {
       "id": "drax",
@@ -752,7 +1006,16 @@
       "abilities": [
         "Nature's Calling - Create a bubble shield, which, once broken, creates a shield for 10% of its max HP. Taunts enemies. Ability Power: 0.1",
         "Tough Snake - Draxotl creates a shield for 40% of max HP that absorbs incoming damage. Shield explodes in 2 turns dealing remaining shield value split evenly amongst enemy team."
-      ]
+      ],
+      "follower_perks": {
+        "mode": "evo_split",
+        "evo1": [
+          "Woodcutting"
+        ],
+        "evo2": [
+          "Firemaking"
+        ]
+      }
     },
     {
       "id": "trumpy",
@@ -783,7 +1046,16 @@
         "Reverse Harm - Trumpy Taunts enemies making them focus itself and applies Reflect effect on itself for 1 turn. Reflect returns 40% of incoming damage back to attacker and Trumpy receives only 60% of incoming damage. Ability Power: -",
         "Trunk Smooch - All reflected amount is stored into a value that can be used by this ability to either do damage to one enemy or heal one friendly Zee. Ability Power: 0.3",
         "Take Cover - Trumpy gives reflective spike buff to all friendly Zees. Attacking spikes enemy gets 50% damage reflected along with a DoT debuff that does damage at the start of each turn for 2 turns."
-      ]
+      ],
+      "follower_perks": {
+        "mode": "evo_split",
+        "evo1": [
+          "Fishing"
+        ],
+        "evo2": [
+          "Woodcutting"
+        ]
+      }
     },
     {
       "id": "squill",
@@ -814,7 +1086,16 @@
         "Rainmaker - Squill creates a Bubble Shield for the target and fake Bubble Shields for other friendly Zees. Enemy has to attack the real Bubble Shield to break them all. Attacking fake Bubble Shield does AoE damage to the attacking team and reduces damage for 1 turn to the attacker",
         "Bouncing Bubble - Squill applies Bubble Shield to a friendly Zee, providing protection from one attack and healing the target for 10% of Squill's max HP. Ability Power: 0.1",
         "So Toxic! - Squillani strikes his enemy dealing damage and leaving a debuff that converts healing received into damage, lasts for 2 turns. Ability Power: 115"
-      ]
+      ],
+      "follower_perks": {
+        "mode": "evo_split",
+        "evo1": [
+          "Fishing"
+        ],
+        "evo2": [
+          "Herbalism"
+        ]
+      }
     },
     {
       "id": "hotpot",
@@ -845,7 +1126,16 @@
         "Pot-ector - Hotpot Taunts enemies making them focus it and shields itself absorbing incoming damage. Shield HP generated: 26.5% of Hotpot's max HP. Ability Power: 0.265",
         "Hot Plot - Maocai does damage to all enemies and generates shield for itself, equal to half of all damage. Ability Power: 50",
         "The Final Pot - Hotpot charges his energy into one single hit that converts current shield value into damage to a single Zee and heals for 50% of damage dealt"
-      ]
+      ],
+      "follower_perks": {
+        "mode": "evo_split",
+        "evo1": [
+          "Cooking"
+        ],
+        "evo2": [
+          "Mining"
+        ]
+      }
     },
     {
       "id": "chaka",
@@ -876,7 +1166,16 @@
         "Flaming Breath - Chaka bites the target dealing instant damage and sets it on fire, dealing damage at the start of each round for 2 rounds. Ability Power: 105",
         "Fly-Bye - Chaka lifts up into the air and breathes fire upon the enemy team, dealing damage and revealing any enemies that have Stealth.",
         "Burn-e-rang - Summon fiery spikes that reduces incoming damage by 30% and reflects 30% of incoming damage. Spikes empower Chakari's next attack providing +50% DMG & +50% Bloodthirst."
-      ]
+      ],
+      "follower_perks": {
+        "mode": "evo_split",
+        "evo1": [
+          "Firemaking"
+        ],
+        "evo2": [
+          "Cooking"
+        ]
+      }
     },
     {
       "id": "rako",
@@ -906,7 +1205,16 @@
       "abilities": [
         "Hex Shot — Single-target strike that inflicts Blind.",
         "Fade Out — Slips into shadow so the next offensive ability hits all enemies."
-      ]
+      ],
+      "follower_perks": {
+        "mode": "evo_split",
+        "evo1": [
+          "Soulcrafting"
+        ],
+        "evo2": [
+          "Shamanism"
+        ]
+      }
     },
     {
       "id": "moku",
@@ -936,7 +1244,16 @@
       "abilities": [
         "Pile On — Taunts enemies for 1 turn and reduces incoming damage by 40%.",
         "Fall Back (Molko) — Hides in a leaf pile while taunting, negating damage until next turn before rising to hit all enemies."
-      ]
+      ],
+      "follower_perks": {
+        "mode": "evo_split",
+        "evo1": [
+          "Farming"
+        ],
+        "evo2": [
+          "Firemaking"
+        ]
+      }
     }
   ]
 }

@@ -47,7 +47,7 @@ Since `v1.17.7 / v1.17.9`, standard Zees, Lapsas (Foxes), and Curve Llamas evolv
 ## 3. Benefits, All 10 Follower Perks & EVO3 Verdict
 
 - **Power & Trait Preservation**: Evolution jumps your Zee to **Lv.51** (cap stays **Lv.99**), boosts base stats, unlocks a new ability, and **keeps all existing traits and upgrade tiers**. Community consensus: prioritize evolving first, then roll optimal traits once Lv.50+ farming generates steady `Spirit`.
-- **Second Follower Skill Perk (Active only while set as Follower)**: Most EVO1 Zees carry 1 life-skill perk; **evolving unlocks a 2nd perk**, scaling every 10 levels up to **25% trigger chance at Lv.99** (also browse in [Gear & Perks DB](db:items#perks)):
+- **Second Follower Skill Perk (Active only while set as Follower)**: Most EVO1 Zees carry 1 life-skill perk and **unlock a 2nd perk upon evolving** (the 5 rideable mount Zees carry mount speed instead of life-skill perks). Trigger chance scales every 10 levels up to **25% at Lv.99 for extra-yield perks** (Woodcutting, Mining, Fishing, Cooking, Soulcrafting) and **20% at Lv.99 for material/soul-saving perks** (Farming, Herbalism, Crafting, Shamanism, Firemaking). Browse every Zee's exact follower perks and filter by skill in [Zeedex · Follower Perks](db:zees#perks):
 
 | Skill | Follower Perk Effect |
 | --- | --- |
