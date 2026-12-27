@@ -88,6 +88,7 @@ COPY = {
         "nav_economy": "Economy",
         "nav_xp": "XP Calc",
         "nav_sim": "Battle Sim",
+        "nav_treasure": "Treasure",
         "nav_ama": "AMA",
         "nav_heist": "Heist",
         "archive": "All AMAs",
@@ -156,6 +157,7 @@ COPY = {
         "nav_economy": "代币与经济",
         "nav_xp": "升级计算器",
         "nav_sim": "战斗模拟",
+        "nav_treasure": "藏宝图",
         "nav_ama": "AMA 档案",
         "nav_heist": "金库提案",
         "archive": "全部 AMA",
@@ -249,6 +251,7 @@ def html_page(
         ("economy", words["nav_economy"], root + loc + "economy/index.html"),
         ("xp", words["nav_xp"], root + loc + "tools/xp-calculator.html"),
         ("sim", words["nav_sim"], root + loc + "tools/battle-simulator.html"),
+        ("treasure", words["nav_treasure"], root + loc + "tools/treasure-maps.html"),
         ("ama", words["nav_ama"], root + loc + "ama/index.html"),
     ]
     nav_html = "".join(
@@ -867,6 +870,9 @@ def portal_home_page(locale: str, guides: list[dict], latest_ama: tuple, ama_cou
         ("🎮", "3v3 / 5v5 战斗模拟器" if is_zh else "3v3 / 5v5 Battle Simulator",
          "自选双方 7 槽装备、4 词条加点与 3v3/5v5 阵容，实时看叠加面板、自动批量推演与逐手战报。" if is_zh else "Pick 7-slot gear, 4-trait power-ups & 3v3/5v5 rosters with live panels, batch runs & turn-by-turn logs.",
          "3v3 / 5v5 · Batch & Replay", f"{root}{loc}tools/battle-simulator.html"),
+        ("🗺️", "藏宝图挖宝点位" if is_zh else "Treasure Map Dig Spots",
+         "9 处 v1.21+ 实拍点位：按羊皮纸线索一眼速查，配大地图标点、3D 站位图与点击放大查看。" if is_zh else "9 verified v1.21+ dig spots: match your parchment clue visually with world map pins, 3D spots & zoom.",
+         "9 Verified · Visual Matcher", f"{root}{loc}tools/treasure-maps.html"),
         ("🧭", "新手入门导览" if is_zh else "New Player Start Here",
          "3 步新手路线、账号钱包边界、10 大高频避坑与全站专题索引。" if is_zh else "3-step starter roadmap, wallet boundaries, 10 costly traps & cross-site index.",
          "Start Here · 10 Traps", f"{root}{loc}guides/index.html"),
@@ -1310,6 +1316,110 @@ def xp_calculator_page(locale: str, xp_data: dict) -> str:
       </div>
     </details>
   </section>
+</div>
+<script id="page-data" type="application/json">{payload}</script>
+</main>"""
+
+
+def treasure_maps_page(locale: str, treasure_data: dict, rel_path: str) -> str:
+    is_zh = locale == "zh"
+    root = root_prefix_for(rel_path)
+    payload_obj = {**treasure_data, "_root": root}
+    payload = json.dumps(payload_obj, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
+    spots = treasure_data.get("spots") or []
+    reg_counts: dict[str, int] = {}
+    for sp in spots:
+        reg_counts[sp["region"]] = reg_counts.get(sp["region"], 0) + 1
+    region_btns = [
+        f'<button type="button" class="pill-btn" data-val="all" aria-pressed="true">'
+        f'{"全部点位" if is_zh else "All Spots"} ({len(spots)})</button>'
+    ] + [
+        f'<button type="button" class="pill-btn" data-val="{escape(r["id"])}" aria-pressed="false">'
+        f'<span class="elem-dot" style="background:{escape(r["color"])}"></span>'
+        f'{escape(r["zh"] if is_zh else r["en"])} ({reg_counts.get(r["id"], 0)})</button>'
+        for r in treasure_data.get("regions") or []
+        if reg_counts.get(r["id"], 0) > 0
+    ]
+    notion_url = escape(treasure_data.get("source_notion_url") or "")
+    doc_cnt = treasure_data.get("documented_count", len(spots))
+    approx_cnt = treasure_data.get("total_spots_approx", 20)
+    return f"""<main class="wrap tool-page" id="main">
+<section class="hero">
+  <div class="hero-top">
+    <p class="kicker">Zeeverse · {"藏宝图挖宝图鉴" if is_zh else "Treasure Map Dig Spots"}</p>
+    <span class="patch-pill">v{CURRENT_PATCH} · {f"已收录 {doc_cnt} / ~{approx_cnt} 处实拍点位" if is_zh else f"{doc_cnt} / ~{approx_cnt} Verified Spots"}</span>
+  </div>
+  <h1>{"1.21 藏宝图线索速查与实拍挖宝点位" if is_zh else "v1.21 Treasure Map Visual Clue Matcher & Dig Spots"}</h1>
+  <p class="intro">{f"1.21.0 新世界已重绘全图约 {approx_cnt} 处藏宝图挖掘点。打开背包看清手里的羊皮纸红叉线索，在下方线索墙一键点选即可直达对应的大地图标点与游戏内 3D 精确站位（全部图片支持点击放大）。" if is_zh else f"v1.21.0 redrew all ~{approx_cnt} treasure dig locations on the new map. Match your in-game parchment red-X clue in the visual wall below to jump straight to the exact world map pin and 3D standing spot (click any image to zoom)."}</p>
+  <div class="spotlight-links" style="margin-top:.85rem">
+    <a class="btn-link" href="{notion_url}" target="_blank" rel="noopener">{"📌 查看站主原始 Notion 藏宝图合集 ↗" if is_zh else "📌 Open Original Notion Tracker ↗"}</a>
+    <a class="btn-link" href="{root}{locale_prefix_for(locale)}guides/world-map.html">{"🗺️ 1.21 大世界地图与传送网 →" if is_zh else "🗺️ v1.21 World Map & Fast Travel →"}</a>
+  </div>
+</section>
+
+<section class="tm-mech-grid" aria-label="{"挖宝核心规则" if is_zh else "Treasure Hunting Rules"}">
+  <article class="tm-mech-card">
+    <h3>{"🎁 获取来源" if is_zh else "🎁 How to Obtain"}</h3>
+    <p>{"主线第三章（Third Time's the Charm）必送首张藏宝图；后续刷 The Ship、The Wicker 及 Umbra Boss 均有概率掉落，挖宝开箱也有约 5% 概率再出一张。" if is_zh else "Main Quest Part 3 grants your 1st map; additional maps drop from The Ship, The Wicker, and Umbra bosses, plus ~5% chance for a dug chest to yield another map."}</p>
+  </article>
+  <article class="tm-mech-card warn">
+    <h3>{"⚠️ 最多持有 1 张（随打随挖！）" if is_zh else "⚠️ Hold Cap: 1 Map at a Time!"}</h3>
+    <p>{"自 v1.20.0 起，背包最多同时持有 1 张藏宝图——不挖掉就不会再掉落新图！挖出来的宝箱（Treasure Chest）无存放上限，建议出图先挖。" if is_zh else "Since v1.20.0 you can only hold 1 Treasure Map at a time—dig it before farming more dungeons or new maps will not drop. Treasure Chests have no cap."}</p>
+  </article>
+  <article class="tm-mech-card">
+    <h3>{"⛏️ 必备工具：Shovel（铲子）" if is_zh else "⛏️ Required Tool: Shovel"}</h3>
+    <p>{f'挖宝需随身携带 <a href="{root}{locale_prefix_for(locale)}db/items.html?q=Shovel">Shovel（#135300098）</a>；v1.21.0 新世界已重绘全部挖掘点，如地面草丛微调可围绕图中 3D 站位多挪一两步试铲。' if is_zh else f'Bring a <a href="{root}{locale_prefix_for(locale)}db/items.html?q=Shovel">Shovel (#135300098)</a>; v1.21.0 redrew all spots—if terrain looks slightly shifted, try digging 1–2 steps around the 3D mark.'}</p>
+  </article>
+  <article class="tm-mech-card">
+    <h3>{"💍 产出与稀有传奇戒指" if is_zh else "💍 Rewards & Legendary Ring"}</h3>
+    <p>{"藏宝图宝箱是顶级「传奇戒指」（20% 概率重掷副本掉落表）的唯一来源；日常亦产出烤鱼、遗物、力量药水与稀有种子/花。其余未收录点位将持续同步补充。" if is_zh else "Treasure Chests are the exclusive source of the mega-rare Legendary Ring (20% chance to re-roll dungeon loot tables), plus cooked fish, relics, Power Potions & rare seeds."}</p>
+  </article>
+</section>
+
+<div id="treasure-app">
+  <section class="controls-panel">
+    <div class="filter-row">
+      <label class="search-field" style="max-width:26rem">
+        <span class="magnifier" aria-hidden="true"></span>
+        <input id="tm-search" type="search" placeholder="{"搜编号(#1-#9)、区域(RUINS/主城)或地标(Reel/Willaq/Stash/拱门)…" if is_zh else "Search #1-#9, region (Wakatlan/Ruins), or landmark (Reel/Willaq/Stash)…"}">
+      </label>
+      <span id="tm-count" class="status"></span>
+    </div>
+    <div class="filter-row" id="tm-filter-region">
+      <span class="filter-label">{"区域" if is_zh else "Region"}</span>
+      {"".join(region_btns)}
+    </div>
+  </section>
+
+  <section class="portal-section" id="tm-clue-wall">
+    <div class="section-head">
+      <h2>{"一、羊皮纸线索速查墙（点击对应线索图，直达大地图与 3D 站位）" if is_zh else "1. Visual Parchment Clue Wall (Click Your Map Scrap to Jump)"}</h2>
+    </div>
+    <div id="tm-clue-grid" class="tm-clue-grid"></div>
+  </section>
+
+  <section class="portal-section" id="tm-spots-section">
+    <div class="section-head">
+      <h2>{"二、全部实拍挖宝点位详情（大地图标点 + 游戏内 3D 站位 + 线索对照）" if is_zh else "2. Full Verified Dig Spots (World Map Pin + 3D Standing Spot + Clue)"}</h2>
+    </div>
+    <div id="tm-spot-list" class="tm-spot-list"></div>
+  </section>
+
+  <div id="tm-lightbox" class="tm-lightbox" role="dialog" aria-modal="true" aria-label="{"高清大图预览" if is_zh else "Image Lightbox"}" hidden>
+    <div class="tm-lb-backdrop" data-lb-close="1"></div>
+    <div class="tm-lb-stage">
+      <div class="tm-lb-bar">
+        <strong id="tm-lb-title"></strong>
+        <div class="tm-lb-ctrls">
+          <button type="button" class="pill-btn" id="tm-lb-prev" aria-label="{"上一张" if is_zh else "Previous"}">← {"上一张" if is_zh else "Prev"}</button>
+          <button type="button" class="pill-btn" id="tm-lb-next" aria-label="{"下一张" if is_zh else "Next"}">{"下一张" if is_zh else "Next"} →</button>
+          <button type="button" class="pill-btn" data-lb-close="1" aria-label="{"关闭" if is_zh else "Close"}">✕ {"关闭" if is_zh else "Close"}</button>
+        </div>
+      </div>
+      <img id="tm-lb-img" src="" alt="">
+      <p id="tm-lb-caption" class="tm-lb-caption"></p>
+    </div>
+  </div>
 </div>
 <script id="page-data" type="application/json">{payload}</script>
 </main>"""
@@ -1879,7 +1989,7 @@ def archive_page(locale, entries, report_text, transcript_index_src, rel_path):
 
 def load_public_data(data_dir: Path) -> dict[str, dict]:
     datasets = {}
-    for name in ("zees", "items", "gear", "xp_curve", "elements", "mulcher", "builds", "quests", "battle_sim"):
+    for name in ("zees", "items", "gear", "xp_curve", "elements", "mulcher", "builds", "quests", "battle_sim", "treasure_maps"):
         path = data_dir / f"{name}.json"
         if not path.is_file():
             raise SystemExit(f"Missing public dataset: {path} (run scripts/sync_public_data.py)")
@@ -2056,6 +2166,26 @@ def build_global_search_index(datasets: dict, guides: dict, quest_guides: dict, 
         "path": "tools/battle-simulator.html",
         "search": "battle simulator 3v3 5v5 heist combat pvp gear panel batch replay log 战斗模拟器 推演 自动模式 批量模拟 战斗日志 配装 面板 词条 power up",
     })
+    tm = datasets.get("treasure_maps") or {}
+    db_entries.append({
+        "title_en": f"Treasure Map Dig Spots ({tm.get('documented_count', 9)} Verified Visual Matcher)",
+        "title_zh": f"藏宝图挖宝点位图鉴（{tm.get('documented_count', 9)} 处实拍线索对照）",
+        "sub_en": "Match parchment red-X clues visually to v1.21+ world map pins, 3D standing spots, Shovel & 1-map carry cap rules.",
+        "sub_zh": "按手里羊皮纸红叉线索一眼定位 1.21+ 大地图标点与 3D 站位，附铲子、单张持有限制与传奇戒指产出说明。",
+        "badge": "Tool",
+        "path": "tools/treasure-maps.html",
+        "search": "treasure map dig spot shovel chest legendary ring parchment clue 藏宝图 挖宝 点位 铲子 羊皮纸 宝箱 传奇戒指 wakatlan ruins meadow wilds peak",
+    })
+    for sp in tm.get("spots") or []:
+        db_entries.append({
+            "title_en": f"Treasure Spot #{sp['num']} · {sp['title_en']}",
+            "title_zh": f"藏宝图 #{sp['num']} · {sp['title_zh']}",
+            "sub_en": f"{sp['region']} — {sp['landmark_en']}",
+            "sub_zh": f"{sp['region_zh']} — {sp['landmark_zh']}",
+            "badge": sp["region"],
+            "path": f"tools/treasure-maps.html#{sp['id']}",
+            "search": f"treasure map 藏宝图 挖宝 #{sp['num']} {sp['region']} {sp['region_zh']} {sp['title_en']} {sp['title_zh']} {sp['landmark_en']} {sp['landmark_zh']} {sp['route_en']} {sp['route_zh']}".lower(),
+        })
 
     guide_entries = []
     for locale, glist in guides.items():
@@ -2291,6 +2421,13 @@ def build(reports, output, embed_origin=None, media_base=None, image_base=None):
             locale, rel_sim, f"{words['nav_sim']} · {SITE_NAME}",
             battle_simulator_page(locale, datasets["zees"], datasets["battle_sim"], datasets["elements"], datasets["media"], rel_sim),
             active_nav="sim", include_sim_js=True,
+        )
+
+        rel_treasure = f"{prefix}tools/treasure-maps.html"
+        files[rel_treasure] = html_page(
+            locale, rel_treasure, f"{words['nav_treasure']} · {SITE_NAME}",
+            treasure_maps_page(locale, datasets["treasure_maps"], rel_treasure),
+            active_nav="treasure", include_tools_js=True,
         )
 
         # Preserve legacy toolbox URL cleanly for backward compatibility

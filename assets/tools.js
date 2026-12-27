@@ -1558,4 +1558,229 @@
     }
     renderQuests();
   }
+
+  /* ============================================================
+   * 8. TREASURE MAPS VISUAL CLUE MATCHER & LIGHTBOX
+   * ============================================================ */
+  const treasureApp = document.getElementById("treasure-app");
+  if (treasureApp && DATA.spots) {
+    const clueGrid = document.getElementById("tm-clue-grid");
+    const spotList = document.getElementById("tm-spot-list");
+    const searchInp = document.getElementById("tm-search");
+    const countEl = document.getElementById("tm-count");
+    const regBox = document.getElementById("tm-filter-region");
+    const regById = Object.fromEntries((DATA.regions || []).map((r) => [r.id, r]));
+
+    const lb = document.getElementById("tm-lightbox");
+    const lbImg = document.getElementById("tm-lb-img");
+    const lbTitle = document.getElementById("tm-lb-title");
+    const lbCap = document.getElementById("tm-lb-caption");
+    const lbPrev = document.getElementById("tm-lb-prev");
+    const lbNext = document.getElementById("tm-lb-next");
+
+    const state = { region: "all", q: "", activeSpot: null };
+    let galleryFlat = [];
+    let lbIndex = 0;
+
+    function openLightbox(idx) {
+      if (!lb || !galleryFlat.length) return;
+      lbIndex = ((idx % galleryFlat.length) + galleryFlat.length) % galleryFlat.length;
+      const item = galleryFlat[lbIndex];
+      lbImg.src = item.src;
+      lbImg.alt = item.title;
+      lbTitle.textContent = item.title;
+      lbCap.textContent = item.caption;
+      lb.hidden = false;
+      document.body.style.overflow = "hidden";
+    }
+    function closeLightbox() {
+      if (!lb) return;
+      lb.hidden = true;
+      document.body.style.overflow = "";
+    }
+    lb?.addEventListener("click", (e) => {
+      if (e.target.closest("[data-lb-close]")) closeLightbox();
+    });
+    lbPrev?.addEventListener("click", () => openLightbox(lbIndex - 1));
+    lbNext?.addEventListener("click", () => openLightbox(lbIndex + 1));
+    document.addEventListener("keydown", (e) => {
+      if (!lb || lb.hidden) return;
+      if (e.key === "Escape") closeLightbox();
+      else if (e.key === "ArrowLeft") openLightbox(lbIndex - 1);
+      else if (e.key === "ArrowRight") openLightbox(lbIndex + 1);
+    });
+
+    function jumpToSpot(spotId) {
+      state.activeSpot = spotId;
+      for (const c of clueGrid.querySelectorAll(".tm-clue-card")) {
+        c.classList.toggle("is-active", c.dataset.spotId === spotId);
+      }
+      const target = document.getElementById(spotId);
+      if (target) {
+        for (const s of spotList.querySelectorAll(".tm-spot-card")) {
+          s.classList.toggle("is-targeted", s.id === spotId);
+        }
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    function renderTreasure() {
+      const q = (state.q || "").trim().toLowerCase();
+      const filtered = DATA.spots.filter((sp) => {
+        if (state.region !== "all" && sp.region !== state.region) return false;
+        if (q) {
+          const hay = [
+            `#${sp.num}`, String(sp.num), sp.id, sp.region, sp.region_zh,
+            sp.title_zh, sp.title_en, sp.clue_hint_zh, sp.clue_hint_en,
+            sp.route_zh, sp.route_en, sp.landmark_zh, sp.landmark_en,
+          ].join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (countEl) {
+        countEl.textContent = isZh
+          ? `显示 ${filtered.length} / ${DATA.spots.length} 处实拍点位`
+          : `Showing ${filtered.length} / ${DATA.spots.length} verified spots`;
+      }
+
+      // 1. Visual Parchment Clue Wall
+      clueGrid.replaceChildren(
+        ...filtered.map((sp) => {
+          const reg = regById[sp.region] || { color: "var(--green)", zh: sp.region_zh, en: sp.region };
+          return el("button", {
+            type: "button",
+            class: `tm-clue-card${state.activeSpot === sp.id ? " is-active" : ""}`,
+            "data-spot-id": sp.id,
+            onclick: () => jumpToSpot(sp.id),
+          }, [
+            el("div", { class: "tm-clue-head" }, [
+              el("span", { class: "tm-num-badge", text: `#${sp.num}` }),
+              el("span", { class: "badge badge-mono" }, [
+                el("span", { class: "elem-dot", style: `background:${reg.color}` }),
+                document.createTextNode(isZh ? reg.zh : reg.en),
+              ]),
+            ]),
+            el("div", { class: "tm-clue-thumb-wrap" }, [
+              el("img", {
+                src: `${ROOT}${sp.images.clue}`,
+                alt: isZh ? `藏宝图 #${sp.num} 羊皮纸线索` : `Treasure Spot #${sp.num} parchment clue`,
+                loading: "lazy",
+              }),
+            ]),
+            el("p", { class: "tm-clue-hint", text: isZh ? sp.clue_hint_zh : sp.clue_hint_en }),
+          ]);
+        })
+      );
+
+      // 2. Full 3-Panel Spot Detail Cards + Lightbox Registry
+      galleryFlat = [];
+      spotList.replaceChildren(
+        ...filtered.map((sp) => {
+          const reg = regById[sp.region] || { color: "var(--green)", zh: sp.region_zh, en: sp.region };
+          const shots = [
+            {
+              role: "map",
+              label: isZh ? "🗺️ 世界地图标点" : "🗺️ World Map Pin",
+              src: `${ROOT}${sp.images.map}`,
+              caption: isZh ? sp.route_zh : sp.route_en,
+            },
+            {
+              role: "scene",
+              label: isZh ? "🎮 游戏内 3D 站位" : "🎮 In-Game 3D Spot",
+              src: `${ROOT}${sp.images.scene}`,
+              caption: isZh ? sp.landmark_zh : sp.landmark_en,
+            },
+            {
+              role: "clue",
+              label: isZh ? "📜 羊皮纸线索" : "📜 Parchment Clue",
+              src: `${ROOT}${sp.images.clue}`,
+              caption: isZh ? sp.clue_hint_zh : sp.clue_hint_en,
+            },
+          ];
+
+          const shotEls = shots.map((sh) => {
+            const idx = galleryFlat.length;
+            galleryFlat.push({
+              src: sh.src,
+              title: `#${sp.num} · ${isZh ? sp.title_zh : sp.title_en} — ${sh.label}`,
+              caption: sh.caption,
+            });
+            return el("figure", { class: `tm-shot tm-shot-${sh.role}` }, [
+              el("button", {
+                type: "button",
+                class: "tm-shot-btn",
+                title: isZh ? "点击放大查看高清原图" : "Click to zoom full-size",
+                onclick: () => openLightbox(idx),
+              }, [
+                el("img", {
+                  src: sh.src,
+                  alt: `#${sp.num} ${sh.label}`,
+                  loading: "lazy",
+                }),
+                el("span", { class: "tm-zoom-pill", text: isZh ? "🔍 放大" : "🔍 Zoom" }),
+              ]),
+              el("figcaption", { text: sh.label }),
+            ]);
+          });
+
+          return el("article", {
+            class: `tm-spot-card${state.activeSpot === sp.id ? " is-targeted" : ""}`,
+            id: sp.id,
+            style: `border-left-color:${reg.color}`,
+          }, [
+            el("div", { class: "tm-spot-head" }, [
+              el("div", { class: "tm-spot-title-row" }, [
+                el("span", { class: "tm-num-badge lg", text: `#${sp.num}` }),
+                el("span", { class: "badge badge-mono" }, [
+                  el("span", { class: "elem-dot", style: `background:${reg.color}` }),
+                  document.createTextNode(isZh ? reg.zh : reg.en),
+                ]),
+                el("h3", { text: isZh ? sp.title_zh : sp.title_en }),
+              ]),
+              el("a", {
+                class: "tm-back-top",
+                href: "#tm-clue-wall",
+                text: isZh ? "↑ 回到线索墙" : "↑ Clue Wall",
+              }),
+            ]),
+            el("div", { class: "tm-spot-meta" }, [
+              el("div", {}, [
+                el("strong", { text: isZh ? "🧭 跑图路线：" : "🧭 Route: " }),
+                document.createTextNode(isZh ? sp.route_zh : sp.route_en),
+              ]),
+              el("div", {}, [
+                el("strong", { text: isZh ? "📍 3D 站位地标：" : "📍 Exact 3D Spot: " }),
+                document.createTextNode(isZh ? sp.landmark_zh : sp.landmark_en),
+              ]),
+            ]),
+            el("div", { class: "tm-gallery" }, shotEls),
+          ]);
+        })
+      );
+    }
+
+    regBox?.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-val]");
+      if (!btn) return;
+      state.region = btn.dataset.val;
+      for (const b of regBox.querySelectorAll("button[data-val]")) {
+        b.setAttribute("aria-pressed", String(b === btn));
+      }
+      renderTreasure();
+    });
+    searchInp?.addEventListener("input", () => {
+      state.q = searchInp.value;
+      renderTreasure();
+    });
+
+    renderTreasure();
+    if (location.hash && location.hash.startsWith("#spot-")) {
+      const targetId = location.hash.slice(1);
+      if (DATA.spots.some((s) => s.id === targetId)) {
+        setTimeout(() => jumpToSpot(targetId), 60);
+      }
+    }
+  }
 })();

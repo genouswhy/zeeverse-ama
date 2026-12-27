@@ -2138,8 +2138,214 @@ def audit_consistency(payloads: dict[str, dict]) -> None:
                     if u["id"] not in zees_by_id:
                         errors.append(f"battle_sim.json match_preset {mp['id']} {side_key}: unknown zee {u['id']}")
 
+    # 5. Treasure Maps media existence & integrity checks
+    if "treasure_maps.json" in payloads:
+        tm = payloads["treasure_maps.json"]
+        media_base = PROJECT / "assets"
+        valid_regions = {r["id"] for r in tm.get("regions") or []}
+        for sp in tm.get("spots") or []:
+            if sp.get("region") not in valid_regions:
+                errors.append(f"treasure_maps.json {sp.get('id')}: unknown region {sp.get('region')}")
+            for role in ("map", "scene", "clue"):
+                rel = (sp.get("images") or {}).get(role) or ""
+                if not rel or not (media_base / rel).is_file():
+                    errors.append(f"treasure_maps.json {sp.get('id')}: missing media file assets/{rel}")
+
     if errors:
         raise SystemExit("CONSISTENCY GATE FAILED:\n" + "\n".join(errors))
+
+
+def export_treasure_maps() -> dict:
+    regions = [
+        {"id": "WAKATLAN", "en": "Wakatlan", "zh": "主城 WAKATLAN", "color": "#2f9e5b"},
+        {"id": "RUINS", "en": "Ruins", "zh": "遗迹 RUINS", "color": "#8e6347"},
+        {"id": "MEADOW", "en": "Meadow", "zh": "草甸 MEADOW", "color": "#c98b1e"},
+        {"id": "WILDS", "en": "Wilds", "zh": "荒野 WILDS", "color": "#2b7de9"},
+        {"id": "PEAK", "en": "Peak", "zh": "山峰 PEAK", "color": "#7c4dff"},
+    ]
+    spots = [
+        {
+            "id": "spot-01",
+            "num": 1,
+            "region": "MEADOW",
+            "region_zh": "草甸 MEADOW",
+            "title_zh": "草甸东北部 · 遗迹大门西南小路石台旁",
+            "title_en": "NE Meadow · Ruined Pedestal Southwest of Sealed Gate",
+            "clue_hint_zh": "弧形主干道向右下分岔，红叉紧贴道路北侧弯道边沿",
+            "clue_hint_en": "Curved dirt road branching SE; red X sits right on the north bend edge",
+            "route_zh": "传送至 MEADOW 北部传送门或从 WILDS 荒野据点向西跨界即达",
+            "route_en": "Head SW from the NE Meadow portal or walk west across the Wilds border",
+            "landmark_zh": "站在草甸主干道右侧（东侧）长满青苔的红砖石台旁，右上视野可见金色封印大门与双蓝喷泉",
+            "landmark_en": "Stand on the grass just east of the dirt trail next to the mossy stone pedestal with red rubble; the golden gate & twin blue fountains sit to the NE",
+            "images": {
+                "map": "media/treasure/spot-01-map.webp",
+                "scene": "media/treasure/spot-01-scene.webp",
+                "clue": "media/treasure/spot-01-clue.webp",
+            },
+        },
+        {
+            "id": "spot-02",
+            "num": 2,
+            "region": "WAKATLAN",
+            "region_zh": "主城 WAKATLAN",
+            "title_zh": "主城中东环路 · 古石雕像前双青火柱旁",
+            "title_en": "East-Central Wakatlan · Mossy Stone Statue & Teal Braziers",
+            "clue_hint_zh": "横向木栅栏横贯线索中央，红叉位于栅栏中段正上方",
+            "clue_hint_en": "Horizontal wooden fence crosses center; red X sits just above the middle fence line",
+            "route_zh": "主城广场向东北沿环路直走，位于主城中央标志与东侧图腾/红顶屋之间",
+            "route_en": "Walk NE from central Wakatlan square toward the eastern road fork & purple totem",
+            "landmark_zh": "大型苔藓古石雕像正前方土路边，右下方可见两座燃烧青绿色火焰的石灯柱",
+            "landmark_en": "Right in front of the tall mossy stone statue on the dirt path, just above the two glowing cyan-flame pillars",
+            "images": {
+                "map": "media/treasure/spot-02-map.webp",
+                "scene": "media/treasure/spot-02-scene.webp",
+                "clue": "media/treasure/spot-02-clue.webp",
+            },
+        },
+        {
+            "id": "spot-03",
+            "num": 3,
+            "region": "WAKATLAN",
+            "region_zh": "主城 WAKATLAN",
+            "title_zh": "主城西部入口 · 蓝水池与木栅栏间草坡",
+            "title_en": "West Wakatlan · Grassy Patch Between Blue Pond & Gate",
+            "clue_hint_zh": "左下角有海面云纹，环城道路绕行，红叉在北侧水洼与花朵标志旁",
+            "clue_hint_en": "Cloud swirls bottom-left; red X sits by the western village entrance near a flower/pond",
+            "route_zh": "主城传送图腾（Village Totem）向西南走几步即达西部城门草坪",
+            "route_en": "A few steps SW from the Village Totem toward the western palisade entrance",
+            "landmark_zh": "位于小型蓝色水潭正下方草坡，右侧即是主城木围栏与 NPC Luma",
+            "landmark_en": "On the grassy trail between the small blue pond (north) and the wooden village palisade / NPC Luma (east)",
+            "images": {
+                "map": "media/treasure/spot-03-map.webp",
+                "scene": "media/treasure/spot-03-scene.webp",
+                "clue": "media/treasure/spot-03-clue.webp",
+            },
+        },
+        {
+            "id": "spot-04",
+            "num": 4,
+            "region": "RUINS",
+            "region_zh": "遗迹 RUINS",
+            "title_zh": "西北遗迹据点 · 左侧 Stash 仓库箱子旁",
+            "title_en": "NW Ruins Enclave · Next to Field Stash Chest (West Side)",
+            "clue_hint_zh": "遗迹最北角半岛轮廓，红叉在北侧营地左（西）边崖沿（注意与 #5 右侧区分）",
+            "clue_hint_en": "Northern Ruins cliff headland; red X sits on the LEFT (west) rim below the plaza (compare with #5 on the right)",
+            "route_zh": "前往西北 RUINS 野外补给据点（Stash + Sanctuary + Hoarder），走至西侧台阶下",
+            "route_en": "Head to the NW RUINS field hub (Stash + Sanctuary + Hoarder) and step down to the western Stash chest",
+            "landmark_zh": "紧贴 RUINS 野外据点 Stash 箱子与木箱堆旁，上方即为带红栏杆的高台庭院",
+            "landmark_en": "Standing right beside the RUINS Enclave Stash chest and wooden crates, directly below the raised courtyard",
+            "images": {
+                "map": "media/treasure/spot-04-map.webp",
+                "scene": "media/treasure/spot-04-scene.webp",
+                "clue": "media/treasure/spot-04-clue.webp",
+            },
+        },
+        {
+            "id": "spot-05",
+            "num": 5,
+            "region": "RUINS",
+            "region_zh": "遗迹 RUINS",
+            "title_zh": "西北遗迹据点 · 东北悬崖石拱门残垣前",
+            "title_en": "NW Ruins Enclave · Broken Stone Archway (East Side)",
+            "clue_hint_zh": "与 #4 同一片遗迹北端地形，但红叉落在右（东）侧山脊小路旁",
+            "clue_hint_en": "Same northern Ruins headland as #4, but the red X sits on the RIGHT (east) ridge edge",
+            "route_zh": "从 RUINS 野外据点庇护所（红心图标）向东/东南走几步到悬崖边缘",
+            "route_en": "Walk a few steps east/southeast from the RUINS Sanctuary heart icon to the cliff edge",
+            "landmark_zh": "站在东北悬崖边残破灰石拱门与石台正前方土路上，左侧可见红边庇护所水池",
+            "landmark_en": "Right in front of the broken grey stone archway & pedestal on the NE cliff rim, with the red-rimmed Sanctuary pool to the left",
+            "images": {
+                "map": "media/treasure/spot-05-map.webp",
+                "scene": "media/treasure/spot-05-scene.webp",
+                "clue": "media/treasure/spot-05-clue.webp",
+            },
+        },
+        {
+            "id": "spot-06",
+            "num": 6,
+            "region": "WILDS",
+            "region_zh": "荒野 WILDS",
+            "title_zh": "荒野北部据点 · Willaq 酿药棚与 Stash 西北角",
+            "title_en": "Northern Wilds Outpost · NW Corner by Willaq & Stash",
+            "clue_hint_zh": "右侧是方形木栅栏营地，红叉紧贴营地左上角围栏处",
+            "clue_hint_en": "Rectangular fenced outpost on the right; red X marks the top-left corner of the fence",
+            "route_zh": "经 Forest Totem 向东北进入 WILDS 野外据点（紧邻 Mulcher 刷新区东侧）",
+            "route_en": "Take Forest Totem NE into the northern WILDS outpost (just east of Mulcher's spawn)",
+            "landmark_zh": "站在 NPC Willaq 高木棚左侧苔藓石阶旁、WILDS 野外 Stash 箱子西北方几步处",
+            "landmark_en": "On the mossy stone edge immediately west of Willaq's brewing tower and just NW of the WILDS Stash chest",
+            "images": {
+                "map": "media/treasure/spot-06-map.webp",
+                "scene": "media/treasure/spot-06-scene.webp",
+                "clue": "media/treasure/spot-06-clue.webp",
+            },
+        },
+        {
+            "id": "spot-07",
+            "num": 7,
+            "region": "PEAK",
+            "region_zh": "山峰 PEAK",
+            "title_zh": "山峰西侧峡谷 · 黄金遗迹大门西边灰岩坡",
+            "title_en": "West-Central Peak · Grey Slope West of Golden Temple Ruins",
+            "clue_hint_zh": "中央多层陡峭等高线环绕，红叉紧挨上方神庙遗迹建筑西侧",
+            "clue_hint_en": "Steep cliff contour rings across center; red X sits right beside the upper-center temple ruins",
+            "route_zh": "从主城正北爬上 PEAK 紫色山道，向西北行至矿点东侧的黄金神庙遗迹处",
+            "route_en": "Climb north from Wakatlan into PEAK and head NW toward the golden temple ruins east of the ore cluster",
+            "landmark_zh": "站在黄金色神庙大门与倒塌金柱正西侧的灰白岩石坡地上（面对台阶左侧）",
+            "landmark_en": "On the grey rocky slope immediately west of the golden temple entrance & toppled golden columns",
+            "images": {
+                "map": "media/treasure/spot-07-map.webp",
+                "scene": "media/treasure/spot-07-scene.webp",
+                "clue": "media/treasure/spot-07-clue.webp",
+            },
+        },
+        {
+            "id": "spot-08",
+            "num": 8,
+            "region": "WAKATLAN",
+            "region_zh": "主城 WAKATLAN",
+            "title_zh": "主城西北码头 · 钓鱼 NPC Reel 正南方河岸",
+            "title_en": "NW Wakatlan Dock · Waterfront Grass South of NPC Reel",
+            "clue_hint_zh": "弯曲水湾与左下角云纹明显，红叉位于北岸码头的弯道草地旁",
+            "clue_hint_en": "Curved bay shoreline with bottom-left cloud swirls; red X sits right beside the northern dock bend",
+            "route_zh": "从主城广场直接向西北走到木码头（新手钓鱼任务起点的湖岸）",
+            "route_en": "Walk NW from central Wakatlan square straight to the wooden fishing pier",
+            "landmark_zh": "站在钓鱼导师 NPC Reel 正南方草地、木栈桥东侧、木制路牌正上方一步处",
+            "landmark_en": "On the grass just south of fishing NPC Reel, east of the wooden pier, and just above the wooden signpost",
+            "images": {
+                "map": "media/treasure/spot-08-map.webp",
+                "scene": "media/treasure/spot-08-scene.webp",
+                "clue": "media/treasure/spot-08-clue.webp",
+            },
+        },
+        {
+            "id": "spot-09",
+            "num": 9,
+            "region": "WAKATLAN",
+            "region_zh": "主城 WAKATLAN",
+            "title_zh": "主城西南海岸 · 绿顶茅草屋后侧崖边草坪",
+            "title_en": "SW Wakatlan Coast · Cliffside Behind Green-Roofed Hut",
+            "clue_hint_zh": "斜向西南海岸线，下方是大片海面云纹，红叉卡在海岸悬崖边",
+            "clue_hint_en": "Diagonal SW coastline with large ocean clouds below; red X sits right on the coastal bluff",
+            "route_zh": "从主城西南出口沿海岸小路走向最西南端绿顶小屋后方",
+            "route_en": "Follow the SW Wakatlan coastal path to the cliffside behind the green-roofed hut",
+            "landmark_zh": "位于西南岸苔藓绿顶木屋左后方草地、临海木栅栏与迷雾崖壁旁",
+            "landmark_en": "On the grassy cliffside just behind/west of the green-roofed wooden hut along the misty southwestern shore",
+            "images": {
+                "map": "media/treasure/spot-09-map.webp",
+                "scene": "media/treasure/spot-09-scene.webp",
+                "clue": "media/treasure/spot-09-clue.webp",
+            },
+        },
+    ]
+    return {
+        "verified_patch": "1.21.2",
+        "verified_date": "2026-12-27",
+        "documented_count": len(spots),
+        "total_spots_approx": 20,
+        "source_notion_url": "https://highfalutin-tracker-018.notion.site/412491e0913580b1a864db55a52a7535",
+        "shovel_item_id": "135300098",
+        "regions": regions,
+        "spots": spots,
+    }
 
 
 def main() -> int:
@@ -2165,6 +2371,7 @@ def main() -> int:
         "builds.json": export_builds(),
         "quests.json": export_quests(),
         "battle_sim.json": export_battle_sim(source_root, zees_data, items_data),
+        "treasure_maps.json": export_treasure_maps(),
     }
     audit_sanitization(payloads)
     audit_consistency(payloads)
