@@ -1,0 +1,3741 @@
+{
+  "verified_patch": "1.21.2",
+  "verified_date": "2026-12-27",
+  "count": 408,
+  "categories": [
+    {
+      "id": "fishing_poles",
+      "en": "Fishing Poles",
+      "zh": "鱼竿（钓鱼工具）",
+      "count": 7
+    },
+    {
+      "id": "tools",
+      "en": "Gathering & Life Tools",
+      "zh": "采集与生活工具",
+      "count": 21
+    },
+    {
+      "id": "wood_components",
+      "en": "Wood Components (Not Rods)",
+      "zh": "木杆与合成组件（非鱼竿）",
+      "count": 19
+    },
+    {
+      "id": "equipment",
+      "en": "Equipment & Cosmetics",
+      "zh": "穿戴装备与饰品",
+      "count": 152
+    },
+    {
+      "id": "eggs_relics",
+      "en": "Eggs & Awakening Relics",
+      "zh": "宠物蛋与创世圣物",
+      "count": 6
+    },
+    {
+      "id": "recipes_keys",
+      "en": "Recipes, Tablets & Keys",
+      "zh": "图纸、石板、钥匙与图腾",
+      "count": 23
+    },
+    {
+      "id": "farming_herbalism",
+      "en": "Seeds, Crops & Compost",
+      "zh": "种子、农作物与堆肥",
+      "count": 15
+    },
+    {
+      "id": "fish_potions",
+      "en": "Fish, Food, Potions & Bait",
+      "zh": "鱼类、食物、药水与鱼饵",
+      "count": 51
+    },
+    {
+      "id": "materials",
+      "en": "Ores, Logs, Souls & Gems",
+      "zh": "矿石、原木、灵魂与材料",
+      "count": 52
+    },
+    {
+      "id": "relics_misc",
+      "en": "Chests, Relics & Emotes",
+      "zh": "宝箱、遗物、表情与其他",
+      "count": 62
+    }
+  ],
+  "items": [
+    {
+      "id": "100420100",
+      "name": "Fishing Stick",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "fishing_poles",
+      "desc": "A fishing rod, useful for catching fish."
+    },
+    {
+      "id": "100420101",
+      "name": "Bamboo Fishing Pole",
+      "rarity": "Rare",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "fishing_poles",
+      "desc": "A fishing rod, useful for catching fish."
+    },
+    {
+      "id": "100420102",
+      "name": "Rugged Fishing Pole",
+      "rarity": "Epic",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "fishing_poles",
+      "desc": "A fishing rod, useful for catching fish."
+    },
+    {
+      "id": "100420103",
+      "name": "Enchanted Fishing Pole",
+      "rarity": "Legendary",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "fishing_poles",
+      "desc": "A fishing rod, useful for catching fish."
+    },
+    {
+      "id": "100420105",
+      "name": "Bronze Fishing Pole",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "fishing_poles",
+      "desc": "I can fish with this!"
+    },
+    {
+      "id": "100420106",
+      "name": "Iron Fishing Pole",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "fishing_poles",
+      "desc": "I can fish with this!"
+    },
+    {
+      "id": "100420107",
+      "name": "Steel Fishing Pole",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "fishing_poles",
+      "desc": "I can fish with this!"
+    },
+    {
+      "id": "101310001",
+      "name": "Bucket of Water",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "tools",
+      "desc": "I can water my plants with this."
+    },
+    {
+      "id": "101310002",
+      "name": "Garden Rake",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "tools",
+      "desc": "Super efficient against weeds."
+    },
+    {
+      "id": "101310003",
+      "name": "Garden Scissors",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "tools",
+      "desc": "Provides 10% chance to receive an additional crop when harvesting."
+    },
+    {
+      "id": "101710022",
+      "name": "Mortar and Pestle",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "tools",
+      "desc": "Great for crushing things!"
+    },
+    {
+      "id": "101910000",
+      "name": "Common Axe",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "tools",
+      "desc": "Reliable in cutting down trees!"
+    },
+    {
+      "id": "101910001",
+      "name": "Bronze Axe",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "tools",
+      "desc": "Reliable in cutting down trees!"
+    },
+    {
+      "id": "101910002",
+      "name": "Iron Axe",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "tools",
+      "desc": "Reliable in cutting down trees!"
+    },
+    {
+      "id": "101910003",
+      "name": "Steel Axe",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "tools",
+      "desc": "Reliable in cutting down trees!"
+    },
+    {
+      "id": "101910004",
+      "name": "Mithril Axe",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "tools",
+      "desc": "Reliable in cutting down trees."
+    },
+    {
+      "id": "101910005",
+      "name": "Adamantite Axe",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "tools",
+      "desc": "Reliable in cutting down trees."
+    },
+    {
+      "id": "101910006",
+      "name": "Oceanite Axe",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "tools",
+      "desc": "Reliable in cutting down trees."
+    },
+    {
+      "id": "102010000",
+      "name": "Fire Starter",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "tools",
+      "desc": "Ignites flames with ease."
+    },
+    {
+      "id": "103030001",
+      "name": "Bronze Pickaxe",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "tools",
+      "desc": "Smashing!"
+    },
+    {
+      "id": "103030002",
+      "name": "Iron Pickaxe",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "tools",
+      "desc": "Smashing!"
+    },
+    {
+      "id": "103030003",
+      "name": "Steel Pickaxe",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "tools",
+      "desc": "Smashing!"
+    },
+    {
+      "id": "103030004",
+      "name": "Mithril Pickaxe",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "tools",
+      "desc": "Smashing!"
+    },
+    {
+      "id": "103030005",
+      "name": "Adamantite Pickaxe",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "tools",
+      "desc": "Smashing!"
+    },
+    {
+      "id": "103030006",
+      "name": "Oceanite Pickaxe",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "tools",
+      "desc": "Smashing!"
+    },
+    {
+      "id": "103050000",
+      "name": "Hammer",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "tools",
+      "desc": "A versatile tool!"
+    },
+    {
+      "id": "135200001",
+      "name": "Old pickaxe",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "tools",
+      "desc": "Zeeverse in-game item."
+    },
+    {
+      "id": "135300098",
+      "name": "Shovel",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "tools",
+      "desc": "Good for digging!"
+    },
+    {
+      "id": "103060000",
+      "name": "Spirit Wood Rod",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "wood_components",
+      "desc": "Something could be attached to this."
+    },
+    {
+      "id": "103060001",
+      "name": "Spirit Wood Plank",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "wood_components",
+      "desc": "Something could be attached to this."
+    },
+    {
+      "id": "103060005",
+      "name": "Spirit Wood Trunk",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "wood_components",
+      "desc": "Something could be attached to this."
+    },
+    {
+      "id": "103060006",
+      "name": "Prime Wood Plank",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "wood_components",
+      "desc": "Something could be attached to this."
+    },
+    {
+      "id": "103060007",
+      "name": "Prime Wood Rod",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "wood_components",
+      "desc": "Something could be attached to this."
+    },
+    {
+      "id": "103060008",
+      "name": "Prime Wood Trunk",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "wood_components",
+      "desc": "Something could be attached to this."
+    },
+    {
+      "id": "103060009",
+      "name": "Noble Wood Plank",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "wood_components",
+      "desc": "Something could be attached to this."
+    },
+    {
+      "id": "103060010",
+      "name": "Noble Wood Rod",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "wood_components",
+      "desc": "Something could be attached to this."
+    },
+    {
+      "id": "103060011",
+      "name": "Noble Wood Trunk",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "wood_components",
+      "desc": "Zeeverse in-game item."
+    },
+    {
+      "id": "103060012",
+      "name": "Elder Wood Plank",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "wood_components",
+      "desc": "Something could be attached to this."
+    },
+    {
+      "id": "103060013",
+      "name": "Elder Wood Rod",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "wood_components",
+      "desc": "Something could be attached to this."
+    },
+    {
+      "id": "103060014",
+      "name": "Elder Wood Trunk",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "wood_components",
+      "desc": "Something could be attached to this."
+    },
+    {
+      "id": "103060015",
+      "name": "Frost Wood Rod",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "wood_components",
+      "desc": "Something could be attached to this."
+    },
+    {
+      "id": "103060016",
+      "name": "Frost Wood Trunk",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "wood_components",
+      "desc": "Something could be attached to this."
+    },
+    {
+      "id": "103060017",
+      "name": "Frost Wood Plank",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "wood_components",
+      "desc": "Something could be attached to this."
+    },
+    {
+      "id": "103060018",
+      "name": "Coral Wood Rod",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "wood_components",
+      "desc": "Something could be attached to this."
+    },
+    {
+      "id": "103060019",
+      "name": "Coral Wood Trunk",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "wood_components",
+      "desc": "Something could be attached to this."
+    },
+    {
+      "id": "103060020",
+      "name": "Coral Wood Plank",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "wood_components",
+      "desc": "Something could be attached to this."
+    },
+    {
+      "id": "135200000",
+      "name": "Wood pole",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "wood_components",
+      "desc": "Zeeverse in-game item."
+    },
+    {
+      "id": "100120001",
+      "name": "Hula Skirt",
+      "rarity": "Rare",
+      "type": "Equipment",
+      "collection": "Curve: The 4th Dimension",
+      "category": "equipment",
+      "desc": "This item is part of the Curve Hula Set acquired from \"Curve: The 4th Dimension\" play2mint quest. Stats: HP +50, SPD +8."
+    },
+    {
+      "id": "100120004",
+      "name": "Voxel Box",
+      "rarity": "Rare",
+      "type": "Equipment",
+      "collection": "Curve: The 4th Dimension",
+      "category": "equipment",
+      "desc": "This item is part of the Curve Hula Set acquired from \"Curve: The 4th Dimension\" play2mint quest. Stats: HP +50, DEF +8."
+    },
+    {
+      "id": "100120005",
+      "name": "Lei Neklace",
+      "rarity": "Rare",
+      "type": "Equipment",
+      "collection": "Curve: The 4th Dimension",
+      "category": "equipment",
+      "desc": "This item is part of the Curve Hula Set acquired from \"Curve: The 4th Dimension\" play2mint quest. Stats: HP +50, ATK +8."
+    },
+    {
+      "id": "100120006",
+      "name": "Mainframe Bottom",
+      "rarity": "Epic",
+      "type": "Equipment",
+      "collection": "Curve: The 4th Dimension",
+      "category": "equipment",
+      "desc": "Stats: SPD -8. Part of Mainframe Set. Live v1.21.0+: At max stacks, triggers team-wide AoE Overload damage each round. v1.21.0 halved Overload AoE damage."
+    },
+    {
+      "id": "100120008",
+      "name": "Mainframe Mask",
+      "rarity": "Epic",
+      "type": "Equipment",
+      "collection": "Curve: The 4th Dimension",
+      "category": "equipment",
+      "desc": "Stats: ATK -8, ATK -5%. Part of Mainframe Set. Live v1.21.0+: At max stacks, triggers team-wide AoE Overload damage each round. v1.21.0 halved Overload AoE damage."
+    },
+    {
+      "id": "100120009",
+      "name": "Mainframe Top",
+      "rarity": "Epic",
+      "type": "Equipment",
+      "collection": "Curve: The 4th Dimension",
+      "category": "equipment",
+      "desc": "Stats: DEF -8, DEF -5%. Part of Mainframe Set. Live v1.21.0+: At max stacks, triggers team-wide AoE Overload damage each round. v1.21.0 halved Overload AoE damage."
+    },
+    {
+      "id": "100120010",
+      "name": "Klein Staff",
+      "rarity": "Legendary",
+      "type": "Equipment",
+      "collection": "Curve: The 4th Dimension",
+      "category": "equipment",
+      "desc": "A Legendary Klein Staff acquired from \"Curve: The 4th Dimension\" play2mint quest. Stats: HP -100, ATK +16, SPD +16, HP -25%, ATK +5%. Special: Increase Vee gains from dungeons by 20%."
+    },
+    {
+      "id": "100120011",
+      "name": "Curve Llama Mask",
+      "rarity": "Legendary",
+      "type": "Equipment",
+      "collection": "Curve: The 4th Dimension",
+      "category": "equipment",
+      "desc": "A Legendary Llama mask acquired from \"Curve: The 4th Dimension\" play2mint quest. Stats: HP -100, ATK +16, HP -25%, ATK +5%, Crit Chance +10%. Special: Increase experience gains by 50%."
+    },
+    {
+      "id": "100220000",
+      "name": "Wubba Lubba Mask",
+      "rarity": "Rare",
+      "type": "Equipment",
+      "collection": "Genesis",
+      "category": "equipment",
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP +150, DEF -8."
+    },
+    {
+      "id": "100220001",
+      "name": "Waypoint Mask",
+      "rarity": "Rare",
+      "type": "Equipment",
+      "collection": "Genesis",
+      "category": "equipment",
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP -50, DEF +24."
+    },
+    {
+      "id": "100220002",
+      "name": "Mask of Cenote",
+      "rarity": "Rare",
+      "type": "Equipment",
+      "collection": "Genesis",
+      "category": "equipment",
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: ATK -8, DEF +24."
+    },
+    {
+      "id": "100220003",
+      "name": "Brewer's Bottoms",
+      "rarity": "Common",
+      "type": "Equipment",
+      "collection": "Genesis",
+      "category": "equipment",
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP +100, SPD -8."
+    },
+    {
+      "id": "100220004",
+      "name": "Short Shorts",
+      "rarity": "Common",
+      "type": "Equipment",
+      "collection": "Genesis",
+      "category": "equipment",
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP +100, ATK -8."
+    },
+    {
+      "id": "100220005",
+      "name": "Watermelon Pants",
+      "rarity": "Common",
+      "type": "Equipment",
+      "collection": "Genesis",
+      "category": "equipment",
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: ATK -8, DEF +16."
+    },
+    {
+      "id": "100220006",
+      "name": "The Boner Bottom",
+      "rarity": "Common",
+      "type": "Equipment",
+      "collection": "Genesis",
+      "category": "equipment",
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: DEF +16, SPD -8."
+    },
+    {
+      "id": "100220007",
+      "name": "Bamboo Skirt",
+      "rarity": "Common",
+      "type": "Equipment",
+      "collection": "Genesis",
+      "category": "equipment",
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP -50, ATK +16."
+    },
+    {
+      "id": "100220008",
+      "name": "Jungle Skirt",
+      "rarity": "Common",
+      "type": "Equipment",
+      "collection": "Genesis",
+      "category": "equipment",
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: ATK +16, DEF -8."
+    },
+    {
+      "id": "100220009",
+      "name": "Wrestler's Bottoms",
+      "rarity": "Common",
+      "type": "Equipment",
+      "collection": "Genesis",
+      "category": "equipment",
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: DEF -8, SPD +16."
+    },
+    {
+      "id": "100220010",
+      "name": "Tater' Sack",
+      "rarity": "Common",
+      "type": "Equipment",
+      "collection": "Genesis",
+      "category": "equipment",
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: ATK -8, SPD +16."
+    },
+    {
+      "id": "100220011",
+      "name": "Jungle Kilt",
+      "rarity": "Rare",
+      "type": "Equipment",
+      "collection": "Genesis",
+      "category": "equipment",
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP +150, SPD -8."
+    },
+    {
+      "id": "100220012",
+      "name": "Warrior's Legplates",
+      "rarity": "Rare",
+      "type": "Equipment",
+      "collection": "Genesis",
+      "category": "equipment",
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP +150, ATK -8."
+    },
+    {
+      "id": "100220013",
+      "name": "Bone Pads",
+      "rarity": "Rare",
+      "type": "Equipment",
+      "collection": "Genesis",
+      "category": "equipment",
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: ATK -8, DEF +24."
+    },
+    {
+      "id": "100220014",
+      "name": "Ritual Shackle Bottoms",
+      "rarity": "Rare",
+      "type": "Equipment",
+      "collection": "Genesis",
+      "category": "equipment",
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: DEF +24, SPD -8."
+    },
+    {
+      "id": "100220015",
+      "name": "Herald's Leggings",
+      "rarity": "Rare",
+      "type": "Equipment",
+      "collection": "Genesis",
+      "category": "equipment",
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP -50, ATK +24."
+    },
+    {
+      "id": "100220016",
+      "name": "Winter Woolies",
+      "rarity": "Rare",
+      "type": "Equipment",
+      "collection": "Genesis",
+      "category": "equipment",
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: ATK +24, DEF -8."
+    },
+    {
+      "id": "100220025",
+      "name": "Uwatsi Set Top",
+      "rarity": "Epic",
+      "type": "Equipment",
+      "collection": "Genesis",
+      "category": "equipment",
+      "desc": "Part of Uwatsi Set. Live v1.21.0+: Water Tribe Zees gain +40% DMG while above 80% HP (> 80%). v1.21.0 reworked piece stats to +30% DEF (removed ATK penalty) and -10 SPD per piece. (In-game tooltip may lag behind live mechanics.)"
+    },
+    {
+      "id": "100220026",
+      "name": "Uwatsi Set Bottoms",
+      "rarity": "Epic",
+      "type": "Equipment",
+      "collection": "Genesis",
+      "category": "equipment",
+      "desc": "Part of Uwatsi Set. Live v1.21.0+: Water Tribe Zees gain +40% DMG while above 80% HP (> 80%). v1.21.0 reworked piece stats to +30% DEF (removed ATK penalty) and -10 SPD per piece. (In-game tooltip may lag behind live mechanics.)"
+    },
+    {
+      "id": "100220027",
+      "name": "Uwatsi Set Mask",
+      "rarity": "Epic",
+      "type": "Equipment",
+      "collection": "Genesis",
+      "category": "equipment",
+      "desc": "Part of Uwatsi Set. Live v1.21.0+: Water Tribe Zees gain +40% DMG while above 80% HP (> 80%). v1.21.0 reworked piece stats to +30% DEF (removed ATK penalty) and -10 SPD per piece. (In-game tooltip may lag behind live mechanics.)"
+    },
+    {
+      "id": "100220028",
+      "name": "Pacha Set Bottoms",
+      "rarity": "Epic",
+      "type": "Equipment",
+      "collection": "Genesis",
+      "category": "equipment",
+      "desc": "This item is part of the Pacha set in the Zeeverse Genesis collection. Stats: HP +150, DEF -8, HP +10%, DEF -5%. Set Bonus: While your FIRE Tribe Zee have MORE THAN 80% hp their ATTACK stat is increased by 40%."
+    },
+    {
+      "id": "100220029",
+      "name": "Pacha Set Mask",
+      "rarity": "Epic",
+      "type": "Equipment",
+      "collection": "Genesis",
+      "category": "equipment",
+      "desc": "This item is part of the Pacha set in the Zeeverse Genesis collection. Stats: HP +150, DEF -8, HP +10%, DEF -5%. Set Bonus: While your FIRE Tribe Zee have MORE THAN 80% hp their ATTACK stat is increased by 40%."
+    },
+    {
+      "id": "100220030",
+      "name": "Pacha Set Top",
+      "rarity": "Epic",
+      "type": "Equipment",
+      "collection": "Genesis",
+      "category": "equipment",
+      "desc": "This item is part of the Pacha set in the Zeeverse Genesis collection. Stats: HP +150, DEF -8, HP +10%, DEF -5%. Set Bonus: While your FIRE Tribe Zee have MORE THAN 80% hp their ATTACK stat is increased by 40%."
+    },
+    {
+      "id": "100220031",
+      "name": "Ullumi Set Bottoms",
+      "rarity": "Epic",
+      "type": "Equipment",
+      "collection": "Genesis",
+      "category": "equipment",
+      "desc": "This item is part of the Ullumi set in the Zeeverse Genesis collection. Stats: HP -50, ATK +24, HP -5%, ATK +10%. Set Bonus: While your JUNGLE Tribe Zee have MORE THAN 80% hp their ATTACK stat is increased by 40%."
+    },
+    {
+      "id": "100220032",
+      "name": "Ullumi Set Mask",
+      "rarity": "Epic",
+      "type": "Equipment",
+      "collection": "Genesis",
+      "category": "equipment",
+      "desc": "This item is part of the Ullumi set in the Zeeverse Genesis collection. Stats: HP -50, ATK +24, HP -5%, ATK +10%. Set Bonus: While your JUNGLE Tribe Zee have MORE THAN 80% hp their ATTACK stat is increased by 40%."
+    },
+    {
+      "id": "100220033",
+      "name": "Ullumi Set Top",
+      "rarity": "Epic",
+      "type": "Equipment",
+      "collection": "Genesis",
+      "category": "equipment",
+      "desc": "This item is part of the Ullumi set in the Zeeverse Genesis collection. Stats: HP -50, ATK +24, HP -5%, ATK +10%. Set Bonus: While your JUNGLE Tribe Zee have MORE THAN 80% hp their ATTACK stat is increased by 40%."
+    },
+    {
+      "id": "100220034",
+      "name": "Chief's Mask",
+      "rarity": "Rare",
+      "type": "Equipment",
+      "collection": "Genesis",
+      "category": "equipment",
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: ATK +24, DEF -8."
+    },
+    {
+      "id": "100220035",
+      "name": "Mask of Inti",
+      "rarity": "Rare",
+      "type": "Equipment",
+      "collection": "Genesis",
+      "category": "equipment",
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: ATK +24, SPD -8."
+    },
+    {
+      "id": "100220036",
+      "name": "Warrior's Mask",
+      "rarity": "Rare",
+      "type": "Equipment",
+      "collection": "Genesis",
+      "category": "equipment",
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: ATK +24, Crit Chance -8%."
+    },
+    {
+      "id": "100220037",
+      "name": "The Stomp",
+      "rarity": "Rare",
+      "type": "Equipment",
+      "collection": "Genesis",
+      "category": "equipment",
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: DEF +24, SPD -8."
+    },
+    {
+      "id": "100220038",
+      "name": "Watcher's Mask",
+      "rarity": "Rare",
+      "type": "Equipment",
+      "collection": "Genesis",
+      "category": "equipment",
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: DEF +24, Crit Chance -8%."
+    },
+    {
+      "id": "100220039",
+      "name": "Mask of Jester",
+      "rarity": "Rare",
+      "type": "Equipment",
+      "collection": "Genesis",
+      "category": "equipment",
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP -50, ATK +24."
+    },
+    {
+      "id": "100220040",
+      "name": "The Staff of Treasure",
+      "rarity": "Legendary",
+      "type": "Equipment",
+      "collection": "Genesis",
+      "category": "equipment",
+      "desc": "Stats: ATK +16, ATK +5%, Crit Chance +10%. Live v1.21.0+: Reworked: Basic attacks ignore 25% of target DEF."
+    },
+    {
+      "id": "100220041",
+      "name": "The Shield of Souls",
+      "rarity": "Legendary",
+      "type": "Equipment",
+      "collection": "Genesis",
+      "category": "equipment",
+      "desc": "Live v1.21.0+: Reworked stats: +100 HP, +5% HP, +16 DMG, +5% DMG (DEF removed). Attacks cannot be naturally dodged (Blind/Stealth still apply)."
+    },
+    {
+      "id": "100220042",
+      "name": "The Mace of Souls",
+      "rarity": "Legendary",
+      "type": "Equipment",
+      "collection": "Genesis",
+      "category": "equipment",
+      "desc": "Stats: HP +100, DEF +16, HP +5%, DEF +5%. Live v1.21.0+: +60% DMG vs targets below 50% HP (up from 40%); enemy healing reduction removed. Burn ticks also benefit."
+    },
+    {
+      "id": "100220043",
+      "name": "Mask of The Ancients",
+      "rarity": "Common",
+      "type": "Equipment",
+      "collection": "Genesis",
+      "category": "equipment",
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP +100, Crit Chance -8%."
+    },
+    {
+      "id": "100220044",
+      "name": "Mask of The Dead",
+      "rarity": "Common",
+      "type": "Equipment",
+      "collection": "Genesis",
+      "category": "equipment",
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP +100, SPD -8."
+    },
+    {
+      "id": "100220045",
+      "name": "Hollow Horn's Mask",
+      "rarity": "Common",
+      "type": "Equipment",
+      "collection": "Genesis",
+      "category": "equipment",
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP +100, ATK -8."
+    },
+    {
+      "id": "100220046",
+      "name": "XD Mask",
+      "rarity": "Common",
+      "type": "Equipment",
+      "collection": "Genesis",
+      "category": "equipment",
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP +100, DEF -8."
+    },
+    {
+      "id": "100220047",
+      "name": "The Easter Mask",
+      "rarity": "Common",
+      "type": "Equipment",
+      "collection": "Genesis",
+      "category": "equipment",
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP -50, DEF +16."
+    },
+    {
+      "id": "100220048",
+      "name": "Billy's Mask",
+      "rarity": "Common",
+      "type": "Equipment",
+      "collection": "Genesis",
+      "category": "equipment",
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: ATK -8, DEF +16."
+    },
+    {
+      "id": "100220049",
+      "name": "The Ooh Mask",
+      "rarity": "Common",
+      "type": "Equipment",
+      "collection": "Genesis",
+      "category": "equipment",
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: DEF +16, SPD -8."
+    },
+    {
+      "id": "100220050",
+      "name": "Axed Mask",
+      "rarity": "Common",
+      "type": "Equipment",
+      "collection": "Genesis",
+      "category": "equipment",
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: DEF +16, Crit Chance -8%."
+    },
+    {
+      "id": "100220051",
+      "name": "Mushroom Mask",
+      "rarity": "Common",
+      "type": "Equipment",
+      "collection": "Genesis",
+      "category": "equipment",
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP -50, ATK +16."
+    },
+    {
+      "id": "100220052",
+      "name": "Banana Mask",
+      "rarity": "Common",
+      "type": "Equipment",
+      "collection": "Genesis",
+      "category": "equipment",
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: ATK +16, DEF -8."
+    },
+    {
+      "id": "100220053",
+      "name": "Pom-Pom Mask",
+      "rarity": "Common",
+      "type": "Equipment",
+      "collection": "Genesis",
+      "category": "equipment",
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: ATK +16, SPD -8."
+    },
+    {
+      "id": "100220054",
+      "name": "Guardian Mask",
+      "rarity": "Common",
+      "type": "Equipment",
+      "collection": "Genesis",
+      "category": "equipment",
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: ATK +16, Crit Chance -8%."
+    },
+    {
+      "id": "100220055",
+      "name": "Leaf Mask",
+      "rarity": "Common",
+      "type": "Equipment",
+      "collection": "Genesis",
+      "category": "equipment",
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP -100, SPD +16."
+    },
+    {
+      "id": "100220056",
+      "name": "Tasmanian Devil Mask",
+      "rarity": "Common",
+      "type": "Equipment",
+      "collection": "Genesis",
+      "category": "equipment",
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: DEF -8, SPD +16."
+    },
+    {
+      "id": "100220057",
+      "name": "Pleaseure Mask",
+      "rarity": "Common",
+      "type": "Equipment",
+      "collection": "Genesis",
+      "category": "equipment",
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: ATK -8, SPD +16."
+    },
+    {
+      "id": "100220058",
+      "name": "Liar's Mask",
+      "rarity": "Epic",
+      "type": "Equipment",
+      "collection": "Genesis",
+      "category": "equipment",
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP +50, SPD +8, HP +5%."
+    },
+    {
+      "id": "100220059",
+      "name": "Mask of Hunahpu",
+      "rarity": "Epic",
+      "type": "Equipment",
+      "collection": "Genesis",
+      "category": "equipment",
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: DEF +8, SPD +8, DEF +5%."
+    },
+    {
+      "id": "100220060",
+      "name": "Mask of Napi",
+      "rarity": "Epic",
+      "type": "Equipment",
+      "collection": "Genesis",
+      "category": "equipment",
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: ATK +8, SPD +8, ATK +5%."
+    },
+    {
+      "id": "100220061",
+      "name": "Celestial Mask",
+      "rarity": "Legendary",
+      "type": "Equipment",
+      "collection": "Genesis",
+      "category": "equipment",
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP +100, ATK +16, HP +5%, ATK +5%. Special: Your units have 20% bloodthirst."
+    },
+    {
+      "id": "100220062",
+      "name": "Sasquatch Mask",
+      "rarity": "Legendary",
+      "type": "Equipment",
+      "collection": "Genesis",
+      "category": "equipment",
+      "desc": "Stats: DEF +24, DEF +10%. Live v1.21.0+: Breaking an enemy shield boosts team DMG by 20% (up to 3x) and triggers a 40% ATK AoE explosion (up from 20%)."
+    },
+    {
+      "id": "100220063",
+      "name": "Anunnaki Mask",
+      "rarity": "Legendary",
+      "type": "Equipment",
+      "collection": "Genesis",
+      "category": "equipment",
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP +150, HP +10%. Special: Your units can't lose more than 40% of HP in single turn."
+    },
+    {
+      "id": "100220064",
+      "name": "Inferno Mask",
+      "rarity": "Rare",
+      "type": "Equipment",
+      "collection": "Genesis",
+      "category": "equipment",
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP +150, Crit Chance -8%."
+    },
+    {
+      "id": "100220065",
+      "name": "Mask of Supay",
+      "rarity": "Rare",
+      "type": "Equipment",
+      "collection": "Genesis",
+      "category": "equipment",
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP +150, SPD -8."
+    },
+    {
+      "id": "100220066",
+      "name": "Trickster's Mask",
+      "rarity": "Rare",
+      "type": "Equipment",
+      "collection": "Genesis",
+      "category": "equipment",
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP +150, ATK -8."
+    },
+    {
+      "id": "100220067",
+      "name": "Wonderer's Cape",
+      "rarity": "Common",
+      "type": "Equipment",
+      "collection": "Genesis",
+      "category": "equipment",
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP +100, SPD -8."
+    },
+    {
+      "id": "100220068",
+      "name": "Pueblan's Poncho",
+      "rarity": "Common",
+      "type": "Equipment",
+      "collection": "Genesis",
+      "category": "equipment",
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP +100, ATK -8."
+    },
+    {
+      "id": "100220069",
+      "name": "The Boner Top",
+      "rarity": "Common",
+      "type": "Equipment",
+      "collection": "Genesis",
+      "category": "equipment",
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: ATK -8, DEF +16."
+    },
+    {
+      "id": "100220070",
+      "name": "Jungle Jabot",
+      "rarity": "Common",
+      "type": "Equipment",
+      "collection": "Genesis",
+      "category": "equipment",
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: DEF +16, SPD -8."
+    },
+    {
+      "id": "100220071",
+      "name": "Fisherman's Hook",
+      "rarity": "Common",
+      "type": "Equipment",
+      "collection": "Genesis",
+      "category": "equipment",
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP -50, ATK +16."
+    },
+    {
+      "id": "100220072",
+      "name": "Nobleman's Vest",
+      "rarity": "Common",
+      "type": "Equipment",
+      "collection": "Genesis",
+      "category": "equipment",
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: ATK +16, DEF -8."
+    },
+    {
+      "id": "100220073",
+      "name": "Some Vines",
+      "rarity": "Common",
+      "type": "Equipment",
+      "collection": "Genesis",
+      "category": "equipment",
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: DEF -8, SPD +16."
+    },
+    {
+      "id": "100220074",
+      "name": "Leaf Top",
+      "rarity": "Common",
+      "type": "Equipment",
+      "collection": "Genesis",
+      "category": "equipment",
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: ATK -8, SPD +16."
+    },
+    {
+      "id": "100220075",
+      "name": "Jungle Harness",
+      "rarity": "Rare",
+      "type": "Equipment",
+      "collection": "Genesis",
+      "category": "equipment",
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP +150, SPD -8."
+    },
+    {
+      "id": "100220076",
+      "name": "Turtle Shell",
+      "rarity": "Rare",
+      "type": "Equipment",
+      "collection": "Genesis",
+      "category": "equipment",
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP +150, ATK -8."
+    },
+    {
+      "id": "100220077",
+      "name": "Ritual Shackle Top",
+      "rarity": "Rare",
+      "type": "Equipment",
+      "collection": "Genesis",
+      "category": "equipment",
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: ATK -8, DEF +24."
+    },
+    {
+      "id": "100220078",
+      "name": "Bone Brace",
+      "rarity": "Rare",
+      "type": "Equipment",
+      "collection": "Genesis",
+      "category": "equipment",
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: DEF +24, SPD -8."
+    },
+    {
+      "id": "100220079",
+      "name": "Warrior's Chestplate",
+      "rarity": "Rare",
+      "type": "Equipment",
+      "collection": "Genesis",
+      "category": "equipment",
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP -50, ATK +24."
+    },
+    {
+      "id": "100220080",
+      "name": "Ceremonial Tunic",
+      "rarity": "Rare",
+      "type": "Equipment",
+      "collection": "Genesis",
+      "category": "equipment",
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: ATK +24, DEF -8."
+    },
+    {
+      "id": "100220084",
+      "name": "Soulkeeper's Bottom",
+      "rarity": "Legendary",
+      "type": "Equipment",
+      "collection": "Genesis",
+      "category": "equipment",
+      "desc": "Stats: HP +100, SPD +24, HP +5%. Part of Soulkeeper Set. Live v1.21.0+: v1.21.0 update: Team-wide once-per-battle lethal save restores 10% max HP (down from 50%) after stun. Bottoms no longer resets cooldowns. (In-game tooltip may lag behind live mechanics.)"
+    },
+    {
+      "id": "100220085",
+      "name": "Soulkeeper's Mask",
+      "rarity": "Legendary",
+      "type": "Equipment",
+      "collection": "Genesis",
+      "category": "equipment",
+      "desc": "Stats: HP +100, DEF +16, HP +5%, DEF +5%. Part of Soulkeeper Set. Live v1.21.0+: v1.21.0 update: Team-wide once-per-battle lethal save restores 10% max HP (down from 50%) after stun. Bottoms no longer resets cooldowns. (In-game tooltip may lag behind live mechanics.)"
+    },
+    {
+      "id": "100220086",
+      "name": "Soulkeeper's Top",
+      "rarity": "Legendary",
+      "type": "Equipment",
+      "collection": "Genesis",
+      "category": "equipment",
+      "desc": "Stats: HP +100, ATK +16, HP +5%, ATK +5%. Part of Soulkeeper Set. Live v1.21.0+: v1.21.0 update: Team-wide once-per-battle lethal save restores 10% max HP (down from 50%) after stun. Bottoms no longer resets cooldowns. (In-game tooltip may lag behind live mechanics.)"
+    },
+    {
+      "id": "100320000",
+      "name": "Pepe Mask",
+      "rarity": "Common",
+      "type": "Cosmetic",
+      "collection": "Special",
+      "category": "equipment",
+      "desc": "Feels good man."
+    },
+    {
+      "id": "100320001",
+      "name": "Beetroot Mask",
+      "rarity": "Legendary",
+      "type": "Cosmetic",
+      "collection": "Zee Items",
+      "category": "equipment",
+      "desc": "Beetroot Mask"
+    },
+    {
+      "id": "100420000",
+      "name": "Rhombus Mask",
+      "rarity": "Common",
+      "type": "Equipment",
+      "collection": "Corn",
+      "category": "equipment",
+      "desc": "This item is part of the Weekly Harvest collection. Stats: HP +50."
+    },
+    {
+      "id": "100420001",
+      "name": "Displeased Trio Mask",
+      "rarity": "Common",
+      "type": "Equipment",
+      "collection": "Corn",
+      "category": "equipment",
+      "desc": "This item is part of the Weekly Harvest collection. Stats: DEF +8."
+    },
+    {
+      "id": "100420002",
+      "name": "T-Plank",
+      "rarity": "Common",
+      "type": "Equipment",
+      "collection": "Corn",
+      "category": "equipment",
+      "desc": "This item is part of the Weekly Harvest collection. Stats: ATK +8."
+    },
+    {
+      "id": "100420003",
+      "name": "Happy Quad Mask",
+      "rarity": "Common",
+      "type": "Equipment",
+      "collection": "Corn",
+      "category": "equipment",
+      "desc": "This item is part of the Weekly Harvest collection. Stats: SPD +8."
+    },
+    {
+      "id": "100420004",
+      "name": "Kind Plank",
+      "rarity": "Common",
+      "type": "Equipment",
+      "collection": "Corn",
+      "category": "equipment",
+      "desc": "This item is part of the Weekly Harvest collection. Stats: Crit Chance +8%."
+    },
+    {
+      "id": "100420005",
+      "name": "Bob’s Mask",
+      "rarity": "Common",
+      "type": "Equipment",
+      "collection": "Corn",
+      "category": "equipment",
+      "desc": "This item is part of the Weekly Harvest collection. Stats: HP +25, DEF +4."
+    },
+    {
+      "id": "100420006",
+      "name": "Derp’s Mask",
+      "rarity": "Common",
+      "type": "Equipment",
+      "collection": "Corn",
+      "category": "equipment",
+      "desc": "This item is part of the Weekly Harvest collection. Stats: HP +25, ATK +4."
+    },
+    {
+      "id": "100420007",
+      "name": "Gorp’s Mask",
+      "rarity": "Common",
+      "type": "Equipment",
+      "collection": "Corn",
+      "category": "equipment",
+      "desc": "This item is part of the Weekly Harvest collection. Stats: HP +25, SPD +4."
+    },
+    {
+      "id": "100420008",
+      "name": "Wrestler’s Mask",
+      "rarity": "Common",
+      "type": "Equipment",
+      "collection": "Corn",
+      "category": "equipment",
+      "desc": "This item is part of the Weekly Harvest collection. Stats: HP +25, Crit Chance +4%."
+    },
+    {
+      "id": "100420009",
+      "name": "Pokerface Mask",
+      "rarity": "Common",
+      "type": "Equipment",
+      "collection": "Corn",
+      "category": "equipment",
+      "desc": "This item is part of the Weekly Harvest collection. Stats: ATK +4, Crit Chance +4%."
+    },
+    {
+      "id": "100420010",
+      "name": "Shy Plank",
+      "rarity": "Common",
+      "type": "Equipment",
+      "collection": "Corn",
+      "category": "equipment",
+      "desc": "This item is part of the Weekly Harvest collection. Stats: ATK +4, SPD +4."
+    },
+    {
+      "id": "100420011",
+      "name": "Wrong Way Up!",
+      "rarity": "Common",
+      "type": "Equipment",
+      "collection": "Corn",
+      "category": "equipment",
+      "desc": "This item is part of the Weekly Harvest collection. Stats: ATK +4, DEF +4."
+    },
+    {
+      "id": "100420012",
+      "name": "Piece o' Rope",
+      "rarity": "Common",
+      "type": "Equipment",
+      "collection": "Corn",
+      "category": "equipment",
+      "desc": "This item is part of the Weekly Harvest collection. Stats: DEF +8."
+    },
+    {
+      "id": "100420013",
+      "name": "Nahuati Necklace",
+      "rarity": "Common",
+      "type": "Equipment",
+      "collection": "Corn",
+      "category": "equipment",
+      "desc": "This item is part of the Weekly Harvest collection. Stats: ATK +8."
+    },
+    {
+      "id": "100420014",
+      "name": "Guarani Shoulderpads",
+      "rarity": "Common",
+      "type": "Equipment",
+      "collection": "Corn",
+      "category": "equipment",
+      "desc": "This item is part of the Weekly Harvest collection. Stats: HP +50."
+    },
+    {
+      "id": "100420015",
+      "name": "Former Ladder",
+      "rarity": "Common",
+      "type": "Equipment",
+      "collection": "Corn",
+      "category": "equipment",
+      "desc": "This item is part of the Weekly Harvest collection. Stats: Crit Chance +8%."
+    },
+    {
+      "id": "100420016",
+      "name": "Polar Trim",
+      "rarity": "Common",
+      "type": "Equipment",
+      "collection": "Corn",
+      "category": "equipment",
+      "desc": "This item is part of the Weekly Harvest collection. Stats: SPD +8."
+    },
+    {
+      "id": "100420017",
+      "name": "Lazy Legplates",
+      "rarity": "Common",
+      "type": "Equipment",
+      "collection": "Corn",
+      "category": "equipment",
+      "desc": "This item is part of the Weekly Harvest collection. Stats: SPD +8."
+    },
+    {
+      "id": "100420018",
+      "name": "Leaflet",
+      "rarity": "Common",
+      "type": "Equipment",
+      "collection": "Corn",
+      "category": "equipment",
+      "desc": "This item is part of the Weekly Harvest collection. Stats: HP +50."
+    },
+    {
+      "id": "100420019",
+      "name": "Commoner’s Trousers",
+      "rarity": "Common",
+      "type": "Equipment",
+      "collection": "Corn",
+      "category": "equipment",
+      "desc": "This item is part of the Weekly Harvest collection. Stats: DEF +8."
+    },
+    {
+      "id": "100420020",
+      "name": "Villager’s Sarong",
+      "rarity": "Common",
+      "type": "Equipment",
+      "collection": "Corn",
+      "category": "equipment",
+      "desc": "This item is part of the Weekly Harvest collection. Stats: Crit Chance +8%."
+    },
+    {
+      "id": "100420021",
+      "name": "Common Kilt",
+      "rarity": "Common",
+      "type": "Equipment",
+      "collection": "Corn",
+      "category": "equipment",
+      "desc": "This item is part of the Weekly Harvest collection. Stats: ATK +8."
+    },
+    {
+      "id": "100420022",
+      "name": "Hexopus Mask",
+      "rarity": "Rare",
+      "type": "Equipment",
+      "collection": "Corn",
+      "category": "equipment",
+      "desc": "This item is part of the Weekly Harvest collection. Stats: HP +100."
+    },
+    {
+      "id": "100420023",
+      "name": "Tribone Mask",
+      "rarity": "Rare",
+      "type": "Equipment",
+      "collection": "Corn",
+      "category": "equipment",
+      "desc": "This item is part of the Weekly Harvest collection. Stats: HP +50, SPD +8."
+    },
+    {
+      "id": "100420024",
+      "name": "Coconut Top",
+      "rarity": "Rare",
+      "type": "Equipment",
+      "collection": "Corn",
+      "category": "equipment",
+      "desc": "This item is part of the Weekly Harvest collection. Stats: DEF +16."
+    },
+    {
+      "id": "100420025",
+      "name": "Loincloth",
+      "rarity": "Rare",
+      "type": "Equipment",
+      "collection": "Corn",
+      "category": "equipment",
+      "desc": "This item is part of the Weekly Harvest collection. Stats: ATK +16."
+    },
+    {
+      "id": "100420026",
+      "name": "Bird Person Mask",
+      "rarity": "Epic",
+      "type": "Equipment",
+      "collection": "Corn",
+      "category": "equipment",
+      "desc": "This item is part of the Weekly Harvest collection. Stats: HP +150, HP +5%. Special: Gain +10% DMG if there are no repeat types in your active team."
+    },
+    {
+      "id": "100420027",
+      "name": "Bird Person Top",
+      "rarity": "Epic",
+      "type": "Equipment",
+      "collection": "Corn",
+      "category": "equipment",
+      "desc": "This item is part of the Weekly Harvest collection. Stats: DEF +24, DEF +5%. Special: Gain +10% DMG if there are no repeat types in your active team."
+    },
+    {
+      "id": "100420028",
+      "name": "Bird Person Bottoms",
+      "rarity": "Epic",
+      "type": "Equipment",
+      "collection": "Corn",
+      "category": "equipment",
+      "desc": "This item is part of the Weekly Harvest collection. Stats: ATK +24, ATK +5%. Special: Gain +10% DMG if there are no repeat types in your active team."
+    },
+    {
+      "id": "100420029",
+      "name": "The Claw",
+      "rarity": "Epic",
+      "type": "Equipment",
+      "collection": "Corn",
+      "category": "equipment",
+      "desc": "Live v1.21.0+: Reworked to +4% HP, +4% DEF, +4% DMG, +4 SPD (Crit removed)."
+    },
+    {
+      "id": "100430000",
+      "name": "Mask of Roots",
+      "rarity": "Epic",
+      "type": "Cosmetic",
+      "collection": "Zee Items",
+      "category": "equipment",
+      "desc": "While equipped, defeating any Wild Zee of any level always drops 1 Empty Soul."
+    },
+    {
+      "id": "100620000",
+      "name": "Nina Wach’a",
+      "rarity": "Legendary",
+      "type": "Equipment",
+      "collection": "Corn",
+      "category": "equipment",
+      "desc": "Live v1.21.0+: 0 base stats; alternates +25% DMG and +25% DEF each round (down from 30%). Stronger in short-burst PvP than high-%-buff PvE."
+    },
+    {
+      "id": "100730001",
+      "name": "Simulacrum Umbra Mask",
+      "rarity": "Epic",
+      "type": "Equipment",
+      "collection": "Zee Items",
+      "category": "equipment",
+      "desc": "A facsimile of the headwear once worn by the true Shamans of Umbra. Stats: HP +250, SPD -8, HP +5%. Special: Gain 5% Bloodthirst for every 20% HP missing."
+    },
+    {
+      "id": "100730002",
+      "name": "Simulacrum Umbra Top",
+      "rarity": "Epic",
+      "type": "Equipment",
+      "collection": "Zee Items",
+      "category": "equipment",
+      "desc": "A facsimile of the upper vestments once worn by the true Shamans of Umbra. Stats: HP +250, SPD -8, HP +5%. Special: Gain 5% Bloodthirst for every 20% HP missing."
+    },
+    {
+      "id": "100730003",
+      "name": "Simulacrum Umbra Bottom",
+      "rarity": "Epic",
+      "type": "Equipment",
+      "collection": "Zee Items",
+      "category": "equipment",
+      "desc": "A facsimile of the legwear once worn by the true Shamans of Umbra. Stats: HP +250, SPD -8, HP +5%. Special: Gain 5% Bloodthirst for every 20% HP missing."
+    },
+    {
+      "id": "100730004",
+      "name": "Judicator’s Staff",
+      "rarity": "Legendary",
+      "type": "Equipment",
+      "collection": "Zee Items",
+      "category": "equipment",
+      "desc": "Stats: HP +150, HP +10%. Live v1.21.0+: Reworked: Equalizes HP across your team at the start of each round."
+    },
+    {
+      "id": "100730005",
+      "name": "Ceremonial Shield",
+      "rarity": "Epic",
+      "type": "Equipment",
+      "collection": "Zee Items",
+      "category": "equipment",
+      "desc": "A shield adorned with jewels, rumored to invigorate those who bear witness. Stats: HP +150, HP +5%."
+    },
+    {
+      "id": "100730006",
+      "name": "Decorated Bone",
+      "rarity": "Rare",
+      "type": "Equipment",
+      "collection": "Zee Items",
+      "category": "equipment",
+      "desc": "Keep away from Chaka! Stats: HP +100."
+    },
+    {
+      "id": "100740001",
+      "name": "Foxblossom Mask",
+      "rarity": "Epic",
+      "type": "Equipment",
+      "collection": "Mr. Block",
+      "category": "equipment",
+      "desc": "Stats: HP +100, DEF -8, SPD +8, DMG +8, HP +2%, ATK +3%. Part of Foxblossom Set. Live v1.21.0+: v1.21.0 rework: Grants your Zees a 10% chance to dodge enemy abilities (replaced old dodge-cooldown-reduction). (In-game tooltip may lag behind live mechanics.)"
+    },
+    {
+      "id": "100740002",
+      "name": "Foxblossom Top",
+      "rarity": "Epic",
+      "type": "Equipment",
+      "collection": "Mr. Block",
+      "category": "equipment",
+      "desc": "Stats: HP +100, DEF -8, SPD +8, DMG +8, HP +2%, ATK +3%. Part of Foxblossom Set. Live v1.21.0+: v1.21.0 rework: Grants your Zees a 10% chance to dodge enemy abilities (replaced old dodge-cooldown-reduction). (In-game tooltip may lag behind live mechanics.)"
+    },
+    {
+      "id": "100740003",
+      "name": "Foxblossom Bottoms",
+      "rarity": "Epic",
+      "type": "Equipment",
+      "collection": "Mr. Block",
+      "category": "equipment",
+      "desc": "Stats: HP +100, DEF -8, SPD +8, DMG +8, HP +2%, ATK +3%. Part of Foxblossom Set. Live v1.21.0+: v1.21.0 rework: Grants your Zees a 10% chance to dodge enemy abilities (replaced old dodge-cooldown-reduction). (In-game tooltip may lag behind live mechanics.)"
+    },
+    {
+      "id": "100740004",
+      "name": "Blossoming Wand of Huli Jing",
+      "rarity": "Legendary",
+      "type": "Equipment",
+      "collection": "Mr. Block",
+      "category": "equipment",
+      "desc": "Live v1.21.0+: +100 HP, +5% HP, +16 DMG, +5% DMG. Basic attacks have 10% chance to deal +20% bonus hit and bounce (~22%) to another enemy."
+    },
+    {
+      "id": "100750001",
+      "name": "Mawkin Mask",
+      "rarity": "Epic",
+      "type": "Cosmetic",
+      "collection": "Zee Items",
+      "category": "equipment",
+      "desc": "Crows won't come near you. Neither will most people."
+    },
+    {
+      "id": "100750002",
+      "name": "Mawkin Top",
+      "rarity": "Epic",
+      "type": "Cosmetic",
+      "collection": "Zee Items",
+      "category": "equipment",
+      "desc": "Warm in autumn. Flammable all year."
+    },
+    {
+      "id": "100750003",
+      "name": "Mawkin Bottoms",
+      "rarity": "Epic",
+      "type": "Cosmetic",
+      "collection": "Zee Items",
+      "category": "equipment",
+      "desc": "Itchy. Very itchy."
+    },
+    {
+      "id": "100920009",
+      "name": "Common Travel Bag",
+      "rarity": "Common",
+      "type": "Cosmetic",
+      "collection": "Zee Items",
+      "category": "equipment",
+      "desc": "Stores two consumables for nourishment in battle."
+    },
+    {
+      "id": "101020000",
+      "name": "Festive Ginger Mask",
+      "rarity": "Common",
+      "type": "Cosmetic",
+      "collection": "Special",
+      "category": "equipment",
+      "desc": "It’s so charming, you might just want to take a bite!"
+    },
+    {
+      "id": "101020002",
+      "name": "Jollybound Mask",
+      "rarity": "Epic",
+      "type": "Cosmetic",
+      "collection": "Special",
+      "category": "equipment",
+      "desc": "A cheerful mask lashed together with candy canes."
+    },
+    {
+      "id": "102010090",
+      "name": "Wickerman’s Hat",
+      "rarity": "Common",
+      "type": "Cosmetic",
+      "collection": "Special",
+      "category": "equipment",
+      "desc": "Its previous owner sure was in a stick-y situation."
+    },
+    {
+      "id": "103010006",
+      "name": "Gold Ring",
+      "rarity": "Common",
+      "type": "Cosmetic",
+      "collection": "Zee Items",
+      "category": "equipment",
+      "desc": "Dug up, dusted off, and still shiny."
+    },
+    {
+      "id": "103010007",
+      "name": "Gold Necklace",
+      "rarity": "Common",
+      "type": "Cosmetic",
+      "collection": "Zee Items",
+      "category": "equipment",
+      "desc": "Light, simple, and good for your health."
+    },
+    {
+      "id": "103010008",
+      "name": "Ring of Fortune",
+      "rarity": "Common",
+      "type": "Cosmetic",
+      "collection": "Zee Items",
+      "category": "equipment",
+      "desc": "Good things come to those who wear it."
+    },
+    {
+      "id": "103010009",
+      "name": "Twisted Gold Ring",
+      "rarity": "Common",
+      "type": "Cosmetic",
+      "collection": "Zee Items",
+      "category": "equipment",
+      "desc": "Hits harder than the plain one."
+    },
+    {
+      "id": "103010010",
+      "name": "Spiral Gold Necklace",
+      "rarity": "Common",
+      "type": "Cosmetic",
+      "collection": "Zee Items",
+      "category": "equipment",
+      "desc": "Twice the gold, twice as sturdy."
+    },
+    {
+      "id": "133900000",
+      "name": "Envoy’s Staff!",
+      "rarity": "Common",
+      "type": "Cosmetic",
+      "collection": "Zee Items",
+      "category": "equipment",
+      "desc": "A staff used by envoys."
+    },
+    {
+      "id": "135200010",
+      "name": "Watcher's Fang",
+      "rarity": "Legendary",
+      "type": "Cosmetic",
+      "collection": "Zee Items",
+      "category": "equipment",
+      "desc": "For one to clear the path ahead."
+    },
+    {
+      "id": "135200011",
+      "name": "Watcher's Light",
+      "rarity": "Epic",
+      "type": "Cosmetic",
+      "collection": "Zee Items",
+      "category": "equipment",
+      "desc": "For one to light the path ahead."
+    },
+    {
+      "id": "135300001",
+      "name": "Old Staff",
+      "rarity": "Common",
+      "type": "Cosmetic",
+      "collection": "Zee Items",
+      "category": "equipment",
+      "desc": "A staff made from old wood."
+    },
+    {
+      "id": "135300002",
+      "name": "Worn Cloth Bottom",
+      "rarity": "Common",
+      "type": "Cosmetic",
+      "collection": "Zee Items",
+      "category": "equipment",
+      "desc": "Bottoms made from worn cloth."
+    },
+    {
+      "id": "135300003",
+      "name": "Worn Cloth Top",
+      "rarity": "Common",
+      "type": "Cosmetic",
+      "collection": "Zee Items",
+      "category": "equipment",
+      "desc": "A top made from worn cloth."
+    },
+    {
+      "id": "135300004",
+      "name": "Old Staff",
+      "rarity": "Common",
+      "type": "Cosmetic",
+      "collection": "Zee Items",
+      "category": "equipment",
+      "desc": "A right hand accessory made from worn cloth."
+    },
+    {
+      "id": "135300087",
+      "name": "Enchanted Shaman's Top",
+      "rarity": "Common",
+      "type": "Cosmetic",
+      "collection": "Zee Items",
+      "category": "equipment",
+      "desc": "A top of tribal origin."
+    },
+    {
+      "id": "135300088",
+      "name": "Enchanted Shaman's Mask",
+      "rarity": "Common",
+      "type": "Cosmetic",
+      "collection": "Zee Items",
+      "category": "equipment",
+      "desc": "A mask of tribal origin."
+    },
+    {
+      "id": "135300089",
+      "name": "Enchanted Shaman's Bottom",
+      "rarity": "Common",
+      "type": "Cosmetic",
+      "collection": "Zee Items",
+      "category": "equipment",
+      "desc": "Bottoms of tribal origin."
+    },
+    {
+      "id": "135300090",
+      "name": "Enchanted Shaman's Staff",
+      "rarity": "Common",
+      "type": "Cosmetic",
+      "collection": "Zee Items",
+      "category": "equipment",
+      "desc": "A staff of tribal origin."
+    },
+    {
+      "id": "135300091",
+      "name": "Enchanted Shaman's Shield",
+      "rarity": "Common",
+      "type": "Cosmetic",
+      "collection": "Zee Items",
+      "category": "equipment",
+      "desc": "A shield of tribal origin."
+    },
+    {
+      "id": "101110000",
+      "name": "Fiery Genesis Egg",
+      "rarity": "Legendary",
+      "type": "Item",
+      "collection": "Genesis",
+      "category": "eggs_relics",
+      "desc": "A spark yearning for air, its fiery awakening long overdue."
+    },
+    {
+      "id": "101110001",
+      "name": "Sunstone",
+      "rarity": "Mythic",
+      "type": "Item",
+      "collection": "Genesis",
+      "category": "eggs_relics",
+      "desc": "A glow harbored in silence, its radiant reveal long awaited."
+    },
+    {
+      "id": "101110002",
+      "name": "Grassy Genesis Egg",
+      "rarity": "Legendary",
+      "type": "Item",
+      "collection": "Genesis",
+      "category": "eggs_relics",
+      "desc": "A whisper among leaves, its grassy awakening long overdue."
+    },
+    {
+      "id": "101110003",
+      "name": "Voidheart",
+      "rarity": "Mythic",
+      "type": "Item",
+      "collection": "Genesis",
+      "category": "eggs_relics",
+      "desc": "A shadow bound in mystery, its dark unveiling awaited."
+    },
+    {
+      "id": "101110004",
+      "name": "Watery Genesis Egg",
+      "rarity": "Legendary",
+      "type": "Item",
+      "collection": "Genesis",
+      "category": "eggs_relics",
+      "desc": "A ripple awaiting the storm, its watery awakening long overdue."
+    },
+    {
+      "id": "101110005",
+      "name": "Starseed",
+      "rarity": "Mythic",
+      "type": "Item",
+      "collection": "Genesis",
+      "category": "eggs_relics",
+      "desc": "A cosmos in repose, its stellar awakening overdue."
+    },
+    {
+      "id": "135000001",
+      "name": "Spiritual Totem",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "recipes_keys",
+      "desc": "Zeeverse in-game item."
+    },
+    {
+      "id": "135110004",
+      "name": "Umbra tablet piece 1",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "recipes_keys",
+      "desc": "Zeeverse in-game item."
+    },
+    {
+      "id": "135110005",
+      "name": "Umbra tablet piece 2",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "recipes_keys",
+      "desc": "Zeeverse in-game item."
+    },
+    {
+      "id": "135110006",
+      "name": "Umbra tablet piece 3",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "recipes_keys",
+      "desc": "Zeeverse in-game item."
+    },
+    {
+      "id": "135110007",
+      "name": "Umbra tablet",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "recipes_keys",
+      "desc": "Zeeverse in-game item."
+    },
+    {
+      "id": "135110011",
+      "name": "Decorated Bone Recipe",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "recipes_keys",
+      "desc": "A battered page showing how to craft a Decorated Bone. Falls apart after use."
+    },
+    {
+      "id": "135110012",
+      "name": "Ceremonial Shield Recipe",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "recipes_keys",
+      "desc": "A battered page showing how to craft a Ceremonial Shield. Falls apart after use."
+    },
+    {
+      "id": "135110013",
+      "name": "Simulacrum Umbra Mask Recipe",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "recipes_keys",
+      "desc": "A battered page showing how to craft a Simulacrum Umbra Mask. Falls apart after use."
+    },
+    {
+      "id": "135110014",
+      "name": "Simulacrum Umbra Top Recipe",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "recipes_keys",
+      "desc": "A battered page showing how to craft a Simulacrum Umbra Top. Falls apart after use."
+    },
+    {
+      "id": "135110015",
+      "name": "Simulacrum Umbra Bottom Recipe",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "recipes_keys",
+      "desc": "A battered page showing how to craft a Simulacrum Umbra Bottom. Falls apart after use."
+    },
+    {
+      "id": "135110016",
+      "name": "Judicator’s Staff Recipe",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "recipes_keys",
+      "desc": "A battered page showing how to craft a Judicator’s Staff. Falls apart after use."
+    },
+    {
+      "id": "135200007",
+      "name": "Tablet of Bloodthirst",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "recipes_keys",
+      "desc": "An old tablet etched with battle runes. Consume to permanently unlock the Bloodthirst spell. The tablet is destroyed in the process."
+    },
+    {
+      "id": "135200008",
+      "name": "Tablet of Ritual Site Teleport",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "recipes_keys",
+      "desc": "An old tablet marked with ritual symbols. Consume to permanently unlock the Ritual Site Teleport spell. The tablet is destroyed in the process."
+    },
+    {
+      "id": "135300070",
+      "name": "MAIN_QUEST_PART_1_TOTEM_PIECE_1",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "recipes_keys",
+      "desc": "Zeeverse in-game item."
+    },
+    {
+      "id": "135300071",
+      "name": "MAIN_QUEST_PART_1_TOTEM_PIECE_2",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "recipes_keys",
+      "desc": "Zeeverse in-game item."
+    },
+    {
+      "id": "135300072",
+      "name": "MAIN_QUEST_PART_1_TOTEM_PIECE_3",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "recipes_keys",
+      "desc": "Zeeverse in-game item."
+    },
+    {
+      "id": "135300075",
+      "name": "MAIN_QUEST_PART_2_TOTEM_PIECE_1",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "recipes_keys",
+      "desc": "Zeeverse in-game item."
+    },
+    {
+      "id": "135300076",
+      "name": "MAIN_QUEST_PART_2_TOTEM_PIECE_2",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "recipes_keys",
+      "desc": "Zeeverse in-game item."
+    },
+    {
+      "id": "135300077",
+      "name": "MAIN_QUEST_PART_2_TOTEM_PIECE_3",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "recipes_keys",
+      "desc": "Zeeverse in-game item."
+    },
+    {
+      "id": "135300078",
+      "name": "MAIN_QUEST_PART_2_TOTEM_PIECE_4",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "recipes_keys",
+      "desc": "Zeeverse in-game item."
+    },
+    {
+      "id": "135300079",
+      "name": "MAIN_QUEST_PART_2_DUNGEON_MOULD_KEY",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "recipes_keys",
+      "desc": "Zeeverse in-game item."
+    },
+    {
+      "id": "135300080",
+      "name": "MAIN_QUEST_PART_2_DUNGEON_KEY",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "recipes_keys",
+      "desc": "Zeeverse in-game item."
+    },
+    {
+      "id": "135300081",
+      "name": "MAIN_QUEST_PART_2_DUNGEON_KEY_2",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "recipes_keys",
+      "desc": "Zeeverse in-game item."
+    },
+    {
+      "id": "101310004",
+      "name": "Compost",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "farming_herbalism",
+      "desc": "Enhances crop growth."
+    },
+    {
+      "id": "101710003",
+      "name": "Crushed Sunflare",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "farming_herbalism",
+      "desc": "I should mix this in a Vial of Water."
+    },
+    {
+      "id": "101710004",
+      "name": "Crushed Moonbloom",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "farming_herbalism",
+      "desc": "I should mix this in a Vial of Water."
+    },
+    {
+      "id": "101710005",
+      "name": "Crushed Crimsoncap",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "farming_herbalism",
+      "desc": "I should mix this in a Vial of Water."
+    },
+    {
+      "id": "101710006",
+      "name": "Crushed Tentaflora",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "farming_herbalism",
+      "desc": "I should mix this in a Vial of Water."
+    },
+    {
+      "id": "101710023",
+      "name": "Sunflare",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "farming_herbalism",
+      "desc": "Warmth radiates from this crop."
+    },
+    {
+      "id": "101710024",
+      "name": "Moonbloom",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "farming_herbalism",
+      "desc": "It is slightly cold to the touch."
+    },
+    {
+      "id": "101710025",
+      "name": "Crimsoncap",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "farming_herbalism",
+      "desc": "It does not look edible."
+    },
+    {
+      "id": "101710026",
+      "name": "Tentaflora",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "farming_herbalism",
+      "desc": "It is still moving!"
+    },
+    {
+      "id": "101710027",
+      "name": "Sunflare Seed",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "farming_herbalism",
+      "desc": "I should plant this."
+    },
+    {
+      "id": "101710028",
+      "name": "Moonbloom Seed",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "farming_herbalism",
+      "desc": "I should plant this."
+    },
+    {
+      "id": "101710029",
+      "name": "Crimsoncap Spore",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "farming_herbalism",
+      "desc": "I should plant this."
+    },
+    {
+      "id": "101710030",
+      "name": "Tentaflora Seed",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "farming_herbalism",
+      "desc": "I should plant this."
+    },
+    {
+      "id": "101710031",
+      "name": "Sunflare Seed",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "farming_herbalism",
+      "desc": "Zeeverse in-game item."
+    },
+    {
+      "id": "101710032",
+      "name": "Sunflare",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "farming_herbalism",
+      "desc": "Zeeverse in-game item."
+    },
+    {
+      "id": "100920000",
+      "name": "Fishing Bait",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "fish_potions",
+      "desc": "This versatile bait is key for reeling in fish from any waters."
+    },
+    {
+      "id": "100920001",
+      "name": "Gloop raw",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "fish_potions",
+      "desc": "Possibly edible when cooked."
+    },
+    {
+      "id": "100920002",
+      "name": "Gloop",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "fish_potions",
+      "desc": "Looks tasty! Restores 50 HP."
+    },
+    {
+      "id": "100920003",
+      "name": "Glooper raw",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "fish_potions",
+      "desc": "Possibly edible when cooked."
+    },
+    {
+      "id": "100920004",
+      "name": "Glooper",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "fish_potions",
+      "desc": "Looks tasty-er! Restores 100 HP."
+    },
+    {
+      "id": "100920005",
+      "name": "Lumigloop raw",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "fish_potions",
+      "desc": "Possibly edible when cooked."
+    },
+    {
+      "id": "100920006",
+      "name": "Lumigloop",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "fish_potions",
+      "desc": "Looks delicious! Restores 200 HP."
+    },
+    {
+      "id": "100920007",
+      "name": "Luminara Surge raw",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "fish_potions",
+      "desc": "Possibly edible when cooked. I hope."
+    },
+    {
+      "id": "100920008",
+      "name": "Luminara Surge",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "fish_potions",
+      "desc": "Now that’s a feast! Restores 400 HP."
+    },
+    {
+      "id": "100920011",
+      "name": "Snork raw",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "fish_potions",
+      "desc": "Possibly edible when cooked."
+    },
+    {
+      "id": "100920012",
+      "name": "Snork",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "fish_potions",
+      "desc": "Looks tasty! Restores 100 HP."
+    },
+    {
+      "id": "100920013",
+      "name": "Radiant Snork raw",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "fish_potions",
+      "desc": "Its subtle golden gleam brings a smile to my face."
+    },
+    {
+      "id": "100920014",
+      "name": "Radiant Snork",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "fish_potions",
+      "desc": "Its golden-browned crust brings a smile to my face! Restores 100 HP."
+    },
+    {
+      "id": "100920015",
+      "name": "Snorker raw",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "fish_potions",
+      "desc": "Possibly edible when cooked."
+    },
+    {
+      "id": "100920016",
+      "name": "Snorker",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "fish_potions",
+      "desc": "Looks tastier! Restores 150 HP."
+    },
+    {
+      "id": "100920017",
+      "name": "Radiant Snorker raw",
+      "rarity": "Rare",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "fish_potions",
+      "desc": "Its shimmering golden scales fill me with wonder."
+    },
+    {
+      "id": "100920018",
+      "name": "Radiant Snorker",
+      "rarity": "Rare",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "fish_potions",
+      "desc": "Its mouth-watering golden glaze fills me with appetite! Restores 150 HP."
+    },
+    {
+      "id": "100920019",
+      "name": "Snorklum raw",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "fish_potions",
+      "desc": "Possibly edible when cooked."
+    },
+    {
+      "id": "100920020",
+      "name": "Snorklum",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "fish_potions",
+      "desc": "Looks delicious! Restores 300 HP."
+    },
+    {
+      "id": "100920021",
+      "name": "Radiant Snorklum raw",
+      "rarity": "Epic",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "fish_potions",
+      "desc": "Its brilliant golden hue inspires awe in my heart."
+    },
+    {
+      "id": "100920022",
+      "name": "Radiant Snorklum",
+      "rarity": "Epic",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "fish_potions",
+      "desc": "Its richly golden skin inspires a feast-worthy craving in my heart. Restores 300 HP."
+    },
+    {
+      "id": "100920023",
+      "name": "Snorkara Spark raw",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "fish_potions",
+      "desc": "Possibly edible when cooked."
+    },
+    {
+      "id": "100920024",
+      "name": "Snorkara Spark",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "fish_potions",
+      "desc": "Now that’s a feast! Restores 700 HP."
+    },
+    {
+      "id": "100920025",
+      "name": "Radiant Snorkara Spark raw",
+      "rarity": "Legendary",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "fish_potions",
+      "desc": "Its radiant golden shine illuminates my soul."
+    },
+    {
+      "id": "100920026",
+      "name": "Radiant Snorkara Spark",
+      "rarity": "Legendary",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "fish_potions",
+      "desc": "Its glorious golden radiance tantalizes my senses with delight. Restores 700 HP."
+    },
+    {
+      "id": "100920027",
+      "name": "Raw White Fish",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "fish_potions",
+      "desc": "Zeeverse in-game item."
+    },
+    {
+      "id": "100920028",
+      "name": "Cooked White Fish",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "fish_potions",
+      "desc": "Zeeverse in-game item."
+    },
+    {
+      "id": "100920029",
+      "name": "Raw Black Fish",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "fish_potions",
+      "desc": "Zeeverse in-game item."
+    },
+    {
+      "id": "100920030",
+      "name": "Cooked Black Fish",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "fish_potions",
+      "desc": "Zeeverse in-game item."
+    },
+    {
+      "id": "100930000",
+      "name": "Spirit Bait",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "fish_potions",
+      "desc": "Zeeverse in-game item."
+    },
+    {
+      "id": "101020001",
+      "name": "Energy Potion",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "fish_potions",
+      "desc": "Instantly replenishes 1 Energy point."
+    },
+    {
+      "id": "101710002",
+      "name": "Vial of Water",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "fish_potions",
+      "desc": "I could mix a potion in here!"
+    },
+    {
+      "id": "101710009",
+      "name": "Strange Cake",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "fish_potions",
+      "desc": "I wonder who dropped this."
+    },
+    {
+      "id": "101710012",
+      "name": "Sunflare Potion Mix",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "fish_potions",
+      "desc": "It just needs something more!"
+    },
+    {
+      "id": "101710013",
+      "name": "Moonbloom Potion Mix",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "fish_potions",
+      "desc": "It just needs something more!"
+    },
+    {
+      "id": "101710014",
+      "name": "Crimsoncap Potion Mix",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "fish_potions",
+      "desc": "It just needs something more!"
+    },
+    {
+      "id": "101710015",
+      "name": "Tentaflora Potion Mix",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "fish_potions",
+      "desc": "It just needs something more!"
+    },
+    {
+      "id": "101710016",
+      "name": "Cure Sickness Potion",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "fish_potions",
+      "desc": "Heals diseased plants!"
+    },
+    {
+      "id": "101710017",
+      "name": "Potion of Guarding",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "fish_potions",
+      "desc": "Increases DEF by 12%. Decreases over time."
+    },
+    {
+      "id": "101710018",
+      "name": "Potion of Fortuity",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "fish_potions",
+      "desc": "Increases CRT by 12%. Decreases over time."
+    },
+    {
+      "id": "101710019",
+      "name": "Potion of Power",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "fish_potions",
+      "desc": "Increases DMG by 12%. Decreases over time."
+    },
+    {
+      "id": "101710020",
+      "name": "Potion of Swiftness",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "fish_potions",
+      "desc": "Increases SPD by 12%. Decreases over time."
+    },
+    {
+      "id": "101710021",
+      "name": "Empty Vial",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "fish_potions",
+      "desc": "I should add water to this."
+    },
+    {
+      "id": "101710034",
+      "name": "Sunflare Potion Mix",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "fish_potions",
+      "desc": "Zeeverse in-game item."
+    },
+    {
+      "id": "101710035",
+      "name": "Cure Sickness Potion",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "fish_potions",
+      "desc": "Zeeverse in-game item."
+    },
+    {
+      "id": "135110003",
+      "name": "Potion of truth",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "fish_potions",
+      "desc": "Zeeverse in-game item."
+    },
+    {
+      "id": "135400001",
+      "name": "Dawnberry",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "fish_potions",
+      "desc": "Best picked at first light, or so they say."
+    },
+    {
+      "id": "135400002",
+      "name": "Duskberry",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "fish_potions",
+      "desc": "Tastes like the end of a long day."
+    },
+    {
+      "id": "135400003",
+      "name": "Sunshroom",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "fish_potions",
+      "desc": "Smells better than it looks. Probably tastes fine."
+    },
+    {
+      "id": "135400004",
+      "name": "Mooncap",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "fish_potions",
+      "desc": "Eat it. Probably fine."
+    },
+    {
+      "id": "135400006",
+      "name": "Apple",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "fish_potions",
+      "desc": "An apple a day keeps the witchdoctor away!"
+    },
+    {
+      "id": "100710001",
+      "name": "Spirit Blossom Gem (Fire)",
+      "rarity": "Epic",
+      "type": "Consumable",
+      "collection": "Mr. Block",
+      "category": "materials",
+      "desc": "Essence of the desert is imbued in this gem. Used to unlock Fire-type evolution for Lapsa."
+    },
+    {
+      "id": "100710002",
+      "name": "Spirit Blossom Gem (Water)",
+      "rarity": "Epic",
+      "type": "Consumable",
+      "collection": "Mr. Block",
+      "category": "materials",
+      "desc": "Essence of the ocean is imbued in this gem. Used to unlock Water-type evolution for Lapsa."
+    },
+    {
+      "id": "100710003",
+      "name": "Spirit Blossom Gem (Grass)",
+      "rarity": "Epic",
+      "type": "Consumable",
+      "collection": "Mr. Block",
+      "category": "materials",
+      "desc": "Essence of the forest is imbued in this gem. Used to unlock Grass-type evolution for Lapsa."
+    },
+    {
+      "id": "100710004",
+      "name": "Spirit Blossom Gem (Radiant)",
+      "rarity": "Epic",
+      "type": "Consumable",
+      "collection": "Mr. Block",
+      "category": "materials",
+      "desc": "Essence of the Sun is imbued in this gem. Used to unlock Radiant-type evolution for Lapsa."
+    },
+    {
+      "id": "100710005",
+      "name": "Spirit Blossom Gem (Dark Matter)",
+      "rarity": "Epic",
+      "type": "Consumable",
+      "collection": "Mr. Block",
+      "category": "materials",
+      "desc": "Essence of the Moon is imbued in this gem. Used to unlock Dark Matter-type evolution for Lapsa."
+    },
+    {
+      "id": "100710006",
+      "name": "Spirit Blossom Gem (Astral)",
+      "rarity": "Epic",
+      "type": "Consumable",
+      "collection": "Mr. Block",
+      "category": "materials",
+      "desc": "Essence of the Cosmos is imbued in this gem. Used to unlock Astral-type evolution for Lapsa."
+    },
+    {
+      "id": "100720000",
+      "name": "Yellow Enchanted Dust",
+      "rarity": "Rare",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "materials",
+      "desc": "Once a radiant yellow shell, now a shimmering dust filled with untold promise. What hidden treasures will you uncover?"
+    },
+    {
+      "id": "100720001",
+      "name": "Green Enchanted Dust",
+      "rarity": "Rare",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "materials",
+      "desc": "Transformed from a verdant shell, this green dust holds secrets of a lost forest. Unveil the gifts it gently whispers."
+    },
+    {
+      "id": "100720002",
+      "name": "White Enchanted Dust",
+      "rarity": "Rare",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "materials",
+      "desc": "From a white shell to a dust of tranquility, its mysteries are serene. Discover what wonders it silently offers."
+    },
+    {
+      "id": "100720003",
+      "name": "Brown Enchanted Dust",
+      "rarity": "Rare",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "materials",
+      "desc": "An earthly brown shell turned into a rich, grounding dust. Find what lies beneath its humble facade."
+    },
+    {
+      "id": "100720004",
+      "name": "Red Enchanted Dust",
+      "rarity": "Rare",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "materials",
+      "desc": "A fiery shell reborn as crimson dust, alive with unspoken potential. Await the surprises that are about to unfold."
+    },
+    {
+      "id": "100720006",
+      "name": "Teal Enchanted Dust",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "materials",
+      "desc": "A rare teal shell now an even rarer dust, sparkling as if enchanted. Anticipate the extraordinary it is set to reveal."
+    },
+    {
+      "id": "101710007",
+      "name": "Stray Teeth",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "materials",
+      "desc": "I wonder who dropped this."
+    },
+    {
+      "id": "101710008",
+      "name": "Frozen Scales",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "materials",
+      "desc": "I wonder who dropped this."
+    },
+    {
+      "id": "101710010",
+      "name": "Vulcan’s Coal",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "materials",
+      "desc": "Vulcan probably dropped this."
+    },
+    {
+      "id": "101710011",
+      "name": "Tickly Feather",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "materials",
+      "desc": "It tickles!"
+    },
+    {
+      "id": "101710033",
+      "name": "Stray Teeth",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "materials",
+      "desc": "Zeeverse in-game item."
+    },
+    {
+      "id": "101710036",
+      "name": "Mulch Pile",
+      "rarity": "Rare",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "materials",
+      "desc": "A rustling heap of fallen leaves, still warm with Mulcher's presence."
+    },
+    {
+      "id": "101810000",
+      "name": "Spirit Logs",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "materials",
+      "desc": "Logs cut from a grown Spirit Tree."
+    },
+    {
+      "id": "101810001",
+      "name": "Spirit Logs (Prime)",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "materials",
+      "desc": "Logs cut from a Prime Spirit Tree."
+    },
+    {
+      "id": "101810002",
+      "name": "Spirit Logs (Noble)",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "materials",
+      "desc": "Logs cut from a Noble Spirit Tree."
+    },
+    {
+      "id": "101810003",
+      "name": "Spirit Logs (Elder)",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "materials",
+      "desc": "Logs cut from an Elder Spirit Tree."
+    },
+    {
+      "id": "101810004",
+      "name": "Weeping Wood",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "materials",
+      "desc": "Zeeverse in-game item."
+    },
+    {
+      "id": "101810005",
+      "name": "Frost Log",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "materials",
+      "desc": "Logs cut from a Frost Tree."
+    },
+    {
+      "id": "101810006",
+      "name": "Coral Log",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "materials",
+      "desc": "Logs cut from a Coral Tree."
+    },
+    {
+      "id": "103010000",
+      "name": "Essence of Earth",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "materials",
+      "desc": "Grants access to the Well of the Plains."
+    },
+    {
+      "id": "103010001",
+      "name": "Essence of Fire",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "materials",
+      "desc": "Grants access to the Well of Mirages."
+    },
+    {
+      "id": "103010002",
+      "name": "Essence of Water",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "materials",
+      "desc": "Grants access to the Well of Mire."
+    },
+    {
+      "id": "103010003",
+      "name": "Charm of Earth",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "materials",
+      "desc": "Grants access to the Well of the Plains."
+    },
+    {
+      "id": "103010004",
+      "name": "Charm of Fire",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "materials",
+      "desc": "Grants access to the Well of Mirages."
+    },
+    {
+      "id": "103010005",
+      "name": "Charm of Water",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "materials",
+      "desc": "Grants access to the Well of Mire."
+    },
+    {
+      "id": "103020000",
+      "name": "Empty Soul",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "materials",
+      "desc": "A soul with no attunement. Defeating any Wild Zee while wearing Mask of Roots always drops 1."
+    },
+    {
+      "id": "103020001",
+      "name": "Soul of Earth",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "materials",
+      "desc": "Imbued with earth essence."
+    },
+    {
+      "id": "103020002",
+      "name": "Soul of Fire",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "materials",
+      "desc": "Imbued with fire essence."
+    },
+    {
+      "id": "103020003",
+      "name": "Soul of Water",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "materials",
+      "desc": "Imbued with water essence."
+    },
+    {
+      "id": "103020004",
+      "name": "Soul of Ruin",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "materials",
+      "desc": "Used for offensive spells."
+    },
+    {
+      "id": "103020005",
+      "name": "Soul of Echo",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "materials",
+      "desc": "Used for teleportation."
+    },
+    {
+      "id": "103020006",
+      "name": "Soul of Wither",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "materials",
+      "desc": "Used for curses and transmutation."
+    },
+    {
+      "id": "103040001",
+      "name": "Copper Ore",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "materials",
+      "desc": "I should refine this."
+    },
+    {
+      "id": "103040002",
+      "name": "Tin Ore",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "materials",
+      "desc": "I should refine this."
+    },
+    {
+      "id": "103040003",
+      "name": "Iron Ore",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "materials",
+      "desc": "I should refine this."
+    },
+    {
+      "id": "103040004",
+      "name": "Coal Ore",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "materials",
+      "desc": "Used in refining ore."
+    },
+    {
+      "id": "103060002",
+      "name": "Bronze Ingot",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "materials",
+      "desc": "Ready to take shape!"
+    },
+    {
+      "id": "103060003",
+      "name": "Iron Ingot",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "materials",
+      "desc": "Ready to take shape!"
+    },
+    {
+      "id": "103060004",
+      "name": "Steel Ingot",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "materials",
+      "desc": "Ready to take shape!"
+    },
+    {
+      "id": "103070012",
+      "name": "Iron Talisman",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "materials",
+      "desc": "Good for rituals!"
+    },
+    {
+      "id": "135110008",
+      "name": "Mithril Ingot",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "materials",
+      "desc": "Ready to take shape!"
+    },
+    {
+      "id": "135110009",
+      "name": "Adamantite Ingot",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "materials",
+      "desc": "Ready to take shape!"
+    },
+    {
+      "id": "135110010",
+      "name": "Oceanite Ingot",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "materials",
+      "desc": "Ready to take shape!"
+    },
+    {
+      "id": "135200003",
+      "name": "Mithril Ore",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "materials",
+      "desc": "I should refine this."
+    },
+    {
+      "id": "135200004",
+      "name": "Adamantite Ore",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "materials",
+      "desc": "I should refine this."
+    },
+    {
+      "id": "135200005",
+      "name": "Oceanite Ore",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "materials",
+      "desc": "I should refine this."
+    },
+    {
+      "id": "100120002",
+      "name": "Dance 1",
+      "rarity": "Rare",
+      "type": "Social",
+      "collection": "Curve: The 4th Dimension",
+      "category": "relics_misc",
+      "desc": "This item is part of the Curve Emote Set acquired from \"Curve: The 4th Dimension\" play2mint quest."
+    },
+    {
+      "id": "100120003",
+      "name": "Dance 2",
+      "rarity": "Rare",
+      "type": "Social",
+      "collection": "Curve: The 4th Dimension",
+      "category": "relics_misc",
+      "desc": "This item is part of the Curve Emote Set acquired from \"Curve: The 4th Dimension\" play2mint quest."
+    },
+    {
+      "id": "100120007",
+      "name": "Zen",
+      "rarity": "Epic",
+      "type": "Social",
+      "collection": "Curve: The 4th Dimension",
+      "category": "relics_misc",
+      "desc": "This item is part of the Curve Emote Set acquired from \"Curve: The 4th Dimension\" play2mint quest."
+    },
+    {
+      "id": "100210001",
+      "name": "Genesis Fire Lootpod",
+      "rarity": "Common",
+      "type": "Lootpod",
+      "collection": "Genesis",
+      "category": "relics_misc",
+      "desc": "Curious items lie within..."
+    },
+    {
+      "id": "100210002",
+      "name": "Genesis Water Lootpod",
+      "rarity": "Common",
+      "type": "Lootpod",
+      "collection": "Genesis",
+      "category": "relics_misc",
+      "desc": "Curious items lie within..."
+    },
+    {
+      "id": "100210003",
+      "name": "Genesis Jungle Lootpod",
+      "rarity": "Common",
+      "type": "Lootpod",
+      "collection": "Genesis",
+      "category": "relics_misc",
+      "desc": "Curious items lie within..."
+    },
+    {
+      "id": "100210004",
+      "name": "Legendary Genesis Lootpod",
+      "rarity": "Legendary",
+      "type": "Lootpod",
+      "collection": "Genesis",
+      "category": "relics_misc",
+      "desc": "Astonishing items lie within..."
+    },
+    {
+      "id": "100220020",
+      "name": "Dance 3",
+      "rarity": "Rare",
+      "type": "Social",
+      "collection": "Genesis",
+      "category": "relics_misc",
+      "desc": "This item is part of the Zeeverse Genesis collection."
+    },
+    {
+      "id": "100220021",
+      "name": "Prayer",
+      "rarity": "Rare",
+      "type": "Social",
+      "collection": "Genesis",
+      "category": "relics_misc",
+      "desc": "This item is part of the Zeeverse Genesis collection."
+    },
+    {
+      "id": "100220022",
+      "name": "Drummer",
+      "rarity": "Epic",
+      "type": "Social",
+      "collection": "Genesis",
+      "category": "relics_misc",
+      "desc": "This item is part of the Zeeverse Genesis collection."
+    },
+    {
+      "id": "100220023",
+      "name": "Oligarch",
+      "rarity": "Epic",
+      "type": "Social",
+      "collection": "Genesis",
+      "category": "relics_misc",
+      "desc": "This item is part of the Zeeverse Genesis collection."
+    },
+    {
+      "id": "100410000",
+      "name": "Corn Lootpod",
+      "rarity": "Common",
+      "type": "Lootpod",
+      "collection": "Corn",
+      "category": "relics_misc",
+      "desc": "This item is part of the Weekly Harvest collection."
+    },
+    {
+      "id": "100520000",
+      "name": "1# Done Deal",
+      "rarity": "Rare",
+      "type": "Victory Emote",
+      "collection": "Zee Items",
+      "category": "relics_misc",
+      "desc": "Express the nature of your inner balance that led you to triumph in your spiritual conquest!"
+    },
+    {
+      "id": "100520001",
+      "name": "2# Kia Kaha Carnage",
+      "rarity": "Rare",
+      "type": "Victory Emote",
+      "collection": "Zee Items",
+      "category": "relics_misc",
+      "desc": "Express the nature of your inner balance that led you to triumph in your spiritual conquest!"
+    },
+    {
+      "id": "100520002",
+      "name": "3# Happy Camper",
+      "rarity": "Rare",
+      "type": "Victory Emote",
+      "collection": "Zee Items",
+      "category": "relics_misc",
+      "desc": "Express the nature of your inner balance that led you to triumph in your spiritual conquest!"
+    },
+    {
+      "id": "100520003",
+      "name": "4# The Grand Gesture",
+      "rarity": "Rare",
+      "type": "Victory Emote",
+      "collection": "Zee Items",
+      "category": "relics_misc",
+      "desc": "Express the nature of your inner balance that led you to triumph in your spiritual conquest!"
+    },
+    {
+      "id": "100750004",
+      "name": "Watcher's Crescent",
+      "rarity": "Legendary",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "relics_misc",
+      "desc": "For one to cut the path ahead."
+    },
+    {
+      "id": "100820000",
+      "name": "Heist token",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "relics_misc",
+      "desc": "Heist Token"
+    },
+    {
+      "id": "100820001",
+      "name": "Forged in Fire",
+      "rarity": "Epic",
+      "type": "Victory Emote",
+      "collection": "Zee Items",
+      "category": "relics_misc",
+      "desc": "Proves your triumphant conquest of the forge, a testament to your unwavering strength and mastery over challenges, a symbol of victory forged in fire."
+    },
+    {
+      "id": "100910000",
+      "name": "Mr.Block’s Chest of Wondrous Oddities",
+      "rarity": "Legendary",
+      "type": "Lootpod",
+      "collection": "Mr. Block",
+      "category": "relics_misc",
+      "desc": "Mr. Block’s Chest of Wondrous Oddities, filled with peculiar artifacts, whispers tales of his extensive travels across the Zeeverse."
+    },
+    {
+      "id": "101710001",
+      "name": "Puffer Allocation",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "relics_misc",
+      "desc": "Puffer is a decentralized native liquid restaking protocol (nLRP) built on Eigenlayer."
+    },
+    {
+      "id": "103070000",
+      "name": "Bronze Mask",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "relics_misc",
+      "desc": "Better than nothing!"
+    },
+    {
+      "id": "103070001",
+      "name": "Bronze Top",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "relics_misc",
+      "desc": "Better than nothing!"
+    },
+    {
+      "id": "103070002",
+      "name": "Bronze Pants",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "relics_misc",
+      "desc": "Better than nothing!"
+    },
+    {
+      "id": "103070003",
+      "name": "Iron Mask",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "relics_misc",
+      "desc": "At least it’s not bronze!"
+    },
+    {
+      "id": "103070004",
+      "name": "Iron Top",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "relics_misc",
+      "desc": "At least it’s not bronze!"
+    },
+    {
+      "id": "103070005",
+      "name": "Iron Bottoms",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "relics_misc",
+      "desc": "At least it’s not bronze!"
+    },
+    {
+      "id": "103070006",
+      "name": "Steel Mask",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "relics_misc",
+      "desc": "A sturdy mask."
+    },
+    {
+      "id": "103070007",
+      "name": "Steel Top",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "relics_misc",
+      "desc": "Some fine protection!"
+    },
+    {
+      "id": "103070008",
+      "name": "Steel Bottoms",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "relics_misc",
+      "desc": "Some fine protection!"
+    },
+    {
+      "id": "103070009",
+      "name": "Bronze Mace",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "relics_misc",
+      "desc": "A spiky mace."
+    },
+    {
+      "id": "103070010",
+      "name": "Bronze Shield",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "relics_misc",
+      "desc": "Should survive a hit or two."
+    },
+    {
+      "id": "103070011",
+      "name": "Iron Mace",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "relics_misc",
+      "desc": "A blunt mace."
+    },
+    {
+      "id": "103070013",
+      "name": "Steel Staff",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "relics_misc",
+      "desc": "A blunt mace."
+    },
+    {
+      "id": "103070014",
+      "name": "Steel Shield",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "relics_misc",
+      "desc": "A sturdy shield."
+    },
+    {
+      "id": "133742069",
+      "name": "$PEPEDROX",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "relics_misc",
+      "desc": "Arcane token with gilded edges and a verdant core, featuring the Triadic Nexus and All-Seeing Visage, this coin embodies the esoteric mysteries and clandestine wisdom of ancient password keepers."
+    },
+    {
+      "id": "133742070",
+      "name": "Lost Chaka",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "relics_misc",
+      "desc": "Zeeverse in-game item."
+    },
+    {
+      "id": "133800000",
+      "name": "Chipped Mug",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "relics_misc",
+      "desc": "Zeeverse in-game item."
+    },
+    {
+      "id": "133800001",
+      "name": "Ancient Jug",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "relics_misc",
+      "desc": "Zeeverse in-game item."
+    },
+    {
+      "id": "133800002",
+      "name": "Ornate Bottle",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "relics_misc",
+      "desc": "Zeeverse in-game item."
+    },
+    {
+      "id": "133800003",
+      "name": "Drinking Horn",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "relics_misc",
+      "desc": "Zeeverse in-game item."
+    },
+    {
+      "id": "133800004",
+      "name": "Totem Flask",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "relics_misc",
+      "desc": "Zeeverse in-game item."
+    },
+    {
+      "id": "133800005",
+      "name": "Offering Jar",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "relics_misc",
+      "desc": "Zeeverse in-game item."
+    },
+    {
+      "id": "133800006",
+      "name": "Sun Idol",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "relics_misc",
+      "desc": "Zeeverse in-game item."
+    },
+    {
+      "id": "133800007",
+      "name": "Primordial Vessel",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "relics_misc",
+      "desc": "Zeeverse in-game item."
+    },
+    {
+      "id": "134000000",
+      "name": "Scent item 1",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "relics_misc",
+      "desc": "Zeeverse in-game item."
+    },
+    {
+      "id": "134000001",
+      "name": "Scent item 2",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "relics_misc",
+      "desc": "Zeeverse in-game item."
+    },
+    {
+      "id": "134000002",
+      "name": "Scent item 3",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "relics_misc",
+      "desc": "Zeeverse in-game item."
+    },
+    {
+      "id": "134000003",
+      "name": "Scent item 4",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "relics_misc",
+      "desc": "Zeeverse in-game item."
+    },
+    {
+      "id": "135000000",
+      "name": "Spiritual Item",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "relics_misc",
+      "desc": "Zeeverse in-game item."
+    },
+    {
+      "id": "135100000",
+      "name": "Unfinished Pink Dye",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "relics_misc",
+      "desc": "Zeeverse in-game item."
+    },
+    {
+      "id": "135100001",
+      "name": "Pink Dye",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "relics_misc",
+      "desc": "Zeeverse in-game item."
+    },
+    {
+      "id": "135110002",
+      "name": "Umbra quest item 2",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "relics_misc",
+      "desc": "Zeeverse in-game item."
+    },
+    {
+      "id": "135200002",
+      "name": "Old Pipe",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "relics_misc",
+      "desc": "Zeeverse in-game item."
+    },
+    {
+      "id": "135200006",
+      "name": "Sunken Treasure Chest",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "relics_misc",
+      "desc": "lootpod"
+    },
+    {
+      "id": "135200009",
+      "name": "Cracked Bowl",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "relics_misc",
+      "desc": "Zeeverse in-game item."
+    },
+    {
+      "id": "135300082",
+      "name": "Broken Bottoms",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "relics_misc",
+      "desc": "Looks fixable"
+    },
+    {
+      "id": "135300083",
+      "name": "Broken Mask",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "relics_misc",
+      "desc": "Looks fixable"
+    },
+    {
+      "id": "135300084",
+      "name": "Broken Top",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "relics_misc",
+      "desc": "Looks fixable"
+    },
+    {
+      "id": "135300085",
+      "name": "Broken Staff",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "relics_misc",
+      "desc": "Looks fixable"
+    },
+    {
+      "id": "135300086",
+      "name": "Broken Shield",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "relics_misc",
+      "desc": "Looks fixable"
+    },
+    {
+      "id": "135400005",
+      "name": "Odd Stick",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "relics_misc",
+      "desc": "Could make a campfire out of this."
+    }
+  ]
+}

@@ -1,0 +1,942 @@
+{
+  "verified_patch": "1.21.2",
+  "verified_date": "2026-12-27",
+  "count": 27,
+  "stat_curve": {
+    "brackets": [
+      [
+        20,
+        20
+      ],
+      [
+        40,
+        30
+      ],
+      [
+        60,
+        40
+      ],
+      [
+        80,
+        50
+      ],
+      [
+        99,
+        60
+      ]
+    ],
+    "ref_hp1": 300,
+    "dmg_def_ratio": 6,
+    "evo2_level": 51,
+    "evo2_mult": 1.1
+  },
+  "trait_power_up": {
+    "max_level": 20,
+    "pct": [
+      0.0,
+      0.005,
+      0.01,
+      0.015,
+      0.02,
+      0.025,
+      0.03,
+      0.035,
+      0.04,
+      0.0475,
+      0.055,
+      0.0625,
+      0.07,
+      0.08,
+      0.09,
+      0.1,
+      0.11,
+      0.13,
+      0.15,
+      0.17,
+      0.2
+    ],
+    "crt": [
+      0.0,
+      0.0125,
+      0.025,
+      0.0375,
+      0.05,
+      0.0625,
+      0.075,
+      0.0875,
+      0.1,
+      0.1188,
+      0.1375,
+      0.1563,
+      0.175,
+      0.2,
+      0.225,
+      0.25,
+      0.275,
+      0.325,
+      0.375,
+      0.425,
+      0.5
+    ],
+    "spd": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      21,
+      24,
+      26,
+      29,
+      32,
+      35,
+      38
+    ]
+  },
+  "localization_notes": [
+    {
+      "zee": "Squill (Bouncing Bubble)",
+      "en": "Live English value is 10% max HP heal (Chinese client text lagged at 6.7%).",
+      "zh": "实战生效为 10% 最大生命治疗（客户端中文文案曾滞后写为 6.7%）。"
+    },
+    {
+      "zee": "Squillani (So Toxic!)",
+      "en": "Healing-to-damage debuff lasts 2 turns (Chinese client text lagged at 3 turns).",
+      "zh": "治疗转伤害减益持续 2 回合（客户端中文文案曾滞后写为 3 回合）。"
+    },
+    {
+      "zee": "Draxotl (Tough Snake)",
+      "en": "English tooltip lists 40% max HP shield (older text showed 50%).",
+      "zh": "1.21.2 英文文本为 40% 最大生命护盾（旧中文文本写为 50%）。"
+    }
+  ],
+  "species": [
+    {
+      "id": "inti",
+      "name": "Inti",
+      "evo2": "Inti",
+      "role": "Damage",
+      "element": "Radiant",
+      "acquisition": "rare_nft",
+      "acquisition_en": "Genesis / Rare NFT",
+      "acquisition_zh": "稀缺链上（极少）",
+      "lv1": {
+        "hp": 480,
+        "dmg": 80,
+        "def": 80,
+        "crit": 0.2,
+        "spd": 240
+      },
+      "lv51": {
+        "hp": 2288,
+        "dmg": 381,
+        "def": 381,
+        "crit": 0.2,
+        "spd": 240
+      },
+      "note_en": "2022 Genesis Radiant attacker (0.75 ETH mint, very scarce). Explosive base stats with built-in attack/speed traits and buff-stealing AoE.",
+      "note_zh": "2022 年 0.75 ETH 铸造，存量极少；天生高面板与三攻一速词条，擅长窃取并清除敌方增益。",
+      "abilities": [
+        "Smite - Smashes the target with radiant energy, dealing damage and stealing their buffs. Cannot steal stealth. Ability Power: 144",
+        "The Beginning - Shifts the battle to a primordial state, damaging all enemy Zee and removing their buffs. Ability Power: 69"
+      ]
+    },
+    {
+      "id": "yutu",
+      "name": "Yutu",
+      "evo2": "Yutu",
+      "role": "Damage",
+      "element": "Astral",
+      "acquisition": "rare_nft",
+      "acquisition_en": "Genesis / Rare NFT",
+      "acquisition_zh": "稀缺链上（极少）",
+      "lv1": {
+        "hp": 520,
+        "dmg": 77,
+        "def": 77,
+        "crit": 0.2,
+        "spd": 240
+      },
+      "lv51": {
+        "hp": 2398,
+        "dmg": 374,
+        "def": 374,
+        "crit": 0.2,
+        "spd": 240
+      },
+      "note_en": "Scarce early Astral attacker combining bouncing stun projectiles with team-wide DoT.",
+      "note_zh": "2022 年早期稀缺高阶星界输出，多目标弹射眩晕与群伤持续伤害。",
+      "abilities": [
+        "North Star - Shoots a star that bounces randomly between enemy Zee, dealing damage on each bounce. Stuns the first Zee hit. Total bounce count = alive enemy team size - 1. Each subsequent bounce deals 15% less damage. Ability Power: 65",
+        "Cosmic Tempest - Transports the battle to the astral plane, summoning a tempest that damages all enemy Zee and applies DoT for 2 turns. Ability Power: 52"
+      ]
+    },
+    {
+      "id": "karu",
+      "name": "Karu",
+      "evo2": "Karu",
+      "role": "Damage",
+      "element": "Dark Matter",
+      "acquisition": "rare_nft",
+      "acquisition_en": "Genesis / Rare NFT",
+      "acquisition_zh": "稀缺链上（极少）",
+      "lv1": {
+        "hp": 500,
+        "dmg": 80,
+        "def": 77,
+        "crit": 0.2,
+        "spd": 240
+      },
+      "lv51": {
+        "hp": 2343,
+        "dmg": 381,
+        "def": 374,
+        "crit": 0.2,
+        "spd": 240
+      },
+      "note_en": "Scarce early Dark Matter attacker with 50% damage-to-heal sustain on both single-target and AoE hits.",
+      "note_zh": "2022 年早期稀缺暗物质输出，兼具单体与全体 50% 伤害吸血。",
+      "abilities": [
+        "Devour - Summons a portal from its dimension to strike an enemy, healing for 50% of the damage dealt. Ability Power: 95",
+        "The End - Transports the battle to a void of finality, dealing damage to all enemy Zee and healing for 50% of the total damage dealt. Ability Power: 43"
+      ]
+    },
+    {
+      "id": "sacred-inaji",
+      "name": "Sacred Inaji",
+      "evo2": "Sacred Inaji",
+      "role": "Tank",
+      "element": "Radiant",
+      "acquisition": "rare_nft",
+      "acquisition_en": "Limited / Rare NFT",
+      "acquisition_zh": "稀缺链上",
+      "lv1": {
+        "hp": 560,
+        "dmg": 80,
+        "def": 63,
+        "crit": 0.15,
+        "spd": 197
+      },
+      "lv51": {
+        "hp": 2508,
+        "dmg": 381,
+        "def": 315,
+        "crit": 0.15,
+        "spd": 197
+      },
+      "note_en": "Limited Ronin Radiant tank that taunts, halves/reflects damage, and builds Power Surge stacks for multi-target shield bursts.",
+      "note_zh": "Ronin 限量高稀缺度光辉坦克，嘲讽半伤反弹并叠加充能，输出与身板顶尖。",
+      "abilities": [
+        "Transcendence - taunts all enemies, halves incoming damage, and reflects the other half while stacking up 1 Power Surge charge for each hit. Passive ability: Inaji gains 1 Power Surge stack whenever healed",
+        "Empyrean Echo (CD 2) - teleports between enemies in a Flash of celestial Fury, striking one plus 1 extra target per Power Surge stack; each hit grants a shield worth 50 % of the damage dealt. Consumes all Power Surge stacks after casting."
+      ]
+    },
+    {
+      "id": "funky-curve-llama",
+      "name": "Funky Curve Llama",
+      "evo2": "Funky Curve Llama",
+      "role": "Tank",
+      "element": "Neutral",
+      "acquisition": "event_nft",
+      "acquisition_en": "Event / Secondary",
+      "acquisition_zh": "活动限定 / 二级市场",
+      "lv1": {
+        "hp": 280,
+        "dmg": 47,
+        "def": 47,
+        "crit": 0.1,
+        "spd": 192
+      },
+      "lv51": {
+        "hp": 1848,
+        "dmg": 308,
+        "def": 308,
+        "crit": 0.15,
+        "spd": 204
+      },
+      "note_en": "2023 Curve event limited mount with faster map movement and shorter Shapeshifter cooldown; PvP-oriented.",
+      "note_zh": "2023 Curve 联动活动限定，大世界移速快且变形冷却更短，偏 PvP。",
+      "abilities": [
+        "Shapeshifter - For one turn, transforms into a chosen enemy Zee. Ability Power: Copies",
+        "Monty's Box - Ll hides in a mystery box. Opponent has to find the correct box. Guessing correct does damage to Ll. Guessing wrong does damage to opponent and reduces cooldown to Shapeshifter ability. Ability Power: 74"
+      ]
+    },
+    {
+      "id": "niska",
+      "name": "Niska",
+      "evo2": "Niska",
+      "role": "Damage",
+      "element": "Water",
+      "acquisition": "rare_nft",
+      "acquisition_en": "Genesis / Rare NFT",
+      "acquisition_zh": "早期蛋 / 存量稀少",
+      "lv1": {
+        "hp": 400,
+        "dmg": 63,
+        "def": 60,
+        "crit": 0.15,
+        "spd": 220
+      },
+      "lv51": {
+        "hp": 2112,
+        "dmg": 345,
+        "def": 337,
+        "crit": 0.15,
+        "spd": 220
+      },
+      "note_en": "Early 0.1 ETH egg (scarce supply; not a routine starter target). Water DPS that shreds enemy DEF and DMG.",
+      "note_zh": "2022 年 0.1 ETH 蛋、2025 年开放孵化，市面存量稀少，不作为新人常规推荐；水系降攻降防输出。",
+      "abilities": [
+        "Egg-cite - Rolls 1–3 eggs at an enemy Zee, dealing damage and lowering their DEF by 20% on every hit. Each subsequent impact deals 15% less damage. Ability Power: 67",
+        "Deluge-ional - Summons a powerful deluge, damaging all enemy Zee and reducing their DMG by 20% for 1 turn. Ability Power: 55"
+      ]
+    },
+    {
+      "id": "matoka",
+      "name": "Matoka",
+      "evo2": "Matoka",
+      "role": "Damage",
+      "element": "Fire",
+      "acquisition": "rare_nft",
+      "acquisition_en": "Genesis / Rare NFT",
+      "acquisition_zh": "早期蛋 / 存量稀少",
+      "lv1": {
+        "hp": 420,
+        "dmg": 60,
+        "def": 60,
+        "crit": 0.15,
+        "spd": 220
+      },
+      "lv51": {
+        "hp": 2156,
+        "dmg": 337,
+        "def": 337,
+        "crit": 0.15,
+        "spd": 220
+      },
+      "note_en": "Early 0.1 ETH egg (very scarce supply; secondary-market asset). Top Fire DPS with all-offensive skills, stun, and AoE Burn.",
+      "note_zh": "顶级火系持续输出与群灼烧，全技能攻击向无空转；但属早期 0.1 ETH 稀缺蛋、市面存量极少，仅适合高预算顶配参考。",
+      "abilities": [
+        "Seeing Red - Charges at an enemy Zee with fury, dealing damage and stunning them for 1 turn. Ability Power: 110",
+        "Rain Fire - Summons a meteor shower, damaging all enemy Zee and applying Burn for 2 turns. Ability Power: 58"
+      ]
+    },
+    {
+      "id": "shukti",
+      "name": "Shukti",
+      "evo2": "Shukti",
+      "role": "Damage",
+      "element": "Grass",
+      "acquisition": "rare_nft",
+      "acquisition_en": "Genesis / Rare NFT",
+      "acquisition_zh": "早期蛋 / 存量稀少",
+      "lv1": {
+        "hp": 380,
+        "dmg": 63,
+        "def": 63,
+        "crit": 0.15,
+        "spd": 220
+      },
+      "lv51": {
+        "hp": 2068,
+        "dmg": 345,
+        "def": 345,
+        "crit": 0.15,
+        "spd": 220
+      },
+      "note_en": "Early 0.1 ETH egg (scarce supply; not a routine starter target). Grass DPS with multi-hit lifesteal and AoE DEF reduction.",
+      "note_zh": "早期 0.1 ETH 蛋，具备多段吸血与全体降防，市面存量稀少，不作为新人常规推荐。",
+      "abilities": [
+        "Forest's Kiss - Strikes the enemy with its tongue, dealing damage and healing for 50% of the damage dealt. Can hit up to 3 times. 70% chance to hit 2 times, 15% for each 1 and 3. Ability Power: 68",
+        "Amphibian Assault - Calls forth the spirits of the forest to attack all enemy Zee, reducing their DEF by 20%. Ability Power: 55"
+      ]
+    },
+    {
+      "id": "inaji",
+      "name": "Inaji",
+      "evo2": "Inaji",
+      "role": "Tank",
+      "element": "Neutral",
+      "acquisition": "event_nft",
+      "acquisition_en": "Event / Secondary",
+      "acquisition_zh": "活动限定 / 二级市场",
+      "lv1": {
+        "hp": 400,
+        "dmg": 50,
+        "def": 35,
+        "crit": 0.1,
+        "spd": 197
+      },
+      "lv51": {
+        "hp": 2112,
+        "dmg": 315,
+        "def": 245,
+        "crit": 0.15,
+        "spd": 197
+      },
+      "note_en": "Ronin event Neutral tank; taunts, reflects half of incoming damage, and unleashes high multi-target damage once Power Surge stacks up.",
+      "note_zh": "Ronin 铸造坦克，嘲讽减伤反伤并借受击/治疗叠层，满层二技能爆发媲美输出。",
+      "abilities": [
+        "Transcendence - taunts all enemies, halves incoming damage, and reflects the other half while stacking up 1 Power Surge charge for each hit. Passive ability: Inaji gains 1 Power Surge stack whenever healed",
+        "Empyrean Echo (CD 2) - teleports between enemies in a Flash of celestial Fury, striking one plus 1 extra target per Power Surge stack; each hit grants a shield worth 50 % of the damage dealt. Consumes all Power Surge stacks after casting."
+      ]
+    },
+    {
+      "id": "curve-llama",
+      "name": "Curve Llama",
+      "evo2": "Curve Llama",
+      "role": "Tank",
+      "element": "Neutral",
+      "acquisition": "event_nft",
+      "acquisition_en": "Event / Secondary",
+      "acquisition_zh": "活动限定 / 唯一坐骑",
+      "lv1": {
+        "hp": 280,
+        "dmg": 47,
+        "def": 47,
+        "crit": 0.1,
+        "spd": 192
+      },
+      "lv51": {
+        "hp": 1848,
+        "dmg": 308,
+        "def": 308,
+        "crit": 0.15,
+        "spd": 204
+      },
+      "note_en": "In-game mount that speeds up open-world travel and quests; Shapeshifter offers strong PvP utility.",
+      "note_zh": "游戏内坐骑，跑图做任务非常实用，且变形技能在 PvP 中很有策略空间。",
+      "abilities": [
+        "Shapeshifter - For one turn, transforms into a chosen enemy Zee. Ability Power: Copies",
+        "Monty's Box - Ll hides in a mystery box. Opponent has to find the correct box. Guessing correct does damage to Ll. Guessing wrong does damage to opponent and reduces cooldown to Shapeshifter ability. Ability Power: 74"
+      ]
+    },
+    {
+      "id": "fipsa",
+      "name": "Fipsa",
+      "evo2": "Fipsa",
+      "role": "Damage",
+      "element": "Fire",
+      "acquisition": "limited_box",
+      "acquisition_en": "Mr. Block Chest (666)",
+      "acquisition_zh": "限量盲盒（666）",
+      "lv1": {
+        "hp": 300,
+        "dmg": 60,
+        "def": 40,
+        "crit": 0.15,
+        "spd": 199
+      },
+      "lv51": {
+        "hp": 1892,
+        "dmg": 337,
+        "def": 293,
+        "crit": 0.15,
+        "spd": 199
+      },
+      "note_en": "From the limited 666-supply Mr. Block chest (secondary-market Fire DPS, not a dungeon drop). Multi-hit charges empower Burn + Stun.",
+      "note_zh": "出自限量绝版 Mr. Block 盲盒，火狐输出高且带强化眩晕；但非副本常规掉落，勿叫新人干等。",
+      "abilities": [
+        "Multi-attack - Shoots out a projectile that has a chance to hit up to 3 times. Evolution: Each hit adds a charge. At three charges Evolution abilities gain \"Empowered\" status. Ability Power: 60 • Hit chance: 1 - 15%; 2 - 70%; 3 - 15%",
+        "Roasted - Shoots a fireball towards enemy Zee and applies Burn effect for 2 turns. Empowered: +20% damage and Stuns for 1 turn. Power: 89"
+      ]
+    },
+    {
+      "id": "wapsa",
+      "name": "Wapsa",
+      "evo2": "Wapsa",
+      "role": "Damage",
+      "element": "Water",
+      "acquisition": "limited_box",
+      "acquisition_en": "Mr. Block Chest (666)",
+      "acquisition_zh": "限量盲盒（666）",
+      "lv1": {
+        "hp": 300,
+        "dmg": 60,
+        "def": 40,
+        "crit": 0.15,
+        "spd": 199
+      },
+      "lv51": {
+        "hp": 1892,
+        "dmg": 337,
+        "def": 293,
+        "crit": 0.15,
+        "spd": 199
+      },
+      "note_en": "From the limited 666-supply Mr. Block chest. Water striker with multi-hit charge buildup and bouncing Silence.",
+      "note_zh": "出自限量绝版 Mr. Block 盲盒，水系弹射并可在充能后沉默。",
+      "abilities": [
+        "Multi-attack - Shoots out a projectile that has a chance to hit up to 3 times. Evolution: Each hit adds a charge. At three charges Evolution abilities gain \"Empowered\" status. Ability Power: 60 • Hit chance: 1 - 15%; 2 - 70%; 3 - 15%",
+        "Bounce Back - Shoots a water projectile that randomly bounces between enemy Zee. Empowered: +20% damage and applies Silence for 1 turn. Power: 55"
+      ]
+    },
+    {
+      "id": "grapsa",
+      "name": "Grapsa",
+      "evo2": "Grapsa",
+      "role": "Damage",
+      "element": "Grass",
+      "acquisition": "limited_box",
+      "acquisition_en": "Mr. Block Chest (666)",
+      "acquisition_zh": "限量盲盒（666）",
+      "lv1": {
+        "hp": 300,
+        "dmg": 60,
+        "def": 40,
+        "crit": 0.15,
+        "spd": 199
+      },
+      "lv51": {
+        "hp": 1892,
+        "dmg": 337,
+        "def": 293,
+        "crit": 0.15,
+        "spd": 199
+      },
+      "note_en": "From the limited 666-supply Mr. Block chest. Grass AoE attacker whose empowered skill strips Stealth (counters Chomp's burrow).",
+      "note_zh": "出自限量绝版 Mr. Block 盲盒，草系群攻，充能后可破除敌方隐身。",
+      "abilities": [
+        "Multi-attack - Shoots out a projectile that has a chance to hit up to 3 times. Evolution: Each hit adds a charge. At three charges Evolution abilities gain \"Empowered\" status. Ability Power: 60 • Hit chance: 1 - 15%; 2 - 70%; 3 - 15%",
+        "Roots Global - Shoots multiple grass projectiles that damages all enemy Zee. Empowered: +20% damage and removes Stealth. Power: 62"
+      ]
+    },
+    {
+      "id": "gaisma",
+      "name": "Gaisma",
+      "evo2": "Gaisma",
+      "role": "Damage",
+      "element": "Radiant",
+      "acquisition": "limited_box",
+      "acquisition_en": "Mr. Block Chest (666)",
+      "acquisition_zh": "限量盲盒（666）",
+      "lv1": {
+        "hp": 300,
+        "dmg": 60,
+        "def": 40,
+        "crit": 0.15,
+        "spd": 199
+      },
+      "lv51": {
+        "hp": 1892,
+        "dmg": 337,
+        "def": 293,
+        "crit": 0.15,
+        "spd": 199
+      },
+      "note_en": "From the limited 666-supply Mr. Block chest. Radiant striker with bouncing Blind for evasion-heavy fights.",
+      "note_zh": "出自限量绝版 Mr. Block 盲盒，光辉弹射并在充能后附加致盲。",
+      "abilities": [
+        "Multi-attack - Shoots out a projectile that has a chance to hit up to 3 times. Evolution: Each hit adds a charge. At three charges Evolution abilities gain \"Empowered\" status. Ability Power: 60 • Hit chance: 1 - 15%; 2 - 70%; 3 - 15%",
+        "Flash Bang - Shoots a light projectile that bounces between enemies. Empowered: +20% damage and applies Blind. Power: 45"
+      ]
+    },
+    {
+      "id": "tumsa",
+      "name": "Tumsa",
+      "evo2": "Tumsa",
+      "role": "Damage",
+      "element": "Dark Matter",
+      "acquisition": "limited_box",
+      "acquisition_en": "Mr. Block Chest (666)",
+      "acquisition_zh": "限量盲盒（666）",
+      "lv1": {
+        "hp": 300,
+        "dmg": 60,
+        "def": 40,
+        "crit": 0.15,
+        "spd": 199
+      },
+      "lv51": {
+        "hp": 1892,
+        "dmg": 337,
+        "def": 293,
+        "crit": 0.15,
+        "spd": 199
+      },
+      "note_en": "From the limited 666-supply Mr. Block chest. Dark Matter AoE attacker that applies 2-turn Wounded when empowered.",
+      "note_zh": "出自限量绝版 Mr. Block 盲盒，暗物质群攻并在充能后附加重伤效果。",
+      "abilities": [
+        "Multi-attack - Shoots out a projectile that has a chance to hit up to 3 times. Evolution: Each hit adds a charge. At three charges Evolution abilities gain \"Empowered\" status. Ability Power: 60 • Hit chance: 1 - 15%; 2 - 70%; 3 - 15%",
+        "Lights Out - Shoots multiple dark projectiles that damages all enemies. Empowered: +20% damage and applies Wounded for 2 turns. Power: 48"
+      ]
+    },
+    {
+      "id": "kosma",
+      "name": "Kosma",
+      "evo2": "Kosma",
+      "role": "Damage",
+      "element": "Astral",
+      "acquisition": "limited_box",
+      "acquisition_en": "Mr. Block Chest (666)",
+      "acquisition_zh": "限量盲盒（666）",
+      "lv1": {
+        "hp": 300,
+        "dmg": 60,
+        "def": 40,
+        "crit": 0.15,
+        "spd": 199
+      },
+      "lv51": {
+        "hp": 1892,
+        "dmg": 337,
+        "def": 293,
+        "crit": 0.15,
+        "spd": 199
+      },
+      "note_en": "From the limited 666-supply Mr. Block chest. Astral striker combining 2-turn Burn with Curse when empowered.",
+      "note_zh": "出自限量绝版 Mr. Block 盲盒，星界单体灼烧并在充能后附加诅咒。",
+      "abilities": [
+        "Multi-attack - Shoots out a projectile that has a chance to hit up to 3 times. Evolution: Each hit adds a charge. At three charges Evolution abilities gain \"Empowered\" status. Ability Power: 60 • Hit chance: 1 - 15%; 2 - 70%; 3 - 15%",
+        "Comet - Shoots a cosmic projectile and applies Burn for 2 turns. Empowered: +20% damage and applies Curse for 2 turns. Power: 89"
+      ]
+    },
+    {
+      "id": "chomp",
+      "name": "Chomp",
+      "evo2": "Crunch",
+      "role": "Damage",
+      "element": "Water",
+      "acquisition": "standard",
+      "acquisition_en": "Standard Egg Pool",
+      "acquisition_zh": "常规蛋池（推荐新人）",
+      "lv1": {
+        "hp": 320,
+        "dmg": 47,
+        "def": 50,
+        "crit": 0.15,
+        "spd": 196
+      },
+      "lv51": {
+        "hp": 1936,
+        "dmg": 308,
+        "def": 315,
+        "crit": 0.15,
+        "spd": 196
+      },
+      "note_en": "Top budget Water DPS from the standard pool: bouncing stun, untargetable +50% DMG ambush, and 50% DEF shred.",
+      "note_zh": "平民首选水系主 C：一技能弹射眩晕，二技能潜入水下免选并增伤 +50%，获取门槛低。",
+      "abilities": [
+        "Fishy Business - Chomp shoots bouncing projectile towards a target that does damage and stuns the first target, then bounces on to the next. Only first target gets stunned. Total bounce count = alive enemy team size - 1. Ability Power: 95",
+        "Tricky Tooth - Crunch submerges into the water becoming untargetable for 1 turn and buffs its damage for 50% for 1 turn. Ability Power: -",
+        "Chompion's Bite - Chomp bites its target with great power doing damage and leaving a Debuff reducing targets defence by 50% for 1 turn."
+      ]
+    },
+    {
+      "id": "gongo",
+      "name": "Gongo",
+      "evo2": "Tango",
+      "role": "Support",
+      "element": "Grass",
+      "acquisition": "standard",
+      "acquisition_en": "Standard Egg Pool",
+      "acquisition_zh": "常规蛋池（强力辅助）",
+      "lv1": {
+        "hp": 320,
+        "dmg": 47,
+        "def": 50,
+        "crit": 0.2,
+        "spd": 210
+      },
+      "lv51": {
+        "hp": 1936,
+        "dmg": 308,
+        "def": 315,
+        "crit": 0.2,
+        "spd": 210
+      },
+      "note_en": "High-utility Grass support: team heal/cleanse, enemy buff strip, ATK buff, and stun-counter shield upon evolution.",
+      "note_zh": "极强草系辅助：全队驱散/回血/清敌方增益，二阶护盾反制眩晕，高阶本非常实用。",
+      "abilities": [
+        "Rejuvenating Spines - Gongo applies HoT effect to a friendly Zee for 2 turns and increases targets attack by 50% for 1 turn. Ability Power: 0.094",
+        "Thorny Storm - Gongo does damage to all enemies and removes buff effects (if possible), heals all teammates and removes debuff effects (if possible)",
+        "Groove Vibe - Tango applies shield to one target. Whoever does damage to the shield is stunned for 1 turn. Ability Power: 0.11"
+      ]
+    },
+    {
+      "id": "taka",
+      "name": "Taka",
+      "evo2": "Tonka",
+      "role": "Damage",
+      "element": "Grass",
+      "acquisition": "standard",
+      "acquisition_en": "Standard Egg Pool",
+      "acquisition_zh": "常规蛋池（推荐新人）",
+      "lv1": {
+        "hp": 280,
+        "dmg": 53,
+        "def": 50,
+        "crit": 0.15,
+        "spd": 198
+      },
+      "lv51": {
+        "hp": 1848,
+        "dmg": 323,
+        "def": 315,
+        "crit": 0.15,
+        "spd": 198
+      },
+      "note_en": "Strong budget Grass DPS: AoE buff strip, enemy damage reduction, and shield-sustained +50% self DMG buff (great in Hollow Trials).",
+      "note_zh": "平民强力草系输出：群体清增益 + 护盾常驻 +50% 增伤，在无尽试炼表现极佳。",
+      "abilities": [
+        "Seeds of Destruction - Taka does damage to the whole enemy team and removes Buffs (if possible).",
+        "Baaad Mood - Taka strikes target 2 times, both times dealing damage. Each successful hit reduces targets damage the next attack by 25%.",
+        "Rock Whisperer - Tonka buffs itself giving 50% more damage and creating a shield absorbing incoming damage. Buff lasts until the shield is broken or buff is removed with an ability."
+      ]
+    },
+    {
+      "id": "zoomba",
+      "name": "Zoomba",
+      "evo2": "Zuulu",
+      "role": "Support",
+      "element": "Fire",
+      "acquisition": "standard",
+      "acquisition_en": "Standard Egg Pool",
+      "acquisition_zh": "常规蛋池（副本核心）",
+      "lv1": {
+        "hp": 280,
+        "dmg": 50,
+        "def": 53,
+        "crit": 0.1,
+        "spd": 206
+      },
+      "lv51": {
+        "hp": 1848,
+        "dmg": 315,
+        "def": 323,
+        "crit": 0.1,
+        "spd": 206
+      },
+      "note_en": "Premier 5v5 dungeon healer & cleanser; evolved Zuulu adds 3-turn Burn + Blind. Note: underperforms in 1-Zee auto World Boss fights.",
+      "note_zh": "5v5 副本最核心的群体治疗与驱散辅助，进化后附加 3 回合灼烧与致盲（注：单宠自动世界 Boss 战不强）；副本火系进化优先于 Chaka。",
+      "abilities": [
+        "Bee Positive! - Zoomba heals the whole team for 10.7% of its max HP and removes debuff effects (if possible). Ability Power: 0.107",
+        "Bee Sweet! - Zoomba shields the whole friendly team absorbing incoming damage and gives DEF buff for 1 turn. Each shield explodes in 3 turns, unless destroyed, dealing remaining shield value as AoE damage to enemy team.",
+        "Bee Gone! - Zuulu throws honey at enemy, blinding the target for 3 turns. While Blind debuff is active target takes Burn damage at the start of the turn and has a 30% chance to miss with offensive attacks and abilities. Ability Power: 123"
+      ]
+    },
+    {
+      "id": "drax",
+      "name": "Drax",
+      "evo2": "Draxotl",
+      "role": "Tank",
+      "element": "Grass",
+      "acquisition": "standard",
+      "acquisition_en": "Standard Egg Pool",
+      "acquisition_zh": "常规蛋池（新手坦克）",
+      "lv1": {
+        "hp": 320,
+        "dmg": 50,
+        "def": 47,
+        "crit": 0.2,
+        "spd": 202
+      },
+      "lv51": {
+        "hp": 1936,
+        "dmg": 315,
+        "def": 308,
+        "crit": 0.2,
+        "spd": 204
+      },
+      "note_en": "Beginner-friendly Grass tank with taunt bubble shield and exploding shield AoE damage.",
+      "note_zh": "对新手最友好的草系坦克：嘲讽气泡盾 + 高额护盾引爆伤害，开荒极稳。",
+      "abilities": [
+        "Nature's Calling - Create a bubble shield, which, once broken, creates a shield for 10% of its max HP. Taunts enemies. Ability Power: 0.1",
+        "Tough Snake - Draxotl creates a shield for 40% of max HP that absorbs incoming damage. Shield explodes in 2 turns dealing remaining shield value split evenly amongst enemy team."
+      ]
+    },
+    {
+      "id": "trumpy",
+      "name": "Trumpy",
+      "evo2": "Gajara",
+      "role": "Tank",
+      "element": "Water",
+      "acquisition": "standard",
+      "acquisition_en": "Standard Egg Pool",
+      "acquisition_zh": "常规蛋池（反伤坦克）",
+      "lv1": {
+        "hp": 340,
+        "dmg": 47,
+        "def": 47,
+        "crit": 0.15,
+        "spd": 204
+      },
+      "lv51": {
+        "hp": 1980,
+        "dmg": 301,
+        "def": 301,
+        "crit": 0.15,
+        "spd": 204
+      },
+      "note_en": "Water reflect tank that returns incoming damage and converts stored reflect into burst damage or healing.",
+      "note_zh": "水系反伤坦克：吸收并反弹敌方伤害，还能将储存反伤转化为治疗或打击，偏高阶本。",
+      "abilities": [
+        "Reverse Harm - Trumpy Taunts enemies making them focus itself and applies Reflect effect on itself for 1 turn. Reflect returns 40% of incoming damage back to attacker and Trumpy receives only 60% of incoming damage. Ability Power: -",
+        "Trunk Smooch - All reflected amount is stored into a value that can be used by this ability to either do damage to one enemy or heal one friendly Zee. Ability Power: 0.3",
+        "Take Cover - Trumpy gives reflective spike buff to all friendly Zees. Attacking spikes enemy gets 50% damage reflected along with a DoT debuff that does damage at the start of each turn for 2 turns."
+      ]
+    },
+    {
+      "id": "squill",
+      "name": "Squill",
+      "evo2": "Squillani",
+      "role": "Support",
+      "element": "Water",
+      "acquisition": "standard",
+      "acquisition_en": "Standard Egg Pool",
+      "acquisition_zh": "常规蛋池（单体保人）",
+      "lv1": {
+        "hp": 300,
+        "dmg": 53,
+        "def": 47,
+        "crit": 0.15,
+        "spd": 208
+      },
+      "lv51": {
+        "hp": 1892,
+        "dmg": 323,
+        "def": 308,
+        "crit": 0.15,
+        "spd": 208
+      },
+      "note_en": "Water protector offering decoy/real bubble shields, single-target heals, and heal-to-damage conversion upon evolution.",
+      "note_zh": "水系保护型辅助：提供真假泡泡护盾与单奶，二阶可将敌方治疗转为伤害。",
+      "abilities": [
+        "Rainmaker - Squill creates a Bubble Shield for the target and fake Bubble Shields for other friendly Zees. Enemy has to attack the real Bubble Shield to break them all. Attacking fake Bubble Shield does AoE damage to the attacking team and reduces damage for 1 turn to the attacker",
+        "Bouncing Bubble - Squill applies Bubble Shield to a friendly Zee, providing protection from one attack and healing the target for 10% of Squill's max HP. Ability Power: 0.1",
+        "So Toxic! - Squillani strikes his enemy dealing damage and leaving a debuff that converts healing received into damage, lasts for 2 turns. Ability Power: 115"
+      ]
+    },
+    {
+      "id": "hotpot",
+      "name": "Hotpot",
+      "evo2": "Maocai",
+      "role": "Tank",
+      "element": "Fire",
+      "acquisition": "standard",
+      "acquisition_en": "Standard Egg Pool",
+      "acquisition_zh": "常规蛋池（叠盾坦克）",
+      "lv1": {
+        "hp": 300,
+        "dmg": 50,
+        "def": 50,
+        "crit": 0.1,
+        "spd": 200
+      },
+      "lv51": {
+        "hp": 1892,
+        "dmg": 315,
+        "def": 315,
+        "crit": 0.1,
+        "spd": 200
+      },
+      "note_en": "Fire shield-stacking tank that taunts, builds thick shields, and converts shield value into burst damage with lifesteal.",
+      "note_zh": "火系叠盾坦克：嘲讽加自盾并可将护盾值转化为高额单体爆发与吸血。",
+      "abilities": [
+        "Pot-ector - Hotpot Taunts enemies making them focus it and shields itself absorbing incoming damage. Shield HP generated: 26.5% of Hotpot's max HP. Ability Power: 0.265",
+        "Hot Plot - Maocai does damage to all enemies and generates shield for itself, equal to half of all damage. Ability Power: 50",
+        "The Final Pot - Hotpot charges his energy into one single hit that converts current shield value into damage to a single Zee and heals for 50% of damage dealt"
+      ]
+    },
+    {
+      "id": "chaka",
+      "name": "Chaka",
+      "evo2": "Chakari",
+      "role": "Damage",
+      "element": "Fire",
+      "acquisition": "standard",
+      "acquisition_en": "Standard Egg Pool",
+      "acquisition_zh": "常规蛋池（前期过渡）",
+      "lv1": {
+        "hp": 280,
+        "dmg": 56,
+        "def": 47,
+        "crit": 0.2,
+        "spd": 194
+      },
+      "lv51": {
+        "hp": 1848,
+        "dmg": 330,
+        "def": 308,
+        "crit": 0.2,
+        "spd": 194
+      },
+      "note_en": "Accessible Fire starter needed for The Oath quest, but lower base stats and a non-attack buff turn make it best for backline/transition rather than priority evolution.",
+      "note_zh": "基础面板偏低且二阶 Buff 技能会空转一回合，适合 The Oath 任务与前期后排过渡；第一只进化优先留给 Zoomba / Chomp / Taka。",
+      "abilities": [
+        "Flaming Breath - Chaka bites the target dealing instant damage and sets it on fire, dealing damage at the start of each round for 2 rounds. Ability Power: 105",
+        "Fly-Bye - Chaka lifts up into the air and breathes fire upon the enemy team, dealing damage and revealing any enemies that have Stealth.",
+        "Burn-e-rang - Summon fiery spikes that reduces incoming damage by 30% and reflects 30% of incoming damage. Spikes empower Chakari's next attack providing +50% DMG & +50% Bloodthirst."
+      ]
+    },
+    {
+      "id": "rako",
+      "name": "Rako",
+      "evo2": "Rakoru",
+      "role": "Damage",
+      "element": "Dark Matter",
+      "acquisition": "quest_trade",
+      "acquisition_en": "Main Quest (1x) + Trade",
+      "acquisition_zh": "主线赠送 1 只（进化需收 2 只）",
+      "lv1": {
+        "hp": 300,
+        "dmg": null,
+        "def": null,
+        "crit": null,
+        "spd": null
+      },
+      "lv51": {
+        "hp": 1892,
+        "dmg": null,
+        "def": null,
+        "crit": null,
+        "spd": null
+      },
+      "note_en": "Dark Matter striker unlocked through storyline (1 per account; evolving requires 2 extra copies from players). Shadows into AoE burst. Base HP verified (Lv.1=300 / Lv.51=1,892); DMG/DEF/SPD pending.",
+      "note_zh": "暗物质输出，主线每人赠送 1 只（进化同样需要凑齐 3 只，另 2 只须向玩家交易获取）。技能兼具单体致盲与潜影转全体爆发（HP 锚点已核实，攻防速待补全）。",
+      "abilities": [
+        "Hex Shot — Single-target strike that inflicts Blind.",
+        "Fade Out — Slips into shadow so the next offensive ability hits all enemies."
+      ]
+    },
+    {
+      "id": "moku",
+      "name": "Moku",
+      "evo2": "Molko",
+      "role": "Tank",
+      "element": "Grass",
+      "acquisition": "world_boss",
+      "acquisition_en": "World Boss Mulcher (1.00% Egg)",
+      "acquisition_zh": "世界 Boss Mulcher 掉落（1.00%）",
+      "lv1": {
+        "hp": 340,
+        "dmg": 50,
+        "def": 47,
+        "crit": 0.15,
+        "spd": 201
+      },
+      "lv51": {
+        "hp": 1980,
+        "dmg": 315,
+        "def": 308,
+        "crit": 0.15,
+        "spd": 201
+      },
+      "note_en": "Introduced in v1.21.0 as Mulcher's signature drop (1% Egg). Base Lv.1 stats verified in v1.21.2 (340 HP / 50 DMG / 47 DEF / 15% CRT / 201 SPD). Follower perks: Farming (Moku) + Firemaking (Molko). Avoid bringing low-level Moku to high Umbra floors.",
+      "note_zh": "1.21.0 随世界 Boss Mulcher 上线的草系坦克（蛋掉率 1.00%），1.21.2 实盘核实裸装 1 级面板为 340 HP / 50 DMG / 47 DEF / 15% CRT / 201 SPD。随从副职业被动为 Farming，进化 Molko 后解锁 Firemaking。低级带练时放嘲讽易被高阶副本集火。",
+      "abilities": [
+        "Pile On — Taunts enemies for 1 turn and reduces incoming damage by 40%.",
+        "Fall Back (Molko) — Hides in a leaf pile while taunting, negating damage until next turn before rising to hit all enemies."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "verified_patch": "1.21.2",
+  "verified_date": "2026-12-27",
+  "boss": {
+    "name": "Mulcher",
+    "level": 70,
+    "element": "Grass",
+    "hp": 120000,
+    "max_shamans": 30,
+    "respawn_minutes": 30,
+    "daily_cap": 100,
+    "ama_date": "2026-12-17",
+    "ama_respawn_t": 93,
+    "ama_drops_t": 2066
+  },
+  "drops": [
+    {
+      "item": "Sunflare Seed ×3–5",
+      "pct": 17.98,
+      "highlight": false
+    },
+    {
+      "item": "Moonbloom Seed ×3–5",
+      "pct": 17.97,
+      "highlight": false
+    },
+    {
+      "item": "Vial of Water ×1–2",
+      "pct": 11.2,
+      "highlight": false
+    },
+    {
+      "item": "Stray Teeth",
+      "pct": 11.2,
+      "highlight": false
+    },
+    {
+      "item": "Frozen Scales",
+      "pct": 11.2,
+      "highlight": false
+    },
+    {
+      "item": "Strange Cake",
+      "pct": 11.2,
+      "highlight": false
+    },
+    {
+      "item": "Tickly Feather",
+      "pct": 8.75,
+      "highlight": false
+    },
+    {
+      "item": "Crimsoncap Spore",
+      "pct": 6.12,
+      "highlight": false
+    },
+    {
+      "item": "Vulcan's Coal",
+      "pct": 1.75,
+      "highlight": false
+    },
+    {
+      "item": "Moku Egg",
+      "pct": 1.0,
+      "highlight": true
+    },
+    {
+      "item": "Tentaflora Seed",
+      "pct": 0.88,
+      "highlight": false
+    },
+    {
+      "item": "Mulch Pile (Summon)",
+      "pct": 0.75,
+      "highlight": true
+    }
+  ]
+}

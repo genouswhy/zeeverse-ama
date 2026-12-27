@@ -1,0 +1,1403 @@
+/* Pure vanilla JS interactive databases & tools for Zeeverse Guide (zero backend, file:// safe). */
+(() => {
+  const dataEl = document.getElementById("page-data");
+  if (!dataEl) return;
+  const DATA = JSON.parse(dataEl.textContent);
+  const LOCALE = document.documentElement.lang.startsWith("zh") ? "zh" : "en";
+  const isZh = LOCALE === "zh";
+
+  const ELEM_COLORS = {
+    Fire: "#d9534f",
+    Grass: "#2f9e5b",
+    Water: "#2b7de9",
+    "Dark Matter": "#7c4dff",
+    Astral: "#0097a7",
+    Radiant: "#d49b1a",
+    Neutral: "#6b7d75",
+    fire: "#d9534f",
+    grass: "#2f9e5b",
+    water: "#2b7de9",
+    dark_matter: "#7c4dff",
+    astral: "#0097a7",
+    radiant: "#d49b1a",
+    neutral: "#6b7d75",
+  };
+
+  const ELEM_ZH = {
+    Fire: "火",
+    Grass: "草",
+    Water: "水",
+    "Dark Matter": "暗物质",
+    Astral: "星界",
+    Radiant: "光辉",
+    Neutral: "无属性",
+  };
+
+  const ROLE_ZH = { Damage: "输出", Tank: "坦克", Support: "辅助" };
+
+  const el = (tag, attrs = {}, children = []) => {
+    const node = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (v === null || v === undefined || v === false) continue;
+      if (k === "class") node.className = v;
+      else if (k === "text") node.textContent = v;
+      else if (k.startsWith("on") && typeof v === "function") node.addEventListener(k.slice(2), v);
+      else node.setAttribute(k, v === true ? "" : String(v));
+    }
+    for (const child of Array.isArray(children) ? children : [children]) {
+      if (child != null && child !== false) node.append(child);
+    }
+    return node;
+  };
+
+  const fmtNum = (n) => (n == null ? "—" : Number(n).toLocaleString(isZh ? "zh-CN" : "en-US"));
+  const hasStats = (s) => s && [s.hp, s.dmg, s.def, s.crit, s.spd].some((v) => v != null);
+  const ROOT = DATA._root || "";
+  const mediaPath = (rel) => (rel ? `${ROOT}${rel}` : "");
+  const zeeImg = (id, stage = "evo1") => {
+    const rec = DATA.media?.zees?.[id];
+    if (!rec) return "";
+    return mediaPath(rec[stage] || rec.evo1 || rec.evo2 || "");
+  };
+  const itemImg = (id) => {
+    const rel = DATA.media?.items?.[String(id)];
+    return rel ? mediaPath(rel) : "";
+  };
+
+  /* ============================================================
+   * 1. INTERACTIVE ZEEDEX + PER-ZEE LV.1-99 SLIDER + SIDE-BY-SIDE COMPARE
+   * ============================================================ */
+  const zeedexApp = document.getElementById("zeedex-app");
+  if (zeedexApp && DATA.species) {
+    const zTabButtons = Array.from(zeedexApp.querySelectorAll("[data-ztab]"));
+    const zTabPanels = {
+      species: document.getElementById("zpanel-species"),
+      matchups: document.getElementById("zpanel-matchups"),
+    };
+    const showZTab = (name) => {
+      for (const b of zTabButtons) b.setAttribute("aria-selected", String(b.dataset.ztab === name));
+      for (const [k, p] of Object.entries(zTabPanels)) if (p) p.hidden = k !== name;
+    };
+    zTabButtons.forEach((b) => b.addEventListener("click", () => showZTab(b.dataset.ztab)));
+    if (location.hash === "#matchups") showZTab("matchups");
+
+    // Single-source stat curve & Trait Power-Up engine shared with Battle Simulator (battle-sim-engine.js)
+    const Eng = globalThis.ZeeBattleEngine;
+    const TRAIT_CURVE = DATA.trait_power_up;
+
+    const emptyTraits = () => [
+      { stat: "none", level: 0 },
+      { stat: "none", level: 0 },
+      { stat: "none", level: 0 },
+      { stat: "none", level: 0 },
+    ];
+    const cloneTraits = (arr) => arr.map((t) => ({ stat: t.stat || "none", level: Number(t.level) || 0 }));
+
+    const sumTraits = (traits) => {
+      const base = Eng.evalTraitPowerUps(traits, TRAIT_CURVE);
+      const activeCount = (traits || []).filter((t) => t && t.stat && t.stat !== "none" && Number(t.level) > 0).length;
+      return Object.assign({ activeCount }, base);
+    };
+
+    const formatTraitSummary = (traits) => {
+      const sum = sumTraits(traits);
+      if (!sum.activeCount) return isZh ? "未加点 (裸宠)" : "None (Base)";
+      const parts = [];
+      if (sum.hpPct > 0) parts.push(`HP +${(sum.hpPct * 100).toFixed(1).replace(/\.0$/, "")}%`);
+      if (sum.dmgPct > 0) parts.push(`DMG +${(sum.dmgPct * 100).toFixed(1).replace(/\.0$/, "")}%`);
+      if (sum.defPct > 0) parts.push(`DEF +${(sum.defPct * 100).toFixed(1).replace(/\.0$/, "")}%`);
+      if (sum.crtPct > 0) parts.push(`CRT ×${(1 + sum.crtPct).toFixed(2)}`);
+      if (sum.spdFlat > 0) parts.push(`SPD +${sum.spdFlat}`);
+      return parts.join(" · ");
+    };
+
+    const calcStatsAtLevel = (z, rawLv, traits) => {
+      const lv = Math.max(1, Math.min(99, Math.round(Number(rawLv) || 1)));
+      const a = z.lv1 || {};
+      const b = z.lv51 || {};
+      const baseHp = Eng.scaleCoreStat(a.hp, b.hp, lv, 1);
+      const baseDmg = Eng.scaleCoreStat(a.dmg, b.dmg, lv, 1 / 6);
+      const baseDef = Eng.scaleCoreStat(a.def, b.def, lv, 1 / 6);
+      const baseCrit = lv >= 51 ? (b.crit ?? a.crit ?? null) : (a.crit ?? b.crit ?? null);
+      const baseSpd = lv >= 51 ? (b.spd ?? a.spd ?? null) : (a.spd ?? b.spd ?? null);
+      const tr = sumTraits(traits);
+      const hp = baseHp != null ? Math.round(baseHp * (1 + tr.hpPct)) : null;
+      const dmg = baseDmg != null ? Math.round(baseDmg * (1 + tr.dmgPct)) : null;
+      const def = baseDef != null ? Math.round(baseDef * (1 + tr.defPct)) : null;
+      const crit = baseCrit != null ? Math.min(1, Math.round(baseCrit * (1 + tr.crtPct) * 1000) / 1000) : null;
+      const spd = baseSpd != null ? Math.round((baseSpd + tr.spdFlat) * 10) / 10 : null;
+      return {
+        level: lv,
+        stage: lv >= 51 ? "evo2" : "evo1",
+        hp, dmg, def, crit, spd,
+        delta: {
+          hp: hp != null && baseHp != null ? hp - baseHp : 0,
+          dmg: dmg != null && baseDmg != null ? dmg - baseDmg : 0,
+          def: def != null && baseDef != null ? def - baseDef : 0,
+          crit: crit != null && baseCrit != null ? Math.round((crit - baseCrit) * 1000) / 10 : 0,
+          spd: spd != null && baseSpd != null ? Math.round((spd - baseSpd) * 10) / 10 : 0,
+        },
+        traitSummary: formatTraitSummary(traits),
+      };
+    };
+
+    const state = {
+      q: "", element: "all", role: "all", acq: "all",
+      globalLv: 1, cardLevels: {},
+      globalTraits: emptyTraits(), cardTraits: {},
+      compare: [],
+    };
+    const getCardLv = (id) => state.cardLevels[id] ?? state.globalLv;
+    const getCardTraits = (id) => state.cardTraits[id] ?? state.globalTraits;
+
+    const searchInput = document.getElementById("zee-search");
+    const grid = document.getElementById("zee-grid");
+    const countEl = document.getElementById("zee-count");
+    const compareTray = document.getElementById("compare-tray");
+    const compareGrid = document.getElementById("compare-grid");
+    const clearCompareBtn = document.getElementById("clear-compare");
+    const compareLvBadge = document.getElementById("compare-lv-badge");
+    const globalLvSlider = document.getElementById("zee-global-lv");
+    const globalLvOut = document.getElementById("zee-global-lv-val");
+    const globalLvPresets = document.getElementById("filter-lv-presets");
+    const globalTraitsBox = document.getElementById("zee-global-traits");
+    const globalTraitsSummary = document.getElementById("zee-global-traits-summary");
+
+    // Allow URL query prefill (?q=...)
+    const params = new URLSearchParams(location.search);
+    if (params.get("q")) {
+      state.q = params.get("q").trim();
+      if (searchInput) searchInput.value = state.q;
+    }
+
+    const TRAIT_STAT_OPTIONS = [
+      ["none", isZh ? "无词条" : "None"],
+      ["hp", "HP %"],
+      ["dmg", "DMG %"],
+      ["def", "DEF %"],
+      ["crt", "CRIT %"],
+      ["spd", "SPD +"],
+    ];
+
+    function buildTraitEditor(traitsArr, onChange, compact = false) {
+      const wrap = el("div", { class: compact ? "trait-editor compact" : "trait-editor" });
+      const quickBar = el("div", { class: "trait-quick-row" }, [
+        ...([
+          [isZh ? "清零" : "Reset", [["none", 0], ["none", 0], ["none", 0], ["none", 0]]],
+          ["4×HP L10", [["hp", 10], ["hp", 10], ["hp", 10], ["hp", 10]]],
+          ["4×DMG L10", [["dmg", 10], ["dmg", 10], ["dmg", 10], ["dmg", 10]]],
+          [isZh ? "3攻1速 L10" : "3ATK+1SPD L10", [["dmg", 10], ["dmg", 10], ["dmg", 10], ["spd", 10]]],
+          [isZh ? "2血2防 L10" : "2HP+2DEF L10", [["hp", 10], ["hp", 10], ["def", 10], ["def", 10]]],
+          ["Lv.20", null],
+        ].map(([lbl, preset]) =>
+          el("button", {
+            type: "button",
+            class: "mini-lv-btn",
+            text: lbl,
+            onclick: () => {
+              const next = preset
+                ? preset.map(([stat, level]) => ({ stat, level }))
+                : traitsArr.map((t) => ({ stat: t.stat === "none" ? "dmg" : t.stat, level: 20 }));
+              onChange(next);
+            },
+          })
+        )),
+      ]);
+      const slotsRow = el("div", { class: "trait-slots-grid" });
+      for (let i = 0; i < 4; i++) {
+        const cur = traitsArr[i] || { stat: "none", level: 0 };
+        const sel = el("select", { class: "trait-sel", "aria-label": `Trait ${i + 1} Stat` },
+          TRAIT_STAT_OPTIONS.map(([val, txt]) => {
+            const opt = el("option", { value: val, text: txt });
+            if (cur.stat === val) opt.selected = true;
+            return opt;
+          })
+        );
+        const lvInp = el("select", { class: "trait-lv-sel", "aria-label": `Trait ${i + 1} Level` },
+          Array.from({ length: 21 }, (_, lv) => {
+            const opt = el("option", { value: String(lv), text: `Lv.${lv}` });
+            if (Number(cur.level) === lv) opt.selected = true;
+            return opt;
+          })
+        );
+        sel.addEventListener("change", () => {
+          const next = cloneTraits(traitsArr);
+          next[i].stat = sel.value;
+          if (sel.value === "none") next[i].level = 0;
+          else if (next[i].level === 0) next[i].level = 10;
+          onChange(next);
+        });
+        lvInp.addEventListener("change", () => {
+          const next = cloneTraits(traitsArr);
+          next[i].level = Number(lvInp.value);
+          if (next[i].level > 0 && next[i].stat === "none") next[i].stat = "hp";
+          if (next[i].level === 0) next[i].stat = "none";
+          onChange(next);
+        });
+        slotsRow.append(el("div", { class: "trait-slot-item" }, [
+          el("span", { class: "trait-slot-idx", text: `T${i + 1}` }),
+          sel,
+          lvInp,
+        ]));
+      }
+      wrap.append(quickBar, slotsRow);
+      return wrap;
+    }
+
+    function renderGlobalTraitsUI() {
+      if (globalTraitsSummary) globalTraitsSummary.textContent = formatTraitSummary(state.globalTraits);
+      if (!globalTraitsBox) return;
+      globalTraitsBox.replaceChildren(
+        buildTraitEditor(state.globalTraits, (next) => {
+          state.globalTraits = next;
+          state.cardTraits = {};
+          renderGlobalTraitsUI();
+          renderCompare();
+          renderZees();
+        }, false)
+      );
+    }
+
+    function syncGlobalLevelUI() {
+      const lv = state.globalLv;
+      if (globalLvSlider) globalLvSlider.value = String(lv);
+      if (globalLvOut) {
+        const evoTag = lv >= 51 ? (isZh ? "二阶" : "EVO2") : (isZh ? "一阶" : "EVO1");
+        globalLvOut.textContent = `Lv.${lv} (${evoTag})`;
+      }
+      if (globalLvPresets) {
+        for (const b of globalLvPresets.querySelectorAll("button[data-lv]")) {
+          b.setAttribute("aria-pressed", String(Number(b.dataset.lv) === lv));
+        }
+      }
+    }
+
+    function setGlobalLevel(lv) {
+      state.globalLv = Math.max(1, Math.min(99, Math.round(Number(lv) || 1)));
+      state.cardLevels = {};
+      syncGlobalLevelUI();
+      renderCompare();
+      renderZees();
+    }
+
+    globalLvSlider?.addEventListener("input", () => setGlobalLevel(globalLvSlider.value));
+    globalLvPresets?.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-lv]");
+      if (!btn) return;
+      setGlobalLevel(btn.dataset.lv);
+    });
+
+    function bindPills(containerId, key) {
+      const box = document.getElementById(containerId);
+      if (!box) return;
+      box.addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-val]");
+        if (!btn) return;
+        state[key] = btn.dataset.val;
+        for (const b of box.querySelectorAll("button[data-val]")) {
+          b.setAttribute("aria-pressed", String(b === btn));
+        }
+        renderZees();
+      });
+    }
+    bindPills("filter-element", "element");
+    bindPills("filter-role", "role");
+    bindPills("filter-acq", "acq");
+
+    if (searchInput) {
+      searchInput.addEventListener("input", () => {
+        state.q = searchInput.value.trim();
+        renderZees();
+      });
+    }
+    if (clearCompareBtn) {
+      clearCompareBtn.addEventListener("click", () => {
+        state.compare = [];
+        renderCompare();
+        renderZees();
+      });
+    }
+
+    function toggleCompare(id) {
+      const idx = state.compare.indexOf(id);
+      if (idx >= 0) state.compare.splice(idx, 1);
+      else {
+        if (state.compare.length >= 2) state.compare.shift();
+        state.compare.push(id);
+      }
+      renderCompare();
+      renderZees();
+    }
+
+    function renderCompare() {
+      if (!state.compare.length) {
+        compareTray.hidden = true;
+        return;
+      }
+      compareTray.hidden = false;
+      const chosen = state.compare.map((id) => DATA.species.find((z) => z.id === id)).filter(Boolean);
+      const chosenStats = chosen.map((z) => calcStatsAtLevel(z, getCardLv(z.id), getCardTraits(z.id)));
+      const lvSummary = chosenStats.map((s) => `Lv.${s.level}`).join(" vs ");
+      if (compareLvBadge) compareLvBadge.textContent = lvSummary;
+      const maxHp = Math.max(600, ...chosenStats.map((s) => s.hp || 0), 5600 * (Math.max(...chosenStats.map((s) => s.level)) / 99));
+      const maxDmg = Math.max(95, ...chosenStats.map((s) => s.dmg || 0), 900 * (Math.max(...chosenStats.map((s) => s.level)) / 99));
+      const maxDef = Math.max(95, ...chosenStats.map((s) => s.def || 0), 900 * (Math.max(...chosenStats.map((s) => s.level)) / 99));
+      const maxVals = { hp: maxHp, dmg: maxDmg, def: maxDef, spd: Math.max(250, ...chosenStats.map((s) => s.spd || 0)), crit: Math.max(0.25, ...chosenStats.map((s) => s.crit || 0)) };
+
+      compareGrid.replaceChildren(
+        ...chosen.map((z, i) => {
+          const stats = chosenStats[i];
+          const fmtCrit = (c) => (c == null ? null : `${(c * 100).toFixed(1).replace(/\.0$/, "")}%`);
+          const rows = [
+            ["HP", stats.hp, maxVals.hp],
+            ["DMG", stats.dmg, maxVals.dmg],
+            ["DEF", stats.def, maxVals.def],
+            ["SPD", stats.spd, maxVals.spd],
+            ["CRIT", fmtCrit(stats.crit), maxVals.crit, stats.crit],
+          ];
+          const mainSrc = zeeImg(z.id, stats.stage);
+          return el("div", { class: "compare-col" }, [
+            el("div", { class: "zee-head" }, [
+              el("div", { class: "zee-head-main" }, [
+                mainSrc ? el("img", { class: "zee-portrait sm", src: mainSrc, alt: z.name, width: "46", height: "46", loading: "lazy" }) : null,
+                el("h3", { class: "zee-title" }, [
+                  el("span", { text: z.name }),
+                  z.evo2 && z.evo2 !== z.name ? el("span", { class: "zee-evo", text: `→ ${z.evo2}` }) : null,
+                ]),
+              ]),
+              el("span", { class: "badge badge-mono", text: `Lv.${stats.level} · ${isZh ? ELEM_ZH[z.element] || z.element : z.element} · ${isZh ? ROLE_ZH[z.role] || z.role : z.role}` }),
+            ]),
+            el("p", { class: "zee-note", text: `${isZh ? z.acquisition_zh : z.acquisition_en} · Power Up: ${stats.traitSummary}` }),
+            ...(hasStats(stats)
+              ? rows.map(([label, val, max, raw]) => {
+                  const numeric = raw !== undefined ? raw : val;
+                  const pct = numeric ? Math.min(100, Math.round((numeric / max) * 100)) : 0;
+                  return el("div", { class: "bar-row" }, [
+                    el("strong", { text: label }),
+                    el("div", { class: "bar-track" }, el("div", { class: "bar-fill", style: `width:${pct}%;background:${ELEM_COLORS[z.element] || "var(--accent)"}` })),
+                    el("span", { style: "text-align:right;font-family:var(--mono)", text: val == null ? "—" : String(val) }),
+                  ]);
+                })
+              : [
+                  el("div", {
+                    style: "margin-top:.55rem;padding:.45rem .65rem;border-radius:8px;background:var(--soft);font-size:.82rem;color:var(--muted)",
+                    text: isZh ? "该 Zee 基础面板待补全，请参考定位与技能说明。" : "Base stat table pending; compare role and kit notes below.",
+                  }),
+                ]),
+          ]);
+        })
+      );
+    }
+
+    function updateCardStatsInPlace(cardEl, z, lv, traits) {
+      const stats = calcStatsAtLevel(z, lv, traits);
+      const fmtCrit = (c) => (c == null ? null : `${(c * 100).toFixed(1).replace(/\.0$/, "")}%`);
+      const statVals = {
+        hp: [stats.hp, stats.delta.hp > 0 ? `+${stats.delta.hp}` : ""],
+        dmg: [stats.dmg, stats.delta.dmg > 0 ? `+${stats.delta.dmg}` : ""],
+        def: [stats.def, stats.delta.def > 0 ? `+${stats.delta.def}` : ""],
+        crit: [fmtCrit(stats.crit), stats.delta.crit > 0 ? `+${stats.delta.crit}%` : ""],
+        spd: [stats.spd, stats.delta.spd > 0 ? `+${stats.delta.spd}` : ""],
+      };
+      for (const [k, [v, dTxt]] of Object.entries(statVals)) {
+        const box = cardEl.querySelector(`[data-stat="${k}"]`);
+        if (box) box.textContent = v == null ? "—" : String(v);
+        const dEl = cardEl.querySelector(`[data-delta="${k}"]`);
+        if (dEl) {
+          dEl.textContent = dTxt;
+          dEl.hidden = !dTxt;
+        }
+      }
+      const lvLbl = cardEl.querySelector("[data-lv-label]");
+      const evoLabel = stats.level >= 51 ? (isZh ? "二阶" : "EVO2") : (isZh ? "一阶" : "EVO1");
+      if (lvLbl) lvLbl.textContent = `Lv.${stats.level} · ${evoLabel}`;
+      const footLv = cardEl.querySelector("[data-foot-lv]");
+      if (footLv) footLv.textContent = `Lv.${stats.level} (${evoLabel})`;
+      const tSum = cardEl.querySelector("[data-trait-summary]");
+      if (tSum) tSum.textContent = stats.traitSummary;
+
+      const mainImg = cardEl.querySelector("img.zee-portrait:not(.evo-thumb)");
+      const altImg = cardEl.querySelector("img.evo-thumb");
+      const mainSrc = zeeImg(z.id, stats.stage);
+      const altSrc = zeeImg(z.id, stats.stage === "evo1" ? "evo2" : "evo1");
+      if (mainImg && mainSrc && mainImg.getAttribute("src") !== mainSrc) {
+        mainImg.setAttribute("src", mainSrc);
+        mainImg.setAttribute("alt", stats.stage === "evo1" ? z.name : (z.evo2 || z.name));
+      }
+      if (altImg && altSrc && altImg.getAttribute("src") !== altSrc) {
+        altImg.setAttribute("src", altSrc);
+        altImg.setAttribute("alt", stats.stage === "evo1" ? (z.evo2 || z.name) : z.name);
+        altImg.setAttribute("title", stats.stage === "evo1" ? `EVO2: ${z.evo2}` : `EVO1: ${z.name}`);
+      }
+    }
+
+    function renderZees() {
+      const q = state.q.toLowerCase();
+      const filtered = DATA.species.filter((z) => {
+        if (state.element !== "all" && z.element !== state.element) return false;
+        if (state.role !== "all" && z.role !== state.role) return false;
+        if (state.acq === "standard" && z.acquisition !== "standard") return false;
+        if (state.acq === "rare" && z.acquisition === "standard") return false;
+        if (q) {
+          const hay = [z.name, z.evo2, z.element, ELEM_ZH[z.element] || "", z.role, ROLE_ZH[z.role] || "", z.note_en, z.note_zh, ...(z.abilities || [])].join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      countEl.textContent = isZh
+        ? `显示 ${filtered.length} / ${DATA.species.length} 种 Zee`
+        : `Showing ${filtered.length} / ${DATA.species.length} Zees`;
+
+      grid.replaceChildren(
+        ...filtered.map((z) => {
+          const curLv = getCardLv(z.id);
+          const curTraits = getCardTraits(z.id);
+          const stats = calcStatsAtLevel(z, curLv, curTraits);
+          const color = ELEM_COLORS[z.element] || "var(--accent)";
+          const pinned = state.compare.includes(z.id);
+          const acqBadgeClass = z.acquisition === "standard" ? "badge-official" : z.acquisition === "world_boss" ? "badge-verified" : "badge-warn";
+          const mainStage = stats.stage;
+          const altStage = mainStage === "evo1" ? "evo2" : "evo1";
+          const mainSrc = zeeImg(z.id, mainStage);
+          const altSrc = zeeImg(z.id, altStage);
+          const hasDistinctEvo = mainSrc && altSrc && mainSrc !== altSrc;
+          const evoLabel = stats.level >= 51 ? (isZh ? "二阶" : "EVO2") : (isZh ? "一阶" : "EVO1");
+          const fmtCrit = (c) => (c == null ? null : `${(c * 100).toFixed(1).replace(/\.0$/, "")}%`);
+
+          const traitHost = el("div", { class: "zee-trait-host" });
+          const mountCardTraitEditor = () => {
+            const activeTraits = getCardTraits(z.id);
+            traitHost.replaceChildren(
+              buildTraitEditor(activeTraits, (next) => {
+                state.cardTraits[z.id] = next;
+                updateCardStatsInPlace(card, z, getCardLv(z.id), next);
+                mountCardTraitEditor();
+                if (state.compare.includes(z.id)) renderCompare();
+              }, true)
+            );
+          };
+
+          const card = el("article", { class: "zee-card", style: `border-top-color:${color}` }, [
+            el("div", { class: "zee-head" }, [
+              el("div", { class: "zee-head-main" }, [
+                mainSrc
+                  ? el("div", { class: "zee-art-stack" }, [
+                      el("img", { class: "zee-portrait", src: mainSrc, alt: mainStage === "evo1" ? z.name : (z.evo2 || z.name), width: "68", height: "68", loading: "lazy" }),
+                      hasDistinctEvo
+                        ? el("img", {
+                            class: "zee-portrait evo-thumb",
+                            src: altSrc,
+                            alt: mainStage === "evo1" ? (z.evo2 || z.name) : z.name,
+                            title: mainStage === "evo1" ? `EVO2: ${z.evo2}` : `EVO1: ${z.name}`,
+                            width: "34",
+                            height: "34",
+                            loading: "lazy",
+                          })
+                        : null,
+                    ])
+                  : null,
+                el("div", {}, [
+                  el("h3", { class: "zee-title" }, [
+                    el("span", { text: z.name }),
+                    z.evo2 && z.evo2 !== z.name ? el("span", { class: "zee-evo", text: `→ ${z.evo2}` }) : null,
+                  ]),
+                  el("div", { class: "zee-badges", style: "margin-top:.35rem" }, [
+                    el("span", { class: "badge badge-mono" }, [
+                      el("span", { class: "elem-dot", style: `background:${color}` }),
+                      document.createTextNode(isZh ? ELEM_ZH[z.element] || z.element : z.element),
+                    ]),
+                    el("span", { class: "badge badge-mono", text: isZh ? ROLE_ZH[z.role] || z.role : z.role }),
+                    el("span", { class: `badge ${acqBadgeClass}`, text: isZh ? z.acquisition_zh : z.acquisition_en }),
+                  ]),
+                ]),
+              ]),
+              el("button", {
+                type: "button",
+                class: "pill-btn",
+                "aria-pressed": String(pinned),
+                text: pinned ? (isZh ? "✓ 已选对比" : "✓ Comparing") : (isZh ? "+ 对比" : "+ Compare"),
+                onclick: () => toggleCompare(z.id),
+              }),
+            ]),
+            hasStats(stats)
+              ? el("div", { class: "zee-lv-bar" }, [
+                  el("div", { class: "zee-lv-head" }, [
+                    el("span", { class: "zee-lv-tag", "data-lv-label": "1", text: `Lv.${stats.level} · ${evoLabel}` }),
+                    el("div", { class: "zee-lv-mini-btns" }, [1, 50, 51, 99].map((preset) =>
+                      el("button", {
+                        type: "button",
+                        class: "mini-lv-btn",
+                        text: `L${preset}`,
+                        onclick: () => {
+                          state.cardLevels[z.id] = preset;
+                          const inp = card.querySelector("input.zee-lv-slider");
+                          if (inp) inp.value = String(preset);
+                          updateCardStatsInPlace(card, z, preset, getCardTraits(z.id));
+                          if (state.compare.includes(z.id)) renderCompare();
+                        },
+                      })
+                    )),
+                  ]),
+                  el("input", {
+                    type: "range",
+                    class: "zee-lv-slider",
+                    min: "1",
+                    max: "99",
+                    value: String(curLv),
+                    "aria-label": `${z.name} Level`,
+                    oninput: (ev) => {
+                      const nextLv = Number(ev.target.value);
+                      state.cardLevels[z.id] = nextLv;
+                      updateCardStatsInPlace(card, z, nextLv, getCardTraits(z.id));
+                      if (state.compare.includes(z.id)) renderCompare();
+                    },
+                  }),
+                ])
+              : null,
+            hasStats(stats)
+              ? el("div", { class: "stat-bars" }, [
+                  ["hp", "HP", stats.hp, stats.delta.hp > 0 ? `+${stats.delta.hp}` : ""],
+                  ["dmg", "DMG", stats.dmg, stats.delta.dmg > 0 ? `+${stats.delta.dmg}` : ""],
+                  ["def", "DEF", stats.def, stats.delta.def > 0 ? `+${stats.delta.def}` : ""],
+                  ["crit", "CRIT", fmtCrit(stats.crit), stats.delta.crit > 0 ? `+${stats.delta.crit}%` : ""],
+                  ["spd", "SPD", stats.spd, stats.delta.spd > 0 ? `+${stats.delta.spd}` : ""],
+                ].map(([k, lbl, val, dTxt]) =>
+                  el("div", { class: "stat-box" }, [
+                    el("span", { text: lbl }),
+                    el("strong", { "data-stat": k, text: val == null ? "—" : String(val) }),
+                    el("small", { class: "stat-delta", "data-delta": k, text: dTxt, hidden: !dTxt }),
+                  ])
+                ))
+              : el("div", { style: "padding:.45rem .65rem;border-radius:8px;background:var(--soft);font-size:.82rem;color:var(--muted)", text: isZh ? "基础面板待补全，可直接查看下方定位与技能特点。" : "Base stat table pending; see role, acquisition & abilities below." }),
+            hasStats(stats)
+              ? el("details", { class: "zee-trait-details" }, [
+                  el("summary", { class: "zee-trait-summary" }, [
+                    el("span", { text: isZh ? "⚡ 4 词条 Power Up 加点" : "⚡ 4-Trait Power Up" }),
+                    el("span", { class: "badge badge-mono", "data-trait-summary": "1", text: stats.traitSummary }),
+                  ]),
+                  traitHost,
+                ])
+              : null,
+            el("p", { class: "zee-note", text: isZh ? z.note_zh : z.note_en }),
+            z.abilities?.length
+              ? el("details", {}, [
+                  el("summary", { style: "cursor:pointer;font-size:.85rem;font-weight:700;color:var(--green)", text: isZh ? `展开技能原文 (${z.abilities.length})` : `Abilities (${z.abilities.length})` }),
+                  el("ul", { class: "zee-abilities" }, z.abilities.map((ab) => el("li", { text: ab }))),
+                ])
+              : null,
+            el("div", { class: "zee-foot" }, [
+              el("span", { text: isZh ? `${ELEM_ZH[z.element] || z.element} · ${ROLE_ZH[z.role] || z.role}` : `${z.element} · ${z.role}` }),
+              el("span", { "data-foot-lv": "1", text: `Lv.${stats.level} (${evoLabel})` }),
+            ]),
+          ]);
+          if (hasStats(stats)) mountCardTraitEditor();
+          return card;
+        })
+      );
+    }
+
+    syncGlobalLevelUI();
+    renderGlobalTraitsUI();
+    renderCompare();
+    renderZees();
+  }
+
+  /* ============================================================
+   * 2. GEAR SETS & 408 OFFICIAL ITEMS ENCYCLOPEDIA
+   * ============================================================ */
+  const itemsApp = document.getElementById("items-app");
+  if (itemsApp && DATA.items && DATA.gear) {
+    const tabButtons = Array.from(itemsApp.querySelectorAll("[data-tab]"));
+    const tabPanels = {
+      sets: document.getElementById("panel-sets"),
+      catalog: document.getElementById("panel-catalog"),
+      perks: document.getElementById("panel-perks"),
+    };
+    const showTab = (name) => {
+      for (const b of tabButtons) b.setAttribute("aria-selected", String(b.dataset.tab === name));
+      for (const [k, p] of Object.entries(tabPanels)) if (p) p.hidden = k !== name;
+    };
+    tabButtons.forEach((b) => b.addEventListener("click", () => showTab(b.dataset.tab)));
+
+    const params = new URLSearchParams(location.search);
+    if (location.hash === "#perks") showTab("perks");
+    else if (params.get("q") || location.hash === "#catalog") showTab("catalog");
+
+    const normSearch = (s) =>
+      String(s || "").normalize("NFKC").replace(/[‘’]/g, "'").replace(/[–—]/g, "-").replace(/\s+/g, " ").trim().toLowerCase();
+
+    // Render 9 Sets + 12 Key Items (with real official artwork!)
+    const setsGrid = document.getElementById("sets-grid");
+    if (setsGrid) {
+      setsGrid.replaceChildren(
+        ...DATA.gear.sets.map((s) => {
+          const pieceImgs = (s.item_ids || []).map((iid) => {
+            const src = itemImg(iid);
+            return src ? el("img", { class: "item-icon", src, alt: s.name, width: "44", height: "44", loading: "lazy" }) : null;
+          }).filter(Boolean);
+          return el("article", { class: "gear-card", id: s.id || undefined }, [
+            pieceImgs.length ? el("div", { class: "gear-art-strip" }, pieceImgs) : null,
+            el("h3", {}, [
+              el("span", { text: isZh ? `${s.zh} · ${s.name}` : s.name }),
+              s.text_lag
+                ? el("span", { class: "badge badge-warn", text: isZh ? "⚠️ 游戏内文案滞后" : "⚠️ In-game text lagged" })
+                : el("span", { class: "badge badge-official", text: "v1.21.2" }),
+            ]),
+            el("p", { style: "color:var(--muted);font-size:.83rem", text: isZh ? s.pieces_zh : s.pieces }),
+            el("p", { text: isZh ? s.effect_zh : s.effect_en }),
+            el("p", { style: "color:var(--muted);font-size:.84rem", text: isZh ? s.note_zh : s.note_en }),
+          ]);
+        })
+      );
+    }
+
+    const keyGearGrid = document.getElementById("key-gear-grid");
+    if (keyGearGrid) {
+      keyGearGrid.replaceChildren(
+        ...DATA.gear.key_items.map((g) => {
+          const src = g.item_id ? itemImg(g.item_id) : "";
+          return el("article", { class: "gear-card", id: g.id || undefined }, [
+            el("div", { class: "gear-card-head" }, [
+              src ? el("img", { class: "item-icon lg", src, alt: g.name, width: "54", height: "54", loading: "lazy" }) : null,
+              el("h3", {}, [
+                el("span", { text: isZh ? `${g.zh} · ${g.name}` : g.name }),
+                el("span", { class: "badge badge-mono", text: isZh ? g.slot_zh : g.slot }),
+                el("span", { class: "badge badge-verified", text: `v${g.patch}` }),
+              ]),
+            ]),
+            el("p", { text: isZh ? g.effect_zh : g.effect_en }),
+          ]);
+        })
+      );
+    }
+
+    if (location.hash && (location.hash.startsWith("#set-") || location.hash.startsWith("#gear-"))) {
+      showTab("sets");
+      const targetCard = document.getElementById(location.hash.slice(1));
+      if (targetCard) {
+        targetCard.classList.add("is-targeted");
+        targetCard.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
+
+    const perksBody = document.getElementById("perks-body");
+    if (perksBody) {
+      perksBody.replaceChildren(
+        ...DATA.gear.follower_perks.map((p) =>
+          el("tr", {}, [
+            el("td", {}, el("strong", { text: isZh ? `${p.zh} (${p.key})` : p.key })),
+            el("td", { text: isZh ? p.desc_zh : p.en }),
+          ])
+        )
+      );
+    }
+
+    // 408 Items Filterable Table
+    const itemSearch = document.getElementById("item-search");
+    const itemCatSelect = document.getElementById("item-cat");
+    const itemRaritySelect = document.getElementById("item-rarity");
+    const itemCount = document.getElementById("item-count");
+    const itemBody = document.getElementById("item-tbody");
+    const rodWarn = document.getElementById("rod-warning");
+
+    if (params.get("q") && itemSearch) itemSearch.value = params.get("q");
+
+    const catLabels = Object.fromEntries(DATA.items.categories.map((c) => [c.id, isZh ? c.zh : c.en]));
+    function renderItems() {
+      const rawQ = normSearch(itemSearch?.value || "");
+      const q = rawQ.replace(/^#(?=\d+$)/, "");
+      const cat = itemCatSelect?.value || "all";
+      const rar = itemRaritySelect?.value || "all";
+      const list = DATA.items.items.filter((it) => {
+        if (cat !== "all" && it.category !== cat) return false;
+        if (rar !== "all" && it.rarity !== rar) return false;
+        if (q) {
+          const hay = normSearch(`${it.name} ${it.id} ${it.rarity} ${it.desc} ${it.collection} ${catLabels[it.category] || ""}`);
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      if (rodWarn) {
+        const hitsWoodComponent = q && list.some((it) => it.category === "wood_components");
+        rodWarn.hidden = !(
+          q.includes("rod") ||
+          q.includes("wood") ||
+          q.includes("鱼竿") ||
+          q.includes("钓") ||
+          cat === "wood_components" ||
+          hitsWoodComponent
+        );
+      }
+      itemCount.textContent = isZh
+        ? `命中 ${list.length} / ${DATA.items.count} 件官方物品`
+        : `Showing ${list.length} / ${DATA.items.count} official items`;
+
+      const shown = list.slice(0, 200);
+      itemBody.replaceChildren(
+        ...shown.map((it) => {
+          const src = itemImg(it.id);
+          return el("tr", {}, [
+            el("td", {}, el("div", { class: "item-name-cell" }, [
+              src ? el("img", { class: "item-icon", src, alt: it.name, width: "44", height: "44", loading: "lazy" }) : null,
+              el("div", {}, [
+                el("strong", { text: it.name }),
+                el("div", { style: "font:500 .75rem var(--mono);color:var(--muted)", text: `#${it.id}` }),
+              ]),
+            ])),
+            el("td", { class: `item-row-rarity rarity-${it.rarity}`, text: it.rarity }),
+            el("td", { text: catLabels[it.category] || it.category }),
+            el("td", { text: it.desc }),
+          ]);
+        })
+      );
+      if (list.length > 200) {
+        itemBody.append(
+          el("tr", {}, el("td", { colspan: "4", style: "text-align:center;color:var(--muted)", text: isZh ? `仅展示前 200 条，请输入更精确的关键词或切换分类筛选（共 ${list.length} 条）。` : `Showing first 200 of ${list.length} matches. Narrow your search or category filter.` }))
+        );
+      }
+    }
+    itemSearch?.addEventListener("input", renderItems);
+    itemCatSelect?.addEventListener("change", renderItems);
+    itemRaritySelect?.addEventListener("change", renderItems);
+    renderItems();
+  }
+
+  /* ============================================================
+   * 3. ZEE LEVELING XP & ENERGY CALCULATOR
+   * ============================================================ */
+  const xpApp = document.getElementById("xp-calc-app");
+  if (xpApp && DATA.exact_levels && DATA.dungeons) {
+    const startEl = document.getElementById("xp-start");
+    const endEl = document.getElementById("xp-end");
+    const dungEl = document.getElementById("xp-dungeon");
+    const llamaEl = document.getElementById("xp-llama");
+    const rankEl = document.getElementById("xp-rank");
+    const rankOut = document.getElementById("xp-rank-val");
+    const kpiBox = document.getElementById("xp-kpis");
+    const tableBody = document.getElementById("xp-breakdown-body");
+    const validationBox = document.getElementById("xp-validation");
+    const evoBox = document.getElementById("xp-evo-notice");
+    const evoHref = "../guides/evolution.html";
+
+    function xpForLevel(lv) {
+      const exact = DATA.exact_levels[String(lv)];
+      if (exact !== undefined) return exact;
+      const { a, base, b, c } = DATA.formula;
+      return Math.max(100, Math.round(a * Math.pow(base, lv) + b * lv + c));
+    }
+
+    function parseStrictLevel(raw) {
+      const text = String(raw ?? "").trim();
+      if (!/^\d+$/.test(text)) return null;
+      const n = Number(text);
+      if (!Number.isInteger(n) || n < 1 || n > 99) return null;
+      return n;
+    }
+
+    function renderKpis(items) {
+      kpiBox.replaceChildren(
+        ...items.map(([lbl, val, sub]) =>
+          el("div", { class: "kpi-card" }, [
+            el("span", { text: lbl }),
+            el("strong", { text: val }),
+            el("small", { text: sub }),
+          ])
+        )
+      );
+    }
+
+    xpApp.addEventListener("click", (e) => {
+      const preset = e.target.closest("button[data-preset]");
+      if (!preset) return;
+      const [s, t] = preset.dataset.preset.split("-").map(Number);
+      startEl.value = String(s);
+      endEl.value = String(t);
+      recalc();
+    });
+
+    function recalc() {
+      const dungeon = DATA.dungeons.find((d) => d.id === dungEl.value) || DATA.dungeons[0];
+      const llamaBonus = llamaEl.checked ? 0.5 : 0;
+      const rankBonus = (Number(rankEl.value) || 0) / 100;
+      rankOut.textContent = `+${Math.round(rankBonus * 100)}%`;
+
+      const mult = 1 + llamaBonus + rankBonus;
+      const xpPerRun = Math.round(dungeon.xp * mult);
+
+      const s = parseStrictLevel(startEl.value);
+      const t = parseStrictLevel(endEl.value);
+
+      if (s === null || t === null) {
+        if (validationBox) {
+          validationBox.className = "alert-banner";
+          validationBox.textContent = isZh
+            ? "请输入 1–99 之间的整数等级后再查看测算结果。"
+            : "Enter integer levels between 1 and 99 to calculate.";
+          validationBox.hidden = false;
+        }
+        if (evoBox) evoBox.hidden = true;
+        renderKpis([
+          [isZh ? "净需总经验" : "Total XP", "—", isZh ? "等待有效整数等级" : "Waiting for valid integer levels"],
+          [isZh ? "总场次 / 消耗能量" : "Runs / Energy Needed", "—", ""],
+          [isZh ? "预计战斗耗时" : "Est. Combat Time", "—", ""],
+          [isZh ? "升级溢出清空" : "Min Overflow Loss", "—", ""],
+        ]);
+        tableBody.replaceChildren();
+        return;
+      }
+
+      if (s > t) {
+        if (validationBox) {
+          validationBox.className = "alert-banner";
+          validationBox.textContent = isZh
+            ? `目标等级（Lv.${t}）低于当前等级（Lv.${s}），无需刷经验，请检查输入。`
+            : `Target level (Lv.${t}) is lower than current level (Lv.${s}). Check your inputs.`;
+          validationBox.hidden = false;
+        }
+        if (evoBox) evoBox.hidden = true;
+        renderKpis([
+          [isZh ? `净需总经验 (Lv.${s}→${t})` : `Total XP (Lv.${s}→${t})`, "0", isZh ? "当前等级已高于目标" : "Current level exceeds target"],
+          [isZh ? "总场次 / 消耗能量" : "Runs / Energy Needed", "0", ""],
+          [isZh ? "预计战斗耗时" : "Est. Combat Time", "0 min", ""],
+          [isZh ? "升级溢出清空" : "Min Overflow Loss", "0", ""],
+        ]);
+        tableBody.replaceChildren();
+        return;
+      }
+
+      if (s === t) {
+        if (validationBox) {
+          validationBox.className = "alert-banner info";
+          validationBox.textContent = isZh
+            ? `当前等级已达到 Lv.${t}，无需继续刷经验。`
+            : `Already at Lv.${t} — 0 runs needed.`;
+          validationBox.hidden = false;
+        }
+        if (evoBox) evoBox.hidden = true;
+        renderKpis([
+          [isZh ? `净需总经验 (Lv.${s}→${t})` : `Total XP (Lv.${s}→${t})`, "0", isZh ? `单场实得 ${fmtNum(xpPerRun)} XP / 宠` : `${fmtNum(xpPerRun)} XP / Zee / run`],
+          [isZh ? "总场次 / 消耗能量" : "Runs / Energy Needed", "0", isZh ? "已达目标等级" : "Target already reached"],
+          [isZh ? "预计战斗耗时" : "Est. Combat Time", "0 min", isZh ? `约 ${dungeon.sec} 秒/场` : `~${dungeon.sec}s/run`],
+          [isZh ? "升级溢出清空" : "Min Overflow Loss", "0", ""],
+        ]);
+        tableBody.replaceChildren();
+        return;
+      }
+
+      if (validationBox) validationBox.hidden = true;
+
+      let totalXp = 0;
+      let exactRunsIfUpgradeEach = 0;
+      let totalWasted = 0;
+      let crossesEvo = false;
+      const rows = [];
+      for (let lv = s; lv < t; lv++) {
+        if (lv === 50) {
+          crossesEvo = true;
+          rows.push({ evo: true, lv: 50 });
+          continue;
+        }
+        const xp = xpForLevel(lv);
+        totalXp += xp;
+        const stepRuns = Math.ceil(xp / xpPerRun);
+        const wasted = stepRuns * xpPerRun - xp;
+        exactRunsIfUpgradeEach += stepRuns;
+        totalWasted += wasted;
+        rows.push({ evo: false, lv, xp, runs: stepRuns, wasted });
+      }
+
+      if (evoBox) {
+        if (crossesEvo) {
+          evoBox.replaceChildren(
+            document.createTextNode(
+              s === 50 && t === 51
+                ? isZh
+                  ? "✨ Lv.50 → Lv.51 为进化节点，无法通过常规地牢 XP 升级：需在 NPC 处完成进化（常规 Zee 需主体 Lv.50 + 2 只 Lv.50 同类 + 150,000 Gold）直接跃升至 Lv.51。"
+                  : "✨ Lv.50 → Lv.51 is an Evolution step—not dungeon XP! Evolve at the NPC (standard Zees need Lv.50 main + 2× Lv.50 duplicates + 150,000 Gold) to advance to Lv.51. "
+                : isZh
+                  ? "✨ 本区间跨越 Lv.50 → Lv.51 进化节点：该级需在 NPC 处进化升级，已从上方刷本 XP 与场次中排除（不含进化材料成本）。"
+                  : "✨ This range crosses the Lv.50 → Lv.51 Evolution step, which is excluded from dungeon XP & runs above (evolution cost is separate). "
+            ),
+            el("a", { href: evoHref, text: isZh ? "查看进化全指南 →" : "Read Evolution Guide →" })
+          );
+          evoBox.hidden = false;
+        } else {
+          evoBox.hidden = true;
+        }
+      }
+
+      const daysNatural = (exactRunsIfUpgradeEach / 24).toFixed(1);
+      const minsEst = Math.round((exactRunsIfUpgradeEach * dungeon.sec) / 60);
+
+      renderKpis([
+        [
+          isZh ? `净需总经验 (Lv.${s}→${t})` : `Total XP (Lv.${s}→${t})`,
+          fmtNum(totalXp),
+          isZh
+            ? (crossesEvo ? `单场实得 ${fmtNum(xpPerRun)} XP / 宠（不含 50→51 进化）` : `单场实得 ${fmtNum(xpPerRun)} XP / 宠`)
+            : (crossesEvo ? `${fmtNum(xpPerRun)} XP / Zee / run (excl. Lv.50→51 Evo)` : `${fmtNum(xpPerRun)} XP / Zee / run`),
+        ],
+        [
+          isZh ? "总场次 / 消耗能量" : "Runs / Energy Needed",
+          fmtNum(exactRunsIfUpgradeEach),
+          exactRunsIfUpgradeEach === 0 && crossesEvo
+            ? (isZh ? "仅需完成 Lv.50 进化，无需刷本" : "Evolution only — 0 dungeon runs")
+            : (isZh ? `每级达线即升计（自然回体约 ${daysNatural} 天）` : `Upgrading each level (~${daysNatural}d natural regen)`),
+        ],
+        [
+          isZh ? "预计战斗耗时" : "Est. Combat Time",
+          minsEst >= 60 ? `${(minsEst / 60).toFixed(1)} h` : `${minsEst} min`,
+          isZh ? `按约 ${dungeon.sec} 秒/场估算` : `Estimated at ~${dungeon.sec}s per clear`,
+        ],
+        [
+          isZh ? "升级溢出清空（逐级即升）" : "Min Overflow Loss",
+          fmtNum(totalWasted),
+          isZh ? "达线立刻升级，囤积经验会浪费更多！" : "Upgrade right away—hoarding XP wastes far more!",
+        ],
+      ]);
+
+      tableBody.replaceChildren(
+        ...rows.map((r) =>
+          r.evo
+            ? el("tr", { class: "xp-evo-row" }, [
+                el("td", { style: "font-family:var(--mono)", text: "Lv.50 → 51" }),
+                el("td", { colspan: "3" }, [
+                  document.createTextNode(isZh ? "✨ 进化解锁（NPC 进化，非地牢经验） · " : "✨ Evolution Step (NPC Evolution, not dungeon XP) · "),
+                  el("a", { href: evoHref, text: isZh ? "进化条件" : "Requirements" }),
+                ]),
+              ])
+            : el("tr", {}, [
+                el("td", { style: "font-family:var(--mono)", text: `Lv.${r.lv} → ${r.lv + 1}` }),
+                el("td", { style: "text-align:right;font-family:var(--mono)", text: fmtNum(r.xp) }),
+                el("td", { style: "text-align:right;font-family:var(--mono)", text: fmtNum(r.runs) }),
+                el("td", { style: "text-align:right;font-family:var(--mono);color:var(--muted)", text: fmtNum(r.wasted) }),
+              ])
+        )
+      );
+    }
+
+    [startEl, endEl, dungEl, llamaEl, rankEl].forEach((n) => n?.addEventListener("input", recalc));
+    recalc();
+  }
+
+  /* ============================================================
+   * 4. ELEMENT MATCHUP WHEEL + BIRD SET CHECKER (IN ZEEDEX & TOOLBOX)
+   * ============================================================ */
+  const picker = document.getElementById("elem-picker");
+  const elemData = DATA.elements_data || (DATA.elements && DATA.strong_against ? DATA : null);
+  if (picker && elemData) {
+    const elems = elemData.elements;
+    const strong = elemData.strong_against;
+    const byId = Object.fromEntries(elems.map((e) => [e.id, e]));
+    let selectedElem = "fire";
+    const squad = ["fire", "water", "grass"];
+
+    const strongOut = document.getElementById("elem-strong");
+    const weakOut = document.getElementById("elem-weak");
+    const squadSlots = document.getElementById("squad-slots");
+    const birdStatus = document.getElementById("bird-status");
+    const mulcherBtn = document.getElementById("preset-mulcher");
+
+    function renderElemPills(targetEl, ids) {
+      if (!ids.length) {
+        targetEl.replaceChildren(el("span", { style: "color:var(--muted);font-size:.86rem", text: isZh ? "无克制关系（中立）" : "None (Neutral)" }));
+        return;
+      }
+      targetEl.replaceChildren(
+        ...ids.map((id) => {
+          const item = byId[id];
+          return el("span", { class: "badge badge-mono", style: "margin:.18rem .25rem .18rem 0" }, [
+            el("span", { class: "elem-dot", style: `background:${item.color}` }),
+            document.createTextNode(isZh ? `${item.zh} (${item.en})` : item.en),
+          ]);
+        })
+      );
+    }
+
+    function renderMatchups() {
+      for (const b of picker.querySelectorAll("button[data-elem]")) {
+        b.setAttribute("aria-pressed", String(b.dataset.elem === selectedElem));
+      }
+      const beats = strong[selectedElem] || [];
+      const weakTo = Object.entries(strong)
+        .filter(([, tgts]) => tgts.includes(selectedElem))
+        .map(([atk]) => atk);
+      renderElemPills(strongOut, beats);
+      renderElemPills(weakOut, weakTo);
+    }
+
+    function renderSquad() {
+      squadSlots.replaceChildren(
+        ...[
+          ...squad.map((id, idx) => {
+            const item = byId[id];
+            return el("button", {
+              type: "button",
+              class: "pill-btn",
+              title: isZh ? "点击切换属性" : "Click to cycle element",
+              onclick: () => {
+                const cur = elems.findIndex((e) => e.id === squad[idx]);
+                squad[idx] = elems[(cur + 1) % elems.length].id;
+                renderSquad();
+              },
+            }, [
+              el("span", { class: "elem-dot", style: `background:${item.color}` }),
+              document.createTextNode(`#${idx + 1} ${isZh ? item.zh : item.en}`),
+            ]);
+          }),
+          squad.length < 5
+            ? el("button", {
+                type: "button",
+                class: "pill-btn",
+                text: isZh ? "+ 加位" : "+ Slot",
+                onclick: () => { squad.push("dark_matter"); renderSquad(); },
+              })
+            : null,
+          squad.length > 3
+            ? el("button", {
+                type: "button",
+                class: "pill-btn",
+                text: isZh ? "− 减位" : "− Slot",
+                onclick: () => { squad.pop(); renderSquad(); },
+              })
+            : null,
+        ].filter(Boolean)
+      );
+
+      const unique = new Set(squad).size === squad.length;
+      const covered = new Set();
+      squad.forEach((id) => (strong[id] || []).forEach((t) => covered.add(t)));
+      birdStatus.className = unique ? "flow-result ok" : "flow-result warn";
+      birdStatus.replaceChildren(
+        el("strong", {
+          text: unique
+            ? (isZh ? "✅ 满足 Bird 鸟人套条件（全队无重复属性，+10% DMG 生效）" : "✅ Bird Person Set Active (+10% DMG — no duplicate elements)")
+            : (isZh ? "⚠️ 存在重复属性（Bird 鸟人套 +10% DMG 不会触发）" : "⚠️ Duplicate element detected (Bird Set +10% DMG inactive)"),
+        }),
+        el("div", {
+          style: "margin-top:.35rem;font-size:.86rem",
+          text: isZh
+            ? `当前队伍可克制属性（${covered.size}/6）：${Array.from(covered).map((i) => byId[i]?.zh).join("、") || "无"}`
+            : `Elements countered (${covered.size}/6): ${Array.from(covered).map((i) => byId[i]?.en).join(", ") || "None"}`,
+        })
+      );
+    }
+
+    picker.replaceChildren(
+      ...elems.map((item) =>
+        el("button", {
+          type: "button",
+          class: "pill-btn",
+          "data-elem": item.id,
+          onclick: () => { selectedElem = item.id; renderMatchups(); },
+        }, [
+          el("span", { class: "elem-dot", style: `background:${item.color}` }),
+          document.createTextNode(isZh ? `${item.zh} · ${item.en}` : item.en),
+        ])
+      )
+    );
+    mulcherBtn?.addEventListener("click", () => {
+      selectedElem = "grass";
+      renderMatchups();
+    });
+    renderMatchups();
+    renderSquad();
+  }
+
+  /* ============================================================
+   * 5. CURRENCY & MARKET FLOW PATHFINDER (IN ECONOMY HUB & TOOLBOX)
+   * ============================================================ */
+  const fromSel = document.getElementById("cur-from");
+  const toSel = document.getElementById("cur-to");
+  const flowOut = document.getElementById("flow-result");
+  if (fromSel && toSel && flowOut) {
+
+    const ROUTES = {
+      "vee->gold": {
+        kind: "ok",
+        zh: ["✅ 支持 1:1 充值", "官网 VEE 页签 → Deposit → 选择 Gold（支付对应网络 Gas）。", "到账后可在游戏内 GEX（材料 5% 手续费）与 Marketplace（装备/Zee）直接消费。"],
+        en: ["✅ Direct 1:1 Deposit", "Website VEE tab → Deposit → choose Gold (pays network Gas).", "Spendable immediately in in-game GEX (5% fee) and Marketplace."],
+      },
+      "gold->vee": {
+        kind: "ok",
+        zh: ["✅ 支持 1:1 提现（仅限整数单位）", "官网 VEE 页签 → Withdraw → 提现 Gold 至已绑定钱包（1 Gold = 1 $VEE）。", "注：即时提现额度受账号累计存入等规则约束，以提现页提示为准。"],
+        en: ["✅ Direct 1:1 Withdraw (Whole Units Only)", "Website VEE tab → Withdraw Gold to your linked wallet (1 Gold = 1 $VEE).", "Instant withdrawal limits follow the live website withdrawal rules."],
+      },
+      "vee->spirit": {
+        kind: "warn",
+        zh: ["⚠️ 支持 1:1 充值，但单向不可反提！", "官网 VEE 页签 → Deposit → 选择 Spirit（支付网络 Gas）。", "切记：Spirit 只进不出，永远不能再提现成 $VEE 或换回 Gold，按需少量充值。"],
+        en: ["⚠️ 1:1 Deposit — Strictly One-Way!", "Website VEE tab → Deposit → choose Spirit (pays network Gas).", "Warning: Spirit can NEVER be withdrawn back to $VEE or converted to Gold."],
+      },
+      "gold->spirit": {
+        kind: "warn",
+        zh: ["⚠️ 无直转按钮，需经链上 $VEE 两步中转（1:1）", "第 1 步：官网 Withdraw 把整数 Gold 提现为钱包 $VEE；第 2 步：官网 Deposit 选 Spirit 充回游戏。", "成本为两次链上 Gas；日常优先靠卖遗物给 The Hoarder 或刷无尽地牢赚 Spirit。"],
+        en: ["⚠️ Two-Step via On-Chain $VEE (1:1)", "Step 1: Withdraw whole-unit Gold to wallet $VEE. Step 2: Deposit $VEE → Spirit.", "Costs 2× network Gas; prefer selling Relics to The Hoarder for routine Spirit."],
+      },
+      "spirit->vee": {
+        kind: "blocked",
+        zh: ["❌ 不可直接转换（Spirit 只进不出）", "官网 Withdraw 页面只有 Gold 入口，没有 Spirit 提现功能。", "间接路径：用 Spirit 培养战力（升级/洗词条）→ 刷本、世界 Boss 或生活技能产出可交易物品 → 经 GEX/Marketplace 换成 Gold 再提现。"],
+        en: ["❌ Blocked (Spirit Is Strictly One-Way)", "Website Withdraw supports Gold only—Spirit cannot be withdrawn.", "Indirect path: spend Spirit to level/upgrade Zees → farm tradable drops → sell on GEX/Marketplace for Gold → withdraw."],
+      },
+      "spirit->gold": {
+        kind: "blocked",
+        zh: ["❌ 游戏内无直转入口", "Spirit 无法直接换 Gold，也不能先提现成 $VEE。", "只能消耗 Spirit 提升战力，再通过刷本或生活技能产出材料/装备上架 GEX 或 Marketplace 赚取 Gold。"],
+        en: ["❌ No Direct Conversion", "Spirit cannot convert directly to Gold or withdraw to $VEE.", "Use Spirit to strengthen your roster, then sell dungeon drops or crafted items on GEX / Marketplace."],
+      },
+      "materials->gold": {
+        kind: "ok",
+        zh: ["✅ 走游戏内 GEX 或官网 Market（5% 手续费）", "木头、矿石、鱼、鱼饵、药水、种子等可堆叠材料直接卖给主城 WAKATLAN 的 GEX 流动性池（网页端 Market 同步显示为 $VEE）。"],
+        en: ["✅ Sell on In-Game GEX or Web Market (5% Fee)", "Stackable mats (ores, logs, fish, bait, potions, seeds) trade against the GEX pool in Wakatlan (synced with Web Market as $VEE)."],
+      },
+      "materials->spirit": {
+        kind: "ok",
+        zh: ["✅ 卖给金币商人 The Hoarder 或用萨满点化", "WAKATLAN / RUINS / WILDS 三大据点均有 The Hoarder（需先从 Stash 取进背包再卖）；高萨满收藏家等级享额外加成（最高 +100%）。"],
+        en: ["✅ Sell to The Hoarder or Lesser Transmutation", "Find The Hoarder in Wakatlan, Ruins, or Wilds (move items from Stash to Backpack first). Higher Collector Rank boosts payouts up to +100%."],
+      },
+      "gear->gold": {
+        kind: "ok",
+        zh: ["✅ 走游戏内 Marketplace 或官网 Market 固定价挂单", "装备与 Zee 等非标单品在 WAKATLAN 的 Marketplace 挂单售卖（不支持创世面具与土地）。"],
+        en: ["✅ List on In-Game Marketplace or Web Market", "Non-stackable Gear and Zees sell via fixed-price Marketplace listings (excludes Genesis Masks & Lands)."],
+      },
+      "gear->vee": {
+        kind: "ok",
+        zh: ["✅ 链下 Marketplace 换 Gold 后提现，或 Mint 上链卖 OpenSea", "若走 OpenSea：先放进 Stash → 点头像旁 Logo 执行 Mint → 再转入自托管钱包挂单（zeeverse-items）。"],
+        en: ["✅ Sell via Marketplace → Withdraw, or Mint to OpenSea", "For OpenSea: place in Stash → click Zeeverse Logo to Mint → transfer to self-custody wallet (zeeverse-items)."],
+      },
+      "mask->vee": {
+        kind: "ok",
+        zh: ["✅ 仅支持链上 OpenSea 交易", "Genesis Mask 与 Land 不进入链下 GEX/Marketplace，直接在 OpenSea 官方合集（zeeverse-masks / zeeverse-lands）链上交易。"],
+        en: ["✅ On-Chain OpenSea Only", "Genesis Masks and Lands cannot list on off-chain GEX/Marketplace; trade them on OpenSea (zeeverse-masks / zeeverse-lands)."],
+      },
+    };
+
+    function renderFlow() {
+      const f = fromSel.value;
+      const t = toSel.value;
+      if (f === t) {
+        flowOut.className = "flow-result ok";
+        flowOut.textContent = isZh ? "起点与目标相同，无需转换。" : "Source and destination are identical—no conversion needed.";
+        return;
+      }
+      const key = `${f}->${t}`;
+      let rec = ROUTES[key];
+      if (!rec) {
+        if (f === "mask") {
+          rec = {
+            kind: "blocked",
+            zh: ["❌ 创世面具 / 土地不能直接换游戏内 Gold 或 Spirit", "请先在 OpenSea 链上卖出获得加密资产/兑换为 $VEE，再经官网 Deposit 充入。"],
+            en: ["❌ Genesis Masks / Lands Cannot Trade Directly for Off-Chain Currency", "Sell on-chain via OpenSea first, convert to $VEE, then Deposit on the website."],
+          };
+        } else if (f === "gear" && t === "spirit") {
+          rec = {
+            kind: "ok",
+            zh: ["✅ 可用萨满 Lv.30 法术 Lesser Transmutation 或卖给 The Hoarder", "多余低阶链下装备可拆解/售卖换 Spirit；有市场价值的稀有装优先挂 Marketplace 换 Gold。"],
+            en: ["✅ Shaman Lv.30 Lesser Transmutation or The Hoarder", "Convert spare low-tier off-chain gear into Spirit; list valuable gear on Marketplace for Gold instead."],
+          };
+        } else if (f === "materials" && t === "vee") {
+          rec = {
+            kind: "ok",
+            zh: ["✅ 先在 GEX 卖成 Gold（5% 费），再官网 1:1 提现成 $VEE", "或在官网 Market 页直接以 $VEE 计价卖出后执行整数 Withdraw。"],
+            en: ["✅ Sell on GEX for Gold (5% fee), then Withdraw 1:1 to $VEE", "Or sell directly on the Web Market tab and withdraw whole units."],
+          };
+        } else {
+          rec = {
+            kind: "warn",
+            zh: ["ℹ️ 请通过市场交易过渡", "不同类别资产需先经 GEX / Marketplace / OpenSea 换成 $VEE 或 Gold，再按需存入对应货币。"],
+            en: ["ℹ️ Route via Marketplace / GEX", "Trade into Gold or $VEE via GEX, Marketplace, or OpenSea, then deposit into your target currency."],
+          };
+        }
+      }
+      const lines = isZh ? rec.zh : rec.en;
+      flowOut.className = `flow-result ${rec.kind}`;
+      flowOut.replaceChildren(
+        el("strong", { text: lines[0] }),
+        ...lines.slice(1).map((line) => el("p", { style: "margin:.4rem 0 0;font-size:.9rem", text: line }))
+      );
+    }
+
+    fromSel?.addEventListener("change", renderFlow);
+    toSel?.addEventListener("change", renderFlow);
+    renderFlow();
+  }
+
+  /* ============================================================
+   * 6. RECOMMENDED BUILDS HUB (DUNGEONS / MULCHER / HEIST ATK / DEF)
+   * ============================================================ */
+  const buildsApp = document.getElementById("builds-app");
+  if (buildsApp && DATA.builds && DATA.modes) {
+    const modeTabs = Array.from(buildsApp.querySelectorAll("[data-bmode]"));
+    const modeDesc = document.getElementById("builds-mode-desc");
+    const buildGrid = document.getElementById("builds-grid");
+    const zeeNames = DATA.zee_names || {};
+    const validModes = new Set(DATA.modes.map((m) => m.id));
+    let activeMode = validModes.has(location.hash.slice(1)) ? location.hash.slice(1) : DATA.modes[0].id;
+
+    function renderBuilds() {
+      for (const b of modeTabs) b.setAttribute("aria-selected", String(b.dataset.bmode === activeMode));
+      const modeObj = DATA.modes.find((m) => m.id === activeMode) || DATA.modes[0];
+      if (modeDesc) modeDesc.textContent = isZh ? modeObj.desc_zh : modeObj.desc_en;
+
+      const list = DATA.builds.filter((b) => b.mode === activeMode);
+      buildGrid.replaceChildren(
+        ...list.map((b) => {
+          const isBudget = b.tier === "budget";
+          const tips = isZh ? b.tips_zh : b.tips_en;
+          return el("article", { class: `build-card ${isBudget ? "budget" : "endgame"}` }, [
+            el("div", { class: "build-head" }, [
+              el("div", {}, [
+                el("span", { class: `badge ${isBudget ? "badge-official" : "badge-warn"}`, text: isZh ? b.tier_zh : b.tier_en }),
+                el("h3", { text: isZh ? b.title_zh : b.title_en }),
+              ]),
+            ]),
+            el("p", { style: "margin:0;color:var(--muted);font-size:.92rem", text: isZh ? b.summary_zh : b.summary_en }),
+            el("div", { class: "build-columns" }, [
+              el("div", { class: "build-subbox" }, [
+                el("h4", { text: isZh ? "推荐出战 Zee" : "Recommended Zees" }),
+                el("div", { class: "build-roster" }, b.zees.map((z) => {
+                  const isBoss = z.id === "mulcher";
+                  const stage = isBudget ? "evo1" : "evo2";
+                  const src = zeeImg(z.id, stage);
+                  const displayName = isBoss ? "Mulcher" : (zeeNames[z.id] || z.id);
+                  const href = isBoss ? "../guides/mulcher.html" : `../db/zees.html?q=${encodeURIComponent(displayName.split(" ")[0])}`;
+                  return el("a", { class: "build-unit", href }, [
+                    src ? el("img", { class: "zee-portrait sm", src, alt: displayName, width: "46", height: "46", loading: "lazy" }) : null,
+                    el("div", {}, [
+                      el("strong", { text: displayName }),
+                      el("small", { text: isZh ? z.role_zh : z.role_en }),
+                    ]),
+                  ]);
+                })),
+              ]),
+              el("div", { class: "build-subbox" }, [
+                el("h4", { text: isZh ? "推荐配装与药水" : "Recommended Gear & Potions" }),
+                el("div", { class: "build-roster" }, b.gear.map((g) => {
+                  const src = itemImg(g.id);
+                  return el("a", { class: "build-unit", href: `../db/items.html?q=${encodeURIComponent(g.id)}` }, [
+                    src ? el("img", { class: "item-icon sm", src, alt: isZh ? g.label_zh : g.label_en, width: "34", height: "34", loading: "lazy" }) : null,
+                    el("div", {}, [
+                      el("strong", { text: isZh ? g.label_zh : g.label_en }),
+                    ]),
+                  ]);
+                })),
+              ]),
+            ]),
+            el("ul", { class: "build-tips" }, tips.map((t) => el("li", { text: t }))),
+          ]);
+        })
+      );
+    }
+
+    modeTabs.forEach((b) =>
+      b.addEventListener("click", () => {
+        activeMode = b.dataset.bmode;
+        renderBuilds();
+      })
+    );
+    renderBuilds();
+  }
+
+  /* ============================================================
+   * 7. STANDALONE QUESTS HUB (FILTERABLE 10 CLASSIC QUESTS)
+   * ============================================================ */
+  const questsApp = document.getElementById("quests-app");
+  if (questsApp && DATA.quests) {
+    const qGrid = document.getElementById("quest-grid");
+    const qSearch = document.getElementById("quest-search");
+    const qFilter = document.getElementById("quest-filter");
+    const qCount = document.getElementById("quest-count");
+    let group = "all";
+    let query = "";
+
+    qFilter?.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-qgroup]");
+      if (!btn) return;
+      group = btn.dataset.qgroup;
+      for (const b of qFilter.querySelectorAll("button[data-qgroup]")) {
+        b.setAttribute("aria-pressed", String(b === btn));
+      }
+      renderQuests();
+    });
+    qSearch?.addEventListener("input", () => {
+      query = qSearch.value.trim().toLowerCase();
+      renderQuests();
+    });
+
+    function renderQuests() {
+      const filtered = DATA.quests.filter((q) => {
+        if (group !== "all" && q.group !== group) return false;
+        if (query) {
+          const hay = [q.name, q.zh, q.req_zh, q.req_en, q.reward_zh, q.reward_en, q.steps_zh, q.steps_en].join(" ").toLowerCase();
+          if (!hay.includes(query)) return false;
+        }
+        return true;
+      });
+      if (qCount) {
+        qCount.textContent = isZh
+          ? `显示 ${filtered.length} / ${DATA.quests.length} 条任务`
+          : `Showing ${filtered.length} / ${DATA.quests.length} quests`;
+      }
+      qGrid.replaceChildren(
+        ...filtered.map((q) => {
+          const badgeCls = q.status === "disabled" ? "badge-warn" : q.status === "reworked" ? "badge-verified" : "badge-official";
+          const rewardImgs = (q.reward_items || []).map((iid) => {
+            const src = itemImg(iid);
+            return src ? el("img", { class: "item-icon sm", src, alt: q.name, width: "34", height: "34", loading: "lazy" }) : null;
+          }).filter(Boolean);
+          const refs = [];
+          if (q.guanguan_url) {
+            refs.push(el("a", {
+              class: "quest-ref-link",
+              href: q.guanguan_url,
+              target: "_blank",
+              rel: "noopener",
+              text: isZh ? "關關原页 ↗" : "GuanGuan ↗",
+            }));
+          }
+          if (q.jayden_url) {
+            refs.push(el("a", {
+              class: "quest-ref-link",
+              href: q.jayden_url,
+              target: "_blank",
+              rel: "noopener",
+              text: isZh ? "Jayden 视频 ↗" : "Jayden Video ↗",
+            }));
+          }
+          return el("article", { class: `quest-card ${q.status === "disabled" ? "disabled" : ""}`, id: q.id }, [
+            el("div", { class: "quest-top" }, [
+              el("h3", {}, el("a", { class: "quest-title-link", href: `${q.id}.html`, text: isZh ? q.zh : q.name })),
+              el("span", { class: `badge ${badgeCls}`, text: isZh ? q.status_zh : q.status_en }),
+            ]),
+            el("div", { class: "quest-meta" }, [
+              el("div", {}, [
+                el("strong", { text: isZh ? "前置要求：" : "Requirements: " }),
+                document.createTextNode(isZh ? q.req_zh : q.req_en),
+              ]),
+              el("div", { class: "quest-rewards" }, [
+                ...rewardImgs,
+                el("span", {}, [
+                  el("strong", { text: isZh ? "核心奖励：" : "Rewards: " }),
+                  document.createTextNode(isZh ? q.reward_zh : q.reward_en),
+                ]),
+              ]),
+            ]),
+            el("p", { class: "quest-steps", text: isZh ? q.steps_zh : q.steps_en }),
+            el("div", { class: "quest-card-actions" }, [
+              el("a", {
+                class: "quest-primary-cta",
+                href: `${q.id}.html`,
+                text: isZh ? "📖 阅读完整独立攻略 →" : "📖 Read Full Walkthrough →",
+              }),
+              refs.length
+                ? el("div", { class: "quest-ref-row" }, [
+                    el("span", { class: "quest-ref-label", text: isZh ? "参考源：" : "Ref:" }),
+                    ...refs,
+                  ])
+                : null,
+            ]),
+          ]);
+        })
+      );
+    }
+    renderQuests();
+  }
+})();

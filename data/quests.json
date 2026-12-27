@@ -1,0 +1,242 @@
+{
+  "verified_patch": "1.21.2",
+  "verified_date": "2026-12-27",
+  "campaign": [
+    {
+      "part": "Part 1",
+      "part_zh": "主线第一章",
+      "name": "Finding Your Feet / Back in One Piece",
+      "unlock_zh": "解锁首座主线地牢 The Mountainside（5 关，Stage 5 Boss 1,200 HP）",
+      "unlock_en": "Unlocks 1st campaign dungeon: The Mountainside (5 stages, Stage 5 boss 1,200 HP)",
+      "desc_zh": "v1.21.2 实核流程：Tulek 孵蛋（Zoomba）→ Gathering（Ukkob/Berrek）→ Taming（Coyote 3 守卫战）→ Assembly（Sirel 交 Keystone）解锁 The Mountainside；随后 Back in One Piece（Sirel/Kaya）通关 5 关集齐 3 块 Totem Piece（Stage 1/2/5 掉落；Stage 4 掉绿蛋孵出 Drax），完工得 150 Taming XP + 3× Ancient Jug + Old Staff。",
+      "desc_en": "v1.21.2 verified flow: Tulek hatch (Zoomba) → Gathering (Ukkob/Berrek) → Taming (Coyote 3-guard fight) → Assembly (Sirel Keystone) unlocks The Mountainside; Back in One Piece (Sirel/Kaya) clears 5 stages for 3 Totem Pieces (Stages 1/2/5; Stage 4 drops a green Drax egg) and awards 150 Taming XP + 3× Ancient Jug + Old Staff."
+    },
+    {
+      "part": "Part 2",
+      "part_zh": "主线第二章",
+      "name": "A Longer Ask",
+      "unlock_zh": "解锁 The Overgrowth（8 层）与 The Well（10 层 · 首领 Cragoth）",
+      "unlock_en": "Unlocks The Overgrowth (8F) & The Well (10F · Boss: Cragoth)",
+      "desc_zh": "完成第一章后在 Sirel 处接取，经 JUNGLE → WILDS 前往 The Overgrowth 入口找 Boru，推进图腾传送网络与中期剧情。",
+      "desc_en": "Accepted from Sirel after Part 1: travel via JUNGLE → WILDS to meet Boru outside The Overgrowth, advancing the totem fast-travel storyline and mid-game 5v5 progression."
+    },
+    {
+      "part": "Part 3",
+      "part_zh": "主线第三章",
+      "name": "Third Time's the Charm",
+      "unlock_zh": "解锁 The Ship（12 层 · Dredger）与 The Wicker（14 层 · Thatch & Thresh）",
+      "unlock_en": "Unlocks The Ship (12F · Dredger) & The Wicker (14F · Thatch & Thresh)",
+      "desc_zh": "修复第三座图腾，解锁版本综合最优刷级地牢 The Wicker 与藏宝图/首饰掉落。",
+      "desc_en": "Restores the 3rd totem and unlocks the game's best all-around XP farm (The Wicker F14) plus Treasure Maps & jewelry."
+    }
+  ],
+  "quests": [
+    {
+      "id": "rocky-landing",
+      "name": "Rocky Landing",
+      "zh": "新手教学 · Rocky Landing",
+      "group": "starter",
+      "status": "active",
+      "status_zh": "生效",
+      "status_en": "Active",
+      "req_zh": "无前置要求",
+      "req_en": "None (Tutorial)",
+      "reward_zh": "链下新手 Zee",
+      "reward_en": "Starter off-chain Zee",
+      "reward_items": [
+        "103030001"
+      ],
+      "steps_zh": "选初始宠 → 旋转视角找左下洞口 → 击败洞内大蝙蝠拿矿镐 → 挖开巨石跳崖出村。",
+      "steps_en": "Pick starter Zee → rotate camera to spot lower-left cave → defeat giant bat for pickaxe → clear rubble and jump off the cliff.",
+      "guanguan_url": "https://guanguangjo.notion.site/Rocky-Landing-20a4ff28b1e280a1827ef542ae99868f",
+      "jayden_url": ""
+    },
+    {
+      "id": "crooked-but-standing",
+      "name": "Crooked, But Standing",
+      "zh": "伐木钓鱼烹饪 · Crooked, But Standing",
+      "group": "starter",
+      "status": "active",
+      "status_zh": "生效",
+      "status_en": "Active",
+      "req_zh": "无前置要求",
+      "req_en": "None",
+      "reward_zh": "300 伐木/钓鱼/烹饪 XP、500 Spirit、基础斧/锤/鱼竿/鱼饵、解锁钓点",
+      "reward_en": "300 Woodcutting/Fishing/Cooking XP, 500 Spirit, starter tools, Fishing spots",
+      "reward_items": [
+        "101910000",
+        "103050000",
+        "100420105"
+      ],
+      "steps_zh": "码头找 Reel → 铁匠旁砍树交木 → 去锯木厂（Sawmill）切木板交回 Reel → 领鱼竿鱼饵在码头钓鱼并拖到营火烤熟 → 回报 Reel。",
+      "steps_en": "Talk to Reel at dock → chop log near smithy → cut planks at Sawmill → return to Reel for rod & bait → catch and cook a fish → turn in.",
+      "guanguan_url": "https://guanguangjo.notion.site/Crooked-But-Standing-20a4ff28b1e280c996cacfa0880f1793",
+      "jayden_url": "https://www.youtube.com/watch?v=BHaNoaDcevI&t=28s"
+    },
+    {
+      "id": "root-of-the-problem",
+      "name": "Root of the Problem",
+      "zh": "农耕与炼药 · Root of the Problem",
+      "group": "starter",
+      "status": "active",
+      "status_zh": "生效",
+      "status_en": "Active",
+      "req_zh": "无前置要求",
+      "req_en": "None",
+      "reward_zh": "300 草药 XP、500 农耕 XP、1,250 Spirit",
+      "reward_en": "300 Herbalism XP, 500 Farming XP, 1,250 Spirit",
+      "reward_items": [
+        "101710027",
+        "101710016"
+      ],
+      "steps_zh": "找 Ukkob → 找 Nomu 领 Sunflare Seed → 河边打水浇地等 1 小时收获 → 关键防卡关：去孵化场（Hatchery）旁找 Kleg 领任务版 Empty Vial 与 Stray Teeth（无需刷本买市场）→ 装水 + Sunflare + Stray Teeth 合成 Cure Sickness Potion → 治愈小屋后生病作物交任务。",
+      "steps_en": "Talk to Ukkob & Nomu for Sunflare Seed → water & harvest (1 hr) → Anti-softlock key: talk to Kleg next to Hatchery for quest Empty Vial & Stray Teeth (no dungeon grind needed) → fill vial, mix Sunflare + Stray Teeth into Cure Sickness Potion → cure sick crop behind hut.",
+      "guanguan_url": "https://guanguangjo.notion.site/Root-of-the-Problem-2094ff28b1e280c88e17eeca86ade966",
+      "jayden_url": "https://www.youtube.com/watch?v=BHaNoaDcevI&t=112s"
+    },
+    {
+      "id": "mask-of-roots",
+      "name": "Mask of Roots",
+      "zh": "根源面具 · Mask of Roots",
+      "group": "unlock",
+      "status": "active",
+      "status_zh": "核心必做",
+      "status_en": "Key Unlock",
+      "req_zh": "伐木 Lv.10（带斧/镐/锤）",
+      "req_en": "Woodcutting Lv.10 (Axe/Pick/Hammer)",
+      "reward_zh": "750 伐木 XP、300 采矿/制作 XP、Mask of Roots（打野必掉 Empty Soul）",
+      "reward_en": "750 Woodcutting XP, 300 Mining/Crafting XP, Mask of Roots (guaranteed Empty Soul)",
+      "reward_items": [
+        "100430000",
+        "103020000"
+      ],
+      "steps_zh": "找 Loma → 找 Oru 砍 Weeping Wood → 挖铜+锡去西北 RUINS 熔炉炼青铜锭 → 工作台造面具 → 戴上面具才能看见透明火狗 Bark（点击前留空背包格）击败并回报。1.21.2 起戴此面具打任意野生 Zee 必掉 1 个 Empty Soul。",
+      "steps_en": "Start with Loma → meet Oru, chop Weeping Wood, mine Copper + Tin, smelt Bronze Bar at RUINS Furnace → craft & equip Mask of Roots to reveal Bark (keep free bag space) → defeat & turn in. Since v1.21.2, wearing it guarantees 1 Empty Soul from any wild Zee.",
+      "guanguan_url": "https://guanguangjo.notion.site/Mask-of-Roots-20a4ff28b1e28048a549f7632d88e84f",
+      "jayden_url": "https://www.youtube.com/watch?v=BHaNoaDcevI&t=255s"
+    },
+    {
+      "id": "soul-searching",
+      "name": "Soul Searching (ex-Soulchain)",
+      "zh": "寻魂任务 · Soul Searching（原 Soulchain）",
+      "group": "unlock",
+      "status": "reworked",
+      "status_zh": "1.21.2 重做",
+      "status_en": "Reworked 1.21.2",
+      "req_zh": "完成 Mask of Roots + 伐木 Lv.20",
+      "req_en": "Mask of Roots + Woodcutting Lv.20",
+      "reward_zh": "解锁 Soulcrafting 与 Shamanism、元素精华与灵魂",
+      "reward_en": "Unlocks Soulcrafting & Shamanism, Essences & Souls",
+      "reward_items": [
+        "103020001",
+        "103020002",
+        "103020003"
+      ],
+      "steps_zh": "戴面具接任务 → 砍山崖大树 → 通关副本拿 Empty Soul 在灵泉制魂 → 战斗必看：Ashurak 的 Zee 带有地/火/水护盾，普攻无效，必须用对应属性 Spear（单体）/ Roar（全体）法术破盾。",
+      "steps_en": "Equip Mask of Roots → chop cliff tree → craft souls at a Well → Combat rule: Ashurak's Zees carry Earth/Fire/Water shields immune to basic hits; break with matching Spear (single) or Roar (AoE) shaman spells.",
+      "guanguan_url": "https://guanguangjo.notion.site/Soulchain-20a4ff28b1e280e88483f8a8c4a1acbd",
+      "jayden_url": "https://www.youtube.com/watch?v=BHaNoaDcevI&t=384s"
+    },
+    {
+      "id": "ore-you-kidding-me",
+      "name": "Ore You Kidding Me?",
+      "zh": "铁矿整蛊 · Ore You Kidding Me?",
+      "group": "mid",
+      "status": "active",
+      "status_zh": "生效",
+      "status_en": "Active",
+      "req_zh": "烹饪 Lv.15 / 钓鱼 Lv.15（竹竿及以上）",
+      "req_en": "Cooking Lv.15 / Fishing Lv.15 (Bamboo+ Pole)",
+      "reward_zh": "1,250 烹饪 XP、500 钓鱼/农耕 XP、2× Ornate Bottle",
+      "reward_en": "1,250 Cooking XP, 500 Fishing/Farming XP, 2× Ornate Bottle",
+      "reward_items": [
+        "133800002",
+        "135100001"
+      ],
+      "steps_zh": "找仓库旁 Gorrin 接任务 → 带 15 铁矿找 Brenk（被整蛊）→ 找 Ukkob 拿空瓶 → 水瓶 + Sunflare + 稀有鱼 Glooper 混合后到营火煮成 Pink Dye → 交给 Brenk 再送至 Well of Mirages 旁老鹰 → 回报 Gorrin。",
+      "steps_en": "Accept from Gorrin near Stash → bring 15 Iron Ores to Brenk → get Empty Vial from Ukkob → mix water + Sunflare + Glooper, cook at campfire into Pink Dye → show Brenk → deliver to eagle near Well of Mirages → return to Gorrin.",
+      "guanguan_url": "https://guanguangjo.notion.site/Ore-You-Kidding-Me-2184ff28b1e28023a81acaac8ddd983d",
+      "jayden_url": "https://www.youtube.com/watch?v=P3pKWvBBGCk&t=39s"
+    },
+    {
+      "id": "the-oath",
+      "name": "The Oath",
+      "zh": "誓言 · The Oath（解锁无尽试炼）",
+      "group": "unlock",
+      "status": "active",
+      "status_zh": "核心解锁",
+      "status_en": "Key Unlock",
+      "req_zh": "钓鱼/制作/采矿 Lv.25、烹饪 Lv.30（开大门需采矿 Lv.30 + 锤子 + 携带 Chaka）",
+      "req_en": "Fishing/Crafting/Mining Lv.25, Cooking Lv.30 (Mining Lv.30 + Hammer + Chaka follower to finish)",
+      "reward_zh": "大量生活 XP、Totem Flask、解锁 Hollow Trials（无尽试炼）与孵化 The Oath 蛋",
+      "reward_en": "Major skill XP, Totem Flask, unlocks Hollow Trials & Oath Eggs",
+      "reward_items": [
+        "133800004"
+      ],
+      "steps_zh": "山上找 Inaji 拿 Licked Raddish → 设 Chaka 跟随，背包长按 Track 跟 3 次烟雾 → 领特制鱼饵钓烤鱼 → 在 Oru 处造 Spirit Totem → 跑 3 位 NPC（铁匠 10 水桶、农田旁 Moonbloom + Strange Cake、排行榜旁 NPC）→ 带锤子开大门战 Boss。",
+      "steps_en": "Speak to Inaji → set Chaka as follower, long-click Licked Raddish to Track smoke 3× → catch/cook special fish → craft Spirit Totem at Oru → finish 3 NPC favors (10 Buckets, Moonbloom + Strange Cake, leaderboard NPC) → open Hollow gate with Hammer & beat boss.",
+      "guanguan_url": "https://guanguangjo.notion.site/The-Oath-2184ff28b1e280d49ba8e27846ae59e4",
+      "jayden_url": "https://www.youtube.com/watch?v=P3pKWvBBGCk&t=164s"
+    },
+    {
+      "id": "a-cut-made",
+      "name": "A Cut Made",
+      "zh": "暗影解锁 · A Cut Made",
+      "group": "unlock",
+      "status": "active",
+      "status_zh": "核心解锁",
+      "status_en": "Key Unlock",
+      "req_zh": "草药/萨满 Lv.25、采矿/生火 Lv.30、解锁永恒沉眠地牢、1 只可献祭链下 Zee",
+      "req_en": "Herbalism/Shamanism Lv.25, Mining/Firemaking Lv.30, Eternal Slumber, 1 off-chain Zee",
+      "reward_zh": "丰厚技能 XP、Totem Flask、解锁 5v5 Stronghold of Umbra",
+      "reward_en": "Major skill XP, Totem Flask, unlocks 5v5 Stronghold of Umbra",
+      "reward_items": [
+        "133800004",
+        "135110007"
+      ],
+      "steps_zh": "找 Waka 调查 7 只虚弱 Zee → 找 Kurei 连续对话 3 次 → 回主城找 Tuno 领紫粉 → Herbalism Lv.25 合成 Potion of Truth 交 Kurei → 集齐 3 碎片（锯木厂 3 件 Lv.30 木制品 / 拾取 / 挖煤随机掉）→ 6 根 Lv.30 木头 + 打火石按序点火柱 → 献祭 1 只链下 Zee → 击败门口守卫。",
+      "steps_en": "Talk to Waka → inspect 7 weakened Zees → talk to Kurei 3 times → get purple powder from Tuno → brew Potion of Truth (Herbalism Lv.25) → collect 3 fragments (3× Lv.30 Sawmill crafts, ground pickup, Coal mining drop) → light pillars in order with 6× Lv.30 logs + Flint → sacrifice 1 off-chain Zee → defeat guardian.",
+      "guanguan_url": "https://guanguangjo.notion.site/A-Cut-Made-2324ff28b1e28064b0aed71dd7efbfb6",
+      "jayden_url": "https://www.youtube.com/watch?v=RKL0jec06ww&t=59s"
+    },
+    {
+      "id": "opening-bite",
+      "name": "Opening Bite",
+      "zh": "开胃菜 · Opening Bite（解锁 Zobi 骰子）",
+      "group": "mid",
+      "status": "active",
+      "status_zh": "生效",
+      "status_en": "Active",
+      "req_zh": "Stray Teeth ×1 + 100 Spirit",
+      "req_en": "1× Stray Teeth + 100 Spirit",
+      "reward_zh": "Ornate Bottle、解锁 Zobi 骰子小游戏",
+      "reward_en": "Ornate Bottle, unlocks Game of Zobi",
+      "reward_items": [
+        "133800002",
+        "101710007"
+      ],
+      "steps_zh": "找帐篷外 NPC → 把 Stray Teeth 交给屋内 Talu'ren → 玩完 1 局 Zobi（输赢不论）→ 再对话即可。",
+      "steps_en": "Talk to NPC outside tent → hand Stray Teeth to Talu'ren → finish one game of Zobi (win or lose) → speak to Talu'ren again.",
+      "guanguan_url": "https://guanguangjo.notion.site/Opening-Bite-2504ff28b1e280dca72bc841dbf3d78a",
+      "jayden_url": "https://www.youtube.com/watch?v=RKL0jec06ww&t=396s"
+    },
+    {
+      "id": "just-one-more-thing",
+      "name": "Just One More Thing",
+      "zh": "已暂停 · Just One More Thing",
+      "group": "disabled",
+      "status": "disabled",
+      "status_zh": "1.21.0 已禁用",
+      "status_en": "Disabled 1.21.0",
+      "req_zh": "—",
+      "req_en": "—",
+      "reward_zh": "官方已暂停（保留旧进度）",
+      "reward_en": "Paused by team (progress preserved)",
+      "reward_items": [],
+      "steps_zh": "自 v1.21.0 起已官方禁用，等待后续重新启用公告；新玩家无需按旧视频满世界找 NPC。",
+      "steps_en": "Disabled since v1.21.0 with existing progress preserved. Skip until officially re-enabled.",
+      "guanguan_url": "https://guanguangjo.notion.site/Just-One-More-Thing-2504ff28b1e280c0862ee0b0b24d0cd8",
+      "jayden_url": "https://www.youtube.com/watch?v=RKL0jec06ww&t=309s"
+    }
+  ]
+}

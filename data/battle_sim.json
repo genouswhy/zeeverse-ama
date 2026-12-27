@@ -1,0 +1,3565 @@
+{
+  "verified_patch": "1.21.2",
+  "verified_date": "2026-12-27",
+  "element_factors": {
+    "strong": 1.1435,
+    "neutral": 1.0,
+    "weak": 0.8819
+  },
+  "defender_bonus_pct": 0.2,
+  "trait_levels": {
+    "max_level": 20,
+    "pct": [
+      0.0,
+      0.005,
+      0.01,
+      0.015,
+      0.02,
+      0.025,
+      0.03,
+      0.035,
+      0.04,
+      0.0475,
+      0.055,
+      0.0625,
+      0.07,
+      0.08,
+      0.09,
+      0.1,
+      0.11,
+      0.13,
+      0.15,
+      0.17,
+      0.2
+    ],
+    "crt": [
+      0.0,
+      0.0125,
+      0.025,
+      0.0375,
+      0.05,
+      0.0625,
+      0.075,
+      0.0875,
+      0.1,
+      0.1188,
+      0.1375,
+      0.1563,
+      0.175,
+      0.2,
+      0.225,
+      0.25,
+      0.275,
+      0.325,
+      0.375,
+      0.425,
+      0.5
+    ],
+    "spd": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      21,
+      24,
+      26,
+      29,
+      32,
+      35,
+      38
+    ]
+  },
+  "slots": [
+    {
+      "id": "mask",
+      "label_zh": "面具",
+      "label_en": "Mask"
+    },
+    {
+      "id": "shirt",
+      "label_zh": "上衣",
+      "label_en": "Top"
+    },
+    {
+      "id": "pants",
+      "label_zh": "裤子",
+      "label_en": "Bottoms"
+    },
+    {
+      "id": "weapon",
+      "label_zh": "主手",
+      "label_en": "Main Hand"
+    },
+    {
+      "id": "offhand",
+      "label_zh": "副手",
+      "label_en": "Off-Hand"
+    },
+    {
+      "id": "ring",
+      "label_zh": "戒指",
+      "label_en": "Ring"
+    },
+    {
+      "id": "necklace",
+      "label_zh": "项链",
+      "label_en": "Necklace"
+    }
+  ],
+  "equipment": [
+    {
+      "id": "100220063",
+      "name_en": "Anunnaki Mask",
+      "name_zh": "阿努纳奇面具",
+      "slot": "mask",
+      "rarity": "Legendary",
+      "family": "",
+      "stats": [
+        [
+          "hp",
+          "flat",
+          150
+        ],
+        [
+          "hp",
+          "pct",
+          0.1
+        ]
+      ],
+      "passives": [
+        {
+          "key": "max_hit_cap",
+          "value": 0.4,
+          "label_zh": "单手生命损失封顶 40%",
+          "label_en": "Single-Turn HP Loss Capped at 40%"
+        }
+      ]
+    },
+    {
+      "id": "100220061",
+      "name_en": "Celestial Mask",
+      "name_zh": "天体面具",
+      "slot": "mask",
+      "rarity": "Legendary",
+      "family": "",
+      "stats": [
+        [
+          "dmg",
+          "flat",
+          16
+        ],
+        [
+          "dmg",
+          "pct",
+          0.05
+        ],
+        [
+          "hp",
+          "flat",
+          100
+        ],
+        [
+          "hp",
+          "pct",
+          0.05
+        ]
+      ],
+      "passives": [
+        {
+          "key": "lifesteal",
+          "value": 0.2,
+          "label_zh": "固定 20% 吸血",
+          "label_en": "Flat 20% Lifesteal"
+        }
+      ]
+    },
+    {
+      "id": "100220062",
+      "name_en": "Sasquatch Mask",
+      "name_zh": "大脚怪面具",
+      "slot": "mask",
+      "rarity": "Legendary",
+      "family": "",
+      "stats": [
+        [
+          "def",
+          "flat",
+          24
+        ],
+        [
+          "def",
+          "pct",
+          0.1
+        ]
+      ],
+      "passives": [
+        {
+          "key": "shield_shatter",
+          "team_dmg_bonus": 0.2,
+          "burst_ratio": 0.4,
+          "max_stacks": 3,
+          "label_zh": "破盾 40% 溅射爆炸 + 全队+20%攻(上限3层)",
+          "label_en": "Shield Break: 40% AoE Burst + 20% Team DMG (max 3x)"
+        }
+      ]
+    },
+    {
+      "id": "100220085",
+      "name_en": "Soulkeeper's Mask",
+      "name_zh": "灵魂守望者面具",
+      "slot": "mask",
+      "rarity": "Legendary",
+      "family": "Soul Keeper",
+      "stats": [
+        [
+          "def",
+          "flat",
+          16
+        ],
+        [
+          "def",
+          "pct",
+          0.05
+        ],
+        [
+          "hp",
+          "flat",
+          100
+        ],
+        [
+          "hp",
+          "pct",
+          0.05
+        ]
+      ],
+      "passives": [
+        {
+          "key": "more_heal",
+          "value": 0.2,
+          "overflow_shield": 0.5,
+          "label_zh": "受疗+20% · 溢出50%转盾",
+          "label_en": "+20% Heal · 50% Overheal Shield"
+        }
+      ]
+    },
+    {
+      "id": "100120011",
+      "name_en": "Curve Llama Mask",
+      "name_zh": "曲线羊驼面具",
+      "slot": "mask",
+      "rarity": "Legendary",
+      "family": "",
+      "stats": [
+        [
+          "hp",
+          "flat",
+          -100
+        ],
+        [
+          "hp",
+          "pct",
+          -0.25
+        ],
+        [
+          "dmg",
+          "flat",
+          16
+        ],
+        [
+          "dmg",
+          "pct",
+          0.05
+        ],
+        [
+          "crt",
+          "pct",
+          0.4
+        ]
+      ],
+      "passives": []
+    },
+    {
+      "id": "100420026",
+      "name_en": "Bird Person Mask",
+      "name_zh": "鸟人面具",
+      "slot": "mask",
+      "rarity": "Epic",
+      "family": "Bird Person",
+      "stats": [
+        [
+          "hp",
+          "flat",
+          150
+        ],
+        [
+          "hp",
+          "pct",
+          0.05
+        ]
+      ],
+      "passives": []
+    },
+    {
+      "id": "100740001",
+      "name_en": "Foxblossom Mask",
+      "name_zh": "狐花面具",
+      "slot": "mask",
+      "rarity": "Epic",
+      "family": "Foxblossom",
+      "stats": [
+        [
+          "dmg",
+          "flat",
+          8
+        ],
+        [
+          "dmg",
+          "pct",
+          0.03
+        ],
+        [
+          "def",
+          "flat",
+          -8
+        ],
+        [
+          "hp",
+          "flat",
+          100
+        ],
+        [
+          "hp",
+          "pct",
+          0.02
+        ],
+        [
+          "spd",
+          "flat",
+          8
+        ]
+      ],
+      "passives": []
+    },
+    {
+      "id": "100120008",
+      "name_en": "Mainframe Mask",
+      "name_zh": "主机面具",
+      "slot": "mask",
+      "rarity": "Epic",
+      "family": "Mainframe",
+      "stats": [
+        [
+          "dmg",
+          "flat",
+          24
+        ],
+        [
+          "dmg",
+          "pct",
+          -0.05
+        ]
+      ],
+      "passives": [
+        {
+          "key": "round_atk",
+          "value": 0.07,
+          "max_rounds": 3,
+          "label_zh": "每轮 +7% 攻（最高 3 层）",
+          "label_en": "+7% ATK/Round (max 3x)"
+        }
+      ]
+    },
+    {
+      "id": "100220029",
+      "name_en": "Pacha Set Mask",
+      "name_zh": "帕查面具（火）",
+      "slot": "mask",
+      "rarity": "Epic",
+      "family": "Pacha",
+      "stats": [
+        [
+          "def",
+          "flat",
+          -8
+        ],
+        [
+          "def",
+          "pct",
+          -0.05
+        ],
+        [
+          "hp",
+          "flat",
+          150
+        ],
+        [
+          "hp",
+          "pct",
+          0.1
+        ]
+      ],
+      "passives": []
+    },
+    {
+      "id": "100730001",
+      "name_en": "Simulacrum Umbra Mask",
+      "name_zh": "暗影面具",
+      "slot": "mask",
+      "rarity": "Epic",
+      "family": "Umbra",
+      "stats": [
+        [
+          "hp",
+          "flat",
+          250
+        ],
+        [
+          "hp",
+          "pct",
+          0.05
+        ],
+        [
+          "spd",
+          "flat",
+          -8
+        ]
+      ],
+      "passives": []
+    },
+    {
+      "id": "100220032",
+      "name_en": "Ullumi Set Mask",
+      "name_zh": "乌鲁米面具（草）",
+      "slot": "mask",
+      "rarity": "Epic",
+      "family": "Ullumi",
+      "stats": [
+        [
+          "dmg",
+          "flat",
+          24
+        ],
+        [
+          "dmg",
+          "pct",
+          0.1
+        ],
+        [
+          "hp",
+          "flat",
+          -50
+        ],
+        [
+          "hp",
+          "pct",
+          -0.05
+        ]
+      ],
+      "passives": []
+    },
+    {
+      "id": "100220027",
+      "name_en": "Uwatsi Set Mask",
+      "name_zh": "乌瓦齐面具（水）",
+      "slot": "mask",
+      "rarity": "Epic",
+      "family": "Uwatsi",
+      "stats": [
+        [
+          "def",
+          "flat",
+          24
+        ],
+        [
+          "def",
+          "pct",
+          0.3
+        ],
+        [
+          "spd",
+          "flat",
+          -10
+        ]
+      ],
+      "passives": []
+    },
+    {
+      "id": "100420022",
+      "name_en": "Hexopus Mask",
+      "name_zh": "Hexopus Mask",
+      "slot": "mask",
+      "rarity": "Rare",
+      "family": "",
+      "stats": [
+        [
+          "hp",
+          "flat",
+          100
+        ]
+      ],
+      "passives": []
+    },
+    {
+      "id": "100220065",
+      "name_en": "Mask of Supay",
+      "name_zh": "苏帕伊面具",
+      "slot": "mask",
+      "rarity": "Rare",
+      "family": "",
+      "stats": [
+        [
+          "hp",
+          "flat",
+          150
+        ],
+        [
+          "spd",
+          "flat",
+          -8
+        ]
+      ],
+      "passives": []
+    },
+    {
+      "id": "100420023",
+      "name_en": "Tribone Mask",
+      "name_zh": "Tribone Mask",
+      "slot": "mask",
+      "rarity": "Rare",
+      "family": "",
+      "stats": [
+        [
+          "hp",
+          "flat",
+          50
+        ],
+        [
+          "spd",
+          "flat",
+          8
+        ]
+      ],
+      "passives": []
+    },
+    {
+      "id": "100220036",
+      "name_en": "Warrior's Mask",
+      "name_zh": "战士面具",
+      "slot": "mask",
+      "rarity": "Rare",
+      "family": "",
+      "stats": [
+        [
+          "dmg",
+          "flat",
+          24
+        ],
+        [
+          "crt",
+          "pct",
+          -0.4
+        ]
+      ],
+      "passives": []
+    },
+    {
+      "id": "100420005",
+      "name_en": "Bob’s Mask",
+      "name_zh": "Bob’s Mask",
+      "slot": "mask",
+      "rarity": "Common",
+      "family": "",
+      "stats": [
+        [
+          "hp",
+          "flat",
+          25
+        ],
+        [
+          "def",
+          "flat",
+          4
+        ]
+      ],
+      "passives": []
+    },
+    {
+      "id": "100420007",
+      "name_en": "Gorp’s Mask",
+      "name_zh": "Gorp’s Mask",
+      "slot": "mask",
+      "rarity": "Common",
+      "family": "",
+      "stats": [
+        [
+          "hp",
+          "flat",
+          25
+        ],
+        [
+          "spd",
+          "flat",
+          4
+        ]
+      ],
+      "passives": []
+    },
+    {
+      "id": "100420003",
+      "name_en": "Happy Quad Mask",
+      "name_zh": "Happy Quad Mask",
+      "slot": "mask",
+      "rarity": "Common",
+      "family": "",
+      "stats": [
+        [
+          "spd",
+          "flat",
+          8
+        ]
+      ],
+      "passives": []
+    },
+    {
+      "id": "100420004",
+      "name_en": "Kind Plank",
+      "name_zh": "Kind Plank",
+      "slot": "mask",
+      "rarity": "Common",
+      "family": "",
+      "stats": [
+        [
+          "crt",
+          "pct",
+          0.4
+        ]
+      ],
+      "passives": []
+    },
+    {
+      "id": "100420009",
+      "name_en": "Pokerface Mask",
+      "name_zh": "Pokerface Mask",
+      "slot": "mask",
+      "rarity": "Common",
+      "family": "",
+      "stats": [
+        [
+          "dmg",
+          "flat",
+          4
+        ],
+        [
+          "crt",
+          "pct",
+          0.2
+        ]
+      ],
+      "passives": []
+    },
+    {
+      "id": "100420000",
+      "name_en": "Rhombus Mask",
+      "name_zh": "Rhombus Mask",
+      "slot": "mask",
+      "rarity": "Common",
+      "family": "",
+      "stats": [
+        [
+          "hp",
+          "flat",
+          50
+        ]
+      ],
+      "passives": []
+    },
+    {
+      "id": "100420010",
+      "name_en": "Shy Plank",
+      "name_zh": "Shy Plank",
+      "slot": "mask",
+      "rarity": "Common",
+      "family": "",
+      "stats": [
+        [
+          "dmg",
+          "flat",
+          4
+        ],
+        [
+          "spd",
+          "flat",
+          4
+        ]
+      ],
+      "passives": []
+    },
+    {
+      "id": "100420002",
+      "name_en": "T-Plank",
+      "name_zh": "T-Plank",
+      "slot": "mask",
+      "rarity": "Common",
+      "family": "",
+      "stats": [
+        [
+          "dmg",
+          "flat",
+          8
+        ]
+      ],
+      "passives": []
+    },
+    {
+      "id": "100420008",
+      "name_en": "Wrestler’s Mask",
+      "name_zh": "Wrestler’s Mask",
+      "slot": "mask",
+      "rarity": "Common",
+      "family": "",
+      "stats": [
+        [
+          "hp",
+          "flat",
+          25
+        ],
+        [
+          "crt",
+          "pct",
+          0.2
+        ]
+      ],
+      "passives": []
+    },
+    {
+      "id": "100420011",
+      "name_en": "Wrong Way Up!",
+      "name_zh": "Wrong Way Up!",
+      "slot": "mask",
+      "rarity": "Common",
+      "family": "",
+      "stats": [
+        [
+          "dmg",
+          "flat",
+          4
+        ],
+        [
+          "def",
+          "flat",
+          4
+        ]
+      ],
+      "passives": []
+    },
+    {
+      "id": "103010010",
+      "name_en": "Spiral Gold Necklace",
+      "name_zh": "螺旋金链",
+      "slot": "necklace",
+      "rarity": "Rare",
+      "family": "",
+      "stats": [
+        [
+          "hp",
+          "flat",
+          100
+        ]
+      ],
+      "passives": []
+    },
+    {
+      "id": "100730004",
+      "name_en": "Judicator’s Staff",
+      "name_zh": "审判法杖",
+      "slot": "offhand",
+      "rarity": "Legendary",
+      "family": "",
+      "stats": [
+        [
+          "hp",
+          "flat",
+          150
+        ],
+        [
+          "hp",
+          "pct",
+          0.1
+        ]
+      ],
+      "passives": [
+        {
+          "key": "hp_equalize",
+          "value": 1,
+          "label_zh": "每回合初均分存活全队血量比例",
+          "label_en": "Equalizes Living Team HP% Each Round"
+        }
+      ]
+    },
+    {
+      "id": "100620000",
+      "name_en": "Nina Wach’a",
+      "name_zh": "号角 (Nina Wach'a)",
+      "slot": "offhand",
+      "rarity": "Legendary",
+      "family": "",
+      "stats": [],
+      "passives": [
+        {
+          "key": "switch_stats",
+          "dmg_pct": 0.25,
+          "def_pct": 0.25,
+          "label_zh": "每回合交替 +25% 攻 / +25% 防",
+          "label_en": "Alternates +25% ATK / +25% DEF Each Round"
+        }
+      ]
+    },
+    {
+      "id": "100220041",
+      "name_en": "The Shield of Souls",
+      "name_zh": "灵魂之盾",
+      "slot": "offhand",
+      "rarity": "Legendary",
+      "family": "",
+      "stats": [
+        [
+          "hp",
+          "flat",
+          100
+        ],
+        [
+          "hp",
+          "pct",
+          0.05
+        ],
+        [
+          "dmg",
+          "flat",
+          16
+        ],
+        [
+          "dmg",
+          "pct",
+          0.05
+        ]
+      ],
+      "passives": [
+        {
+          "key": "no_dodge",
+          "value": 1,
+          "label_zh": "攻击必中（消除自然闪避）",
+          "label_en": "Cannot Be Naturally Dodged"
+        }
+      ]
+    },
+    {
+      "id": "100730005",
+      "name_en": "Ceremonial Shield",
+      "name_zh": "暗影礼仪盾",
+      "slot": "offhand",
+      "rarity": "Epic",
+      "family": "",
+      "stats": [
+        [
+          "hp",
+          "flat",
+          150
+        ],
+        [
+          "hp",
+          "pct",
+          0.05
+        ]
+      ],
+      "passives": []
+    },
+    {
+      "id": "100730006",
+      "name_en": "Decorated Bone",
+      "name_zh": "雕饰骨盾",
+      "slot": "offhand",
+      "rarity": "Rare",
+      "family": "",
+      "stats": [
+        [
+          "hp",
+          "flat",
+          100
+        ],
+        [
+          "spd",
+          "flat",
+          8
+        ]
+      ],
+      "passives": []
+    },
+    {
+      "id": "100220084",
+      "name_en": "Soulkeeper's Bottom",
+      "name_zh": "灵魂守望者裤子",
+      "slot": "pants",
+      "rarity": "Legendary",
+      "family": "Soul Keeper",
+      "stats": [
+        [
+          "hp",
+          "flat",
+          100
+        ],
+        [
+          "hp",
+          "pct",
+          0.05
+        ],
+        [
+          "spd",
+          "flat",
+          24
+        ]
+      ],
+      "passives": [
+        {
+          "key": "round_cd_reset",
+          "chance": 0.08,
+          "label_zh": "换轮 8% 概率重置冷却",
+          "label_en": "8% Chance to Reset CDs Each Round"
+        }
+      ]
+    },
+    {
+      "id": "100420028",
+      "name_en": "Bird Person Bottoms",
+      "name_zh": "鸟人裤子",
+      "slot": "pants",
+      "rarity": "Epic",
+      "family": "Bird Person",
+      "stats": [
+        [
+          "dmg",
+          "flat",
+          24
+        ],
+        [
+          "dmg",
+          "pct",
+          0.05
+        ]
+      ],
+      "passives": []
+    },
+    {
+      "id": "100740003",
+      "name_en": "Foxblossom Bottoms",
+      "name_zh": "狐花裤子",
+      "slot": "pants",
+      "rarity": "Epic",
+      "family": "Foxblossom",
+      "stats": [
+        [
+          "dmg",
+          "flat",
+          8
+        ],
+        [
+          "dmg",
+          "pct",
+          0.03
+        ],
+        [
+          "def",
+          "flat",
+          -8
+        ],
+        [
+          "hp",
+          "flat",
+          100
+        ],
+        [
+          "hp",
+          "pct",
+          0.02
+        ],
+        [
+          "spd",
+          "flat",
+          8
+        ]
+      ],
+      "passives": []
+    },
+    {
+      "id": "100120006",
+      "name_en": "Mainframe Bottom",
+      "name_zh": "主机裤子",
+      "slot": "pants",
+      "rarity": "Epic",
+      "family": "Mainframe",
+      "stats": [
+        [
+          "spd",
+          "flat",
+          8
+        ]
+      ],
+      "passives": [
+        {
+          "key": "round_spd",
+          "value": 8,
+          "max_rounds": 3,
+          "label_zh": "每轮 +8 速（最高 3 层）",
+          "label_en": "+8 SPD/Round (max 3x)"
+        }
+      ]
+    },
+    {
+      "id": "100220028",
+      "name_en": "Pacha Set Bottoms",
+      "name_zh": "帕查裤子（火）",
+      "slot": "pants",
+      "rarity": "Epic",
+      "family": "Pacha",
+      "stats": [
+        [
+          "def",
+          "flat",
+          -8
+        ],
+        [
+          "def",
+          "pct",
+          -0.05
+        ],
+        [
+          "hp",
+          "flat",
+          150
+        ],
+        [
+          "hp",
+          "pct",
+          0.1
+        ]
+      ],
+      "passives": []
+    },
+    {
+      "id": "100730003",
+      "name_en": "Simulacrum Umbra Bottom",
+      "name_zh": "暗影裤子",
+      "slot": "pants",
+      "rarity": "Epic",
+      "family": "Umbra",
+      "stats": [
+        [
+          "hp",
+          "flat",
+          250
+        ],
+        [
+          "hp",
+          "pct",
+          0.05
+        ],
+        [
+          "spd",
+          "flat",
+          -8
+        ]
+      ],
+      "passives": []
+    },
+    {
+      "id": "100220031",
+      "name_en": "Ullumi Set Bottoms",
+      "name_zh": "乌鲁米裤子（草）",
+      "slot": "pants",
+      "rarity": "Epic",
+      "family": "Ullumi",
+      "stats": [
+        [
+          "dmg",
+          "flat",
+          24
+        ],
+        [
+          "dmg",
+          "pct",
+          0.1
+        ],
+        [
+          "hp",
+          "flat",
+          -50
+        ],
+        [
+          "hp",
+          "pct",
+          -0.05
+        ]
+      ],
+      "passives": []
+    },
+    {
+      "id": "100220026",
+      "name_en": "Uwatsi Set Bottoms",
+      "name_zh": "乌瓦齐裤子（水）",
+      "slot": "pants",
+      "rarity": "Epic",
+      "family": "Uwatsi",
+      "stats": [
+        [
+          "def",
+          "flat",
+          24
+        ],
+        [
+          "def",
+          "pct",
+          0.3
+        ],
+        [
+          "spd",
+          "flat",
+          -10
+        ]
+      ],
+      "passives": []
+    },
+    {
+      "id": "100420025",
+      "name_en": "Loincloth",
+      "name_zh": "Loincloth",
+      "slot": "pants",
+      "rarity": "Rare",
+      "family": "",
+      "stats": [
+        [
+          "dmg",
+          "flat",
+          16
+        ]
+      ],
+      "passives": []
+    },
+    {
+      "id": "100220012",
+      "name_en": "Warrior's Legplates",
+      "name_zh": "战士护腿",
+      "slot": "pants",
+      "rarity": "Rare",
+      "family": "",
+      "stats": [
+        [
+          "dmg",
+          "flat",
+          -8
+        ],
+        [
+          "hp",
+          "flat",
+          150
+        ]
+      ],
+      "passives": []
+    },
+    {
+      "id": "100220016",
+      "name_en": "Winter Woolies",
+      "name_zh": "冬日毛裤",
+      "slot": "pants",
+      "rarity": "Rare",
+      "family": "",
+      "stats": [
+        [
+          "dmg",
+          "flat",
+          24
+        ],
+        [
+          "def",
+          "flat",
+          -8
+        ]
+      ],
+      "passives": []
+    },
+    {
+      "id": "100420021",
+      "name_en": "Common Kilt",
+      "name_zh": "Common Kilt",
+      "slot": "pants",
+      "rarity": "Common",
+      "family": "",
+      "stats": [
+        [
+          "dmg",
+          "flat",
+          8
+        ]
+      ],
+      "passives": []
+    },
+    {
+      "id": "100420019",
+      "name_en": "Commoner’s Trousers",
+      "name_zh": "Commoner’s Trousers",
+      "slot": "pants",
+      "rarity": "Common",
+      "family": "",
+      "stats": [
+        [
+          "def",
+          "flat",
+          8
+        ]
+      ],
+      "passives": []
+    },
+    {
+      "id": "100420017",
+      "name_en": "Lazy Legplates",
+      "name_zh": "Lazy Legplates",
+      "slot": "pants",
+      "rarity": "Common",
+      "family": "",
+      "stats": [
+        [
+          "spd",
+          "flat",
+          8
+        ]
+      ],
+      "passives": []
+    },
+    {
+      "id": "100420018",
+      "name_en": "Leaflet",
+      "name_zh": "Leaflet",
+      "slot": "pants",
+      "rarity": "Common",
+      "family": "",
+      "stats": [
+        [
+          "hp",
+          "flat",
+          50
+        ]
+      ],
+      "passives": []
+    },
+    {
+      "id": "100420020",
+      "name_en": "Villager’s Sarong",
+      "name_zh": "Villager’s Sarong",
+      "slot": "pants",
+      "rarity": "Common",
+      "family": "",
+      "stats": [
+        [
+          "crt",
+          "pct",
+          0.4
+        ]
+      ],
+      "passives": []
+    },
+    {
+      "id": "103010009",
+      "name_en": "Twisted Gold Ring",
+      "name_zh": "扭纹金戒",
+      "slot": "ring",
+      "rarity": "Rare",
+      "family": "",
+      "stats": [
+        [
+          "dmg",
+          "flat",
+          16
+        ]
+      ],
+      "passives": []
+    },
+    {
+      "id": "100220086",
+      "name_en": "Soulkeeper's Top",
+      "name_zh": "灵魂守望者上衣",
+      "slot": "shirt",
+      "rarity": "Legendary",
+      "family": "Soul Keeper",
+      "stats": [
+        [
+          "dmg",
+          "flat",
+          16
+        ],
+        [
+          "dmg",
+          "pct",
+          0.05
+        ],
+        [
+          "hp",
+          "flat",
+          100
+        ],
+        [
+          "hp",
+          "pct",
+          0.05
+        ]
+      ],
+      "passives": [
+        {
+          "key": "more_shield",
+          "value": 0.2,
+          "label_zh": "护盾强度 +20%",
+          "label_en": "+20% Shield Strength"
+        }
+      ]
+    },
+    {
+      "id": "100420027",
+      "name_en": "Bird Person Top",
+      "name_zh": "鸟人上衣",
+      "slot": "shirt",
+      "rarity": "Epic",
+      "family": "Bird Person",
+      "stats": [
+        [
+          "def",
+          "flat",
+          24
+        ],
+        [
+          "def",
+          "pct",
+          0.05
+        ]
+      ],
+      "passives": []
+    },
+    {
+      "id": "100740002",
+      "name_en": "Foxblossom Top",
+      "name_zh": "狐花上衣",
+      "slot": "shirt",
+      "rarity": "Epic",
+      "family": "Foxblossom",
+      "stats": [
+        [
+          "dmg",
+          "flat",
+          8
+        ],
+        [
+          "dmg",
+          "pct",
+          0.03
+        ],
+        [
+          "def",
+          "flat",
+          -8
+        ],
+        [
+          "hp",
+          "flat",
+          100
+        ],
+        [
+          "hp",
+          "pct",
+          0.02
+        ],
+        [
+          "spd",
+          "flat",
+          8
+        ]
+      ],
+      "passives": []
+    },
+    {
+      "id": "100120009",
+      "name_en": "Mainframe Top",
+      "name_zh": "主机上衣",
+      "slot": "shirt",
+      "rarity": "Epic",
+      "family": "Mainframe",
+      "stats": [
+        [
+          "def",
+          "flat",
+          24
+        ],
+        [
+          "def",
+          "pct",
+          -0.05
+        ]
+      ],
+      "passives": [
+        {
+          "key": "round_def",
+          "value": 0.07,
+          "max_rounds": 3,
+          "label_zh": "每轮 +7% 防（最高 3 层）",
+          "label_en": "+7% DEF/Round (max 3x)"
+        }
+      ]
+    },
+    {
+      "id": "100220030",
+      "name_en": "Pacha Set Top",
+      "name_zh": "帕查上衣（火）",
+      "slot": "shirt",
+      "rarity": "Epic",
+      "family": "Pacha",
+      "stats": [
+        [
+          "def",
+          "flat",
+          -8
+        ],
+        [
+          "def",
+          "pct",
+          -0.05
+        ],
+        [
+          "hp",
+          "flat",
+          150
+        ],
+        [
+          "hp",
+          "pct",
+          0.1
+        ]
+      ],
+      "passives": []
+    },
+    {
+      "id": "100730002",
+      "name_en": "Simulacrum Umbra Top",
+      "name_zh": "暗影上衣",
+      "slot": "shirt",
+      "rarity": "Epic",
+      "family": "Umbra",
+      "stats": [
+        [
+          "hp",
+          "flat",
+          250
+        ],
+        [
+          "hp",
+          "pct",
+          0.05
+        ],
+        [
+          "spd",
+          "flat",
+          -8
+        ]
+      ],
+      "passives": []
+    },
+    {
+      "id": "100220033",
+      "name_en": "Ullumi Set Top",
+      "name_zh": "乌鲁米上衣（草）",
+      "slot": "shirt",
+      "rarity": "Epic",
+      "family": "Ullumi",
+      "stats": [
+        [
+          "dmg",
+          "flat",
+          24
+        ],
+        [
+          "dmg",
+          "pct",
+          0.1
+        ],
+        [
+          "hp",
+          "flat",
+          -50
+        ],
+        [
+          "hp",
+          "pct",
+          -0.05
+        ]
+      ],
+      "passives": []
+    },
+    {
+      "id": "100220025",
+      "name_en": "Uwatsi Set Top",
+      "name_zh": "乌瓦齐上衣（水）",
+      "slot": "shirt",
+      "rarity": "Epic",
+      "family": "Uwatsi",
+      "stats": [
+        [
+          "def",
+          "flat",
+          24
+        ],
+        [
+          "def",
+          "pct",
+          0.3
+        ],
+        [
+          "spd",
+          "flat",
+          -10
+        ]
+      ],
+      "passives": []
+    },
+    {
+      "id": "100220078",
+      "name_en": "Bone Brace",
+      "name_zh": "骨甲护胸",
+      "slot": "shirt",
+      "rarity": "Rare",
+      "family": "",
+      "stats": [
+        [
+          "def",
+          "flat",
+          24
+        ],
+        [
+          "spd",
+          "flat",
+          -8
+        ]
+      ],
+      "passives": []
+    },
+    {
+      "id": "100420024",
+      "name_en": "Coconut Top",
+      "name_zh": "Coconut Top",
+      "slot": "shirt",
+      "rarity": "Rare",
+      "family": "",
+      "stats": [
+        [
+          "def",
+          "flat",
+          16
+        ]
+      ],
+      "passives": []
+    },
+    {
+      "id": "100420015",
+      "name_en": "Former Ladder",
+      "name_zh": "Former Ladder",
+      "slot": "shirt",
+      "rarity": "Common",
+      "family": "",
+      "stats": [
+        [
+          "crt",
+          "pct",
+          0.4
+        ]
+      ],
+      "passives": []
+    },
+    {
+      "id": "100420014",
+      "name_en": "Guarani Shoulderpads",
+      "name_zh": "Guarani Shoulderpads",
+      "slot": "shirt",
+      "rarity": "Common",
+      "family": "",
+      "stats": [
+        [
+          "hp",
+          "flat",
+          50
+        ]
+      ],
+      "passives": []
+    },
+    {
+      "id": "100420013",
+      "name_en": "Nahuati Necklace",
+      "name_zh": "Nahuati Necklace",
+      "slot": "shirt",
+      "rarity": "Common",
+      "family": "",
+      "stats": [
+        [
+          "dmg",
+          "flat",
+          8
+        ]
+      ],
+      "passives": []
+    },
+    {
+      "id": "100420012",
+      "name_en": "Piece o' Rope",
+      "name_zh": "Piece o' Rope",
+      "slot": "shirt",
+      "rarity": "Common",
+      "family": "",
+      "stats": [
+        [
+          "def",
+          "flat",
+          8
+        ]
+      ],
+      "passives": []
+    },
+    {
+      "id": "100420016",
+      "name_en": "Polar Trim",
+      "name_zh": "Polar Trim",
+      "slot": "shirt",
+      "rarity": "Common",
+      "family": "",
+      "stats": [
+        [
+          "spd",
+          "flat",
+          8
+        ]
+      ],
+      "passives": []
+    },
+    {
+      "id": "100740004",
+      "name_en": "Blossoming Wand of Huli Jing",
+      "name_zh": "狐狸法杖",
+      "slot": "weapon",
+      "rarity": "Legendary",
+      "family": "",
+      "stats": [
+        [
+          "dmg",
+          "flat",
+          16
+        ],
+        [
+          "dmg",
+          "pct",
+          0.05
+        ],
+        [
+          "hp",
+          "flat",
+          100
+        ],
+        [
+          "hp",
+          "pct",
+          0.05
+        ]
+      ],
+      "passives": [
+        {
+          "key": "spirit_bounce",
+          "chance": 0.1,
+          "primary_scale": 0.2,
+          "secondary_scale": 0.22,
+          "label_zh": "普攻 10% 触发 +20% 追击并弹射 22%",
+          "label_en": "Basic 10% Proc: +20% Hit & 22% Bounce"
+        }
+      ]
+    },
+    {
+      "id": "100220042",
+      "name_en": "The Mace of Souls",
+      "name_zh": "灵魂钉头锤",
+      "slot": "weapon",
+      "rarity": "Legendary",
+      "family": "",
+      "stats": [
+        [
+          "def",
+          "flat",
+          16
+        ],
+        [
+          "def",
+          "pct",
+          0.05
+        ],
+        [
+          "hp",
+          "flat",
+          100
+        ],
+        [
+          "hp",
+          "pct",
+          0.05
+        ]
+      ],
+      "passives": [
+        {
+          "key": "low_hp_execute",
+          "hp_pct": 0.5,
+          "dmg_bonus": 0.6,
+          "label_zh": "目标<50%HP时攻击+60%(含灼烧)",
+          "label_en": "+60% ATK vs Targets Below 50% HP (incl. Burn)"
+        }
+      ]
+    },
+    {
+      "id": "100220040",
+      "name_en": "The Staff of Treasure",
+      "name_zh": "宝藏法杖",
+      "slot": "weapon",
+      "rarity": "Legendary",
+      "family": "",
+      "stats": [
+        [
+          "crt",
+          "pct",
+          0.5
+        ],
+        [
+          "dmg",
+          "flat",
+          16
+        ],
+        [
+          "dmg",
+          "pct",
+          0.05
+        ]
+      ],
+      "passives": [
+        {
+          "key": "basic_pierce",
+          "value": 0.25,
+          "label_zh": "普攻无视目标 25% 防御",
+          "label_en": "Basic Attacks Ignore 25% DEF"
+        }
+      ]
+    },
+    {
+      "id": "100120010",
+      "name_en": "Klein Staff",
+      "name_zh": "克莱因法杖",
+      "slot": "weapon",
+      "rarity": "Legendary",
+      "family": "",
+      "stats": [
+        [
+          "dmg",
+          "flat",
+          16
+        ],
+        [
+          "dmg",
+          "pct",
+          0.05
+        ],
+        [
+          "hp",
+          "flat",
+          -100
+        ],
+        [
+          "hp",
+          "pct",
+          -0.25
+        ],
+        [
+          "spd",
+          "flat",
+          16
+        ]
+      ],
+      "passives": []
+    },
+    {
+      "id": "100420029",
+      "name_en": "The Claw",
+      "name_zh": "利爪",
+      "slot": "weapon",
+      "rarity": "Epic",
+      "family": "",
+      "stats": [
+        [
+          "hp",
+          "pct",
+          0.04
+        ],
+        [
+          "def",
+          "pct",
+          0.04
+        ],
+        [
+          "dmg",
+          "pct",
+          0.04
+        ],
+        [
+          "spd",
+          "flat",
+          4
+        ]
+      ],
+      "passives": []
+    }
+  ],
+  "sets": [
+    {
+      "family": "Soul Keeper",
+      "name_zh": "灵魂守望者套",
+      "name_en": "Soulkeeper Set",
+      "required_slots": [
+        "shirt",
+        "pants"
+      ],
+      "effect": {
+        "key": "lethal_save",
+        "heal": 0.1
+      },
+      "desc_zh": "全队共享 1 次濒死免死，晕 1 回合解控后恢复 10% 最大生命",
+      "desc_en": "Team-wide once-per-battle lethal save; restores 10% max HP after 1-turn stun"
+    },
+    {
+      "family": "Pacha",
+      "name_zh": "帕查套（火）",
+      "name_en": "Pacha Set (Fire)",
+      "required_slots": [
+        "shirt",
+        "pants"
+      ],
+      "effect": {
+        "key": "element_hp_dmg",
+        "element": "fire",
+        "hp_needed": 0.8,
+        "dmg_bonus": 0.4
+      },
+      "desc_zh": "火系 Zee 血量 > 80% 时攻击 +40%",
+      "desc_en": "Fire Zees gain +40% ATK while above 80% HP"
+    },
+    {
+      "family": "Uwatsi",
+      "name_zh": "乌瓦齐套（水）",
+      "name_en": "Uwatsi Set (Water)",
+      "required_slots": [
+        "shirt",
+        "pants"
+      ],
+      "effect": {
+        "key": "element_hp_dmg",
+        "element": "water",
+        "hp_needed": 0.8,
+        "dmg_bonus": 0.4
+      },
+      "desc_zh": "水系 Zee 血量 > 80% 时攻击 +40%",
+      "desc_en": "Water Zees gain +40% ATK while above 80% HP"
+    },
+    {
+      "family": "Ullumi",
+      "name_zh": "乌鲁米套（草）",
+      "name_en": "Ullumi Set (Grass)",
+      "required_slots": [
+        "shirt",
+        "pants"
+      ],
+      "effect": {
+        "key": "element_hp_dmg",
+        "element": "grass",
+        "hp_needed": 0.8,
+        "dmg_bonus": 0.4
+      },
+      "desc_zh": "草系 Zee 血量 > 80% 时攻击 +40%",
+      "desc_en": "Grass Zees gain +40% ATK while above 80% HP"
+    },
+    {
+      "family": "Umbra",
+      "name_zh": "暗影套",
+      "name_en": "Umbra Set",
+      "required_slots": [
+        "shirt",
+        "pants"
+      ],
+      "effect": {
+        "key": "missing_hp_lifesteal",
+        "step": 0.2,
+        "rate_per_step": 0.05
+      },
+      "desc_zh": "按损失血量分档提供 5%–25% 吸血（与天体面具独立叠加）",
+      "desc_en": "5%–25% Lifesteal scaling with missing HP (stacks with Celestial Mask)"
+    },
+    {
+      "family": "Foxblossom",
+      "name_zh": "狐花套",
+      "name_en": "Foxblossom Set",
+      "required_slots": [
+        "shirt",
+        "pants"
+      ],
+      "effect": {
+        "key": "ability_dodge",
+        "chance": 0.1
+      },
+      "desc_zh": "己方全体 10% 概率闪避敌方技能",
+      "desc_en": "10% chance for your Zees to dodge enemy abilities"
+    },
+    {
+      "family": "Mainframe",
+      "name_zh": "主机套",
+      "name_en": "Mainframe Set",
+      "required_slots": [
+        "shirt",
+        "pants"
+      ],
+      "effect": {
+        "key": "max_stack_pulse",
+        "power": 15
+      },
+      "desc_zh": "叠满 3 层后每回合初释放一次全队脉冲群伤",
+      "desc_en": "At 3 stacks, triggers team-wide Overload AoE pulse each round"
+    },
+    {
+      "family": "Bird Person",
+      "name_zh": "鸟人套",
+      "name_en": "Bird Person Set",
+      "required_slots": [
+        "shirt",
+        "pants"
+      ],
+      "effect": {
+        "key": "unique_elements_dmg",
+        "dmg_bonus": 0.1
+      },
+      "desc_zh": "出战队伍无重复属性时全队攻击 +10%",
+      "desc_en": "+10% ATK for the team when active Zees share no duplicate elements"
+    }
+  ],
+  "skills": {
+    "direct_attack": {
+      "name_en": "Direct Attack",
+      "name_zh": "普通攻击",
+      "cd": 0,
+      "target_team": "other",
+      "target_type": "target",
+      "data": {
+        "damage": {
+          "value": 95
+        }
+      }
+    },
+    "inti_action0": {
+      "name_en": "Smite",
+      "name_zh": "光辉惩击",
+      "cd": 2,
+      "target_team": "other",
+      "target_type": "target",
+      "data": {
+        "damage": {
+          "value": 144
+        },
+        "stealBuffs": true
+      }
+    },
+    "inti_action1": {
+      "name_en": "The Beginning",
+      "name_zh": "太初清场",
+      "cd": 2,
+      "target_team": "other",
+      "target_type": "all",
+      "data": {
+        "damage": {
+          "value": 69
+        },
+        "dispel": true
+      }
+    },
+    "yutu_action0": {
+      "name_en": "North Star",
+      "name_zh": "北辰弹星",
+      "cd": 2,
+      "target_team": "other",
+      "target_type": "target",
+      "data": {
+        "damage": {
+          "value": 65,
+          "bounceModifier": -0.15
+        },
+        "stun": {
+          "turns": 1
+        },
+        "firstStun": true
+      }
+    },
+    "yutu_action1": {
+      "name_en": "Cosmic Tempest",
+      "name_zh": "星界风暴",
+      "cd": 2,
+      "target_team": "other",
+      "target_type": "all",
+      "data": {
+        "damage": {
+          "value": 52
+        },
+        "burn": {
+          "turns": 2,
+          "value": 52
+        }
+      }
+    },
+    "karu_action0": {
+      "name_en": "Devour",
+      "name_zh": "虚空吞噬",
+      "cd": 2,
+      "target_team": "other",
+      "target_type": "target",
+      "data": {
+        "damage": {
+          "value": 86
+        },
+        "bloodthirst": {
+          "value": 0.5
+        }
+      }
+    },
+    "karu_action1": {
+      "name_en": "The End",
+      "name_zh": "终焉吸魂",
+      "cd": 2,
+      "target_team": "other",
+      "target_type": "all",
+      "data": {
+        "damage": {
+          "value": 43
+        },
+        "bloodthirst": {
+          "value": 0.5
+        }
+      }
+    },
+    "ronin_action_1": {
+      "name_en": "Transcendence",
+      "name_zh": "超凡嘲讽",
+      "cd": 2,
+      "target_team": "same",
+      "target_type": "self",
+      "data": {
+        "taunt": {
+          "turns": 1
+        },
+        "reflect": {
+          "turns": 1,
+          "value": 0.5,
+          "damageReduceValue": 0.5
+        }
+      }
+    },
+    "ronin_action_2": {
+      "name_en": "Empyrean Echo",
+      "name_zh": "天界回响",
+      "cd": 2,
+      "target_team": "other",
+      "target_type": "target",
+      "data": {
+        "damage": {
+          "value": 50
+        },
+        "shieldModifier": {
+          "value": 0.5
+        }
+      }
+    },
+    "lama_legendary_evo_1": {
+      "name_en": "Shapeshifter",
+      "name_zh": "幻形复制",
+      "cd": 2,
+      "target_team": "other",
+      "target_type": "target",
+      "data": {
+        "copy": true
+      }
+    },
+    "lama_legendary_evo_2": {
+      "name_en": "Monty's Box",
+      "name_zh": "三箱戏法",
+      "cd": 2,
+      "target_team": "same",
+      "target_type": "self",
+      "data": {
+        "boxDamage": {
+          "value": 74
+        }
+      }
+    },
+    "lama_basic_evo_1": {
+      "name_en": "Shapeshifter",
+      "name_zh": "幻形复制",
+      "cd": 3,
+      "target_team": "other",
+      "target_type": "target",
+      "data": {
+        "copy": true
+      }
+    },
+    "lama_basic_evo_2": {
+      "name_en": "Monty's Box",
+      "name_zh": "三箱戏法",
+      "cd": 3,
+      "target_team": "same",
+      "target_type": "self",
+      "data": {
+        "boxDamage": {
+          "value": 74
+        }
+      }
+    },
+    "niska_action0": {
+      "name_en": "Egg-cite",
+      "name_zh": "连蛋破防",
+      "cd": 2,
+      "target_team": "other",
+      "target_type": "target",
+      "data": {
+        "damage": {
+          "value": 65,
+          "weight": [
+            0.15,
+            0.7,
+            0.15
+          ]
+        },
+        "defenceDebuff": {
+          "value": -0.2,
+          "turns": 1
+        }
+      }
+    },
+    "niska_action1": {
+      "name_en": "Deluge-ional",
+      "name_zh": "怒潮削攻",
+      "cd": 2,
+      "target_team": "other",
+      "target_type": "all",
+      "data": {
+        "damage": {
+          "value": 78
+        },
+        "damageDebuff": {
+          "value": -0.2,
+          "turns": 1
+        }
+      }
+    },
+    "matoka_action0": {
+      "name_en": "Seeing Red",
+      "name_zh": "怒火冲撞",
+      "cd": 2,
+      "target_team": "other",
+      "target_type": "target",
+      "data": {
+        "damage": {
+          "value": 110
+        },
+        "stun": {
+          "turns": 1
+        }
+      }
+    },
+    "matoka_action1": {
+      "name_en": "Rain Fire",
+      "name_zh": "烈焰流星",
+      "cd": 2,
+      "target_team": "other",
+      "target_type": "all",
+      "data": {
+        "damage": {
+          "value": 58
+        },
+        "burn": {
+          "turns": 2,
+          "value": 34
+        }
+      }
+    },
+    "tonga_action0": {
+      "name_en": "Forest's Kiss",
+      "name_zh": "林间连吮",
+      "cd": 2,
+      "target_team": "other",
+      "target_type": "target",
+      "data": {
+        "damage": {
+          "value": 67,
+          "weight": [
+            0.15,
+            0.7,
+            0.15
+          ]
+        },
+        "bloodthirst": {
+          "value": 0.5
+        }
+      }
+    },
+    "tonga_action1": {
+      "name_en": "Amphibian Assault",
+      "name_zh": "灵蛙群破",
+      "cd": 2,
+      "target_team": "other",
+      "target_type": "all",
+      "data": {
+        "damage": {
+          "value": 55
+        },
+        "defenceDebuff": {
+          "value": -0.2,
+          "turns": 1
+        }
+      }
+    },
+    "fox_evo_1": {
+      "name_en": "Multi-attack",
+      "name_zh": "多重灵弹",
+      "cd": 1,
+      "target_team": "other",
+      "target_type": "target",
+      "data": {
+        "damage": {
+          "value": 60,
+          "weight": [
+            0.15,
+            0.7,
+            0.15
+          ]
+        }
+      }
+    },
+    "fox_fire_evo_2": {
+      "name_en": "Roasted",
+      "name_zh": "炙烤炎球",
+      "cd": 2,
+      "target_team": "other",
+      "target_type": "target",
+      "data": {
+        "damage": {
+          "value": 89
+        },
+        "burn": {
+          "turns": 2,
+          "value": 45
+        },
+        "empowered": {
+          "value": 0.2,
+          "stun": {
+            "turns": 1
+          }
+        }
+      }
+    },
+    "fox_water_evo_2": {
+      "name_en": "Bounce Back",
+      "name_zh": "水弹沉寂",
+      "cd": 2,
+      "target_team": "other",
+      "target_type": "target",
+      "data": {
+        "damage": {
+          "value": 55,
+          "bounceModifier": -0.15
+        },
+        "empowered": {
+          "value": 0.2,
+          "silence": {
+            "turns": 1
+          }
+        }
+      }
+    },
+    "fox_grass_evo_2": {
+      "name_en": "Roots Global",
+      "name_zh": "缠根显形",
+      "cd": 2,
+      "target_team": "other",
+      "target_type": "all",
+      "data": {
+        "damage": {
+          "value": 62
+        },
+        "empowered": {
+          "value": 0.2,
+          "reveal": true
+        }
+      }
+    },
+    "fox_radiant_evo_2": {
+      "name_en": "Flash Bang",
+      "name_zh": "闪光弹射",
+      "cd": 2,
+      "target_team": "other",
+      "target_type": "target",
+      "data": {
+        "damage": {
+          "value": 55,
+          "bounceModifier": -0.15
+        },
+        "empowered": {
+          "value": 0.2,
+          "blind": {
+            "turns": 1
+          }
+        }
+      }
+    },
+    "fox_dark_matter_evo_2": {
+      "name_en": "Lights Out",
+      "name_zh": "暗夜熄灯",
+      "cd": 2,
+      "target_team": "other",
+      "target_type": "all",
+      "data": {
+        "damage": {
+          "value": 48
+        },
+        "empowered": {
+          "value": 0.2,
+          "healReduction": {
+            "value": 0.5,
+            "turns": 2
+          }
+        }
+      }
+    },
+    "fox_astral_evo_2": {
+      "name_en": "Comet",
+      "name_zh": "星陨诅咒",
+      "cd": 2,
+      "target_team": "other",
+      "target_type": "target",
+      "data": {
+        "damage": {
+          "value": 89
+        },
+        "burn": {
+          "turns": 2,
+          "value": 45
+        },
+        "empowered": {
+          "value": 0.2,
+          "healToDamage": {
+            "turns": 2
+          }
+        }
+      }
+    },
+    "chomp_evo_1": {
+      "name_en": "Fishy Business",
+      "name_zh": "跃鱼弹晕",
+      "cd": 2,
+      "target_team": "other",
+      "target_type": "target",
+      "data": {
+        "damage": {
+          "value": 95,
+          "bounceModifier": -0.15
+        },
+        "stun": {
+          "turns": 1
+        },
+        "firstStun": true
+      }
+    },
+    "chomp_evo_2": {
+      "name_en": "Tricky Tooth",
+      "name_zh": "潜影利齿",
+      "cd": 3,
+      "target_team": "same",
+      "target_type": "self",
+      "data": {
+        "stealth": {
+          "turns": 1
+        },
+        "damageBuff": {
+          "value": 0.5,
+          "turns": 1
+        }
+      }
+    },
+    "gongo_evo_1": {
+      "name_en": "Rejuvenating Spines",
+      "name_zh": "复苏棘刺",
+      "cd": 2,
+      "target_team": "same",
+      "target_type": "target",
+      "data": {
+        "damageBuff": {
+          "value": 0.5,
+          "turns": 1
+        },
+        "healOvertime": {
+          "value": 0.107,
+          "turns": 2
+        }
+      }
+    },
+    "gongo_evo_2": {
+      "name_en": "Groove Vibe",
+      "name_zh": "荆棘反晕盾",
+      "cd": 2,
+      "target_team": "same",
+      "target_type": "target",
+      "data": {
+        "shield": {
+          "value": 0.11
+        },
+        "thorns": 2
+      }
+    },
+    "taka_evo_1": {
+      "name_en": "Seeds of Destruction",
+      "name_zh": "毁灭之种",
+      "cd": 2,
+      "target_team": "other",
+      "target_type": "all",
+      "data": {
+        "damage": {
+          "value": 65
+        },
+        "dispel": true
+      }
+    },
+    "taka_evo_2": {
+      "name_en": "Rock Whisperer",
+      "name_zh": "磐岩护盾",
+      "cd": 2,
+      "target_team": "same",
+      "target_type": "self",
+      "data": {
+        "shield": {
+          "value": 0.265
+        },
+        "shieldAttackBuff": 0.5
+      }
+    },
+    "zoomba_evo_1": {
+      "name_en": "Bee Positive!",
+      "name_zh": "蜂群疗愈",
+      "cd": 2,
+      "target_team": "same",
+      "target_type": "all",
+      "data": {
+        "heal": {
+          "value": 0.107
+        },
+        "cleanse": true
+      }
+    },
+    "zoomba_evo_2": {
+      "name_en": "Bee Gone!",
+      "name_zh": "蜂蜜盲烧",
+      "cd": 3,
+      "target_team": "other",
+      "target_type": "target",
+      "data": {
+        "blind": {
+          "turns": 2
+        },
+        "burn": {
+          "turns": 2,
+          "value": 123
+        }
+      }
+    },
+    "drax_evo_1": {
+      "name_en": "Nature's Calling",
+      "name_zh": "自然格挡",
+      "cd": 2,
+      "target_team": "same",
+      "target_type": "self",
+      "data": {
+        "taunt": {
+          "turns": 1
+        },
+        "blockShield": {
+          "value": 0.1
+        }
+      }
+    },
+    "drax_evo_2": {
+      "name_en": "Tough Snake",
+      "name_zh": "硬蛇爆盾",
+      "cd": 3,
+      "target_team": "same",
+      "target_type": "self",
+      "data": {
+        "explosiveShield": {
+          "value": 0.4,
+          "turns": 2
+        }
+      }
+    },
+    "trumpy_evo_1": {
+      "name_en": "Reverse Harm",
+      "name_zh": "反噬嘲讽",
+      "cd": 2,
+      "target_team": "same",
+      "target_type": "self",
+      "data": {
+        "taunt": {
+          "turns": 1
+        },
+        "reflect": {
+          "turns": 1,
+          "value": 0.4,
+          "damageReduceValue": 0.4
+        }
+      }
+    },
+    "trumpy_evo_2": {
+      "name_en": "Trunk Smooch",
+      "name_zh": "蓄伤反击",
+      "cd": 2,
+      "target_team": "both",
+      "target_type": "target",
+      "data": {
+        "absorb": {
+          "maxValueModifier": 0.4,
+          "modifier": 2.5
+        }
+      }
+    },
+    "squill_evo_1": {
+      "name_en": "Bouncing Bubble",
+      "name_zh": "弹跳泡泡",
+      "cd": 2,
+      "target_team": "same",
+      "target_type": "target",
+      "data": {
+        "heal": {
+          "value": 0.1
+        },
+        "blockShield": {
+          "value": 0
+        }
+      }
+    },
+    "squill_evo_2": {
+      "name_en": "So Toxic!",
+      "name_zh": "剧毒诅咒",
+      "cd": 3,
+      "target_team": "other",
+      "target_type": "target",
+      "data": {
+        "damage": {
+          "value": 115
+        },
+        "healToDamage": {
+          "turns": 2
+        }
+      }
+    },
+    "hotpot_evo_1": {
+      "name_en": "Pot-ector",
+      "name_zh": "铁锅护嘲",
+      "cd": 2,
+      "target_team": "same",
+      "target_type": "self",
+      "data": {
+        "taunt": {
+          "turns": 1
+        },
+        "shield": {
+          "value": 0.265
+        }
+      }
+    },
+    "hotpot_evo_2": {
+      "name_en": "Hot Plot",
+      "name_zh": "沸锅转盾",
+      "cd": 3,
+      "target_team": "other",
+      "target_type": "all",
+      "data": {
+        "damage": {
+          "value": 50
+        },
+        "damageToShield": 0.5
+      }
+    },
+    "chaka_evo_1": {
+      "name_en": "Flaming Breath",
+      "name_zh": "烈焰吐息",
+      "cd": 2,
+      "target_team": "other",
+      "target_type": "target",
+      "data": {
+        "damage": {
+          "value": 105
+        },
+        "burn": {
+          "turns": 2,
+          "value": 50
+        }
+      }
+    },
+    "chaka_evo_2": {
+      "name_en": "Burn-e-rang",
+      "name_zh": "焰棘反噬",
+      "cd": 2,
+      "target_team": "same",
+      "target_type": "self",
+      "data": {
+        "reflect": {
+          "turns": 1,
+          "value": 0.3,
+          "damageReduceValue": 0.3
+        },
+        "bloodthirst": {
+          "value": 0.5
+        },
+        "damageBuff": {
+          "value": 0.5,
+          "turns": 1
+        }
+      }
+    },
+    "rako_evo_1": {
+      "name_en": "Hex Shot",
+      "name_zh": "咒影致盲",
+      "cd": 2,
+      "target_team": "other",
+      "target_type": "target",
+      "data": {
+        "damage": {
+          "value": 70
+        },
+        "blind": {
+          "turns": 1
+        }
+      }
+    },
+    "rako_evo_2": {
+      "name_en": "Fade Out",
+      "name_zh": "潜影群袭",
+      "cd": 3,
+      "target_team": "same",
+      "target_type": "self",
+      "data": {
+        "stealth": {
+          "turns": 1
+        },
+        "targetAllBuff": {
+          "turns": 1
+        }
+      }
+    },
+    "moku_evo_1": {
+      "name_en": "Pile On",
+      "name_zh": "落叶嘲讽",
+      "cd": 2,
+      "target_team": "same",
+      "target_type": "self",
+      "data": {
+        "taunt": {
+          "turns": 1
+        },
+        "damageReduce": {
+          "turns": 1,
+          "value": 0.4
+        }
+      }
+    },
+    "moku_evo_2": {
+      "name_en": "Fall Back",
+      "name_zh": "落叶伏击",
+      "cd": 3,
+      "target_team": "same",
+      "target_type": "self",
+      "data": {
+        "taunt": {
+          "turns": 1
+        },
+        "leafHide": {
+          "turns": 1,
+          "aoePower": 75
+        }
+      }
+    }
+  },
+  "species_kits": {
+    "inti": {
+      "single_stage": true,
+      "evo1": [
+        "direct_attack",
+        "inti_action0",
+        "inti_action1"
+      ],
+      "evo2": [
+        "direct_attack",
+        "inti_action0",
+        "inti_action1"
+      ],
+      "innate": []
+    },
+    "yutu": {
+      "single_stage": true,
+      "evo1": [
+        "direct_attack",
+        "yutu_action0",
+        "yutu_action1"
+      ],
+      "evo2": [
+        "direct_attack",
+        "yutu_action0",
+        "yutu_action1"
+      ],
+      "innate": []
+    },
+    "karu": {
+      "single_stage": true,
+      "evo1": [
+        "direct_attack",
+        "karu_action0",
+        "karu_action1"
+      ],
+      "evo2": [
+        "direct_attack",
+        "karu_action0",
+        "karu_action1"
+      ],
+      "innate": []
+    },
+    "sacred-inaji": {
+      "single_stage": true,
+      "evo1": [
+        "direct_attack",
+        "ronin_action_1",
+        "ronin_action_2"
+      ],
+      "evo2": [
+        "direct_attack",
+        "ronin_action_1",
+        "ronin_action_2"
+      ],
+      "innate": [
+        "ronin_surge"
+      ]
+    },
+    "funky-curve-llama": {
+      "single_stage": false,
+      "evo1": [
+        "direct_attack",
+        "lama_legendary_evo_1"
+      ],
+      "evo2": [
+        "direct_attack",
+        "lama_legendary_evo_1",
+        "lama_legendary_evo_2"
+      ],
+      "innate": []
+    },
+    "niska": {
+      "single_stage": true,
+      "evo1": [
+        "direct_attack",
+        "niska_action0",
+        "niska_action1"
+      ],
+      "evo2": [
+        "direct_attack",
+        "niska_action0",
+        "niska_action1"
+      ],
+      "innate": []
+    },
+    "matoka": {
+      "single_stage": true,
+      "evo1": [
+        "direct_attack",
+        "matoka_action0",
+        "matoka_action1"
+      ],
+      "evo2": [
+        "direct_attack",
+        "matoka_action0",
+        "matoka_action1"
+      ],
+      "innate": []
+    },
+    "shukti": {
+      "single_stage": true,
+      "evo1": [
+        "direct_attack",
+        "tonga_action0",
+        "tonga_action1"
+      ],
+      "evo2": [
+        "direct_attack",
+        "tonga_action0",
+        "tonga_action1"
+      ],
+      "innate": []
+    },
+    "inaji": {
+      "single_stage": true,
+      "evo1": [
+        "direct_attack",
+        "ronin_action_1",
+        "ronin_action_2"
+      ],
+      "evo2": [
+        "direct_attack",
+        "ronin_action_1",
+        "ronin_action_2"
+      ],
+      "innate": [
+        "ronin_surge"
+      ]
+    },
+    "curve-llama": {
+      "single_stage": false,
+      "evo1": [
+        "direct_attack",
+        "lama_basic_evo_1"
+      ],
+      "evo2": [
+        "direct_attack",
+        "lama_basic_evo_1",
+        "lama_basic_evo_2"
+      ],
+      "innate": []
+    },
+    "fipsa": {
+      "single_stage": false,
+      "evo1": [
+        "direct_attack",
+        "fox_evo_1"
+      ],
+      "evo2": [
+        "direct_attack",
+        "fox_evo_1",
+        "fox_fire_evo_2"
+      ],
+      "innate": [
+        "fox_charge"
+      ]
+    },
+    "wapsa": {
+      "single_stage": false,
+      "evo1": [
+        "direct_attack",
+        "fox_evo_1"
+      ],
+      "evo2": [
+        "direct_attack",
+        "fox_evo_1",
+        "fox_water_evo_2"
+      ],
+      "innate": [
+        "fox_charge"
+      ]
+    },
+    "grapsa": {
+      "single_stage": false,
+      "evo1": [
+        "direct_attack",
+        "fox_evo_1"
+      ],
+      "evo2": [
+        "direct_attack",
+        "fox_evo_1",
+        "fox_grass_evo_2"
+      ],
+      "innate": [
+        "fox_charge"
+      ]
+    },
+    "gaisma": {
+      "single_stage": false,
+      "evo1": [
+        "direct_attack",
+        "fox_evo_1"
+      ],
+      "evo2": [
+        "direct_attack",
+        "fox_evo_1",
+        "fox_radiant_evo_2"
+      ],
+      "innate": [
+        "fox_charge"
+      ]
+    },
+    "tumsa": {
+      "single_stage": false,
+      "evo1": [
+        "direct_attack",
+        "fox_evo_1"
+      ],
+      "evo2": [
+        "direct_attack",
+        "fox_evo_1",
+        "fox_dark_matter_evo_2"
+      ],
+      "innate": [
+        "fox_charge"
+      ]
+    },
+    "kosma": {
+      "single_stage": false,
+      "evo1": [
+        "direct_attack",
+        "fox_evo_1"
+      ],
+      "evo2": [
+        "direct_attack",
+        "fox_evo_1",
+        "fox_astral_evo_2"
+      ],
+      "innate": [
+        "fox_charge"
+      ]
+    },
+    "chomp": {
+      "single_stage": false,
+      "evo1": [
+        "direct_attack",
+        "chomp_evo_1"
+      ],
+      "evo2": [
+        "direct_attack",
+        "chomp_evo_1",
+        "chomp_evo_2"
+      ],
+      "innate": []
+    },
+    "gongo": {
+      "single_stage": false,
+      "evo1": [
+        "direct_attack",
+        "gongo_evo_1"
+      ],
+      "evo2": [
+        "direct_attack",
+        "gongo_evo_1",
+        "gongo_evo_2"
+      ],
+      "innate": []
+    },
+    "taka": {
+      "single_stage": false,
+      "evo1": [
+        "direct_attack",
+        "taka_evo_1"
+      ],
+      "evo2": [
+        "direct_attack",
+        "taka_evo_1",
+        "taka_evo_2"
+      ],
+      "innate": []
+    },
+    "zoomba": {
+      "single_stage": false,
+      "evo1": [
+        "direct_attack",
+        "zoomba_evo_1"
+      ],
+      "evo2": [
+        "direct_attack",
+        "zoomba_evo_1",
+        "zoomba_evo_2"
+      ],
+      "innate": []
+    },
+    "drax": {
+      "single_stage": false,
+      "evo1": [
+        "direct_attack",
+        "drax_evo_1"
+      ],
+      "evo2": [
+        "direct_attack",
+        "drax_evo_1",
+        "drax_evo_2"
+      ],
+      "innate": []
+    },
+    "trumpy": {
+      "single_stage": false,
+      "evo1": [
+        "direct_attack",
+        "trumpy_evo_1"
+      ],
+      "evo2": [
+        "direct_attack",
+        "trumpy_evo_1",
+        "trumpy_evo_2"
+      ],
+      "innate": [
+        "injury_store"
+      ]
+    },
+    "squill": {
+      "single_stage": false,
+      "evo1": [
+        "direct_attack",
+        "squill_evo_1"
+      ],
+      "evo2": [
+        "direct_attack",
+        "squill_evo_1",
+        "squill_evo_2"
+      ],
+      "innate": []
+    },
+    "hotpot": {
+      "single_stage": false,
+      "evo1": [
+        "direct_attack",
+        "hotpot_evo_1"
+      ],
+      "evo2": [
+        "direct_attack",
+        "hotpot_evo_1",
+        "hotpot_evo_2"
+      ],
+      "innate": []
+    },
+    "chaka": {
+      "single_stage": false,
+      "evo1": [
+        "direct_attack",
+        "chaka_evo_1"
+      ],
+      "evo2": [
+        "direct_attack",
+        "chaka_evo_1",
+        "chaka_evo_2"
+      ],
+      "innate": []
+    },
+    "rako": {
+      "single_stage": false,
+      "evo1": [
+        "direct_attack",
+        "rako_evo_1"
+      ],
+      "evo2": [
+        "direct_attack",
+        "rako_evo_1",
+        "rako_evo_2"
+      ],
+      "innate": [],
+      "est_lv1": {
+        "dmg": 56,
+        "def": 47,
+        "crt": 0.15,
+        "spd": 204
+      }
+    },
+    "moku": {
+      "single_stage": false,
+      "evo1": [
+        "direct_attack",
+        "moku_evo_1"
+      ],
+      "evo2": [
+        "direct_attack",
+        "moku_evo_1",
+        "moku_evo_2"
+      ],
+      "innate": []
+    }
+  },
+  "gear_presets": [
+    {
+      "id": "soul_nina",
+      "label_zh": "灵魂套 + 锤 + 号角",
+      "label_en": "Soulkeeper + Mace + Nina",
+      "slots": {
+        "mask": "100220061",
+        "shirt": "100220086",
+        "pants": "100220084",
+        "weapon": "100220042",
+        "offhand": "100620000",
+        "ring": "103010009",
+        "necklace": "103010010"
+      }
+    },
+    {
+      "id": "soul_shield",
+      "label_zh": "灵魂套 + 锤 + 灵魂盾",
+      "label_en": "Soulkeeper + Mace + Shield",
+      "slots": {
+        "mask": "100220061",
+        "shirt": "100220086",
+        "pants": "100220084",
+        "weapon": "100220042",
+        "offhand": "100220041",
+        "ring": "103010009",
+        "necklace": "103010010"
+      }
+    },
+    {
+      "id": "sasquatch_nina",
+      "label_zh": "大脚怪 + 灵魂衣裤 + 号角",
+      "label_en": "Sasquatch + Soul + Nina",
+      "slots": {
+        "mask": "100220062",
+        "shirt": "100220086",
+        "pants": "100220084",
+        "weapon": "100220042",
+        "offhand": "100620000",
+        "ring": "103010009",
+        "necklace": "103010010"
+      }
+    },
+    {
+      "id": "umbra_fox",
+      "label_zh": "暗影套 + 狐杖 + 审判",
+      "label_en": "Umbra + Fox Staff + Judicator",
+      "slots": {
+        "mask": "100220061",
+        "shirt": "100730002",
+        "pants": "100730003",
+        "weapon": "100740004",
+        "offhand": "100730004",
+        "ring": "103010009",
+        "necklace": "103010010"
+      }
+    },
+    {
+      "id": "pacha_boss",
+      "label_zh": "火帕查 + 锤 + 灵魂盾",
+      "label_en": "Pacha Fire + Mace + Shield",
+      "slots": {
+        "mask": "100220061",
+        "shirt": "100220030",
+        "pants": "100220028",
+        "weapon": "100220042",
+        "offhand": "100220041",
+        "ring": "103010009",
+        "necklace": "103010010"
+      }
+    },
+    {
+      "id": "uwatsi_water",
+      "label_zh": "水乌瓦齐 + 宝藏 + 灵魂盾",
+      "label_en": "Uwatsi Water + Treasure + Shield",
+      "slots": {
+        "mask": "100220027",
+        "shirt": "100220025",
+        "pants": "100220026",
+        "weapon": "100220040",
+        "offhand": "100220041",
+        "ring": "103010009",
+        "necklace": "103010010"
+      }
+    },
+    {
+      "id": "fox_dodge",
+      "label_zh": "狐花闪避 + 狐杖 + 灵魂盾",
+      "label_en": "Foxblossom + Fox Staff + Shield",
+      "slots": {
+        "mask": "100220063",
+        "shirt": "100740002",
+        "pants": "100740003",
+        "weapon": "100740004",
+        "offhand": "100220041",
+        "ring": "103010009",
+        "necklace": "103010010"
+      }
+    },
+    {
+      "id": "budget_bird",
+      "label_zh": "平民鸟人套 + 利爪 + 礼仪盾",
+      "label_en": "Budget Bird + Claw + Ceremonial",
+      "slots": {
+        "mask": "100420026",
+        "shirt": "100420027",
+        "pants": "100420028",
+        "weapon": "100420029",
+        "offhand": "100730005",
+        "ring": "",
+        "necklace": ""
+      }
+    },
+    {
+      "id": "naked",
+      "label_zh": "清空装备（裸装）",
+      "label_en": "Unequip All (Naked)",
+      "slots": {
+        "mask": "",
+        "shirt": "",
+        "pants": "",
+        "weapon": "",
+        "offhand": "",
+        "ring": "",
+        "necklace": ""
+      }
+    }
+  ],
+  "match_presets": [
+    {
+      "id": "heist_meta_3v3",
+      "format": "3v3",
+      "defender_bonus": true,
+      "label_zh": "3v3 Heist 攻防：双 Niska + Karu 破阵 vs 双 Matoka + Niska (号角守军)",
+      "label_en": "3v3 Heist Raid: 2x Niska + Karu vs 2x Matoka + Niska (Nina Defense)",
+      "sideA": {
+        "ai": "auto",
+        "nina_start": "dmg",
+        "gear": {
+          "mask": "100220062",
+          "shirt": "100220086",
+          "pants": "100220084",
+          "weapon": "100220042",
+          "offhand": "100620000",
+          "ring": "103010009",
+          "necklace": "103010010"
+        },
+        "team": [
+          {
+            "id": "niska",
+            "level": 99
+          },
+          {
+            "id": "niska",
+            "level": 99
+          },
+          {
+            "id": "karu",
+            "level": 99
+          }
+        ]
+      },
+      "sideB": {
+        "ai": "auto",
+        "nina_start": "dmg",
+        "gear": {
+          "mask": "100220061",
+          "shirt": "100220086",
+          "pants": "100220084",
+          "weapon": "100220042",
+          "offhand": "100620000",
+          "ring": "103010009",
+          "necklace": "103010010"
+        },
+        "team": [
+          {
+            "id": "matoka",
+            "level": 99
+          },
+          {
+            "id": "matoka",
+            "level": 99
+          },
+          {
+            "id": "niska",
+            "level": 99
+          }
+        ]
+      }
+    },
+    {
+      "id": "heist_ronin_3v3",
+      "format": "3v3",
+      "defender_bonus": true,
+      "label_zh": "3v3 经典铁桶：Yutu + Karu + Inti vs Zoomba + 双 Sacred Inaji (审判)",
+      "label_en": "3v3 Genesis vs Tank: Yutu + Karu + Inti vs Zoomba + 2x Sacred Inaji",
+      "sideA": {
+        "ai": "auto",
+        "nina_start": "dmg",
+        "gear": {
+          "mask": "100220062",
+          "shirt": "100220086",
+          "pants": "100220084",
+          "weapon": "100220042",
+          "offhand": "100220041",
+          "ring": "103010009",
+          "necklace": "103010010"
+        },
+        "team": [
+          {
+            "id": "yutu",
+            "level": 99
+          },
+          {
+            "id": "karu",
+            "level": 99
+          },
+          {
+            "id": "inti",
+            "level": 99
+          }
+        ]
+      },
+      "sideB": {
+        "ai": "auto",
+        "nina_start": "dmg",
+        "gear": {
+          "mask": "100220061",
+          "shirt": "100220086",
+          "pants": "100220084",
+          "weapon": "100220042",
+          "offhand": "100730004",
+          "ring": "103010009",
+          "necklace": "103010010"
+        },
+        "team": [
+          {
+            "id": "zoomba",
+            "level": 99
+          },
+          {
+            "id": "sacred-inaji",
+            "level": 99
+          },
+          {
+            "id": "sacred-inaji",
+            "level": 99
+          }
+        ]
+      }
+    },
+    {
+      "id": "budget_3v3",
+      "format": "3v3",
+      "defender_bonus": false,
+      "label_zh": "3v3 平民实战：Drax + Zoomba + Chomp (鸟人+利爪+礼仪盾) vs Hotpot + Taka + Squill",
+      "label_en": "3v3 Budget F2P: Drax + Zoomba + Chomp (Bird+Claw+Ceremonial) vs Hotpot + Taka + Squill",
+      "sideA": {
+        "ai": "auto",
+        "nina_start": "dmg",
+        "gear": {
+          "mask": "100420026",
+          "shirt": "100420027",
+          "pants": "100420028",
+          "weapon": "100420029",
+          "offhand": "100730005",
+          "ring": "",
+          "necklace": ""
+        },
+        "team": [
+          {
+            "id": "drax",
+            "level": 60
+          },
+          {
+            "id": "zoomba",
+            "level": 60
+          },
+          {
+            "id": "chomp",
+            "level": 60
+          }
+        ]
+      },
+      "sideB": {
+        "ai": "auto",
+        "nina_start": "dmg",
+        "gear": {
+          "mask": "100420026",
+          "shirt": "100420027",
+          "pants": "100420028",
+          "weapon": "100420029",
+          "offhand": "100730005",
+          "ring": "",
+          "necklace": ""
+        },
+        "team": [
+          {
+            "id": "hotpot",
+            "level": 60
+          },
+          {
+            "id": "taka",
+            "level": 60
+          },
+          {
+            "id": "squill",
+            "level": 60
+          }
+        ]
+      }
+    },
+    {
+      "id": "umbra_5v5",
+      "format": "5v5",
+      "defender_bonus": false,
+      "label_zh": "5v5 暗影续航对决：Inaji + Zoomba + Gongo + Chomp + Taka vs 狐花五人队",
+      "label_en": "5v5 Sustain Clash: Inaji + Zoomba + Gongo + Chomp + Taka vs Foxblossom 5v5",
+      "sideA": {
+        "ai": "auto",
+        "nina_start": "dmg",
+        "gear": {
+          "mask": "100220061",
+          "shirt": "100730002",
+          "pants": "100730003",
+          "weapon": "100740004",
+          "offhand": "100730004",
+          "ring": "103010009",
+          "necklace": "103010010"
+        },
+        "team": [
+          {
+            "id": "inaji",
+            "level": 99
+          },
+          {
+            "id": "zoomba",
+            "level": 99
+          },
+          {
+            "id": "gongo",
+            "level": 99
+          },
+          {
+            "id": "chomp",
+            "level": 99
+          },
+          {
+            "id": "taka",
+            "level": 99
+          }
+        ]
+      },
+      "sideB": {
+        "ai": "auto",
+        "nina_start": "dmg",
+        "gear": {
+          "mask": "100220063",
+          "shirt": "100740002",
+          "pants": "100740003",
+          "weapon": "100220042",
+          "offhand": "100220041",
+          "ring": "103010009",
+          "necklace": "103010010"
+        },
+        "team": [
+          {
+            "id": "drax",
+            "level": 99
+          },
+          {
+            "id": "squill",
+            "level": 99
+          },
+          {
+            "id": "fipsa",
+            "level": 99
+          },
+          {
+            "id": "wapsa",
+            "level": 99
+          },
+          {
+            "id": "tumsa",
+            "level": 99
+          }
+        ]
+      }
+    },
+    {
+      "id": "allstar_5v5",
+      "format": "5v5",
+      "defender_bonus": false,
+      "label_zh": "5v5 顶配全明星：Inti + Yutu + Karu + Sacred Inaji + Zoomba vs 双 Matoka + 双 Niska + Moku",
+      "label_en": "5v5 All-Stars: Inti + Yutu + Karu + Sacred Inaji + Zoomba vs 2x Matoka + 2x Niska + Moku",
+      "sideA": {
+        "ai": "auto",
+        "nina_start": "dmg",
+        "gear": {
+          "mask": "100220061",
+          "shirt": "100220086",
+          "pants": "100220084",
+          "weapon": "100220042",
+          "offhand": "100220041",
+          "ring": "103010009",
+          "necklace": "103010010"
+        },
+        "team": [
+          {
+            "id": "inti",
+            "level": 99
+          },
+          {
+            "id": "yutu",
+            "level": 99
+          },
+          {
+            "id": "karu",
+            "level": 99
+          },
+          {
+            "id": "sacred-inaji",
+            "level": 99
+          },
+          {
+            "id": "zoomba",
+            "level": 99
+          }
+        ]
+      },
+      "sideB": {
+        "ai": "auto",
+        "nina_start": "dmg",
+        "gear": {
+          "mask": "100220062",
+          "shirt": "100220086",
+          "pants": "100220084",
+          "weapon": "100740004",
+          "offhand": "100620000",
+          "ring": "103010009",
+          "necklace": "103010010"
+        },
+        "team": [
+          {
+            "id": "matoka",
+            "level": 99
+          },
+          {
+            "id": "matoka",
+            "level": 99
+          },
+          {
+            "id": "niska",
+            "level": 99
+          },
+          {
+            "id": "niska",
+            "level": 99
+          },
+          {
+            "id": "moku",
+            "level": 99
+          }
+        ]
+      }
+    }
+  ]
+}

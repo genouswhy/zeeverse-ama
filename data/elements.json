@@ -1,0 +1,79 @@
+{
+  "verified_patch": "1.21.2",
+  "source": "https://gamedocs.zeeverse.com/gameplay/zee",
+  "elements": [
+    {
+      "id": "fire",
+      "en": "Fire",
+      "zh": "火",
+      "group": "base",
+      "color": "#d9534f"
+    },
+    {
+      "id": "grass",
+      "en": "Grass",
+      "zh": "草",
+      "group": "base",
+      "color": "#2f9e5b"
+    },
+    {
+      "id": "water",
+      "en": "Water",
+      "zh": "水",
+      "group": "base",
+      "color": "#2b7de9"
+    },
+    {
+      "id": "dark_matter",
+      "en": "Dark Matter",
+      "zh": "暗物质",
+      "group": "rare",
+      "color": "#7c4dff"
+    },
+    {
+      "id": "astral",
+      "en": "Astral",
+      "zh": "星界",
+      "group": "rare",
+      "color": "#0097a7"
+    },
+    {
+      "id": "radiant",
+      "en": "Radiant",
+      "zh": "光辉",
+      "group": "rare",
+      "color": "#d49b1a"
+    },
+    {
+      "id": "neutral",
+      "en": "Neutral",
+      "zh": "无属性",
+      "group": "neutral",
+      "color": "#6b7d75"
+    }
+  ],
+  "strong_against": {
+    "fire": [
+      "grass"
+    ],
+    "grass": [
+      "water"
+    ],
+    "water": [
+      "fire"
+    ],
+    "dark_matter": [
+      "astral",
+      "fire"
+    ],
+    "astral": [
+      "grass",
+      "radiant"
+    ],
+    "radiant": [
+      "dark_matter",
+      "water"
+    ],
+    "neutral": []
+  }
+}

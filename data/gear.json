@@ -1,0 +1,366 @@
+{
+  "verified_patch": "1.21.2",
+  "verified_date": "2026-12-27",
+  "sets": [
+    {
+      "name": "Pacha Set",
+      "zh": "帕查套（火系）",
+      "item_ids": [
+        "100220029",
+        "100220030",
+        "100220028"
+      ],
+      "pieces": "Mask / Top / Bottoms (2pc Top+Bottom activates set bonus)",
+      "pieces_zh": "面具 / 上衣 / 裤子（衣裤 2 件即可激活套装效果）",
+      "effect_en": "Fire Tribe Zees gain +40% DMG while above 80% HP (> 80%). Drops immediately once HP falls below threshold.",
+      "effect_zh": "火系 Zee 在 HP > 80% 时获得 +40% 伤害；一旦跌破 80% 当回合即失效。",
+      "text_lag": false,
+      "note_en": "Core world boss & fire PvE DPS set; pair with full-HP reserve swaps to preserve the > 80% HP threshold.",
+      "note_zh": "火队打世界 Boss 与高伤 PvE 的核心套装；掉血破 80% 时善用满血替补零回合换宠保加成。",
+      "id": "set-pacha-set"
+    },
+    {
+      "name": "Uwatsi Set",
+      "zh": "乌瓦齐套（水系）",
+      "item_ids": [
+        "100220027",
+        "100220025",
+        "100220026"
+      ],
+      "pieces": "Mask / Top / Bottoms",
+      "pieces_zh": "面具 / 上衣 / 裤子",
+      "effect_en": "Water Tribe Zees gain +40% DMG while above 80% HP (> 80%). v1.21.0 reworked piece stats to +30% DEF (removed ATK penalty) and -10 SPD per piece.",
+      "effect_zh": "水系 Zee 在 HP > 80% 时 +40% 伤害。1.21.0 改为每件 +30% DEF（移除减攻惩罚），每件 -10 SPD。",
+      "text_lag": true,
+      "note_en": "Older item metadata still displays legacy +10% DEF / -5% ATK stats.",
+      "note_zh": "旧版元数据页面仍可能显示改版前的 +10% DEF / -5% ATK，请以 1.21.0 实盘为准。",
+      "id": "set-uwatsi-set"
+    },
+    {
+      "name": "Ullumi Set",
+      "zh": "乌鲁米套（草系）",
+      "item_ids": [
+        "100220032",
+        "100220033",
+        "100220031"
+      ],
+      "pieces": "Mask / Top / Bottoms",
+      "pieces_zh": "面具 / 上衣 / 裤子",
+      "effect_en": "Grass Tribe Zees gain +40% DMG while above 80% HP (> 80%).",
+      "effect_zh": "草系 Zee 在 HP > 80% 时获得 +40% 伤害。",
+      "text_lag": false,
+      "note_en": "Matches Pacha and Uwatsi threshold logic for Grass attackers like Taka and Shukti.",
+      "note_zh": "与帕查套相同血线机制，适合 Taka、Shukti 等草系输出。",
+      "id": "set-ullumi-set"
+    },
+    {
+      "name": "Soulkeeper Set",
+      "zh": "灵魂守望者套",
+      "item_ids": [
+        "100220085",
+        "100220086",
+        "100220084"
+      ],
+      "pieces": "Mask (+20% Heal + 50% overheal shield) / Top (+20% Shield) / Bottoms",
+      "pieces_zh": "面具（治疗+20%且溢出50%转盾）/ 上衣（护盾+20%）/ 裤子",
+      "effect_en": "v1.21.0 update: Team-wide once-per-battle lethal save restores 10% max HP (down from 50%) after stun. Bottoms no longer resets cooldowns.",
+      "effect_zh": "1.21.0 更新：全队共享一次濒死免死，眩晕后回复 10% 最大 HP（原 50%）；裤子已不再重置技能冷却。",
+      "text_lag": true,
+      "note_en": "Client summary omits the exact 10% value and legacy tooltips still mention cooldown reset.",
+      "note_zh": "客户端旧文案仍可能残留冷却重置或未标明 10% 恢复比例。",
+      "id": "set-soulkeeper-set"
+    },
+    {
+      "name": "Foxblossom Set",
+      "zh": "狐花套",
+      "item_ids": [
+        "100740001",
+        "100740002",
+        "100740003"
+      ],
+      "pieces": "Top / Bottoms (+Mask cosmetic)",
+      "pieces_zh": "上衣 / 裤子",
+      "effect_en": "v1.21.0 rework: Grants your Zees a 10% chance to dodge enemy abilities (replaced old dodge-cooldown-reduction).",
+      "effect_zh": "1.21.0 重做：己方 Zee 有 10% 概率闪避敌方技能（取代旧版闪避 20% 减冷却）。",
+      "text_lag": true,
+      "note_en": "In-game Chinese/English tooltip text still lagged behind the 1.21.0 rework.",
+      "note_zh": "游戏内部分文案仍显示旧版“闪避减 1 回合冷却”，实盘已按 1.21.0 生效。",
+      "id": "set-foxblossom-set"
+    },
+    {
+      "name": "Umbra Set",
+      "zh": "暗影套",
+      "item_ids": [
+        "100730001",
+        "100730002",
+        "100730003"
+      ],
+      "pieces": "Simulacrum Umbra Mask / Top / Bottoms",
+      "pieces_zh": "暗影面具 / 上衣 / 裤子",
+      "effect_en": "Gains +5% Lifesteal per 20% HP missing (5% -> 25%), stacking independently with Celestial Mask's flat 20% Lifesteal.",
+      "effect_zh": "每损失 20% 血量提供 +5% 吸血（最高 25%），可与 Celestial Mask 固定 20% 吸血叠加。",
+      "text_lag": false,
+      "note_en": "Recipes drop from 5v5 Stronghold of Umbra. Same dungeon series also drops the standalone off-hand Ceremonial Shield (see Key Gear & Shields below).",
+      "note_zh": "图纸产自 5v5 暗影地牢（Stronghold of Umbra）；同系列还掉落独立副手盾牌 Ceremonial Shield（不计入 3 件套，详见下方核心武器、面具与盾牌）。",
+      "id": "set-umbra-set"
+    },
+    {
+      "name": "Mainframe Set",
+      "zh": "主机套",
+      "item_ids": [
+        "100120008",
+        "100120009",
+        "100120006"
+      ],
+      "pieces": "Mask (+7% ATK/round) / Top (+7% DEF/round) / Bottom (+8 SPD/round), max 3 stacks",
+      "pieces_zh": "面具每轮+7%攻 / 上衣每轮+7%防 / 裤子每轮+8速（最高3层）",
+      "effect_en": "At max stacks, triggers team-wide AoE Overload damage each round. v1.21.0 halved Overload AoE damage.",
+      "effect_zh": "满层后每回合初触发全队群伤；1.21.0 已将满层 Overload 群伤减半。",
+      "text_lag": false,
+      "note_en": "From Curve: The 4th Dimension collection.",
+      "note_zh": "出自 Curve 联动合集，长线叠层向。",
+      "id": "set-mainframe-set"
+    },
+    {
+      "name": "Bird Person Set",
+      "zh": "鸟人套",
+      "item_ids": [
+        "100420026",
+        "100420027",
+        "100420028"
+      ],
+      "pieces": "Bird Person pieces",
+      "pieces_zh": "鸟人套装部件",
+      "effect_en": "+10% DMG when your active team has no duplicate elements.",
+      "effect_zh": "出战队伍无重复属性时全队获得 +10% 伤害。",
+      "text_lag": false,
+      "note_en": "Popular budget starter transition set; Emberwing world boss in 2027 is planned to upgrade it.",
+      "note_zh": "性价比极高的新手过渡套装；2027 年 Emberwing 世界 Boss 预计掉落羽毛用于升级此套。",
+      "id": "set-bird-person-set"
+    },
+    {
+      "name": "Mawkin Set",
+      "zh": "莫金套",
+      "item_ids": [
+        "100750001",
+        "100750002",
+        "100750003"
+      ],
+      "pieces": "Utility Set",
+      "pieces_zh": "功能性套装",
+      "effect_en": "Unlocks teleportation to the Giant Candle.",
+      "effect_zh": "解锁通往巨型蜡烛（Giant Candle）的传送功能。",
+      "text_lag": false,
+      "note_en": "Utility / event set.",
+      "note_zh": "特殊功能型套装。",
+      "id": "set-mawkin-set"
+    }
+  ],
+  "key_items": [
+    {
+      "name": "The Mace of Souls",
+      "zh": "灵魂钉头锤",
+      "item_id": "100220042",
+      "slot": "Main Hand",
+      "slot_zh": "主手",
+      "patch": "1.21.0",
+      "effect_en": "+60% DMG vs targets below 50% HP (up from 40%); enemy healing reduction removed. Burn ticks also benefit.",
+      "effect_zh": "对 50% 以下低血目标增伤 +60%（原 40%），移除减疗；灼烧同样受益。单目标世界 Boss 竞速最优主手。",
+      "id": "gear-the-mace-of-souls"
+    },
+    {
+      "name": "The Shield of Souls",
+      "zh": "灵魂之盾",
+      "item_id": "100220041",
+      "slot": "Off-Hand",
+      "slot_zh": "副手",
+      "patch": "1.21.0",
+      "effect_en": "Reworked stats: +100 HP, +5% HP, +16 DMG, +5% DMG (DEF removed). Attacks cannot be naturally dodged (Blind/Stealth still apply).",
+      "effect_zh": "1.21.0 改为 +100 HP、+5% HP、+16 DMG、+5% DMG（移除防御），保留普攻消除自然闪避。长线 PvE/世界 Boss 稳压号角。",
+      "id": "gear-the-shield-of-souls"
+    },
+    {
+      "name": "Blossoming Wand of Huli Jing (Fox Staff)",
+      "zh": "狐狸法杖（Fox Staff）",
+      "item_id": "100740004",
+      "slot": "Main Hand",
+      "slot_zh": "主手",
+      "patch": "1.21.0",
+      "effect_en": "+100 HP, +5% HP, +16 DMG, +5% DMG. Basic attacks have 10% chance to deal +20% bonus hit and bounce (~22%) to another enemy.",
+      "effect_zh": "+100 HP、+5% HP、+16 DMG、+5% DMG；普攻 10% 概率追加 20% 伤害并向另一敌人弹射约 22%。多目标副本/PvP 价值高。",
+      "id": "gear-blossoming-wand-of-huli-jing-fox-staff"
+    },
+    {
+      "name": "Nina Wach'a",
+      "zh": "号角（Nina Wach'a）",
+      "item_id": "100620000",
+      "slot": "Off-Hand",
+      "slot_zh": "副手",
+      "patch": "1.21.0",
+      "effect_en": "0 base stats; alternates +25% DMG and +25% DEF each round (down from 30%). Stronger in short-burst PvP than high-%-buff PvE.",
+      "effect_zh": "无基础面板，每回合交替 +25% 攻 / +25% 防（原 30%）。在短回合爆发 PvP 更有价值，高增伤长线 PvE 会被稀释。",
+      "id": "gear-nina-wach-a"
+    },
+    {
+      "name": "Celestial Mask",
+      "zh": "天体面具",
+      "item_id": "100220061",
+      "slot": "Mask",
+      "slot_zh": "面具",
+      "patch": "1.21.0",
+      "effect_en": "+100 HP, +5% HP, +16 DMG, +5% DMG; flat 20% Lifesteal (independent of Umbra set).",
+      "effect_zh": "+100 HP、+5% HP、+16 DMG、+5% DMG；固定 20% 吸血，可与暗影套叠加，世界 Boss 续航核心。",
+      "id": "gear-celestial-mask"
+    },
+    {
+      "name": "Anunnaki Mask",
+      "zh": "阿努纳奇面具",
+      "item_id": "100220063",
+      "slot": "Mask",
+      "slot_zh": "面具",
+      "patch": "1.21.0",
+      "effect_en": "+150 HP, +10% HP; caps single-action HP loss at 40% of max HP.",
+      "effect_zh": "+150 HP、+10% HP；单次行动承受生命损失封顶 40%，防秒杀神装。",
+      "id": "gear-anunnaki-mask"
+    },
+    {
+      "name": "Judicator's Staff",
+      "zh": "审判法杖",
+      "item_id": "100730004",
+      "slot": "Off-Hand",
+      "slot_zh": "副手",
+      "patch": "1.21.0",
+      "effect_en": "Reworked: Equalizes HP across your team at the start of each round.",
+      "effect_zh": "1.21.0 重做：每回合开始平分/拉平己方全队血量比例。",
+      "id": "gear-judicator-s-staff"
+    },
+    {
+      "name": "The Staff of Treasure",
+      "zh": "宝藏法杖",
+      "item_id": "100220040",
+      "slot": "Main Hand",
+      "slot_zh": "主手",
+      "patch": "1.21.0",
+      "effect_en": "Reworked: Basic attacks ignore 25% of target DEF.",
+      "effect_zh": "1.21.0 重做：普攻无视目标 25% 防御（取代旧破盾增伤）。",
+      "id": "gear-the-staff-of-treasure"
+    },
+    {
+      "name": "Curve Llama Mask",
+      "zh": "曲线羊驼面具",
+      "item_id": "100120011",
+      "slot": "Mask",
+      "slot_zh": "面具",
+      "patch": "1.21.0",
+      "effect_en": "+50% XP gain in battles (trade-off: -100 HP / -25% HP, +16 ATK / +5% ATK / +10% Crit).",
+      "effect_zh": "战斗经验获取 +50%（面板减血加攻暴），刷 The Wicker 练级神器。",
+      "id": "gear-curve-llama-mask"
+    },
+    {
+      "name": "Klein Staff",
+      "zh": "克莱因法杖",
+      "item_id": "100120010",
+      "slot": "Main Hand",
+      "slot_zh": "主手",
+      "patch": "1.21.0",
+      "effect_en": "Increases dungeon currency gains by +20% (farming focus).",
+      "effect_zh": "提升地牢货币收益 +20%，偏日常刷图配置。",
+      "id": "gear-klein-staff"
+    },
+    {
+      "name": "The Claw",
+      "zh": "利爪（The Claw）",
+      "item_id": "100420029",
+      "slot": "Weapon",
+      "slot_zh": "武器",
+      "patch": "1.21.0",
+      "effect_en": "Reworked to +4% HP, +4% DEF, +4% DMG, +4 SPD (Crit removed).",
+      "effect_zh": "1.21.0 改为 +4% HP、+4% DEF、+4% DMG 与 +4 SPD，移除暴击加成。",
+      "id": "gear-the-claw"
+    },
+    {
+      "name": "Sasquatch Mask",
+      "zh": "大脚怪面具",
+      "item_id": "100220062",
+      "slot": "Mask",
+      "slot_zh": "面具",
+      "patch": "1.21.0",
+      "effect_en": "Breaking an enemy shield boosts team DMG by 20% (up to 3x) and triggers a 40% ATK AoE explosion (up from 20%).",
+      "effect_zh": "破盾叠全队 20% 增伤（最多 3 层），1.21.0 将破盾爆炸伤害由 20% 提升至 40% 攻击力。",
+      "id": "gear-sasquatch-mask"
+    },
+    {
+      "name": "Ceremonial Shield",
+      "zh": "暗影礼仪盾（Umbra 系列副手）",
+      "item_id": "100730005",
+      "slot": "Off-Hand (Shield)",
+      "slot_zh": "副手盾牌",
+      "patch": "1.21.2",
+      "effect_en": "Stronghold of Umbra series off-hand shield (standalone piece; not part of the 3pc Umbra Set bonus). Stats: +150 HP, +5% HP. Crafted from Ceremonial Shield Recipe dropped in 5v5 Umbra—an accessible, high-value survival shield.",
+      "effect_zh": "5v5 暗影地牢（Stronghold of Umbra）同系列独立副手盾牌（不计入暗影 3 件套，由暗影副本掉落 Ceremonial Shield Recipe 制作）。属性：HP +150、HP +5%，平民与中阶续航非常实用的过渡副手盾。",
+      "id": "gear-ceremonial-shield"
+    }
+  ],
+  "follower_perks": [
+    {
+      "key": "Cooking",
+      "zh": "烹饪",
+      "en": "Chance to cook two fish at once",
+      "desc_zh": "有概率一次烤出两条鱼"
+    },
+    {
+      "key": "Crafting",
+      "zh": "制作",
+      "en": "Chance to keep secondary materials",
+      "desc_zh": "制作时有概率保留辅助材料"
+    },
+    {
+      "key": "Farming",
+      "zh": "农业",
+      "en": "Chance to keep the seed at harvest",
+      "desc_zh": "收获作物时有概率返还种子"
+    },
+    {
+      "key": "Firemaking",
+      "zh": "生火",
+      "en": "Chance to save a log",
+      "desc_zh": "生火时有概率不消耗原木"
+    },
+    {
+      "key": "Fishing",
+      "zh": "钓鱼",
+      "en": "Chance of an extra fish",
+      "desc_zh": "钓鱼时有概率额外钓获一条鱼"
+    },
+    {
+      "key": "Herbalism",
+      "zh": "草药学",
+      "en": "Chance to keep secondary ingredient when brewing",
+      "desc_zh": "炼药时有概率保留副材料"
+    },
+    {
+      "key": "Mining",
+      "zh": "采矿",
+      "en": "Chance of an extra ore",
+      "desc_zh": "挖矿时有概率额外获得一块矿石"
+    },
+    {
+      "key": "Shamanism",
+      "zh": "萨满教",
+      "en": "Chance that a spell costs no souls",
+      "desc_zh": "施放萨满法术时有概率不消耗灵魂"
+    },
+    {
+      "key": "Soulcrafting",
+      "zh": "制魂",
+      "en": "Chance that an Empty Soul yields double souls",
+      "desc_zh": "空虚的灵魂有概率产出双倍灵魂"
+    },
+    {
+      "key": "Woodcutting",
+      "zh": "伐木",
+      "en": "Chance of an extra log",
+      "desc_zh": "砍树时有概率额外获得一根原木"
+    }
+  ]
+}

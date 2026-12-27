@@ -1,0 +1,2104 @@
+#!/usr/bin/env python3
+"""Export sanitized public JSON datasets for the Zeeverse Guide site.
+
+Reads verified reference tables from a local `zeeverse` repository (optional;
+defaults to sibling `../zeeverse`) and emits clean, player-facing JSON under
+`data/`. Automatically fails if any internal automation, packet, or client
+unpack identifier leaks into the exported public artifacts.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+import xml.etree.ElementTree as ET
+import zipfile
+from pathlib import Path
+
+PROJECT = Path(__file__).resolve().parents[1]
+DEFAULT_SOURCE = PROJECT.parent / "zeeverse"
+OUT_DIR = PROJECT / "data"
+
+FORBIDDEN_LEAK_TERMS = (
+    "duel-turns",
+    "toggle_autoplay",
+    "sharedassets1",
+    "BattleDefinitions",
+    "WorldBossRoundPlayback",
+    "PUT /account/",
+    "ADD_ENTITY",
+    "UPDATE_TURN_QUEUE",
+    "OpeningStatuses",
+    "AbilityBatches",
+    "DefeatsFighter",
+    "ServerEffect",
+    "collectorRank",
+    "passive_skill.",
+    "battle_dungeon_",
+    "mega_dungeon_v2",
+    "dungeonIndex",
+    "rightHandItem",
+    "leftHandItem",
+    "BounceSpirit",
+    "TREASURE_FRAGMENT_",
+    "实盘补充",
+    "服务端实测",
+    "server-verified",
+    "902 场",
+    "902 runs",
+    "红圈预警",
+    "red telegraph",
+    "cave 3",
+    "cave 4",
+    "cave 5",
+    "cave_3",
+    "cave_4",
+    "cave_5",
+)
+
+ITEM_LINE = re.compile(
+    r"^- \*\*(.+?)\*\* \(`(\d+)`\) \[([^\]]+)\]:\s*(.*)$"
+)
+
+CATEGORY_MAP = {
+    "鱼竿": ("fishing_poles", "Fishing Poles", "鱼竿（钓鱼工具）"),
+    "采集": ("tools", "Gathering & Life Tools", "采集与生活工具"),
+    "木杆": ("wood_components", "Wood Components (Not Rods)", "木杆与合成组件（非鱼竿）"),
+    "穿戴": ("equipment", "Equipment & Cosmetics", "穿戴装备与饰品"),
+    "宠物蛋": ("eggs_relics", "Eggs & Awakening Relics", "宠物蛋与创世圣物"),
+    "配方": ("recipes_keys", "Recipes, Tablets & Keys", "图纸、石板、钥匙与图腾"),
+    "种子": ("farming_herbalism", "Seeds, Crops & Compost", "种子、农作物与堆肥"),
+    "鱼类": ("fish_potions", "Fish, Food, Potions & Bait", "鱼类、食物、药水与鱼饵"),
+    "矿石": ("materials", "Ores, Logs, Souls & Gems", "矿石、原木、灵魂与材料"),
+    "表情": ("relics_misc", "Chests, Relics & Emotes", "宝箱、遗物、表情与其他"),
+}
+
+EVO2_MAP = {
+    "Chaka": "Chakari",
+    "Chomp": "Crunch",
+    "Drax": "Draxotl",
+    "Fipsa": "Fipsa",
+    "Wapsa": "Wapsa",
+    "Grapsa": "Grapsa",
+    "Gaisma": "Gaisma",
+    "Tumsa": "Tumsa",
+    "Kosma": "Kosma",
+    "Gongo": "Tango",
+    "Hotpot": "Maocai",
+    "Inti": "Inti",
+    "Karu": "Karu",
+    "Curve Llama": "Curve Llama",
+    "Funky Curve Llama": "Funky Curve Llama",
+    "Matoka": "Matoka",
+    "Niska": "Niska",
+    "Rako": "Rakoru",
+    "Squill": "Squillani",
+    "Taka": "Tonka",
+    "Shukti": "Shukti",
+    "Trumpy": "Gajara",
+    "Yutu": "Yutu",
+    "Zoomba": "Zuulu",
+    "Inaji": "Inaji",
+    "Sacred Inaji": "Sacred Inaji",
+    "Moku": "Molko",
+}
+
+ACQUISITION_INFO = {
+    "Inti": ("rare_nft", "Genesis / Rare NFT", "稀缺链上（极少）",
+             "2022 Genesis Radiant attacker (0.75 ETH mint, very scarce). Explosive base stats with built-in attack/speed traits and buff-stealing AoE.",
+             "2022 年 0.75 ETH 铸造，存量极少；天生高面板与三攻一速词条，擅长窃取并清除敌方增益。"),
+    "Yutu": ("rare_nft", "Genesis / Rare NFT", "稀缺链上（极少）",
+             "Scarce early Astral attacker combining bouncing stun projectiles with team-wide DoT.",
+             "2022 年早期稀缺高阶星界输出，多目标弹射眩晕与群伤持续伤害。"),
+    "Karu": ("rare_nft", "Genesis / Rare NFT", "稀缺链上（极少）",
+             "Scarce early Dark Matter attacker with 50% damage-to-heal sustain on both single-target and AoE hits.",
+             "2022 年早期稀缺暗物质输出，兼具单体与全体 50% 伤害吸血。"),
+    "Sacred Inaji": ("rare_nft", "Limited / Rare NFT", "稀缺链上",
+                     "Limited Ronin Radiant tank that taunts, halves/reflects damage, and builds Power Surge stacks for multi-target shield bursts.",
+                     "Ronin 限量高稀缺度光辉坦克，嘲讽半伤反弹并叠加充能，输出与身板顶尖。"),
+    "Funky Curve Llama": ("event_nft", "Event / Secondary", "活动限定 / 二级市场",
+                          "2023 Curve event limited mount with faster map movement and shorter Shapeshifter cooldown; PvP-oriented.",
+                          "2023 Curve 联动活动限定，大世界移速快且变形冷却更短，偏 PvP。"),
+    "Niska": ("rare_nft", "Genesis / Rare NFT", "早期蛋 / 存量稀少",
+              "Early 0.1 ETH egg (scarce supply; not a routine starter target). Water DPS that shreds enemy DEF and DMG.",
+              "2022 年 0.1 ETH 蛋、2025 年开放孵化，市面存量稀少，不作为新人常规推荐；水系降攻降防输出。"),
+    "Matoka": ("rare_nft", "Genesis / Rare NFT", "早期蛋 / 存量稀少",
+               "Early 0.1 ETH egg (very scarce supply; secondary-market asset). Top Fire DPS with all-offensive skills, stun, and AoE Burn.",
+               "顶级火系持续输出与群灼烧，全技能攻击向无空转；但属早期 0.1 ETH 稀缺蛋、市面存量极少，仅适合高预算顶配参考。"),
+    "Shukti": ("rare_nft", "Genesis / Rare NFT", "早期蛋 / 存量稀少",
+               "Early 0.1 ETH egg (scarce supply; not a routine starter target). Grass DPS with multi-hit lifesteal and AoE DEF reduction.",
+               "早期 0.1 ETH 蛋，具备多段吸血与全体降防，市面存量稀少，不作为新人常规推荐。"),
+    "Inaji": ("event_nft", "Event / Secondary", "活动限定 / 二级市场",
+              "Ronin event Neutral tank; taunts, reflects half of incoming damage, and unleashes high multi-target damage once Power Surge stacks up.",
+              "Ronin 铸造坦克，嘲讽减伤反伤并借受击/治疗叠层，满层二技能爆发媲美输出。"),
+    "Curve Llama": ("event_nft", "Event / Secondary", "活动限定 / 唯一坐骑",
+                    "In-game mount that speeds up open-world travel and quests; Shapeshifter offers strong PvP utility.",
+                    "游戏内坐骑，跑图做任务非常实用，且变形技能在 PvP 中很有策略空间。"),
+    "Fipsa": ("limited_box", "Mr. Block Chest (666)", "限量盲盒（666）",
+              "From the limited 666-supply Mr. Block chest (secondary-market Fire DPS, not a dungeon drop). Multi-hit charges empower Burn + Stun.",
+              "出自限量绝版 Mr. Block 盲盒，火狐输出高且带强化眩晕；但非副本常规掉落，勿叫新人干等。"),
+    "Wapsa": ("limited_box", "Mr. Block Chest (666)", "限量盲盒（666）",
+              "From the limited 666-supply Mr. Block chest. Water striker with multi-hit charge buildup and bouncing Silence.",
+              "出自限量绝版 Mr. Block 盲盒，水系弹射并可在充能后沉默。"),
+    "Grapsa": ("limited_box", "Mr. Block Chest (666)", "限量盲盒（666）",
+               "From the limited 666-supply Mr. Block chest. Grass AoE attacker whose empowered skill strips Stealth (counters Chomp's burrow).",
+               "出自限量绝版 Mr. Block 盲盒，草系群攻，充能后可破除敌方隐身。"),
+    "Gaisma": ("limited_box", "Mr. Block Chest (666)", "限量盲盒（666）",
+               "From the limited 666-supply Mr. Block chest. Radiant striker with bouncing Blind for evasion-heavy fights.",
+               "出自限量绝版 Mr. Block 盲盒，光辉弹射并在充能后附加致盲。"),
+    "Tumsa": ("limited_box", "Mr. Block Chest (666)", "限量盲盒（666）",
+              "From the limited 666-supply Mr. Block chest. Dark Matter AoE attacker that applies 2-turn Wounded when empowered.",
+              "出自限量绝版 Mr. Block 盲盒，暗物质群攻并在充能后附加重伤效果。"),
+    "Kosma": ("limited_box", "Mr. Block Chest (666)", "限量盲盒（666）",
+              "From the limited 666-supply Mr. Block chest. Astral striker combining 2-turn Burn with Curse when empowered.",
+              "出自限量绝版 Mr. Block 盲盒，星界单体灼烧并在充能后附加诅咒。"),
+    "Chomp": ("standard", "Standard Egg Pool", "常规蛋池（推荐新人）",
+              "Top budget Water DPS from the standard pool: bouncing stun, untargetable +50% DMG ambush, and 50% DEF shred.",
+              "平民首选水系主 C：一技能弹射眩晕，二技能潜入水下免选并增伤 +50%，获取门槛低。"),
+    "Gongo": ("standard", "Standard Egg Pool", "常规蛋池（强力辅助）",
+              "High-utility Grass support: team heal/cleanse, enemy buff strip, ATK buff, and stun-counter shield upon evolution.",
+              "极强草系辅助：全队驱散/回血/清敌方增益，二阶护盾反制眩晕，高阶本非常实用。"),
+    "Taka": ("standard", "Standard Egg Pool", "常规蛋池（推荐新人）",
+             "Strong budget Grass DPS: AoE buff strip, enemy damage reduction, and shield-sustained +50% self DMG buff (great in Hollow Trials).",
+             "平民强力草系输出：群体清增益 + 护盾常驻 +50% 增伤，在无尽试炼表现极佳。"),
+    "Zoomba": ("standard", "Standard Egg Pool", "常规蛋池（副本核心）",
+               "Premier 5v5 dungeon healer & cleanser; evolved Zuulu adds 3-turn Burn + Blind. Note: underperforms in 1-Zee auto World Boss fights.",
+               "5v5 副本最核心的群体治疗与驱散辅助，进化后附加 3 回合灼烧与致盲（注：单宠自动世界 Boss 战不强）；副本火系进化优先于 Chaka。"),
+    "Drax": ("standard", "Standard Egg Pool", "常规蛋池（新手坦克）",
+             "Beginner-friendly Grass tank with taunt bubble shield and exploding shield AoE damage.",
+             "对新手最友好的草系坦克：嘲讽气泡盾 + 高额护盾引爆伤害，开荒极稳。"),
+    "Trumpy": ("standard", "Standard Egg Pool", "常规蛋池（反伤坦克）",
+               "Water reflect tank that returns incoming damage and converts stored reflect into burst damage or healing.",
+               "水系反伤坦克：吸收并反弹敌方伤害，还能将储存反伤转化为治疗或打击，偏高阶本。"),
+    "Squill": ("standard", "Standard Egg Pool", "常规蛋池（单体保人）",
+               "Water protector offering decoy/real bubble shields, single-target heals, and heal-to-damage conversion upon evolution.",
+               "水系保护型辅助：提供真假泡泡护盾与单奶，二阶可将敌方治疗转为伤害。"),
+    "Hotpot": ("standard", "Standard Egg Pool", "常规蛋池（叠盾坦克）",
+               "Fire shield-stacking tank that taunts, builds thick shields, and converts shield value into burst damage with lifesteal.",
+               "火系叠盾坦克：嘲讽加自盾并可将护盾值转化为高额单体爆发与吸血。"),
+    "Chaka": ("standard", "Standard Egg Pool", "常规蛋池（前期过渡）",
+              "Accessible Fire starter needed for The Oath quest, but lower base stats and a non-attack buff turn make it best for backline/transition rather than priority evolution.",
+              "基础面板偏低且二阶 Buff 技能会空转一回合，适合 The Oath 任务与前期后排过渡；第一只进化优先留给 Zoomba / Chomp / Taka。"),
+}
+
+EXTRA_ZEES = [
+    {
+        "id": "rako",
+        "name": "Rako",
+        "evo2": "Rakoru",
+        "role": "Damage",
+        "element": "Dark Matter",
+        "acquisition": "quest_trade",
+        "acquisition_en": "Main Quest (1x) + Trade",
+        "acquisition_zh": "主线赠送 1 只（进化需收 2 只）",
+        "lv1": {"hp": 300, "dmg": None, "def": None, "crit": None, "spd": None},
+        "lv51": {"hp": 1892, "dmg": None, "def": None, "crit": None, "spd": None},
+        "note_en": "Dark Matter striker unlocked through storyline (1 per account; evolving requires 2 extra copies from players). Shadows into AoE burst. Base HP verified (Lv.1=300 / Lv.51=1,892); DMG/DEF/SPD pending.",
+        "note_zh": "暗物质输出，主线每人赠送 1 只（进化同样需要凑齐 3 只，另 2 只须向玩家交易获取）。技能兼具单体致盲与潜影转全体爆发（HP 锚点已核实，攻防速待补全）。",
+        "abilities": [
+            "Hex Shot — Single-target strike that inflicts Blind.",
+            "Fade Out — Slips into shadow so the next offensive ability hits all enemies."
+        ],
+    },
+    {
+        "id": "moku",
+        "name": "Moku",
+        "evo2": "Molko",
+        "role": "Tank",
+        "element": "Grass",
+        "acquisition": "world_boss",
+        "acquisition_en": "World Boss Mulcher (1.00% Egg)",
+        "acquisition_zh": "世界 Boss Mulcher 掉落（1.00%）",
+        "lv1": {"hp": 340, "dmg": 50, "def": 47, "crit": 0.15, "spd": 201},
+        "lv51": {"hp": 1980, "dmg": 315, "def": 308, "crit": 0.15, "spd": 201},
+        "note_en": "Introduced in v1.21.0 as Mulcher's signature drop (1% Egg). Base Lv.1 stats verified in v1.21.2 (340 HP / 50 DMG / 47 DEF / 15% CRT / 201 SPD). Follower perks: Farming (Moku) + Firemaking (Molko). Avoid bringing low-level Moku to high Umbra floors.",
+        "note_zh": "1.21.0 随世界 Boss Mulcher 上线的草系坦克（蛋掉率 1.00%），1.21.2 实盘核实裸装 1 级面板为 340 HP / 50 DMG / 47 DEF / 15% CRT / 201 SPD。随从副职业被动为 Farming，进化 Molko 后解锁 Firemaking。低级带练时放嘲讽易被高阶副本集火。",
+        "abilities": [
+            "Pile On — Taunts enemies for 1 turn and reduces incoming damage by 40%.",
+            "Fall Back (Molko) — Hides in a leaf pile while taunting, negating damage until next turn before rising to hit all enemies."
+        ],
+    },
+]
+
+# Exact Trait Power-Up scaling table (Lv.0..20) matching live Zeeverse attribute power-ups.
+# HP/DMG/DEF: 0.5%/lv (1-8), +0.75%/lv (9-12), +1%/lv (13-16), +2%/lv (17-19), 20% at Lv.20
+# CRIT (relative scale on base CRIT): round4(pct * 2.5) -> Lv.10=13.75%, Lv.20=50.0%
+# SPD (flat): +1/lv (1-8), +2/lv (9-12), +2.5/lv rounded (13-16), +3/lv (17-20) -> Lv.20=+38
+TRAIT_POWER_UP_CURVE = {
+    "max_level": 20,
+    "pct": [
+        0.0, 0.005, 0.01, 0.015, 0.02, 0.025, 0.03, 0.035, 0.04,
+        0.0475, 0.055, 0.0625, 0.07,
+        0.08, 0.09, 0.1, 0.11,
+        0.13, 0.15, 0.17, 0.2,
+    ],
+    "crt": [
+        0.0, 0.0125, 0.025, 0.0375, 0.05, 0.0625, 0.075, 0.0875, 0.1,
+        0.1188, 0.1375, 0.1563, 0.175,
+        0.2, 0.225, 0.25, 0.275,
+        0.325, 0.375, 0.425, 0.5,
+    ],
+    "spd": [
+        0, 1, 2, 3, 4, 5, 6, 7, 8,
+        10, 12, 14, 16,
+        18, 21, 24, 26,
+        29, 32, 35, 38,
+    ],
+}
+
+
+def _read_xlsx_rows(path: Path) -> list[list[str]]:
+    with zipfile.ZipFile(path) as zf:
+        shared: list[str] = []
+        if "xl/sharedStrings.xml" in zf.namelist():
+            root = ET.fromstring(zf.read("xl/sharedStrings.xml"))
+            for si in root:
+                shared.append("".join(si.itertext()))
+        sheet = ET.fromstring(zf.read("xl/worksheets/sheet1.xml"))
+        ns = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
+        rows: list[list[str]] = []
+        for row in sheet.findall(".//m:sheetData/m:row", ns):
+            vals: list[str] = []
+            for cell in row.findall("m:c", ns):
+                cell_type = cell.attrib.get("t")
+                val_node = cell.find("m:v", ns)
+                if val_node is None or val_node.text is None:
+                    vals.append("")
+                elif cell_type == "s":
+                    idx = int(val_node.text)
+                    vals.append(shared[idx] if 0 <= idx < len(shared) else "")
+                else:
+                    vals.append(val_node.text)
+            if any(v.strip() for v in vals):
+                rows.append(vals)
+        return rows
+
+
+def _num(val: str) -> float | None:
+    try:
+        v = float(val.strip())
+        return int(v) if v.is_integer() else round(v, 3)
+    except (ValueError, AttributeError):
+        return None
+
+
+def _norm_element(raw: str) -> str:
+    clean = raw.strip().lower()
+    mapping = {
+        "radient": "Radiant",
+        "radiant": "Radiant",
+        "fire": "Fire",
+        "water": "Water",
+        "grass": "Grass",
+        "dark matter": "Dark Matter",
+        "dark_matter": "Dark Matter",
+        "astral": "Astral",
+        "neutral": "Neutral",
+    }
+    return mapping.get(clean, raw.strip())
+
+
+def export_zees(source_root: Path) -> dict:
+    xlsx = source_root / "data" / "reference" / "Zees Chart.xlsx"
+    rows = _read_xlsx_rows(xlsx)
+    zees: list[dict] = []
+    current_tier = ""
+    for row in rows[2:]:
+        if row and row[0].strip().upper().startswith("T") and len(row[0].strip()) <= 3:
+            current_tier = row[0].strip().upper()
+            cells = row[1:]
+        else:
+            cells = row
+        if len(cells) < 10:
+            continue
+        name = cells[0].strip()
+        if not name or name.lower() in ("hp", "zee name"):
+            continue
+        role = cells[1].strip()
+        elem = _norm_element(cells[2])
+        lv1 = {
+            "hp": _num(cells[3]),
+            "dmg": _num(cells[4]),
+            "def": _num(cells[5]),
+            "crit": _num(cells[6]),
+            "spd": _num(cells[7]),
+        }
+        lv51 = {
+            "hp": _num(cells[8]),
+            "dmg": _num(cells[9]),
+            "def": _num(cells[10]) if len(cells) > 10 else None,
+            "crit": _num(cells[11]) if len(cells) > 11 else None,
+            "spd": _num(cells[12]) if len(cells) > 12 else None,
+        }
+        # Squill & Hotpot have HP1=300 and real battle-verified Lv.51=1892 (Zees Chart.xlsx had a digit-swap typo 1982).
+        if name in ("Squill", "Hotpot") and lv51["hp"] == 1982:
+            lv51["hp"] = 1892
+        review_en = cells[14].strip().replace("\n", " ") if len(cells) > 14 else ""
+        abilities = [
+            re.sub(r"\s+", " ", c.replace("\u00a0", " ")).strip()
+            for c in cells[15:18]
+            if c.strip() and c.strip() != "-" and "to be finalised" not in c.lower()
+        ]
+        if name == "Drax":
+            abilities = [
+                a.replace(
+                    "creates a shield for 50% of current health",
+                    "creates a shield for 40% of max HP",
+                )
+                for a in abilities
+            ]
+        acq_code, acq_en, acq_zh, note_en_curated, note_zh = ACQUISITION_INFO.get(
+            name, ("standard", "In-Game", "游戏内获取", review_en, review_en)
+        )
+        slug = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+        zees.append(
+            {
+                "id": slug,
+                "name": name,
+                "evo2": EVO2_MAP.get(name, name),
+                "role": role,
+                "element": elem,
+                "acquisition": acq_code,
+                "acquisition_en": acq_en,
+                "acquisition_zh": acq_zh,
+                "lv1": lv1,
+                "lv51": lv51,
+                "note_en": note_en_curated or acq_en,
+                "note_zh": note_zh,
+                "abilities": abilities,
+            }
+        )
+    zees.extend(EXTRA_ZEES)
+    return {
+        "verified_patch": "1.21.2",
+        "verified_date": "2026-12-27",
+        "count": len(zees),
+        "stat_curve": {
+            "brackets": [[20, 20], [40, 30], [60, 40], [80, 50], [99, 60]],
+            "ref_hp1": 300,
+            "dmg_def_ratio": 6,
+            "evo2_level": 51,
+            "evo2_mult": 1.1,
+        },
+        "trait_power_up": TRAIT_POWER_UP_CURVE,
+        "localization_notes": [
+            {
+                "zee": "Squill (Bouncing Bubble)",
+                "en": "Live English value is 10% max HP heal (Chinese client text lagged at 6.7%).",
+                "zh": "实战生效为 10% 最大生命治疗（客户端中文文案曾滞后写为 6.7%）。",
+            },
+            {
+                "zee": "Squillani (So Toxic!)",
+                "en": "Healing-to-damage debuff lasts 2 turns (Chinese client text lagged at 3 turns).",
+                "zh": "治疗转伤害减益持续 2 回合（客户端中文文案曾滞后写为 3 回合）。",
+            },
+            {
+                "zee": "Draxotl (Tough Snake)",
+                "en": "English tooltip lists 40% max HP shield (older text showed 50%).",
+                "zh": "1.21.2 英文文本为 40% 最大生命护盾（旧中文文本写为 50%）。",
+            },
+        ],
+        "species": zees,
+    }
+
+
+ITEM_DESC_OVERRIDES = {
+    "100430000": "While equipped, defeating any Wild Zee of any level always drops 1 Empty Soul.",
+    "103020000": "A soul with no attunement. Defeating any Wild Zee while wearing Mask of Roots always drops 1.",
+}
+
+# Rebalanced v1.21.0+ items whose descriptions in items.json are derived directly from
+# export_gear() (single source of truth) so catalog search and NPC KB never serve stale pre-1.21.0 rules.
+# True = keep original Stats: prefix (only Special changed); False = gear effect already includes full live stats.
+_REBALANCED_KEY_ITEM_KEEP_STATS: dict[str, bool] = {
+    "100220042": True,   # The Mace of Souls
+    "100220041": False,  # The Shield of Souls (stats reworked)
+    "100740004": False,  # Blossoming Wand of Huli Jing (Fox Staff)
+    "100620000": False,  # Nina Wach'a (0 base stats)
+    "100730004": True,   # Judicator's Staff
+    "100220040": True,   # The Staff of Treasure
+    "100420029": False,  # The Claw (stats reworked)
+    "100220062": True,   # Sasquatch Mask
+}
+
+_REBALANCED_SET_KEEP_STATS: dict[str, bool] = {
+    "Uwatsi Set": False,     # Piece stats reworked (+30% DEF, -10 SPD, ATK penalty removed)
+    "Soulkeeper Set": True,  # Piece stats intact; lethal save & cooldown reset changed
+    "Foxblossom Set": True,  # Piece stats intact; dodge set bonus reworked
+    "Mainframe Set": True,   # Piece stats intact; Overload damage halved
+}
+
+
+def _extract_stats_clause(raw_desc: str) -> str:
+    m = re.search(r"(Stats:\s*[^.]+\.)", raw_desc)
+    return m.group(1).strip() if m else ""
+
+
+def _sync_live_item_desc(item_id: str, raw_desc: str, gear_data: dict) -> str:
+    if item_id in ITEM_DESC_OVERRIDES:
+        return ITEM_DESC_OVERRIDES[item_id]
+    key_by_id = {g["item_id"]: g for g in gear_data.get("key_items") or [] if g.get("item_id")}
+    if item_id in _REBALANCED_KEY_ITEM_KEEP_STATS and item_id in key_by_id:
+        g = key_by_id[item_id]
+        keep_stats = _REBALANCED_KEY_ITEM_KEEP_STATS[item_id]
+        stats_part = _extract_stats_clause(raw_desc) if keep_stats else ""
+        live_part = f"Live v{g['patch']}+: {g['effect_en']}"
+        return f"{stats_part} {live_part}".strip()
+    for s in gear_data.get("sets") or []:
+        if s["name"] in _REBALANCED_SET_KEEP_STATS and item_id in (s.get("item_ids") or []):
+            keep_stats = _REBALANCED_SET_KEEP_STATS[s["name"]]
+            stats_part = _extract_stats_clause(raw_desc) if keep_stats else ""
+            lag_note = " (In-game tooltip may lag behind live mechanics.)" if s.get("text_lag") else ""
+            live_part = f"Part of {s['name']}. Live v1.21.0+: {s['effect_en']}{lag_note}"
+            return f"{stats_part} {live_part}".strip()
+    return raw_desc
+
+
+def export_items(source_root: Path, gear_data: dict) -> dict:
+    src = source_root / "data" / "npc_kb" / "03_mechanics" / "official_items_encyclopedia.md"
+    lines = src.read_text(encoding="utf-8-sig").splitlines()
+    items: list[dict] = []
+    cur_cat = ("other", "Other", "其他")
+    categories_seen: dict[str, dict] = {}
+    for line in lines:
+        if line.startswith("## "):
+            heading = line[3:].strip()
+            matched = ("other", "Other", "其他")
+            for prefix, info in CATEGORY_MAP.items():
+                if heading.startswith(prefix):
+                    matched = info
+                    break
+            cur_cat = matched
+            continue
+        m = ITEM_LINE.match(line.strip())
+        if not m:
+            continue
+        name, item_id, meta_raw, desc = (g.strip() for g in m.groups())
+        name = re.sub(r"\s*\(TREASURE_FRAGMENT_\d+\)", "", name).strip()
+        desc = _sync_live_item_desc(item_id, desc, gear_data)
+        meta_parts = [p.strip() for p in meta_raw.split("|")]
+        if len(meta_parts) >= 3:
+            rarity, item_type, collection = meta_parts[0], meta_parts[1], meta_parts[2]
+        elif len(meta_parts) == 2:
+            rarity, item_type, collection = "Common", meta_parts[0], meta_parts[1]
+        else:
+            rarity, item_type, collection = "Common", meta_parts[0], "Zee Items"
+        cat_id, cat_en, cat_zh = cur_cat
+        categories_seen.setdefault(cat_id, {"id": cat_id, "en": cat_en, "zh": cat_zh, "count": 0})
+        categories_seen[cat_id]["count"] += 1
+        items.append(
+            {
+                "id": item_id,
+                "name": name,
+                "rarity": rarity,
+                "type": item_type,
+                "collection": collection,
+                "category": cat_id,
+                "desc": desc,
+            }
+        )
+    return {
+        "verified_patch": "1.21.2",
+        "verified_date": "2026-12-27",
+        "count": len(items),
+        "categories": list(categories_seen.values()),
+        "items": items,
+    }
+
+
+def _gear_slug(prefix: str, name: str) -> str:
+    return prefix + "-" + re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+
+
+def export_gear() -> dict:
+    sets = [
+            {
+                "name": "Pacha Set",
+                "zh": "帕查套（火系）",
+                "item_ids": ["100220029", "100220030", "100220028"],
+                "pieces": "Mask / Top / Bottoms (2pc Top+Bottom activates set bonus)",
+                "pieces_zh": "面具 / 上衣 / 裤子（衣裤 2 件即可激活套装效果）",
+                "effect_en": "Fire Tribe Zees gain +40% DMG while above 80% HP (> 80%). Drops immediately once HP falls below threshold.",
+                "effect_zh": "火系 Zee 在 HP > 80% 时获得 +40% 伤害；一旦跌破 80% 当回合即失效。",
+                "text_lag": False,
+                "note_en": "Core world boss & fire PvE DPS set; pair with full-HP reserve swaps to preserve the > 80% HP threshold.",
+                "note_zh": "火队打世界 Boss 与高伤 PvE 的核心套装；掉血破 80% 时善用满血替补零回合换宠保加成。",
+            },
+            {
+                "name": "Uwatsi Set",
+                "zh": "乌瓦齐套（水系）",
+                "item_ids": ["100220027", "100220025", "100220026"],
+                "pieces": "Mask / Top / Bottoms",
+                "pieces_zh": "面具 / 上衣 / 裤子",
+                "effect_en": "Water Tribe Zees gain +40% DMG while above 80% HP (> 80%). v1.21.0 reworked piece stats to +30% DEF (removed ATK penalty) and -10 SPD per piece.",
+                "effect_zh": "水系 Zee 在 HP > 80% 时 +40% 伤害。1.21.0 改为每件 +30% DEF（移除减攻惩罚），每件 -10 SPD。",
+                "text_lag": True,
+                "note_en": "Older item metadata still displays legacy +10% DEF / -5% ATK stats.",
+                "note_zh": "旧版元数据页面仍可能显示改版前的 +10% DEF / -5% ATK，请以 1.21.0 实盘为准。",
+            },
+            {
+                "name": "Ullumi Set",
+                "zh": "乌鲁米套（草系）",
+                "item_ids": ["100220032", "100220033", "100220031"],
+                "pieces": "Mask / Top / Bottoms",
+                "pieces_zh": "面具 / 上衣 / 裤子",
+                "effect_en": "Grass Tribe Zees gain +40% DMG while above 80% HP (> 80%).",
+                "effect_zh": "草系 Zee 在 HP > 80% 时获得 +40% 伤害。",
+                "text_lag": False,
+                "note_en": "Matches Pacha and Uwatsi threshold logic for Grass attackers like Taka and Shukti.",
+                "note_zh": "与帕查套相同血线机制，适合 Taka、Shukti 等草系输出。",
+            },
+            {
+                "name": "Soulkeeper Set",
+                "zh": "灵魂守望者套",
+                "item_ids": ["100220085", "100220086", "100220084"],
+                "pieces": "Mask (+20% Heal + 50% overheal shield) / Top (+20% Shield) / Bottoms",
+                "pieces_zh": "面具（治疗+20%且溢出50%转盾）/ 上衣（护盾+20%）/ 裤子",
+                "effect_en": "v1.21.0 update: Team-wide once-per-battle lethal save restores 10% max HP (down from 50%) after stun. Bottoms no longer resets cooldowns.",
+                "effect_zh": "1.21.0 更新：全队共享一次濒死免死，眩晕后回复 10% 最大 HP（原 50%）；裤子已不再重置技能冷却。",
+                "text_lag": True,
+                "note_en": "Client summary omits the exact 10% value and legacy tooltips still mention cooldown reset.",
+                "note_zh": "客户端旧文案仍可能残留冷却重置或未标明 10% 恢复比例。",
+            },
+            {
+                "name": "Foxblossom Set",
+                "zh": "狐花套",
+                "item_ids": ["100740001", "100740002", "100740003"],
+                "pieces": "Top / Bottoms (+Mask cosmetic)",
+                "pieces_zh": "上衣 / 裤子",
+                "effect_en": "v1.21.0 rework: Grants your Zees a 10% chance to dodge enemy abilities (replaced old dodge-cooldown-reduction).",
+                "effect_zh": "1.21.0 重做：己方 Zee 有 10% 概率闪避敌方技能（取代旧版闪避 20% 减冷却）。",
+                "text_lag": True,
+                "note_en": "In-game Chinese/English tooltip text still lagged behind the 1.21.0 rework.",
+                "note_zh": "游戏内部分文案仍显示旧版“闪避减 1 回合冷却”，实盘已按 1.21.0 生效。",
+            },
+            {
+                "name": "Umbra Set",
+                "zh": "暗影套",
+                "item_ids": ["100730001", "100730002", "100730003"],
+                "pieces": "Simulacrum Umbra Mask / Top / Bottoms",
+                "pieces_zh": "暗影面具 / 上衣 / 裤子",
+                "effect_en": "Gains +5% Lifesteal per 20% HP missing (5% -> 25%), stacking independently with Celestial Mask's flat 20% Lifesteal.",
+                "effect_zh": "每损失 20% 血量提供 +5% 吸血（最高 25%），可与 Celestial Mask 固定 20% 吸血叠加。",
+                "text_lag": False,
+                "note_en": "Recipes drop from 5v5 Stronghold of Umbra. Same dungeon series also drops the standalone off-hand Ceremonial Shield (see Key Gear & Shields below).",
+                "note_zh": "图纸产自 5v5 暗影地牢（Stronghold of Umbra）；同系列还掉落独立副手盾牌 Ceremonial Shield（不计入 3 件套，详见下方核心武器、面具与盾牌）。",
+            },
+            {
+                "name": "Mainframe Set",
+                "zh": "主机套",
+                "item_ids": ["100120008", "100120009", "100120006"],
+                "pieces": "Mask (+7% ATK/round) / Top (+7% DEF/round) / Bottom (+8 SPD/round), max 3 stacks",
+                "pieces_zh": "面具每轮+7%攻 / 上衣每轮+7%防 / 裤子每轮+8速（最高3层）",
+                "effect_en": "At max stacks, triggers team-wide AoE Overload damage each round. v1.21.0 halved Overload AoE damage.",
+                "effect_zh": "满层后每回合初触发全队群伤；1.21.0 已将满层 Overload 群伤减半。",
+                "text_lag": False,
+                "note_en": "From Curve: The 4th Dimension collection.",
+                "note_zh": "出自 Curve 联动合集，长线叠层向。",
+            },
+            {
+                "name": "Bird Person Set",
+                "zh": "鸟人套",
+                "item_ids": ["100420026", "100420027", "100420028"],
+                "pieces": "Bird Person pieces",
+                "pieces_zh": "鸟人套装部件",
+                "effect_en": "+10% DMG when your active team has no duplicate elements.",
+                "effect_zh": "出战队伍无重复属性时全队获得 +10% 伤害。",
+                "text_lag": False,
+                "note_en": "Popular budget starter transition set; Emberwing world boss in 2027 is planned to upgrade it.",
+                "note_zh": "性价比极高的新手过渡套装；2027 年 Emberwing 世界 Boss 预计掉落羽毛用于升级此套。",
+            },
+            {
+                "name": "Mawkin Set",
+                "zh": "莫金套",
+                "item_ids": ["100750001", "100750002", "100750003"],
+                "pieces": "Utility Set",
+                "pieces_zh": "功能性套装",
+                "effect_en": "Unlocks teleportation to the Giant Candle.",
+                "effect_zh": "解锁通往巨型蜡烛（Giant Candle）的传送功能。",
+                "text_lag": False,
+                "note_en": "Utility / event set.",
+                "note_zh": "特殊功能型套装。",
+            },
+        ]
+    key_items = [
+            {
+                "name": "The Mace of Souls",
+                "zh": "灵魂钉头锤",
+                "item_id": "100220042",
+                "slot": "Main Hand",
+                "slot_zh": "主手",
+                "patch": "1.21.0",
+                "effect_en": "+60% DMG vs targets below 50% HP (up from 40%); enemy healing reduction removed. Burn ticks also benefit.",
+                "effect_zh": "对 50% 以下低血目标增伤 +60%（原 40%），移除减疗；灼烧同样受益。单目标世界 Boss 竞速最优主手。",
+            },
+            {
+                "name": "The Shield of Souls",
+                "zh": "灵魂之盾",
+                "item_id": "100220041",
+                "slot": "Off-Hand",
+                "slot_zh": "副手",
+                "patch": "1.21.0",
+                "effect_en": "Reworked stats: +100 HP, +5% HP, +16 DMG, +5% DMG (DEF removed). Attacks cannot be naturally dodged (Blind/Stealth still apply).",
+                "effect_zh": "1.21.0 改为 +100 HP、+5% HP、+16 DMG、+5% DMG（移除防御），保留普攻消除自然闪避。长线 PvE/世界 Boss 稳压号角。",
+            },
+            {
+                "name": "Blossoming Wand of Huli Jing (Fox Staff)",
+                "zh": "狐狸法杖（Fox Staff）",
+                "item_id": "100740004",
+                "slot": "Main Hand",
+                "slot_zh": "主手",
+                "patch": "1.21.0",
+                "effect_en": "+100 HP, +5% HP, +16 DMG, +5% DMG. Basic attacks have 10% chance to deal +20% bonus hit and bounce (~22%) to another enemy.",
+                "effect_zh": "+100 HP、+5% HP、+16 DMG、+5% DMG；普攻 10% 概率追加 20% 伤害并向另一敌人弹射约 22%。多目标副本/PvP 价值高。",
+            },
+            {
+                "name": "Nina Wach'a",
+                "zh": "号角（Nina Wach'a）",
+                "item_id": "100620000",
+                "slot": "Off-Hand",
+                "slot_zh": "副手",
+                "patch": "1.21.0",
+                "effect_en": "0 base stats; alternates +25% DMG and +25% DEF each round (down from 30%). Stronger in short-burst PvP than high-%-buff PvE.",
+                "effect_zh": "无基础面板，每回合交替 +25% 攻 / +25% 防（原 30%）。在短回合爆发 PvP 更有价值，高增伤长线 PvE 会被稀释。",
+            },
+            {
+                "name": "Celestial Mask",
+                "zh": "天体面具",
+                "item_id": "100220061",
+                "slot": "Mask",
+                "slot_zh": "面具",
+                "patch": "1.21.0",
+                "effect_en": "+100 HP, +5% HP, +16 DMG, +5% DMG; flat 20% Lifesteal (independent of Umbra set).",
+                "effect_zh": "+100 HP、+5% HP、+16 DMG、+5% DMG；固定 20% 吸血，可与暗影套叠加，世界 Boss 续航核心。",
+            },
+            {
+                "name": "Anunnaki Mask",
+                "zh": "阿努纳奇面具",
+                "item_id": "100220063",
+                "slot": "Mask",
+                "slot_zh": "面具",
+                "patch": "1.21.0",
+                "effect_en": "+150 HP, +10% HP; caps single-action HP loss at 40% of max HP.",
+                "effect_zh": "+150 HP、+10% HP；单次行动承受生命损失封顶 40%，防秒杀神装。",
+            },
+            {
+                "name": "Judicator's Staff",
+                "zh": "审判法杖",
+                "item_id": "100730004",
+                "slot": "Off-Hand",
+                "slot_zh": "副手",
+                "patch": "1.21.0",
+                "effect_en": "Reworked: Equalizes HP across your team at the start of each round.",
+                "effect_zh": "1.21.0 重做：每回合开始平分/拉平己方全队血量比例。",
+            },
+            {
+                "name": "The Staff of Treasure",
+                "zh": "宝藏法杖",
+                "item_id": "100220040",
+                "slot": "Main Hand",
+                "slot_zh": "主手",
+                "patch": "1.21.0",
+                "effect_en": "Reworked: Basic attacks ignore 25% of target DEF.",
+                "effect_zh": "1.21.0 重做：普攻无视目标 25% 防御（取代旧破盾增伤）。",
+            },
+            {
+                "name": "Curve Llama Mask",
+                "zh": "曲线羊驼面具",
+                "item_id": "100120011",
+                "slot": "Mask",
+                "slot_zh": "面具",
+                "patch": "1.21.0",
+                "effect_en": "+50% XP gain in battles (trade-off: -100 HP / -25% HP, +16 ATK / +5% ATK / +10% Crit).",
+                "effect_zh": "战斗经验获取 +50%（面板减血加攻暴），刷 The Wicker 练级神器。",
+            },
+            {
+                "name": "Klein Staff",
+                "zh": "克莱因法杖",
+                "item_id": "100120010",
+                "slot": "Main Hand",
+                "slot_zh": "主手",
+                "patch": "1.21.0",
+                "effect_en": "Increases dungeon currency gains by +20% (farming focus).",
+                "effect_zh": "提升地牢货币收益 +20%，偏日常刷图配置。",
+            },
+            {
+                "name": "The Claw",
+                "zh": "利爪（The Claw）",
+                "item_id": "100420029",
+                "slot": "Weapon",
+                "slot_zh": "武器",
+                "patch": "1.21.0",
+                "effect_en": "Reworked to +4% HP, +4% DEF, +4% DMG, +4 SPD (Crit removed).",
+                "effect_zh": "1.21.0 改为 +4% HP、+4% DEF、+4% DMG 与 +4 SPD，移除暴击加成。",
+            },
+            {
+                "name": "Sasquatch Mask",
+                "zh": "大脚怪面具",
+                "item_id": "100220062",
+                "slot": "Mask",
+                "slot_zh": "面具",
+                "patch": "1.21.0",
+                "effect_en": "Breaking an enemy shield boosts team DMG by 20% (up to 3x) and triggers a 40% ATK AoE explosion (up from 20%).",
+                "effect_zh": "破盾叠全队 20% 增伤（最多 3 层），1.21.0 将破盾爆炸伤害由 20% 提升至 40% 攻击力。",
+            },
+            {
+                "name": "Ceremonial Shield",
+                "zh": "暗影礼仪盾（Umbra 系列副手）",
+                "item_id": "100730005",
+                "slot": "Off-Hand (Shield)",
+                "slot_zh": "副手盾牌",
+                "patch": "1.21.2",
+                "effect_en": "Stronghold of Umbra series off-hand shield (standalone piece; not part of the 3pc Umbra Set bonus). Stats: +150 HP, +5% HP. Crafted from Ceremonial Shield Recipe dropped in 5v5 Umbra—an accessible, high-value survival shield.",
+                "effect_zh": "5v5 暗影地牢（Stronghold of Umbra）同系列独立副手盾牌（不计入暗影 3 件套，由暗影副本掉落 Ceremonial Shield Recipe 制作）。属性：HP +150、HP +5%，平民与中阶续航非常实用的过渡副手盾。",
+            },
+        ]
+    for s in sets:
+        s["id"] = _gear_slug("set", s["name"])
+    for g in key_items:
+        g["id"] = _gear_slug("gear", g["name"])
+    return {
+        "verified_patch": "1.21.2",
+        "verified_date": "2026-12-27",
+        "sets": sets,
+        "key_items": key_items,
+        "follower_perks": [
+            {"key": "Cooking", "zh": "烹饪", "en": "Chance to cook two fish at once", "desc_zh": "有概率一次烤出两条鱼"},
+            {"key": "Crafting", "zh": "制作", "en": "Chance to keep secondary materials", "desc_zh": "制作时有概率保留辅助材料"},
+            {"key": "Farming", "zh": "农业", "en": "Chance to keep the seed at harvest", "desc_zh": "收获作物时有概率返还种子"},
+            {"key": "Firemaking", "zh": "生火", "en": "Chance to save a log", "desc_zh": "生火时有概率不消耗原木"},
+            {"key": "Fishing", "zh": "钓鱼", "en": "Chance of an extra fish", "desc_zh": "钓鱼时有概率额外钓获一条鱼"},
+            {"key": "Herbalism", "zh": "草药学", "en": "Chance to keep secondary ingredient when brewing", "desc_zh": "炼药时有概率保留副材料"},
+            {"key": "Mining", "zh": "采矿", "en": "Chance of an extra ore", "desc_zh": "挖矿时有概率额外获得一块矿石"},
+            {"key": "Shamanism", "zh": "萨满教", "en": "Chance that a spell costs no souls", "desc_zh": "施放萨满法术时有概率不消耗灵魂"},
+            {"key": "Soulcrafting", "zh": "制魂", "en": "Chance that an Empty Soul yields double souls", "desc_zh": "空虚的灵魂有概率产出双倍灵魂"},
+            {"key": "Woodcutting", "zh": "伐木", "en": "Chance of an extra log", "desc_zh": "砍树时有概率额外获得一根原木"},
+        ],
+    }
+
+
+def export_xp_curve() -> dict:
+    # Verified integer XP thresholds for Lv.5 -> Lv.50 (45 levels); Lv.50 -> 51 is Evolution, not XP.
+    exact_levels = {
+        5: 1083, 6: 1380, 7: 1703, 8: 2053, 9: 2430,
+        10: 2836, 11: 3272, 12: 3739, 13: 4240, 14: 4775,
+        15: 5347, 16: 5956, 17: 6606, 18: 7298, 19: 8033,
+        20: 8815, 21: 9645, 22: 10527, 23: 11462, 24: 12452,
+        25: 13502, 26: 14614, 27: 15790, 28: 17035, 29: 18350,
+        30: 19741, 31: 21210, 32: 22762, 33: 24400, 34: 26128,
+        35: 27951, 36: 29873, 37: 31900, 38: 34035, 39: 36285,
+        40: 38655, 41: 41150, 42: 43777, 43: 46541, 44: 49449,
+        45: 52508, 46: 55724, 47: 59106, 48: 62661, 49: 66396,
+    }
+    return {
+        "verified_patch": "1.21.2",
+        "verified_date": "2026-12-27",
+        "exact_levels": {str(k): v for k, v in exact_levels.items()},
+        "formula": {"a": 8407.40, "base": 1.04852, "b": -220.75, "c": -8460.66},
+        "dungeons": [
+            {"id": "wicker_14", "en": "The Wicker · F14 (Best · 1,120 XP)", "zh": "The Wicker · 14 层（推荐 · 1120 XP）", "xp": 1120, "sec": 18, "max_floor": 14},
+            {"id": "ship_12", "en": "The Ship · F12 (Mid · 816 XP)", "zh": "The Ship · 12 层（816 XP）", "xp": 816, "sec": 18, "max_floor": 12},
+            {"id": "slumber_60", "en": "Eternal Slumber · F60 (1,224 XP)", "zh": "经典地牢 · 60 层（1224 XP）", "xp": 1224, "sec": 95, "max_floor": 60},
+            {"id": "umbra_18", "en": "Umbra 5v5 · F18 (1,110 XP)", "zh": "暗影 5v5 · 18 层（1110 XP）", "xp": 1110, "sec": 120, "max_floor": 30},
+            {"id": "umbra_22", "en": "Umbra 5v5 · F22 (1,280 XP)", "zh": "暗影 5v5 · 22 层（1280 XP）", "xp": 1280, "sec": 125, "max_floor": 30},
+            {"id": "umbra_27", "en": "Umbra 5v5 · F27 (1,590 XP)", "zh": "暗影 5v5 · 27 层（1590 XP）", "xp": 1590, "sec": 360, "max_floor": 30},
+            {"id": "umbra_30", "en": "Umbra 5v5 · F30 (1,890 XP)", "zh": "暗影 5v5 · 30 层（1890 XP）", "xp": 1890, "sec": 540, "max_floor": 30},
+        ],
+    }
+
+
+def export_elements(source_root: Path) -> dict:
+    raw = json.loads((source_root / "data" / "reference" / "element-matchups.json").read_text(encoding="utf-8"))
+    meta = [
+        {"id": "fire", "en": "Fire", "zh": "火", "group": "base", "color": "#d9534f"},
+        {"id": "grass", "en": "Grass", "zh": "草", "group": "base", "color": "#2f9e5b"},
+        {"id": "water", "en": "Water", "zh": "水", "group": "base", "color": "#2b7de9"},
+        {"id": "dark_matter", "en": "Dark Matter", "zh": "暗物质", "group": "rare", "color": "#7c4dff"},
+        {"id": "astral", "en": "Astral", "zh": "星界", "group": "rare", "color": "#0097a7"},
+        {"id": "radiant", "en": "Radiant", "zh": "光辉", "group": "rare", "color": "#d49b1a"},
+        {"id": "neutral", "en": "Neutral", "zh": "无属性", "group": "neutral", "color": "#6b7d75"},
+    ]
+    return {
+        "verified_patch": "1.21.2",
+        "source": raw.get("source", "https://gamedocs.zeeverse.com/gameplay/zee"),
+        "elements": meta,
+        "strong_against": raw["strong_against"],
+    }
+
+
+def export_builds() -> dict:
+    return {
+        "verified_patch": "1.21.2",
+        "verified_date": "2026-12-27",
+        "modes": [
+            {"id": "dungeons", "zh": "地牢推图 & 练级", "en": "Dungeons & Leveling", "desc_zh": "覆盖经典 3v3、主线 The Well / The Ship / The Wicker 与 5v5 暗影推图。", "desc_en": "Classic 3v3, campaign dungeons (The Well / The Ship / The Wicker), and 5v5 Umbra clears."},
+            {"id": "mulcher", "zh": "世界 Boss · Mulcher", "en": "World Boss · Mulcher", "desc_zh": "强制自动 + 单宠上场：区分平民零神装轮换与高配竞速 Top Damage。", "desc_en": "Forced auto-play + 1 active Zee: budget zero-turn swap solo vs. competitive Top Damage."},
+            {"id": "heist_attack", "zh": "Heist 进攻 (3v3)", "en": "Heist Attack (3v3)", "desc_zh": "主动挑对手破阵：优先抢控、清增益、集火破盾与高爆发收割。", "desc_en": "Active 3v3 raids: preview enemy lineup, focus key disruptors, strip shields, and burst down."},
+            {"id": "heist_defense", "zh": "Heist 防守 (3v3)", "en": "Heist Defense (3v3)", "desc_zh": "自动守库反制：对手可见你的防阵，思路以厚盾/反伤/免死/混属性防克制为核心。", "desc_en": "Auto-played vault defense: attackers counter-pick your roster, so prioritize sustain, reflect, shields & mixed elements."},
+        ],
+        "builds": [
+            {
+                "id": "dungeon-f2p-core",
+                "mode": "dungeons",
+                "tier": "budget",
+                "tier_zh": "平民推荐",
+                "tier_en": "Budget / F2P",
+                "title_zh": "全能平民推图 & The Wicker 刷级队（3v3 / 5v5 通用）",
+                "title_en": "All-Around Budget Progression & Wicker Grinder (3v3 / 5v5)",
+                "summary_zh": "完全使用常规链下蛋池与免费过渡装，稳过主线 The Ship / The Wicker 满层，同时空出后排位蹭全额经验。",
+                "summary_en": "100% standard-pool Zees and accessible gear to clear The Ship / The Wicker safely while carrying trainees for full XP.",
+                "zees": [
+                    {"id": "drax", "role_zh": "前排嘲讽盾", "role_en": "Taunt Shield Tank"},
+                    {"id": "zoomba", "role_zh": "核心群奶驱散", "role_en": "AoE Healer / Cleanse"},
+                    {"id": "chomp", "role_zh": "水系主C（晕+潜影）", "role_en": "Water DPS (Stun + Burst)"},
+                    {"id": "taka", "role_zh": "草系主C（清增益）", "role_en": "Grass DPS (Dispel)"},
+                    {"id": "hotpot", "role_zh": "副坦或换任意练级宠", "role_en": "Flex Tank or Trainee Slot"},
+                ],
+                "gear": [
+                    {"id": "100420026", "label_zh": "鸟人面具（混属性+10%伤）", "label_en": "Bird Person Mask (+10% mixed DMG)"},
+                    {"id": "100420027", "label_zh": "鸟人上衣", "label_en": "Bird Person Top"},
+                    {"id": "100420028", "label_zh": "鸟人裤子", "label_en": "Bird Person Bottoms"},
+                    {"id": "100420029", "label_zh": "The Claw（平民过渡武器·+4%血防攻/+4速）", "label_en": "The Claw (Budget Weapon · +4% HP/DEF/DMG & +4 SPD)"},
+                    {"id": "100730005", "label_zh": "Ceremonial Shield（平民副手·HP+150/+5%）", "label_en": "Ceremonial Shield (Budget Off-Hand · +150/+5% HP)"},
+                ],
+                "tips_zh": [
+                    "经典 3v3 选「Drax（草）+ Zoomba（火）+ Chomp（水）」即可零重色触发鸟人套 +10% 伤害（若换草系 Taka 上场，需替换 Drax 避免重复草系）。",
+                    "Taming 等级尚未解锁高阶穿戴装备前，可先用无驯服等级门槛的青铜/铁/钢制 Common 锻造装过渡，随后换鸟人套 + The Claw。",
+                    "解锁主线第三章后主力常驻 The Wicker · 14 层（1,120 XP/场），把 1–2 个后排位留给未满级宠白嫖全额经验，切勿放满 99 级宠占位。",
+                    "第一只进化优先留给 Zoomba（升 Zuulu 解锁灼烧+致盲）或 Chomp/Taka，不要先升 Chaka。",
+                ],
+                "tips_en": [
+                    "For 3v3 Classic dungeons, run Drax (Grass) + Zoomba (Fire) + Chomp (Water) for zero duplicate elements (Bird Person +10% DMG; swap out Drax if running Grass-type Taka).",
+                    "Before meeting Taming gear requirements, use zero-Taming Common Bronze/Iron/Steel crafted pieces, then upgrade into Bird Person Set + The Claw.",
+                    "After Main Quest Part 3, farm The Wicker F14 (1,120 XP/run) and seat 1–2 trainees in the back row for full XP—never waste seats on Lv.99 Zees.",
+                    "Save your first 150k Gold evolution for Zoomba (Zuulu) or Chomp/Taka rather than Chaka.",
+                ],
+            },
+            {
+                "id": "dungeon-endgame-umbra",
+                "mode": "dungeons",
+                "tier": "endgame",
+                "tier_zh": "高配进阶",
+                "tier_en": "Endgame 5v5",
+                "title_zh": "5v5 Stronghold of Umbra / 无尽试炼高阶续航队",
+                "title_en": "5v5 Stronghold of Umbra & Hollow Trials Sustain Comp",
+                "summary_zh": "面向 5v5 高压长线本与暗影高层 Boss：双辅助稳控净化 + 吸血防秒装保底，显著降低减员率。",
+                "summary_en": "Built for high-floor 5v5 Umbra & Hollow Trials: dual support cleanse/anti-stun plus lifesteal and lethal-save gear.",
+                "zees": [
+                    {"id": "inaji", "role_zh": "嘲讽反伤充能主坦", "role_en": "Taunt Reflect Bruiser"},
+                    {"id": "zoomba", "role_zh": "Zuulu 群奶+灼烧致盲", "role_en": "Zuulu Heal + Burn/Blind"},
+                    {"id": "gongo", "role_zh": "Tango 驱散+反晕盾", "role_en": "Tango Cleanse + Anti-Stun"},
+                    {"id": "chomp", "role_zh": "Crunch 减防+潜影爆发", "role_en": "Crunch DEF Shred + Burst"},
+                    {"id": "taka", "role_zh": "Tonka 群体清增益输出", "role_en": "Tonka AoE Strip + DPS"},
+                ],
+                "gear": [
+                    {"id": "100220061", "label_zh": "Celestial Mask（20%吸血）", "label_en": "Celestial Mask (20% Lifesteal)"},
+                    {"id": "100730002", "label_zh": "Umbra 暗影衣（叠吸血）", "label_en": "Umbra Top (Scaling Lifesteal)"},
+                    {"id": "100730003", "label_zh": "Umbra 暗影裤", "label_en": "Umbra Bottoms"},
+                    {"id": "100740004", "label_zh": "Fox Staff（多目标弹射）", "label_en": "Fox Staff (Multi-Target Bounce)"},
+                    {"id": "100730004", "label_zh": "Judicator's Staff（每轮均血）", "label_en": "Judicator's Staff (HP Equalize)"},
+                ],
+                "tips_zh": [
+                    "多目标副本里 Fox Staff（狐狸法杖）可稳定触发普攻弹射，综合收益高于单目标钉头锤。",
+                    "高压 Boss 层可把 Umbra 换成 Soulkeeper 套装保一次濒死免死，或给主力换 Anunnaki Mask 防止单次 40% 以上秒杀。",
+                    "切记不要把低级 Moku 放进暗影高层——放嘲讽 Pile On 会瞬间被集火秒杀。",
+                ],
+                "tips_en": [
+                    "In multi-enemy dungeons, Fox Staff gets full bounce value and outshines single-target Mace of Souls.",
+                    "Swap to Soulkeeper Set for team-wide lethal save on heavy boss floors, or Anunnaki Mask to cap single-hit HP loss at 40%.",
+                    "Avoid bringing low-level Moku to high Umbra floors—Pile On taunt draws lethal focus fire.",
+                ],
+            },
+            {
+                "id": "mulcher-f2p-solo",
+                "mode": "mulcher",
+                "tier": "budget",
+                "tier_zh": "平民单刷",
+                "tier_en": "Budget Solo",
+                "title_zh": "零神装单刷轮换流（卡 3 回合节奏硬扛 Flatten）",
+                "title_en": "Zero-Endgame-Gear Solo Rotation (Swap on Turn 3 Flatten)",
+                "summary_zh": "利用世界 Boss「强制自动 + 单宠上场 + 换宠零回合」机制，无需顶配神装也能靠切肉盾稳磨击杀。",
+                "summary_en": "Abuses open-world zero-turn swaps around Mulcher's fixed 2x Fall Season -> Turn 3 Flatten rhythm to solo cleanly on budget gear.",
+                "zees": [
+                    {"id": "hotpot", "role_zh": "火系厚盾坦 / 扛 Flatten", "role_en": "Fire Tank / Flatten Soaker"},
+                    {"id": "chaka", "role_zh": "后排火系补刀（勿首发）", "role_en": "Backline Fire DPS (Don't Lead)"},
+                    {"id": "drax", "role_zh": "耐扛备胎吃第 3 回合重击", "role_en": "Spare Tank to Eat Turn 3"},
+                    {"id": "chomp", "role_zh": "高输出补位", "role_en": "Backup DPS"},
+                ],
+                "gear": [
+                    {"id": "101710018", "label_zh": "Potion of Fortuity (+12%暴击)", "label_en": "Potion of Fortuity (+12% CRT)"},
+                    {"id": "101710017", "label_zh": "Potion of Guarding (+12%防御)", "label_en": "Potion of Guarding (+12% DEF)"},
+                    {"id": "100420029", "label_zh": "The Claw（平民过渡武器·+4%血防攻）", "label_en": "The Claw (Budget Weapon · +4% HP/DEF/DMG)"},
+                    {"id": "100730005", "label_zh": "Ceremonial Shield（平民副手·HP+150/+5%）", "label_en": "Ceremonial Shield (Budget Off-Hand · +150/+5% HP)"},
+                    {"id": "100220061", "label_zh": "进阶首选单件 Celestial Mask", "label_en": "Best 1st Upgrade: Celestial Mask"},
+                ],
+                "tips_zh": [
+                    "盯着 Mulcher 出招次数：连续 2 次 Fall Season 后，立刻切肉盾/备用宠上去硬吃第 3 回合 Flatten，下回合再切回主力输出。",
+                    "不要用 Zoomba / Zuulu 抢 Mulcher 输出（1 宠自动模式下群奶/护盾会大量空转）；Chaka 放后排避免满血空放 Buff。",
+                    "日常刷 Boss 优先喝便宜的 Fortuity + Guarding，跳过昂贵的 Potion of Power；纯单刷不用喝速度药（Swiftness）。",
+                ],
+                "tips_en": [
+                    "Count attacks: right after the 2nd Fall Season, swap in a tank/spare Zee to eat Turn-3 Flatten, then swap your DPS back next turn.",
+                    "Avoid Zoomba/Zuulu for 1-Zee auto Mulcher DPS (support skills waste turns), and keep Chaka off the lead slot.",
+                    "Drink affordable Fortuity + Guarding before engaging; skip expensive Potion of Power, and skip Swiftness when soloing.",
+                ],
+            },
+            {
+                "id": "mulcher-endgame-race",
+                "mode": "mulcher",
+                "tier": "endgame",
+                "tier_zh": "竞速冲榜",
+                "tier_en": "Top-Damage Race",
+                "title_zh": "火系 Pacha 80% 血线竞速流（多人抢 Top Damage）",
+                "title_en": "Fire Pacha >80% HP Top-Damage Race Loadout",
+                "summary_zh": "专为多人同场竞速第一打造：全攻击向火宠首发 + 零回合切满血替补保 Pacha +40% 增伤 + 灵魂锤盾最优数学期望。",
+                "summary_en": "Maximizes single-target DPS against Mulcher: all-offensive Fire leads, zero-turn full-HP swaps for Pacha +40%, and Mace + Shield of Souls.",
+                "zees": [
+                    {"id": "matoka", "role_zh": "T1 火系顶配首发（全攻+灼烧）", "role_en": "T1 Fire Lead (All-Attack + Burn)"},
+                    {"id": "fipsa", "role_zh": "T2 火狐主力（多段充能灼烧）", "role_en": "T2 Fire Fox (Multi-Hit Burn)"},
+                    {"id": "chaka", "role_zh": "满血火系替补（残局保血线）", "role_en": "Full-HP Fire Reserve"},
+                    {"id": "mulcher", "role_zh": "目标：Lv.70 草系 120k HP", "role_en": "Target: Lv.70 Grass 120k HP"},
+                ],
+                "gear": [
+                    {"id": "100220061", "label_zh": "Celestial Mask（20%吸血）", "label_en": "Celestial Mask (20% Lifesteal)"},
+                    {"id": "100220030", "label_zh": "Pacha 上衣（>80%血 +40%伤）", "label_en": "Pacha Top (>80% HP +40% DMG)"},
+                    {"id": "100220028", "label_zh": "Pacha 裤子（2件激活）", "label_en": "Pacha Bottoms (2pc active)"},
+                    {"id": "100220042", "label_zh": "The Mace of Souls（半血+60%）", "label_en": "Mace of Souls (+60% <50% HP)"},
+                    {"id": "100220041", "label_zh": "The Shield of Souls（消除闪避）", "label_en": "Shield of Souls (No Natural Dodge)"},
+                    {"id": "101710020", "label_zh": "多人贴身竞速可选 Swiftness", "label_en": "Swiftness (Close Last-Hit Race)"},
+                ],
+                "tips_zh": [
+                    "单目标 Mulcher 战中，The Mace of Souls 稳定领先 Fox Staff 约 +9%–11%；The Shield of Souls 消除 11.5%–15% 普攻自然闪避，稳压 Nina Wach'a 约 +3%–8%。",
+                    "一旦吃 Flatten 跌破 80% HP，当回合立刻切入满血火系替补保住 Pacha +40% 增伤。",
+                    "仅在多人同场、伤害极贴近时提前喝 Potion of Swiftness，靠高速在残血最后一回合抢先出手补刀反超。",
+                ],
+                "tips_en": [
+                    "Against single-target Mulcher, Mace of Souls beats Fox Staff by ~9–11%, and Shield of Souls beats Nina Wach'a by ~3–8% by removing natural dodge.",
+                    "If Flatten drops your active Zee below 80% HP, swap to a full-HP Fire reserve immediately to keep Pacha's +40% DMG active.",
+                    "Drink Potion of Swiftness only in close multiplayer races to act first on the final low-HP killing round.",
+                ],
+            },
+            {
+                "id": "heist-atk-f2p",
+                "mode": "heist_attack",
+                "tier": "budget",
+                "tier_zh": "平民进攻",
+                "tier_en": "Budget Attack",
+                "title_zh": "平民 3v3 三系混搭控杀进攻队",
+                "title_en": "Budget 3v3 Mixed-Element Control & Burst Raid",
+                "summary_zh": "标准蛋池三系不重色触发鸟人套 +10% 增伤，兼顾先手点晕、群疗解控与清增益点杀，稳吃大部分常规防阵。",
+                "summary_en": "Standard-pool triad triggering Bird Person +10% DMG, combining stun control, cleanse/heal, and buff-strip burst.",
+                "zees": [
+                    {"id": "chomp", "role_zh": "Crunch 首跳点晕+潜影点杀", "role_en": "Crunch Stun + Untargetable Burst"},
+                    {"id": "zoomba", "role_zh": "Zuulu 先奶后净化+爆炸盾", "role_en": "Zuulu Cleanse/Heal + Shield"},
+                    {"id": "taka", "role_zh": "Tonka 清敌方增益+护盾增伤", "role_en": "Tonka Buff Strip + Shield DMG"},
+                ],
+                "gear": [
+                    {"id": "100420026", "label_zh": "Bird Person 面具（混属性+10%）", "label_en": "Bird Person Mask (+10% mixed)"},
+                    {"id": "100420027", "label_zh": "Bird Person 上衣", "label_en": "Bird Person Top"},
+                    {"id": "100420028", "label_zh": "Bird Person 裤子", "label_en": "Bird Person Bottoms"},
+                    {"id": "100420029", "label_zh": "The Claw（+4%血防攻/+4速）", "label_en": "The Claw (+4% HP/DEF/DMG & +4 SPD)"},
+                ],
+                "tips_zh": [
+                    "开打前看清对手防阵：优先用 Chomp 一技能首跳晕住对方即将群奶或嘲讽的关键单位，再集火秒核心。",
+                    "面对双盾或反伤防阵时，用 Taka 群体清增益破状态，再让 Chomp 潜入水下躲过敌方反打爆发。",
+                    "Zoomba 一技能先治疗后净化——对方有治疗转伤害（Squillani）时注意别盲目交大奶。",
+                ],
+                "tips_en": [
+                    "Inspect the defender before locking in: open with Chomp's bounce stun on the enemy healer or taunter to break their turn order.",
+                    "Use Taka to strip enemy shields/buffs while Chomp burrows untargetable to dodge counter-burst.",
+                    "Remember Zoomba heals before cleansing—watch out for Squillani's heal-to-damage debuff.",
+                ],
+            },
+            {
+                "id": "heist-atk-endgame",
+                "mode": "heist_attack",
+                "tier": "endgame",
+                "tier_zh": "高配破阵",
+                "tier_en": "Endgame Breaker",
+                "title_zh": "高配 3v3 高速窃益 / 弹射速攻破防队",
+                "title_en": "High-Speed Buff-Steal & Bounce Burst Offense",
+                "summary_zh": "抢占 3v3 先手速度线，靠窃取/清除增益与多目标弹射在 2–3 回合内拆穿铁桶防阵。",
+                "summary_en": "Wins the 3v3 speed race with buff steals, AoE shadow burst, and multi-target bounce weapons to crack heavy vaults in 2–3 turns.",
+                "zees": [
+                    {"id": "inti", "role_zh": "T0 抢速窃取增益核心", "role_en": "T0 Speed Lead + Buff Steal"},
+                    {"id": "yutu", "role_zh": "T0 弹射眩晕+全队持续伤", "role_en": "T0 Bounce Stun + Team DoT"},
+                    {"id": "rako", "role_zh": "Rakoru 潜影转全体爆发（或 Karu/Fipsa）", "role_en": "Rakoru Shadow AoE (or Karu/Fipsa)"},
+                ],
+                "gear": [
+                    {"id": "100740004", "label_zh": "Fox Staff（3v3 弹射神器）", "label_en": "Fox Staff (3v3 Multi-Bounce)"},
+                    {"id": "100620000", "label_zh": "Nina Wach'a（短回合+25%攻）", "label_en": "Nina Wach'a (Short-Burst +25%)"},
+                    {"id": "100220040", "label_zh": "Staff of Treasure（无视25%防）", "label_en": "Staff of Treasure (25% DEF Ignore)"},
+                    {"id": "100220062", "label_zh": "Sasquatch Mask（破盾炸40%攻）", "label_en": "Sasquatch Mask (40% Shield-Break)"},
+                ],
+                "tips_zh": [
+                    "Heist 3v3 属于短回合爆发对抗，Fox Staff 弹射与 Nina Wach'a 首回合 +25% 增伤价值远高于长线 PvE。",
+                    "遇到高防厚盾乌龟防阵时，主手换 The Staff of Treasure（普攻无视 25% 防御）或面具换 Sasquatch Mask 破盾反炸。",
+                    "遇到高危单体反杀队时，给脆皮核心换 Anunnaki Mask 防止被一发带走。",
+                ],
+                "tips_en": [
+                    "Short 3v3 Heist fights maximize Fox Staff bounce hits and Nina Wach'a's Turn-1 +25% burst.",
+                    "Tech in Staff of Treasure (ignores 25% DEF) or Sasquatch Mask (40% ATK shield-break blast) against shield-stacking vaults.",
+                    "Equip Anunnaki Mask on squishy carries against heavy burst defenses to cap single-hit HP loss at 40%.",
+                ],
+            },
+            {
+                "id": "heist-def-f2p",
+                "mode": "heist_defense",
+                "tier": "budget",
+                "tier_zh": "平民守库",
+                "tier_en": "Budget Defense",
+                "title_zh": "平民 3v3 厚盾反伤拖节奏防阵",
+                "title_en": "Budget 3v3 Taunt-Shield & Reflect Vault Defense",
+                "summary_zh": "自动防守最怕被攻方一把纯克制秒掉：用三系混搭 + 嘲讽护盾反爆 + 群奶净化拖长战局，让攻方翻车或亏血。",
+                "summary_en": "Mixed elements prevent hard counter-sweeps while taunt shields, reflect spikes, and AoE cleanse punish reckless attackers.",
+                "zees": [
+                    {"id": "drax", "role_zh": "Draxotl 嘲讽护盾+引爆群伤", "role_en": "Draxotl Taunt Shield + Explode"},
+                    {"id": "zoomba", "role_zh": "Zuulu 群疗净化+三回合爆炸盾", "role_en": "Zuulu Team Heal + Shield"},
+                    {"id": "trumpy", "role_zh": "Gajara 反伤尖刺（或 Chomp）", "role_en": "Gajara Reflect Spikes (or Chomp)"},
+                ],
+                "gear": [
+                    {"id": "100420026", "label_zh": "Bird Person 面具（混属性防纯克）", "label_en": "Bird Person Mask (Mixed Safety)"},
+                    {"id": "100220085", "label_zh": "进阶单件 Soulkeeper 面具（治疗+20%）", "label_en": "Upgrade: Soulkeeper Mask (+20% Heal)"},
+                    {"id": "100220086", "label_zh": "Soulkeeper 上衣（护盾+20%）", "label_en": "Soulkeeper Top (+20% Shield)"},
+                    {"id": "100220084", "label_zh": "Soulkeeper 裤子（全队濒死免死）", "label_en": "Soulkeeper Bottom (Team Lethal Save)"},
+                ],
+                "tips_zh": [
+                    "防守是电脑自动托管且攻方可见阵容，切忌放三只同属性脆皮（容易被攻方一键克制平推）。",
+                    "护盾与反伤在自动模式下收益最稳定——即便 AI 选目标不完美，嘲讽+爆炸盾+反伤也能逼攻方吃满伤害。",
+                    "资源充裕后优先凑 Soulkeeper 套装，治疗溢出转盾 + 濒死免死 10% 经常打乱攻方斩杀线。",
+                ],
+                "tips_en": [
+                    "Defenses are AI-controlled and visible to raiders—never stack 3 fragile same-element Zees that invite an easy counter-pick.",
+                    "Taunt shields and reflect spikes perform reliably under AI control even without manual targeting.",
+                    "Upgrading into Soulkeeper Set adds overheal shields plus a team-wide 10% HP lethal save that breaks burst math.",
+                ],
+            },
+            {
+                "id": "heist-def-endgame",
+                "mode": "heist_defense",
+                "tier": "endgame",
+                "tier_zh": "高配铁桶",
+                "tier_en": "Endgame Fortress",
+                "title_zh": "高配 3v3 均血闪避反杀铁桶阵",
+                "title_en": "Endgame HP-Equalize, Dodge & Reflect Fortress",
+                "summary_zh": "结合 Inaji 半伤反弹叠层、Gongo 防晕反制盾与 Judicator 均血 + Foxblossom 闪避，最大化干扰攻方集火节奏。",
+                "summary_en": "Combines Inaji's reflect scaling, Gongo's stun-counter shield, Judicator HP equalization, and Foxblossom dodge to wreck focus-fire raids.",
+                "zees": [
+                    {"id": "sacred-inaji", "role_zh": "半伤嘲讽反伤+叠层群盾爆发（或 Inaji）", "role_en": "Half-DMG Reflect + Surge Burst"},
+                    {"id": "gongo", "role_zh": "Tango 驱散+反制眩晕护盾", "role_en": "Tango Cleanse + Anti-Stun Shield"},
+                    {"id": "squill", "role_zh": "Squillani 真假泡泡盾+治疗转伤", "role_en": "Squillani Decoy Shield + Anti-Heal"},
+                ],
+                "gear": [
+                    {"id": "100220063", "label_zh": "Anunnaki Mask（单次承伤封顶40%）", "label_en": "Anunnaki Mask (40% Hit Cap)"},
+                    {"id": "100740002", "label_zh": "Foxblossom 上衣（10%闪避技能）", "label_en": "Foxblossom Top (10% Skill Dodge)"},
+                    {"id": "100740003", "label_zh": "Foxblossom 裤子", "label_en": "Foxblossom Bottoms"},
+                    {"id": "100730004", "label_zh": "Judicator's Staff（每轮全队均血）", "label_en": "Judicator's Staff (Team HP Equalize)"},
+                ],
+                "tips_zh": [
+                    "Judicator's Staff 每回合初平分全队血线，能有效瓦解攻方单点集火秒脆皮的策略；配合 Anunnaki Mask 极难被一波秒杀。",
+                    "v1.21.0 重做后的 Foxblossom 提供 10% 技能闪避，在防守局中经常让攻方关键控制/斩杀落空。",
+                    "对 Heist 离线防守机制感兴趣？还可查看站内社区机制提案《Heist · 让面具守住金库》。",
+                ],
+                "tips_en": [
+                    "Judicator's Staff equalizes team HP every round start, neutralizing single-target focus-fire; Anunnaki Mask prevents one-shots.",
+                    "Post-1.21.0 Foxblossom's 10% ability dodge adds huge disruption against scripted burst rotations.",
+                    "Interested in community ideas for Heist offline defense? Check out our interactive Heist Vault Altar proposal.",
+                ],
+            },
+        ],
+    }
+
+
+def export_quests() -> dict:
+    return {
+        "verified_patch": "1.21.2",
+        "verified_date": "2026-12-27",
+        "campaign": [
+            {
+                "part": "Part 1",
+                "part_zh": "主线第一章",
+                "name": "Finding Your Feet / Back in One Piece",
+                "unlock_zh": "解锁首座主线地牢 The Mountainside（5 关，Stage 5 Boss 1,200 HP）",
+                "unlock_en": "Unlocks 1st campaign dungeon: The Mountainside (5 stages, Stage 5 boss 1,200 HP)",
+                "desc_zh": "v1.21.2 实核流程：Tulek 孵蛋（Zoomba）→ Gathering（Ukkob/Berrek）→ Taming（Coyote 3 守卫战）→ Assembly（Sirel 交 Keystone）解锁 The Mountainside；随后 Back in One Piece（Sirel/Kaya）通关 5 关集齐 3 块 Totem Piece（Stage 1/2/5 掉落；Stage 4 掉绿蛋孵出 Drax），完工得 150 Taming XP + 3× Ancient Jug + Old Staff。",
+                "desc_en": "v1.21.2 verified flow: Tulek hatch (Zoomba) → Gathering (Ukkob/Berrek) → Taming (Coyote 3-guard fight) → Assembly (Sirel Keystone) unlocks The Mountainside; Back in One Piece (Sirel/Kaya) clears 5 stages for 3 Totem Pieces (Stages 1/2/5; Stage 4 drops a green Drax egg) and awards 150 Taming XP + 3× Ancient Jug + Old Staff.",
+            },
+            {
+                "part": "Part 2",
+                "part_zh": "主线第二章",
+                "name": "A Longer Ask",
+                "unlock_zh": "解锁 The Overgrowth（8 层）与 The Well（10 层 · 首领 Cragoth）",
+                "unlock_en": "Unlocks The Overgrowth (8F) & The Well (10F · Boss: Cragoth)",
+                "desc_zh": "完成第一章后在 Sirel 处接取，经 JUNGLE → WILDS 前往 The Overgrowth 入口找 Boru，推进图腾传送网络与中期剧情。",
+                "desc_en": "Accepted from Sirel after Part 1: travel via JUNGLE → WILDS to meet Boru outside The Overgrowth, advancing the totem fast-travel storyline and mid-game 5v5 progression.",
+            },
+            {
+                "part": "Part 3",
+                "part_zh": "主线第三章",
+                "name": "Third Time's the Charm",
+                "unlock_zh": "解锁 The Ship（12 层 · Dredger）与 The Wicker（14 层 · Thatch & Thresh）",
+                "unlock_en": "Unlocks The Ship (12F · Dredger) & The Wicker (14F · Thatch & Thresh)",
+                "desc_zh": "修复第三座图腾，解锁版本综合最优刷级地牢 The Wicker 与藏宝图/首饰掉落。",
+                "desc_en": "Restores the 3rd totem and unlocks the game's best all-around XP farm (The Wicker F14) plus Treasure Maps & jewelry.",
+            },
+        ],
+        "quests": [
+            {
+                "id": "rocky-landing",
+                "name": "Rocky Landing",
+                "zh": "新手教学 · Rocky Landing",
+                "group": "starter",
+                "status": "active",
+                "status_zh": "生效",
+                "status_en": "Active",
+                "req_zh": "无前置要求",
+                "req_en": "None (Tutorial)",
+                "reward_zh": "链下新手 Zee",
+                "reward_en": "Starter off-chain Zee",
+                "reward_items": ["103030001"],
+                "steps_zh": "选初始宠 → 旋转视角找左下洞口 → 击败洞内大蝙蝠拿矿镐 → 挖开巨石跳崖出村。",
+                "steps_en": "Pick starter Zee → rotate camera to spot lower-left cave → defeat giant bat for pickaxe → clear rubble and jump off the cliff.",
+                "guanguan_url": "https://guanguangjo.notion.site/Rocky-Landing-20a4ff28b1e280a1827ef542ae99868f",
+                "jayden_url": "",
+            },
+            {
+                "id": "crooked-but-standing",
+                "name": "Crooked, But Standing",
+                "zh": "伐木钓鱼烹饪 · Crooked, But Standing",
+                "group": "starter",
+                "status": "active",
+                "status_zh": "生效",
+                "status_en": "Active",
+                "req_zh": "无前置要求",
+                "req_en": "None",
+                "reward_zh": "300 伐木/钓鱼/烹饪 XP、500 Spirit、基础斧/锤/鱼竿/鱼饵、解锁钓点",
+                "reward_en": "300 Woodcutting/Fishing/Cooking XP, 500 Spirit, starter tools, Fishing spots",
+                "reward_items": ["101910000", "103050000", "100420105"],
+                "steps_zh": "码头找 Reel → 铁匠旁砍树交木 → 去锯木厂（Sawmill）切木板交回 Reel → 领鱼竿鱼饵在码头钓鱼并拖到营火烤熟 → 回报 Reel。",
+                "steps_en": "Talk to Reel at dock → chop log near smithy → cut planks at Sawmill → return to Reel for rod & bait → catch and cook a fish → turn in.",
+                "guanguan_url": "https://guanguangjo.notion.site/Crooked-But-Standing-20a4ff28b1e280c996cacfa0880f1793",
+                "jayden_url": "https://www.youtube.com/watch?v=BHaNoaDcevI&t=28s",
+            },
+            {
+                "id": "root-of-the-problem",
+                "name": "Root of the Problem",
+                "zh": "农耕与炼药 · Root of the Problem",
+                "group": "starter",
+                "status": "active",
+                "status_zh": "生效",
+                "status_en": "Active",
+                "req_zh": "无前置要求",
+                "req_en": "None",
+                "reward_zh": "300 草药 XP、500 农耕 XP、1,250 Spirit",
+                "reward_en": "300 Herbalism XP, 500 Farming XP, 1,250 Spirit",
+                "reward_items": ["101710027", "101710016"],
+                "steps_zh": "找 Ukkob → 找 Nomu 领 Sunflare Seed → 河边打水浇地等 1 小时收获 → 关键防卡关：去孵化场（Hatchery）旁找 Kleg 领任务版 Empty Vial 与 Stray Teeth（无需刷本买市场）→ 装水 + Sunflare + Stray Teeth 合成 Cure Sickness Potion → 治愈小屋后生病作物交任务。",
+                "steps_en": "Talk to Ukkob & Nomu for Sunflare Seed → water & harvest (1 hr) → Anti-softlock key: talk to Kleg next to Hatchery for quest Empty Vial & Stray Teeth (no dungeon grind needed) → fill vial, mix Sunflare + Stray Teeth into Cure Sickness Potion → cure sick crop behind hut.",
+                "guanguan_url": "https://guanguangjo.notion.site/Root-of-the-Problem-2094ff28b1e280c88e17eeca86ade966",
+                "jayden_url": "https://www.youtube.com/watch?v=BHaNoaDcevI&t=112s",
+            },
+            {
+                "id": "mask-of-roots",
+                "name": "Mask of Roots",
+                "zh": "根源面具 · Mask of Roots",
+                "group": "unlock",
+                "status": "active",
+                "status_zh": "核心必做",
+                "status_en": "Key Unlock",
+                "req_zh": "伐木 Lv.10（带斧/镐/锤）",
+                "req_en": "Woodcutting Lv.10 (Axe/Pick/Hammer)",
+                "reward_zh": "750 伐木 XP、300 采矿/制作 XP、Mask of Roots（打野必掉 Empty Soul）",
+                "reward_en": "750 Woodcutting XP, 300 Mining/Crafting XP, Mask of Roots (guaranteed Empty Soul)",
+                "reward_items": ["100430000", "103020000"],
+                "steps_zh": "找 Loma → 找 Oru 砍 Weeping Wood → 挖铜+锡去西北 RUINS 熔炉炼青铜锭 → 工作台造面具 → 戴上面具才能看见透明火狗 Bark（点击前留空背包格）击败并回报。1.21.2 起戴此面具打任意野生 Zee 必掉 1 个 Empty Soul。",
+                "steps_en": "Start with Loma → meet Oru, chop Weeping Wood, mine Copper + Tin, smelt Bronze Bar at RUINS Furnace → craft & equip Mask of Roots to reveal Bark (keep free bag space) → defeat & turn in. Since v1.21.2, wearing it guarantees 1 Empty Soul from any wild Zee.",
+                "guanguan_url": "https://guanguangjo.notion.site/Mask-of-Roots-20a4ff28b1e28048a549f7632d88e84f",
+                "jayden_url": "https://www.youtube.com/watch?v=BHaNoaDcevI&t=255s",
+            },
+            {
+                "id": "soul-searching",
+                "name": "Soul Searching (ex-Soulchain)",
+                "zh": "寻魂任务 · Soul Searching（原 Soulchain）",
+                "group": "unlock",
+                "status": "reworked",
+                "status_zh": "1.21.2 重做",
+                "status_en": "Reworked 1.21.2",
+                "req_zh": "完成 Mask of Roots + 伐木 Lv.20",
+                "req_en": "Mask of Roots + Woodcutting Lv.20",
+                "reward_zh": "解锁 Soulcrafting 与 Shamanism、元素精华与灵魂",
+                "reward_en": "Unlocks Soulcrafting & Shamanism, Essences & Souls",
+                "reward_items": ["103020001", "103020002", "103020003"],
+                "steps_zh": "戴面具接任务 → 砍山崖大树 → 通关副本拿 Empty Soul 在灵泉制魂 → 战斗必看：Ashurak 的 Zee 带有地/火/水护盾，普攻无效，必须用对应属性 Spear（单体）/ Roar（全体）法术破盾。",
+                "steps_en": "Equip Mask of Roots → chop cliff tree → craft souls at a Well → Combat rule: Ashurak's Zees carry Earth/Fire/Water shields immune to basic hits; break with matching Spear (single) or Roar (AoE) shaman spells.",
+                "guanguan_url": "https://guanguangjo.notion.site/Soulchain-20a4ff28b1e280e88483f8a8c4a1acbd",
+                "jayden_url": "https://www.youtube.com/watch?v=BHaNoaDcevI&t=384s",
+            },
+            {
+                "id": "ore-you-kidding-me",
+                "name": "Ore You Kidding Me?",
+                "zh": "铁矿整蛊 · Ore You Kidding Me?",
+                "group": "mid",
+                "status": "active",
+                "status_zh": "生效",
+                "status_en": "Active",
+                "req_zh": "烹饪 Lv.15 / 钓鱼 Lv.15（竹竿及以上）",
+                "req_en": "Cooking Lv.15 / Fishing Lv.15 (Bamboo+ Pole)",
+                "reward_zh": "1,250 烹饪 XP、500 钓鱼/农耕 XP、2× Ornate Bottle",
+                "reward_en": "1,250 Cooking XP, 500 Fishing/Farming XP, 2× Ornate Bottle",
+                "reward_items": ["133800002", "135100001"],
+                "steps_zh": "找仓库旁 Gorrin 接任务 → 带 15 铁矿找 Brenk（被整蛊）→ 找 Ukkob 拿空瓶 → 水瓶 + Sunflare + 稀有鱼 Glooper 混合后到营火煮成 Pink Dye → 交给 Brenk 再送至 Well of Mirages 旁老鹰 → 回报 Gorrin。",
+                "steps_en": "Accept from Gorrin near Stash → bring 15 Iron Ores to Brenk → get Empty Vial from Ukkob → mix water + Sunflare + Glooper, cook at campfire into Pink Dye → show Brenk → deliver to eagle near Well of Mirages → return to Gorrin.",
+                "guanguan_url": "https://guanguangjo.notion.site/Ore-You-Kidding-Me-2184ff28b1e28023a81acaac8ddd983d",
+                "jayden_url": "https://www.youtube.com/watch?v=P3pKWvBBGCk&t=39s",
+            },
+            {
+                "id": "the-oath",
+                "name": "The Oath",
+                "zh": "誓言 · The Oath（解锁无尽试炼）",
+                "group": "unlock",
+                "status": "active",
+                "status_zh": "核心解锁",
+                "status_en": "Key Unlock",
+                "req_zh": "钓鱼/制作/采矿 Lv.25、烹饪 Lv.30（开大门需采矿 Lv.30 + 锤子 + 携带 Chaka）",
+                "req_en": "Fishing/Crafting/Mining Lv.25, Cooking Lv.30 (Mining Lv.30 + Hammer + Chaka follower to finish)",
+                "reward_zh": "大量生活 XP、Totem Flask、解锁 Hollow Trials（无尽试炼）与孵化 The Oath 蛋",
+                "reward_en": "Major skill XP, Totem Flask, unlocks Hollow Trials & Oath Eggs",
+                "reward_items": ["133800004"],
+                "steps_zh": "山上找 Inaji 拿 Licked Raddish → 设 Chaka 跟随，背包长按 Track 跟 3 次烟雾 → 领特制鱼饵钓烤鱼 → 在 Oru 处造 Spirit Totem → 跑 3 位 NPC（铁匠 10 水桶、农田旁 Moonbloom + Strange Cake、排行榜旁 NPC）→ 带锤子开大门战 Boss。",
+                "steps_en": "Speak to Inaji → set Chaka as follower, long-click Licked Raddish to Track smoke 3× → catch/cook special fish → craft Spirit Totem at Oru → finish 3 NPC favors (10 Buckets, Moonbloom + Strange Cake, leaderboard NPC) → open Hollow gate with Hammer & beat boss.",
+                "guanguan_url": "https://guanguangjo.notion.site/The-Oath-2184ff28b1e280d49ba8e27846ae59e4",
+                "jayden_url": "https://www.youtube.com/watch?v=P3pKWvBBGCk&t=164s",
+            },
+            {
+                "id": "a-cut-made",
+                "name": "A Cut Made",
+                "zh": "暗影解锁 · A Cut Made",
+                "group": "unlock",
+                "status": "active",
+                "status_zh": "核心解锁",
+                "status_en": "Key Unlock",
+                "req_zh": "草药/萨满 Lv.25、采矿/生火 Lv.30、解锁永恒沉眠地牢、1 只可献祭链下 Zee",
+                "req_en": "Herbalism/Shamanism Lv.25, Mining/Firemaking Lv.30, Eternal Slumber, 1 off-chain Zee",
+                "reward_zh": "丰厚技能 XP、Totem Flask、解锁 5v5 Stronghold of Umbra",
+                "reward_en": "Major skill XP, Totem Flask, unlocks 5v5 Stronghold of Umbra",
+                "reward_items": ["133800004", "135110007"],
+                "steps_zh": "找 Waka 调查 7 只虚弱 Zee → 找 Kurei 连续对话 3 次 → 回主城找 Tuno 领紫粉 → Herbalism Lv.25 合成 Potion of Truth 交 Kurei → 集齐 3 碎片（锯木厂 3 件 Lv.30 木制品 / 拾取 / 挖煤随机掉）→ 6 根 Lv.30 木头 + 打火石按序点火柱 → 献祭 1 只链下 Zee → 击败门口守卫。",
+                "steps_en": "Talk to Waka → inspect 7 weakened Zees → talk to Kurei 3 times → get purple powder from Tuno → brew Potion of Truth (Herbalism Lv.25) → collect 3 fragments (3× Lv.30 Sawmill crafts, ground pickup, Coal mining drop) → light pillars in order with 6× Lv.30 logs + Flint → sacrifice 1 off-chain Zee → defeat guardian.",
+                "guanguan_url": "https://guanguangjo.notion.site/A-Cut-Made-2324ff28b1e28064b0aed71dd7efbfb6",
+                "jayden_url": "https://www.youtube.com/watch?v=RKL0jec06ww&t=59s",
+            },
+            {
+                "id": "opening-bite",
+                "name": "Opening Bite",
+                "zh": "开胃菜 · Opening Bite（解锁 Zobi 骰子）",
+                "group": "mid",
+                "status": "active",
+                "status_zh": "生效",
+                "status_en": "Active",
+                "req_zh": "Stray Teeth ×1 + 100 Spirit",
+                "req_en": "1× Stray Teeth + 100 Spirit",
+                "reward_zh": "Ornate Bottle、解锁 Zobi 骰子小游戏",
+                "reward_en": "Ornate Bottle, unlocks Game of Zobi",
+                "reward_items": ["133800002", "101710007"],
+                "steps_zh": "找帐篷外 NPC → 把 Stray Teeth 交给屋内 Talu'ren → 玩完 1 局 Zobi（输赢不论）→ 再对话即可。",
+                "steps_en": "Talk to NPC outside tent → hand Stray Teeth to Talu'ren → finish one game of Zobi (win or lose) → speak to Talu'ren again.",
+                "guanguan_url": "https://guanguangjo.notion.site/Opening-Bite-2504ff28b1e280dca72bc841dbf3d78a",
+                "jayden_url": "https://www.youtube.com/watch?v=RKL0jec06ww&t=396s",
+            },
+            {
+                "id": "just-one-more-thing",
+                "name": "Just One More Thing",
+                "zh": "已暂停 · Just One More Thing",
+                "group": "disabled",
+                "status": "disabled",
+                "status_zh": "1.21.0 已禁用",
+                "status_en": "Disabled 1.21.0",
+                "req_zh": "—",
+                "req_en": "—",
+                "reward_zh": "官方已暂停（保留旧进度）",
+                "reward_en": "Paused by team (progress preserved)",
+                "reward_items": [],
+                "steps_zh": "自 v1.21.0 起已官方禁用，等待后续重新启用公告；新玩家无需按旧视频满世界找 NPC。",
+                "steps_en": "Disabled since v1.21.0 with existing progress preserved. Skip until officially re-enabled.",
+                "guanguan_url": "https://guanguangjo.notion.site/Just-One-More-Thing-2504ff28b1e280c0862ee0b0b24d0cd8",
+                "jayden_url": "https://www.youtube.com/watch?v=RKL0jec06ww&t=309s",
+            },
+        ],
+    }
+
+
+def export_mulcher() -> dict:
+    return {
+        "verified_patch": "1.21.2",
+        "verified_date": "2026-12-27",
+        "boss": {
+            "name": "Mulcher",
+            "level": 70,
+            "element": "Grass",
+            "hp": 120000,
+            "max_shamans": 30,
+            "respawn_minutes": 30,
+            "daily_cap": 100,
+            "ama_date": "2026-12-17",
+            "ama_respawn_t": 93,
+            "ama_drops_t": 2066,
+        },
+        "drops": [
+            {"item": "Sunflare Seed ×3–5", "pct": 17.98, "highlight": False},
+            {"item": "Moonbloom Seed ×3–5", "pct": 17.97, "highlight": False},
+            {"item": "Vial of Water ×1–2", "pct": 11.20, "highlight": False},
+            {"item": "Stray Teeth", "pct": 11.20, "highlight": False},
+            {"item": "Frozen Scales", "pct": 11.20, "highlight": False},
+            {"item": "Strange Cake", "pct": 11.20, "highlight": False},
+            {"item": "Tickly Feather", "pct": 8.75, "highlight": False},
+            {"item": "Crimsoncap Spore", "pct": 6.12, "highlight": False},
+            {"item": "Vulcan's Coal", "pct": 1.75, "highlight": False},
+            {"item": "Moku Egg", "pct": 1.00, "highlight": True},
+            {"item": "Tentaflora Seed", "pct": 0.88, "highlight": False},
+            {"item": "Mulch Pile (Summon)", "pct": 0.75, "highlight": True},
+        ],
+    }
+
+
+def export_battle_sim(source_root: Path, zees_data: dict, items_data: dict) -> dict:
+    """Export sanitized combat engine dataset for the interactive 3v3/5v5 Battle Simulator."""
+    sim_dir = source_root / "develop/sprint-0/doc/SAGE/Zee通用战斗策略/普攻拟合/技能覆盖"
+    gear_catalog_path = sim_dir / "gear_catalog.json"
+    gear_1214_path = source_root / "develop/regression_cases/combat-v1/gear-1214.json"
+    if not gear_catalog_path.is_file() or not gear_1214_path.is_file():
+        raise SystemExit(f"Missing simulator source tables under {source_root}")
+
+    raw_gear = json.loads(gear_catalog_path.read_text(encoding="utf-8"))
+    items_by_id = {str(it["id"]): it for it in items_data["items"]}
+
+    slot_map = {
+        "mask": "mask",
+        "shirt": "shirt",
+        "pants": "pants",
+        "rightHandItem": "weapon",
+        "leftHandItem": "offhand",
+        "ring": "ring",
+        "neckless": "necklace",
+    }
+    stat_key_map = {
+        "hitpoints": "hp",
+        "damage": "dmg",
+        "defense": "def",
+        "critical": "crt",
+        "speed": "spd",
+    }
+
+    zh_gear_names = {
+        "100220042": "灵魂钉头锤",
+        "100220040": "宝藏法杖",
+        "100740004": "狐狸法杖",
+        "100420029": "利爪",
+        "100120010": "克莱因法杖",
+        "100220041": "灵魂之盾",
+        "100620000": "号角 (Nina Wach'a)",
+        "100730004": "审判法杖",
+        "100730005": "暗影礼仪盾",
+        "100730006": "雕饰骨盾",
+        "100220061": "天体面具",
+        "100220062": "大脚怪面具",
+        "100220063": "阿努纳奇面具",
+        "100220085": "灵魂守望者面具",
+        "100220086": "灵魂守望者上衣",
+        "100220084": "灵魂守望者裤子",
+        "100220029": "帕查面具（火）",
+        "100220030": "帕查上衣（火）",
+        "100220028": "帕查裤子（火）",
+        "100220027": "乌瓦齐面具（水）",
+        "100220025": "乌瓦齐上衣（水）",
+        "100220026": "乌瓦齐裤子（水）",
+        "100220032": "乌鲁米面具（草）",
+        "100220033": "乌鲁米上衣（草）",
+        "100220031": "乌鲁米裤子（草）",
+        "100730001": "暗影面具",
+        "100730002": "暗影上衣",
+        "100730003": "暗影裤子",
+        "100740001": "狐花面具",
+        "100740002": "狐花上衣",
+        "100740003": "狐花裤子",
+        "100120008": "主机面具",
+        "100120009": "主机上衣",
+        "100120006": "主机裤子",
+        "100420026": "鸟人面具",
+        "100420027": "鸟人上衣",
+        "100420028": "鸟人裤子",
+        "100120011": "曲线羊驼面具",
+        "103010009": "扭纹金戒",
+        "103010010": "螺旋金链",
+        "100220065": "苏帕伊面具",
+        "100220036": "战士面具",
+        "100220078": "骨甲护胸",
+        "100220016": "冬日毛裤",
+        "100220012": "战士护腿",
+    }
+
+    single_passives = {
+        "100220085": [
+            {
+                "key": "more_heal",
+                "value": 0.2,
+                "overflow_shield": 0.5,
+                "label_zh": "受疗+20% · 溢出50%转盾",
+                "label_en": "+20% Heal · 50% Overheal Shield",
+            }
+        ],
+        "100220086": [
+            {
+                "key": "more_shield",
+                "value": 0.2,
+                "label_zh": "护盾强度 +20%",
+                "label_en": "+20% Shield Strength",
+            }
+        ],
+        "100220084": [
+            {
+                "key": "round_cd_reset",
+                "chance": 0.08,
+                "label_zh": "换轮 8% 概率重置冷却",
+                "label_en": "8% Chance to Reset CDs Each Round",
+            }
+        ],
+        "100220061": [
+            {
+                "key": "lifesteal",
+                "value": 0.2,
+                "label_zh": "固定 20% 吸血",
+                "label_en": "Flat 20% Lifesteal",
+            }
+        ],
+        "100220063": [
+            {
+                "key": "max_hit_cap",
+                "value": 0.4,
+                "label_zh": "单手生命损失封顶 40%",
+                "label_en": "Single-Turn HP Loss Capped at 40%",
+            }
+        ],
+        "100220062": [
+            {
+                "key": "shield_shatter",
+                "team_dmg_bonus": 0.2,
+                "burst_ratio": 0.4,
+                "max_stacks": 3,
+                "label_zh": "破盾 40% 溅射爆炸 + 全队+20%攻(上限3层)",
+                "label_en": "Shield Break: 40% AoE Burst + 20% Team DMG (max 3x)",
+            }
+        ],
+        "100220042": [
+            {
+                "key": "low_hp_execute",
+                "hp_pct": 0.5,
+                "dmg_bonus": 0.6,
+                "label_zh": "目标<50%HP时攻击+60%(含灼烧)",
+                "label_en": "+60% ATK vs Targets Below 50% HP (incl. Burn)",
+            }
+        ],
+        "100220040": [
+            {
+                "key": "basic_pierce",
+                "value": 0.25,
+                "label_zh": "普攻无视目标 25% 防御",
+                "label_en": "Basic Attacks Ignore 25% DEF",
+            }
+        ],
+        "100740004": [
+            {
+                "key": "spirit_bounce",
+                "chance": 0.1,
+                "primary_scale": 0.2,
+                "secondary_scale": 0.22,
+                "label_zh": "普攻 10% 触发 +20% 追击并弹射 22%",
+                "label_en": "Basic 10% Proc: +20% Hit & 22% Bounce",
+            }
+        ],
+        "100220041": [
+            {
+                "key": "no_dodge",
+                "value": 1,
+                "label_zh": "攻击必中（消除自然闪避）",
+                "label_en": "Cannot Be Naturally Dodged",
+            }
+        ],
+        "100620000": [
+            {
+                "key": "switch_stats",
+                "dmg_pct": 0.25,
+                "def_pct": 0.25,
+                "label_zh": "每回合交替 +25% 攻 / +25% 防",
+                "label_en": "Alternates +25% ATK / +25% DEF Each Round",
+            }
+        ],
+        "100730004": [
+            {
+                "key": "hp_equalize",
+                "value": 1,
+                "label_zh": "每回合初均分存活全队血量比例",
+                "label_en": "Equalizes Living Team HP% Each Round",
+            }
+        ],
+        "100120008": [
+            {
+                "key": "round_atk",
+                "value": 0.07,
+                "max_rounds": 3,
+                "label_zh": "每轮 +7% 攻（最高 3 层）",
+                "label_en": "+7% ATK/Round (max 3x)",
+            }
+        ],
+        "100120009": [
+            {
+                "key": "round_def",
+                "value": 0.07,
+                "max_rounds": 3,
+                "label_zh": "每轮 +7% 防（最高 3 层）",
+                "label_en": "+7% DEF/Round (max 3x)",
+            }
+        ],
+        "100120006": [
+            {
+                "key": "round_spd",
+                "value": 8,
+                "max_rounds": 3,
+                "label_zh": "每轮 +8 速（最高 3 层）",
+                "label_en": "+8 SPD/Round (max 3x)",
+            }
+        ],
+    }
+
+    extra_gear = {
+        "100120011": {
+            "name": "Curve Llama Mask",
+            "slot": "mask",
+            "family": "",
+            "attributes": [
+                ["hitpoints", "int", -100],
+                ["hitpoints", "percent", -0.25],
+                ["damage", "int", 16],
+                ["damage", "percent", 0.05],
+                ["critical", "percent", 0.4],
+            ],
+        },
+        "100220032": {
+            "name": "Ullumi Set Mask",
+            "slot": "mask",
+            "family": "Ullumi",
+            "attributes": [
+                ["damage", "int", 24],
+                ["damage", "percent", 0.1],
+                ["hitpoints", "int", -50],
+                ["hitpoints", "percent", -0.05],
+            ],
+        },
+        "100740001": {
+            "name": "Foxblossom Mask",
+            "slot": "mask",
+            "family": "Foxblossom",
+            "attributes": [
+                ["damage", "int", 8],
+                ["damage", "percent", 0.03],
+                ["defense", "int", -8],
+                ["hitpoints", "int", 100],
+                ["hitpoints", "percent", 0.02],
+                ["speed", "int", 8],
+            ],
+        },
+        "100420026": {
+            "name": "Bird Person Mask",
+            "slot": "mask",
+            "family": "Bird Person",
+            "attributes": [
+                ["hitpoints", "int", 150],
+                ["hitpoints", "percent", 0.05],
+            ],
+        },
+        "100420027": {
+            "name": "Bird Person Top",
+            "slot": "shirt",
+            "family": "Bird Person",
+            "attributes": [
+                ["defense", "int", 24],
+                ["defense", "percent", 0.05],
+            ],
+        },
+    }
+
+    rarity_rank = {"Mythic": 0, "Legendary": 1, "Epic": 2, "Rare": 3, "Common": 4}
+    equipment: list[dict] = []
+    merged_gear = {**raw_gear, **extra_gear}
+    for code, row in merged_gear.items():
+        if code in ("101020002", "135200010", "135200011"):
+            continue
+        slot = slot_map.get(row["slot"], row["slot"])
+        family = "Bird Person" if code == "100420028" else row.get("family", "")
+        meta_item = items_by_id.get(code, {})
+        rarity = meta_item.get("rarity", "Common")
+        if code in ("103010009", "103010010"):
+            rarity = "Rare"
+        attrs = []
+        for stat, kind, val in row.get("attributes", []):
+            attrs.append([stat_key_map.get(stat, stat), "flat" if kind == "int" else "pct", val])
+        equipment.append(
+            {
+                "id": code,
+                "name_en": row["name"],
+                "name_zh": zh_gear_names.get(code, row["name"]),
+                "slot": slot,
+                "rarity": rarity,
+                "family": family,
+                "stats": attrs,
+                "passives": single_passives.get(code, []),
+            }
+        )
+    equipment.sort(key=lambda x: (x["slot"], rarity_rank.get(x["rarity"], 9), 0 if x["passives"] or x["family"] else 1, x["name_en"]))
+
+    sets = [
+        {
+            "family": "Soul Keeper",
+            "name_zh": "灵魂守望者套",
+            "name_en": "Soulkeeper Set",
+            "required_slots": ["shirt", "pants"],
+            "effect": {"key": "lethal_save", "heal": 0.1},
+            "desc_zh": "全队共享 1 次濒死免死，晕 1 回合解控后恢复 10% 最大生命",
+            "desc_en": "Team-wide once-per-battle lethal save; restores 10% max HP after 1-turn stun",
+        },
+        {
+            "family": "Pacha",
+            "name_zh": "帕查套（火）",
+            "name_en": "Pacha Set (Fire)",
+            "required_slots": ["shirt", "pants"],
+            "effect": {"key": "element_hp_dmg", "element": "fire", "hp_needed": 0.8, "dmg_bonus": 0.4},
+            "desc_zh": "火系 Zee 血量 > 80% 时攻击 +40%",
+            "desc_en": "Fire Zees gain +40% ATK while above 80% HP",
+        },
+        {
+            "family": "Uwatsi",
+            "name_zh": "乌瓦齐套（水）",
+            "name_en": "Uwatsi Set (Water)",
+            "required_slots": ["shirt", "pants"],
+            "effect": {"key": "element_hp_dmg", "element": "water", "hp_needed": 0.8, "dmg_bonus": 0.4},
+            "desc_zh": "水系 Zee 血量 > 80% 时攻击 +40%",
+            "desc_en": "Water Zees gain +40% ATK while above 80% HP",
+        },
+        {
+            "family": "Ullumi",
+            "name_zh": "乌鲁米套（草）",
+            "name_en": "Ullumi Set (Grass)",
+            "required_slots": ["shirt", "pants"],
+            "effect": {"key": "element_hp_dmg", "element": "grass", "hp_needed": 0.8, "dmg_bonus": 0.4},
+            "desc_zh": "草系 Zee 血量 > 80% 时攻击 +40%",
+            "desc_en": "Grass Zees gain +40% ATK while above 80% HP",
+        },
+        {
+            "family": "Umbra",
+            "name_zh": "暗影套",
+            "name_en": "Umbra Set",
+            "required_slots": ["shirt", "pants"],
+            "effect": {"key": "missing_hp_lifesteal", "step": 0.2, "rate_per_step": 0.05},
+            "desc_zh": "按损失血量分档提供 5%–25% 吸血（与天体面具独立叠加）",
+            "desc_en": "5%–25% Lifesteal scaling with missing HP (stacks with Celestial Mask)",
+        },
+        {
+            "family": "Foxblossom",
+            "name_zh": "狐花套",
+            "name_en": "Foxblossom Set",
+            "required_slots": ["shirt", "pants"],
+            "effect": {"key": "ability_dodge", "chance": 0.1},
+            "desc_zh": "己方全体 10% 概率闪避敌方技能",
+            "desc_en": "10% chance for your Zees to dodge enemy abilities",
+        },
+        {
+            "family": "Mainframe",
+            "name_zh": "主机套",
+            "name_en": "Mainframe Set",
+            "required_slots": ["shirt", "pants"],
+            "effect": {"key": "max_stack_pulse", "power": 15},
+            "desc_zh": "叠满 3 层后每回合初释放一次全队脉冲群伤",
+            "desc_en": "At 3 stacks, triggers team-wide Overload AoE pulse each round",
+        },
+        {
+            "family": "Bird Person",
+            "name_zh": "鸟人套",
+            "name_en": "Bird Person Set",
+            "required_slots": ["shirt", "pants"],
+            "effect": {"key": "unique_elements_dmg", "dmg_bonus": 0.1},
+            "desc_zh": "出战队伍无重复属性时全队攻击 +10%",
+            "desc_en": "+10% ATK for the team when active Zees share no duplicate elements",
+        },
+    ]
+
+    # Exact calibrated skill definitions across all 27 Zee species (48 skills)
+    skills = {
+        "direct_attack": {"name_en": "Direct Attack", "name_zh": "普通攻击", "cd": 0, "target_team": "other", "target_type": "target", "data": {"damage": {"value": 95}}},
+        "inti_action0": {"name_en": "Smite", "name_zh": "光辉惩击", "cd": 2, "target_team": "other", "target_type": "target", "data": {"damage": {"value": 144}, "stealBuffs": True}},
+        "inti_action1": {"name_en": "The Beginning", "name_zh": "太初清场", "cd": 2, "target_team": "other", "target_type": "all", "data": {"damage": {"value": 69}, "dispel": True}},
+        "yutu_action0": {"name_en": "North Star", "name_zh": "北辰弹星", "cd": 2, "target_team": "other", "target_type": "target", "data": {"damage": {"value": 65, "bounceModifier": -0.15}, "stun": {"turns": 1}, "firstStun": True}},
+        "yutu_action1": {"name_en": "Cosmic Tempest", "name_zh": "星界风暴", "cd": 2, "target_team": "other", "target_type": "all", "data": {"damage": {"value": 52}, "burn": {"turns": 2, "value": 52}}},
+        "karu_action0": {"name_en": "Devour", "name_zh": "虚空吞噬", "cd": 2, "target_team": "other", "target_type": "target", "data": {"damage": {"value": 86}, "bloodthirst": {"value": 0.5}}},
+        "karu_action1": {"name_en": "The End", "name_zh": "终焉吸魂", "cd": 2, "target_team": "other", "target_type": "all", "data": {"damage": {"value": 43}, "bloodthirst": {"value": 0.5}}},
+        "ronin_action_1": {"name_en": "Transcendence", "name_zh": "超凡嘲讽", "cd": 2, "target_team": "same", "target_type": "self", "data": {"taunt": {"turns": 1}, "reflect": {"turns": 1, "value": 0.5, "damageReduceValue": 0.5}}},
+        "ronin_action_2": {"name_en": "Empyrean Echo", "name_zh": "天界回响", "cd": 2, "target_team": "other", "target_type": "target", "data": {"damage": {"value": 50}, "shieldModifier": {"value": 0.5}}},
+        "lama_legendary_evo_1": {"name_en": "Shapeshifter", "name_zh": "幻形复制", "cd": 2, "target_team": "other", "target_type": "target", "data": {"copy": True}},
+        "lama_legendary_evo_2": {"name_en": "Monty's Box", "name_zh": "三箱戏法", "cd": 2, "target_team": "same", "target_type": "self", "data": {"boxDamage": {"value": 74}}},
+        "lama_basic_evo_1": {"name_en": "Shapeshifter", "name_zh": "幻形复制", "cd": 3, "target_team": "other", "target_type": "target", "data": {"copy": True}},
+        "lama_basic_evo_2": {"name_en": "Monty's Box", "name_zh": "三箱戏法", "cd": 3, "target_team": "same", "target_type": "self", "data": {"boxDamage": {"value": 74}}},
+        "niska_action0": {"name_en": "Egg-cite", "name_zh": "连蛋破防", "cd": 2, "target_team": "other", "target_type": "target", "data": {"damage": {"value": 65, "weight": [0.15, 0.7, 0.15]}, "defenceDebuff": {"value": -0.2, "turns": 1}}},
+        "niska_action1": {"name_en": "Deluge-ional", "name_zh": "怒潮削攻", "cd": 2, "target_team": "other", "target_type": "all", "data": {"damage": {"value": 78}, "damageDebuff": {"value": -0.2, "turns": 1}}},
+        "matoka_action0": {"name_en": "Seeing Red", "name_zh": "怒火冲撞", "cd": 2, "target_team": "other", "target_type": "target", "data": {"damage": {"value": 110}, "stun": {"turns": 1}}},
+        "matoka_action1": {"name_en": "Rain Fire", "name_zh": "烈焰流星", "cd": 2, "target_team": "other", "target_type": "all", "data": {"damage": {"value": 58}, "burn": {"turns": 2, "value": 34}}},
+        "tonga_action0": {"name_en": "Forest's Kiss", "name_zh": "林间连吮", "cd": 2, "target_team": "other", "target_type": "target", "data": {"damage": {"value": 67, "weight": [0.15, 0.7, 0.15]}, "bloodthirst": {"value": 0.5}}},
+        "tonga_action1": {"name_en": "Amphibian Assault", "name_zh": "灵蛙群破", "cd": 2, "target_team": "other", "target_type": "all", "data": {"damage": {"value": 55}, "defenceDebuff": {"value": -0.2, "turns": 1}}},
+        "fox_evo_1": {"name_en": "Multi-attack", "name_zh": "多重灵弹", "cd": 1, "target_team": "other", "target_type": "target", "data": {"damage": {"value": 60, "weight": [0.15, 0.7, 0.15]}}},
+        "fox_fire_evo_2": {"name_en": "Roasted", "name_zh": "炙烤炎球", "cd": 2, "target_team": "other", "target_type": "target", "data": {"damage": {"value": 89}, "burn": {"turns": 2, "value": 45}, "empowered": {"value": 0.2, "stun": {"turns": 1}}}},
+        "fox_water_evo_2": {"name_en": "Bounce Back", "name_zh": "水弹沉寂", "cd": 2, "target_team": "other", "target_type": "target", "data": {"damage": {"value": 55, "bounceModifier": -0.15}, "empowered": {"value": 0.2, "silence": {"turns": 1}}}},
+        "fox_grass_evo_2": {"name_en": "Roots Global", "name_zh": "缠根显形", "cd": 2, "target_team": "other", "target_type": "all", "data": {"damage": {"value": 62}, "empowered": {"value": 0.2, "reveal": True}}},
+        "fox_radiant_evo_2": {"name_en": "Flash Bang", "name_zh": "闪光弹射", "cd": 2, "target_team": "other", "target_type": "target", "data": {"damage": {"value": 55, "bounceModifier": -0.15}, "empowered": {"value": 0.2, "blind": {"turns": 1}}}},
+        "fox_dark_matter_evo_2": {"name_en": "Lights Out", "name_zh": "暗夜熄灯", "cd": 2, "target_team": "other", "target_type": "all", "data": {"damage": {"value": 48}, "empowered": {"value": 0.2, "healReduction": {"value": 0.5, "turns": 2}}}},
+        "fox_astral_evo_2": {"name_en": "Comet", "name_zh": "星陨诅咒", "cd": 2, "target_team": "other", "target_type": "target", "data": {"damage": {"value": 89}, "burn": {"turns": 2, "value": 45}, "empowered": {"value": 0.2, "healToDamage": {"turns": 2}}}},
+        "chomp_evo_1": {"name_en": "Fishy Business", "name_zh": "跃鱼弹晕", "cd": 2, "target_team": "other", "target_type": "target", "data": {"damage": {"value": 95, "bounceModifier": -0.15}, "stun": {"turns": 1}, "firstStun": True}},
+        "chomp_evo_2": {"name_en": "Tricky Tooth", "name_zh": "潜影利齿", "cd": 3, "target_team": "same", "target_type": "self", "data": {"stealth": {"turns": 1}, "damageBuff": {"value": 0.5, "turns": 1}}},
+        "gongo_evo_1": {"name_en": "Rejuvenating Spines", "name_zh": "复苏棘刺", "cd": 2, "target_team": "same", "target_type": "target", "data": {"damageBuff": {"value": 0.5, "turns": 1}, "healOvertime": {"value": 0.107, "turns": 2}}},
+        "gongo_evo_2": {"name_en": "Groove Vibe", "name_zh": "荆棘反晕盾", "cd": 2, "target_team": "same", "target_type": "target", "data": {"shield": {"value": 0.11}, "thorns": 2}},
+        "taka_evo_1": {"name_en": "Seeds of Destruction", "name_zh": "毁灭之种", "cd": 2, "target_team": "other", "target_type": "all", "data": {"damage": {"value": 65}, "dispel": True}},
+        "taka_evo_2": {"name_en": "Rock Whisperer", "name_zh": "磐岩护盾", "cd": 2, "target_team": "same", "target_type": "self", "data": {"shield": {"value": 0.265}, "shieldAttackBuff": 0.5}},
+        "zoomba_evo_1": {"name_en": "Bee Positive!", "name_zh": "蜂群疗愈", "cd": 2, "target_team": "same", "target_type": "all", "data": {"heal": {"value": 0.107}, "cleanse": True}},
+        "zoomba_evo_2": {"name_en": "Bee Gone!", "name_zh": "蜂蜜盲烧", "cd": 3, "target_team": "other", "target_type": "target", "data": {"blind": {"turns": 2}, "burn": {"turns": 2, "value": 123}}},
+        "drax_evo_1": {"name_en": "Nature's Calling", "name_zh": "自然格挡", "cd": 2, "target_team": "same", "target_type": "self", "data": {"taunt": {"turns": 1}, "blockShield": {"value": 0.1}}},
+        "drax_evo_2": {"name_en": "Tough Snake", "name_zh": "硬蛇爆盾", "cd": 3, "target_team": "same", "target_type": "self", "data": {"explosiveShield": {"value": 0.4, "turns": 2}}},
+        "trumpy_evo_1": {"name_en": "Reverse Harm", "name_zh": "反噬嘲讽", "cd": 2, "target_team": "same", "target_type": "self", "data": {"taunt": {"turns": 1}, "reflect": {"turns": 1, "value": 0.4, "damageReduceValue": 0.4}}},
+        "trumpy_evo_2": {"name_en": "Trunk Smooch", "name_zh": "蓄伤反击", "cd": 2, "target_team": "both", "target_type": "target", "data": {"absorb": {"maxValueModifier": 0.4, "modifier": 2.5}}},
+        "squill_evo_1": {"name_en": "Bouncing Bubble", "name_zh": "弹跳泡泡", "cd": 2, "target_team": "same", "target_type": "target", "data": {"heal": {"value": 0.1}, "blockShield": {"value": 0}}},
+        "squill_evo_2": {"name_en": "So Toxic!", "name_zh": "剧毒诅咒", "cd": 3, "target_team": "other", "target_type": "target", "data": {"damage": {"value": 115}, "healToDamage": {"turns": 2}}},
+        "hotpot_evo_1": {"name_en": "Pot-ector", "name_zh": "铁锅护嘲", "cd": 2, "target_team": "same", "target_type": "self", "data": {"taunt": {"turns": 1}, "shield": {"value": 0.265}}},
+        "hotpot_evo_2": {"name_en": "Hot Plot", "name_zh": "沸锅转盾", "cd": 3, "target_team": "other", "target_type": "all", "data": {"damage": {"value": 50}, "damageToShield": 0.5}},
+        "chaka_evo_1": {"name_en": "Flaming Breath", "name_zh": "烈焰吐息", "cd": 2, "target_team": "other", "target_type": "target", "data": {"damage": {"value": 105}, "burn": {"turns": 2, "value": 50}}},
+        "chaka_evo_2": {"name_en": "Burn-e-rang", "name_zh": "焰棘反噬", "cd": 2, "target_team": "same", "target_type": "self", "data": {"reflect": {"turns": 1, "value": 0.3, "damageReduceValue": 0.3}, "bloodthirst": {"value": 0.5}, "damageBuff": {"value": 0.5, "turns": 1}}},
+        "rako_evo_1": {"name_en": "Hex Shot", "name_zh": "咒影致盲", "cd": 2, "target_team": "other", "target_type": "target", "data": {"damage": {"value": 70}, "blind": {"turns": 1}}},
+        "rako_evo_2": {"name_en": "Fade Out", "name_zh": "潜影群袭", "cd": 3, "target_team": "same", "target_type": "self", "data": {"stealth": {"turns": 1}, "targetAllBuff": {"turns": 1}}},
+        "moku_evo_1": {"name_en": "Pile On", "name_zh": "落叶嘲讽", "cd": 2, "target_team": "same", "target_type": "self", "data": {"taunt": {"turns": 1}, "damageReduce": {"turns": 1, "value": 0.4}}},
+        "moku_evo_2": {"name_en": "Fall Back", "name_zh": "落叶伏击", "cd": 3, "target_team": "same", "target_type": "self", "data": {"taunt": {"turns": 1}, "leafHide": {"turns": 1, "aoePower": 75}}},
+    }
+
+    # Cross-check overlapping archived combat configs against gear-1214.json
+    archived_cfg = json.loads(gear_1214_path.read_text(encoding="utf-8")).get("cfg", {})
+    for sk_id, acfg in archived_cfg.items():
+        if sk_id not in skills:
+            continue
+        scfg = skills[sk_id]
+        if acfg.get("cooldown") is not None and scfg["cd"] != acfg["cooldown"]:
+            raise SystemExit(f"Skill CD mismatch vs gear-1214.json for {sk_id}: {scfg['cd']} != {acfg['cooldown']}")
+        if acfg.get("targetTeam") and scfg["target_team"] != acfg["targetTeam"]:
+            raise SystemExit(f"Skill targetTeam mismatch for {sk_id}")
+        if acfg.get("targetType") and scfg["target_type"] != acfg["targetType"]:
+            raise SystemExit(f"Skill targetType mismatch for {sk_id}")
+        a_dmg = (acfg.get("data") or {}).get("damage", {}).get("value")
+        s_dmg = (scfg.get("data") or {}).get("damage", {}).get("value")
+        if a_dmg is not None and s_dmg != a_dmg:
+            raise SystemExit(f"Skill damage power mismatch for {sk_id}: {s_dmg} != {a_dmg}")
+
+    species_kits = {
+        "inti": {"single_stage": True, "evo1": ["direct_attack", "inti_action0", "inti_action1"], "evo2": ["direct_attack", "inti_action0", "inti_action1"], "innate": []},
+        "yutu": {"single_stage": True, "evo1": ["direct_attack", "yutu_action0", "yutu_action1"], "evo2": ["direct_attack", "yutu_action0", "yutu_action1"], "innate": []},
+        "karu": {"single_stage": True, "evo1": ["direct_attack", "karu_action0", "karu_action1"], "evo2": ["direct_attack", "karu_action0", "karu_action1"], "innate": []},
+        "sacred-inaji": {"single_stage": True, "evo1": ["direct_attack", "ronin_action_1", "ronin_action_2"], "evo2": ["direct_attack", "ronin_action_1", "ronin_action_2"], "innate": ["ronin_surge"]},
+        "funky-curve-llama": {"single_stage": False, "evo1": ["direct_attack", "lama_legendary_evo_1"], "evo2": ["direct_attack", "lama_legendary_evo_1", "lama_legendary_evo_2"], "innate": []},
+        "niska": {"single_stage": True, "evo1": ["direct_attack", "niska_action0", "niska_action1"], "evo2": ["direct_attack", "niska_action0", "niska_action1"], "innate": []},
+        "matoka": {"single_stage": True, "evo1": ["direct_attack", "matoka_action0", "matoka_action1"], "evo2": ["direct_attack", "matoka_action0", "matoka_action1"], "innate": []},
+        "shukti": {"single_stage": True, "evo1": ["direct_attack", "tonga_action0", "tonga_action1"], "evo2": ["direct_attack", "tonga_action0", "tonga_action1"], "innate": []},
+        "inaji": {"single_stage": True, "evo1": ["direct_attack", "ronin_action_1", "ronin_action_2"], "evo2": ["direct_attack", "ronin_action_1", "ronin_action_2"], "innate": ["ronin_surge"]},
+        "curve-llama": {"single_stage": False, "evo1": ["direct_attack", "lama_basic_evo_1"], "evo2": ["direct_attack", "lama_basic_evo_1", "lama_basic_evo_2"], "innate": []},
+        "fipsa": {"single_stage": False, "evo1": ["direct_attack", "fox_evo_1"], "evo2": ["direct_attack", "fox_evo_1", "fox_fire_evo_2"], "innate": ["fox_charge"]},
+        "wapsa": {"single_stage": False, "evo1": ["direct_attack", "fox_evo_1"], "evo2": ["direct_attack", "fox_evo_1", "fox_water_evo_2"], "innate": ["fox_charge"]},
+        "grapsa": {"single_stage": False, "evo1": ["direct_attack", "fox_evo_1"], "evo2": ["direct_attack", "fox_evo_1", "fox_grass_evo_2"], "innate": ["fox_charge"]},
+        "gaisma": {"single_stage": False, "evo1": ["direct_attack", "fox_evo_1"], "evo2": ["direct_attack", "fox_evo_1", "fox_radiant_evo_2"], "innate": ["fox_charge"]},
+        "tumsa": {"single_stage": False, "evo1": ["direct_attack", "fox_evo_1"], "evo2": ["direct_attack", "fox_evo_1", "fox_dark_matter_evo_2"], "innate": ["fox_charge"]},
+        "kosma": {"single_stage": False, "evo1": ["direct_attack", "fox_evo_1"], "evo2": ["direct_attack", "fox_evo_1", "fox_astral_evo_2"], "innate": ["fox_charge"]},
+        "chomp": {"single_stage": False, "evo1": ["direct_attack", "chomp_evo_1"], "evo2": ["direct_attack", "chomp_evo_1", "chomp_evo_2"], "innate": []},
+        "gongo": {"single_stage": False, "evo1": ["direct_attack", "gongo_evo_1"], "evo2": ["direct_attack", "gongo_evo_1", "gongo_evo_2"], "innate": []},
+        "taka": {"single_stage": False, "evo1": ["direct_attack", "taka_evo_1"], "evo2": ["direct_attack", "taka_evo_1", "taka_evo_2"], "innate": []},
+        "zoomba": {"single_stage": False, "evo1": ["direct_attack", "zoomba_evo_1"], "evo2": ["direct_attack", "zoomba_evo_1", "zoomba_evo_2"], "innate": []},
+        "drax": {"single_stage": False, "evo1": ["direct_attack", "drax_evo_1"], "evo2": ["direct_attack", "drax_evo_1", "drax_evo_2"], "innate": []},
+        "trumpy": {"single_stage": False, "evo1": ["direct_attack", "trumpy_evo_1"], "evo2": ["direct_attack", "trumpy_evo_1", "trumpy_evo_2"], "innate": ["injury_store"]},
+        "squill": {"single_stage": False, "evo1": ["direct_attack", "squill_evo_1"], "evo2": ["direct_attack", "squill_evo_1", "squill_evo_2"], "innate": []},
+        "hotpot": {"single_stage": False, "evo1": ["direct_attack", "hotpot_evo_1"], "evo2": ["direct_attack", "hotpot_evo_1", "hotpot_evo_2"], "innate": []},
+        "chaka": {"single_stage": False, "evo1": ["direct_attack", "chaka_evo_1"], "evo2": ["direct_attack", "chaka_evo_1", "chaka_evo_2"], "innate": []},
+        "rako": {"single_stage": False, "evo1": ["direct_attack", "rako_evo_1"], "evo2": ["direct_attack", "rako_evo_1", "rako_evo_2"], "innate": [], "est_lv1": {"dmg": 56, "def": 47, "crt": 0.15, "spd": 204}},
+        "moku": {"single_stage": False, "evo1": ["direct_attack", "moku_evo_1"], "evo2": ["direct_attack", "moku_evo_1", "moku_evo_2"], "innate": []},
+    }
+
+    trait_levels = TRAIT_POWER_UP_CURVE
+
+    gear_presets = [
+        {"id": "soul_nina", "label_zh": "灵魂套 + 锤 + 号角", "label_en": "Soulkeeper + Mace + Nina", "slots": {"mask": "100220061", "shirt": "100220086", "pants": "100220084", "weapon": "100220042", "offhand": "100620000", "ring": "103010009", "necklace": "103010010"}},
+        {"id": "soul_shield", "label_zh": "灵魂套 + 锤 + 灵魂盾", "label_en": "Soulkeeper + Mace + Shield", "slots": {"mask": "100220061", "shirt": "100220086", "pants": "100220084", "weapon": "100220042", "offhand": "100220041", "ring": "103010009", "necklace": "103010010"}},
+        {"id": "sasquatch_nina", "label_zh": "大脚怪 + 灵魂衣裤 + 号角", "label_en": "Sasquatch + Soul + Nina", "slots": {"mask": "100220062", "shirt": "100220086", "pants": "100220084", "weapon": "100220042", "offhand": "100620000", "ring": "103010009", "necklace": "103010010"}},
+        {"id": "umbra_fox", "label_zh": "暗影套 + 狐杖 + 审判", "label_en": "Umbra + Fox Staff + Judicator", "slots": {"mask": "100220061", "shirt": "100730002", "pants": "100730003", "weapon": "100740004", "offhand": "100730004", "ring": "103010009", "necklace": "103010010"}},
+        {"id": "pacha_boss", "label_zh": "火帕查 + 锤 + 灵魂盾", "label_en": "Pacha Fire + Mace + Shield", "slots": {"mask": "100220061", "shirt": "100220030", "pants": "100220028", "weapon": "100220042", "offhand": "100220041", "ring": "103010009", "necklace": "103010010"}},
+        {"id": "uwatsi_water", "label_zh": "水乌瓦齐 + 宝藏 + 灵魂盾", "label_en": "Uwatsi Water + Treasure + Shield", "slots": {"mask": "100220027", "shirt": "100220025", "pants": "100220026", "weapon": "100220040", "offhand": "100220041", "ring": "103010009", "necklace": "103010010"}},
+        {"id": "fox_dodge", "label_zh": "狐花闪避 + 狐杖 + 灵魂盾", "label_en": "Foxblossom + Fox Staff + Shield", "slots": {"mask": "100220063", "shirt": "100740002", "pants": "100740003", "weapon": "100740004", "offhand": "100220041", "ring": "103010009", "necklace": "103010010"}},
+        {"id": "budget_bird", "label_zh": "平民鸟人套 + 利爪 + 礼仪盾", "label_en": "Budget Bird + Claw + Ceremonial", "slots": {"mask": "100420026", "shirt": "100420027", "pants": "100420028", "weapon": "100420029", "offhand": "100730005", "ring": "", "necklace": ""}},
+        {"id": "naked", "label_zh": "清空装备（裸装）", "label_en": "Unequip All (Naked)", "slots": {"mask": "", "shirt": "", "pants": "", "weapon": "", "offhand": "", "ring": "", "necklace": ""}},
+    ]
+
+    match_presets = [
+        {
+            "id": "heist_meta_3v3",
+            "format": "3v3",
+            "defender_bonus": True,
+            "label_zh": "3v3 Heist 攻防：双 Niska + Karu 破阵 vs 双 Matoka + Niska (号角守军)",
+            "label_en": "3v3 Heist Raid: 2x Niska + Karu vs 2x Matoka + Niska (Nina Defense)",
+            "sideA": {
+                "ai": "auto",
+                "nina_start": "dmg",
+                "gear": {"mask": "100220062", "shirt": "100220086", "pants": "100220084", "weapon": "100220042", "offhand": "100620000", "ring": "103010009", "necklace": "103010010"},
+                "team": [{"id": "niska", "level": 99}, {"id": "niska", "level": 99}, {"id": "karu", "level": 99}],
+            },
+            "sideB": {
+                "ai": "auto",
+                "nina_start": "dmg",
+                "gear": {"mask": "100220061", "shirt": "100220086", "pants": "100220084", "weapon": "100220042", "offhand": "100620000", "ring": "103010009", "necklace": "103010010"},
+                "team": [{"id": "matoka", "level": 99}, {"id": "matoka", "level": 99}, {"id": "niska", "level": 99}],
+            },
+        },
+        {
+            "id": "heist_ronin_3v3",
+            "format": "3v3",
+            "defender_bonus": True,
+            "label_zh": "3v3 经典铁桶：Yutu + Karu + Inti vs Zoomba + 双 Sacred Inaji (审判)",
+            "label_en": "3v3 Genesis vs Tank: Yutu + Karu + Inti vs Zoomba + 2x Sacred Inaji",
+            "sideA": {
+                "ai": "auto",
+                "nina_start": "dmg",
+                "gear": {"mask": "100220062", "shirt": "100220086", "pants": "100220084", "weapon": "100220042", "offhand": "100220041", "ring": "103010009", "necklace": "103010010"},
+                "team": [{"id": "yutu", "level": 99}, {"id": "karu", "level": 99}, {"id": "inti", "level": 99}],
+            },
+            "sideB": {
+                "ai": "auto",
+                "nina_start": "dmg",
+                "gear": {"mask": "100220061", "shirt": "100220086", "pants": "100220084", "weapon": "100220042", "offhand": "100730004", "ring": "103010009", "necklace": "103010010"},
+                "team": [{"id": "zoomba", "level": 99}, {"id": "sacred-inaji", "level": 99}, {"id": "sacred-inaji", "level": 99}],
+            },
+        },
+        {
+            "id": "budget_3v3",
+            "format": "3v3",
+            "defender_bonus": False,
+            "label_zh": "3v3 平民实战：Drax + Zoomba + Chomp (鸟人+利爪+礼仪盾) vs Hotpot + Taka + Squill",
+            "label_en": "3v3 Budget F2P: Drax + Zoomba + Chomp (Bird+Claw+Ceremonial) vs Hotpot + Taka + Squill",
+            "sideA": {
+                "ai": "auto",
+                "nina_start": "dmg",
+                "gear": {"mask": "100420026", "shirt": "100420027", "pants": "100420028", "weapon": "100420029", "offhand": "100730005", "ring": "", "necklace": ""},
+                "team": [{"id": "drax", "level": 60}, {"id": "zoomba", "level": 60}, {"id": "chomp", "level": 60}],
+            },
+            "sideB": {
+                "ai": "auto",
+                "nina_start": "dmg",
+                "gear": {"mask": "100420026", "shirt": "100420027", "pants": "100420028", "weapon": "100420029", "offhand": "100730005", "ring": "", "necklace": ""},
+                "team": [{"id": "hotpot", "level": 60}, {"id": "taka", "level": 60}, {"id": "squill", "level": 60}],
+            },
+        },
+        {
+            "id": "umbra_5v5",
+            "format": "5v5",
+            "defender_bonus": False,
+            "label_zh": "5v5 暗影续航对决：Inaji + Zoomba + Gongo + Chomp + Taka vs 狐花五人队",
+            "label_en": "5v5 Sustain Clash: Inaji + Zoomba + Gongo + Chomp + Taka vs Foxblossom 5v5",
+            "sideA": {
+                "ai": "auto",
+                "nina_start": "dmg",
+                "gear": {"mask": "100220061", "shirt": "100730002", "pants": "100730003", "weapon": "100740004", "offhand": "100730004", "ring": "103010009", "necklace": "103010010"},
+                "team": [{"id": "inaji", "level": 99}, {"id": "zoomba", "level": 99}, {"id": "gongo", "level": 99}, {"id": "chomp", "level": 99}, {"id": "taka", "level": 99}],
+            },
+            "sideB": {
+                "ai": "auto",
+                "nina_start": "dmg",
+                "gear": {"mask": "100220063", "shirt": "100740002", "pants": "100740003", "weapon": "100220042", "offhand": "100220041", "ring": "103010009", "necklace": "103010010"},
+                "team": [{"id": "drax", "level": 99}, {"id": "squill", "level": 99}, {"id": "fipsa", "level": 99}, {"id": "wapsa", "level": 99}, {"id": "tumsa", "level": 99}],
+            },
+        },
+        {
+            "id": "allstar_5v5",
+            "format": "5v5",
+            "defender_bonus": False,
+            "label_zh": "5v5 顶配全明星：Inti + Yutu + Karu + Sacred Inaji + Zoomba vs 双 Matoka + 双 Niska + Moku",
+            "label_en": "5v5 All-Stars: Inti + Yutu + Karu + Sacred Inaji + Zoomba vs 2x Matoka + 2x Niska + Moku",
+            "sideA": {
+                "ai": "auto",
+                "nina_start": "dmg",
+                "gear": {"mask": "100220061", "shirt": "100220086", "pants": "100220084", "weapon": "100220042", "offhand": "100220041", "ring": "103010009", "necklace": "103010010"},
+                "team": [{"id": "inti", "level": 99}, {"id": "yutu", "level": 99}, {"id": "karu", "level": 99}, {"id": "sacred-inaji", "level": 99}, {"id": "zoomba", "level": 99}],
+            },
+            "sideB": {
+                "ai": "auto",
+                "nina_start": "dmg",
+                "gear": {"mask": "100220062", "shirt": "100220086", "pants": "100220084", "weapon": "100740004", "offhand": "100620000", "ring": "103010009", "necklace": "103010010"},
+                "team": [{"id": "matoka", "level": 99}, {"id": "matoka", "level": 99}, {"id": "niska", "level": 99}, {"id": "niska", "level": 99}, {"id": "moku", "level": 99}],
+            },
+        },
+    ]
+
+    return {
+        "verified_patch": "1.21.2",
+        "verified_date": "2026-12-27",
+        "element_factors": {"strong": 1.1435, "neutral": 1.0, "weak": 0.8819},
+        "defender_bonus_pct": 0.2,
+        "trait_levels": trait_levels,
+        "slots": [
+            {"id": "mask", "label_zh": "面具", "label_en": "Mask"},
+            {"id": "shirt", "label_zh": "上衣", "label_en": "Top"},
+            {"id": "pants", "label_zh": "裤子", "label_en": "Bottoms"},
+            {"id": "weapon", "label_zh": "主手", "label_en": "Main Hand"},
+            {"id": "offhand", "label_zh": "副手", "label_en": "Off-Hand"},
+            {"id": "ring", "label_zh": "戒指", "label_en": "Ring"},
+            {"id": "necklace", "label_zh": "项链", "label_en": "Necklace"},
+        ],
+        "equipment": equipment,
+        "sets": sets,
+        "skills": skills,
+        "species_kits": species_kits,
+        "gear_presets": gear_presets,
+        "match_presets": match_presets,
+    }
+
+
+def audit_sanitization(payloads: dict[str, dict]) -> None:
+    leaks: list[str] = []
+    for name, data in payloads.items():
+        text = json.dumps(data, ensure_ascii=False)
+        for term in FORBIDDEN_LEAK_TERMS:
+            if term.lower() in text.lower():
+                leaks.append(f"{name}: matched forbidden internal term '{term}'")
+    if leaks:
+        raise SystemExit("SANITIZATION GATE FAILED:\n" + "\n".join(leaks))
+
+
+STALE_PRE_121_ITEM_PATTERNS = (
+    "40% more damage to enemies below 50%",
+    "reduce all healing effects on the enemy team",
+    "less than 60% of max hp",
+    "50% more damage to shields",
+    "heals 50% hp and resets all cooldowns",
+    "+30% dmg and +30% def",
+    "reduce one active cooldown by 1 turn",
+    "atk -5%, def +10%",
+    "def +8, hp +3%, atk +3%, def +3%",
+    "stats: crit chance +10%.",
+    "dealing 20% of your attack as aoe",
+)
+
+
+def audit_consistency(payloads: dict[str, dict]) -> None:
+    errors: list[str] = []
+    items_by_id = {it["id"]: it for it in payloads["items.json"]["items"]}
+    zees_by_id = {z["id"]: z for z in payloads["zees.json"]["species"]}
+
+    # 1. Zero stale pre-1.21.0 rules in items.json
+    for it in items_by_id.values():
+        low = it["desc"].lower()
+        for pat in STALE_PRE_121_ITEM_PATTERNS:
+            if pat in low:
+                errors.append(f"items.json #{it['id']} ({it['name']}): stale pre-1.21.0 text '{pat}'")
+
+    # 2. All item_ids / zee_ids referenced in gear, builds, quests exist in canonical tables
+    for s in payloads["gear.json"]["sets"]:
+        for iid in s.get("item_ids") or []:
+            if iid not in items_by_id:
+                errors.append(f"gear.json set {s['name']}: unknown item_id {iid}")
+    for g in payloads["gear.json"]["key_items"]:
+        if g.get("item_id") and g["item_id"] not in items_by_id:
+            errors.append(f"gear.json key item {g['name']}: unknown item_id {g['item_id']}")
+    for q in payloads["quests.json"]["quests"]:
+        for iid in q.get("reward_items") or []:
+            if iid not in items_by_id:
+                errors.append(f"quests.json {q['id']}: unknown reward item_id {iid}")
+    for b in payloads["builds.json"]["builds"]:
+        for g in b.get("gear") or []:
+            if g["id"] not in items_by_id:
+                errors.append(f"builds.json {b['id']}: unknown gear item_id {g['id']}")
+        for z in b.get("zees") or []:
+            if z["id"] != "mulcher" and z["id"] not in zees_by_id:
+                errors.append(f"builds.json {b['id']}: unknown zee_id {z['id']}")
+        # 3. Any build explicitly equipping Bird Person Set must have 3 unique elements across its first 3 Zees
+        gear_ids = {g["id"] for g in b.get("gear") or []}
+        if gear_ids & {"100420026", "100420027", "100420028"}:
+            top3_elems = [zees_by_id[z["id"]]["element"] for z in (b.get("zees") or [])[:3] if z["id"] in zees_by_id]
+            if len(top3_elems) == 3 and len(set(top3_elems)) != 3:
+                errors.append(f"builds.json {b['id']}: Bird Person Set first-3 Zees have duplicate elements {top3_elems}")
+
+    # 4. Battle simulator cross-reference checks
+    if "battle_sim.json" in payloads:
+        bs = payloads["battle_sim.json"]
+        eq_by_id = {e["id"]: e for e in bs["equipment"]}
+        skills_map = bs["skills"]
+        if set(bs["species_kits"].keys()) != set(zees_by_id.keys()):
+            errors.append(f"battle_sim.json species_kits mismatch vs zees.json: {set(zees_by_id) ^ set(bs['species_kits'])}")
+        for zid, kit in bs["species_kits"].items():
+            for sk in kit["evo1"] + kit["evo2"]:
+                if sk not in skills_map:
+                    errors.append(f"battle_sim.json {zid}: unknown skill {sk}")
+        for iid, eq in eq_by_id.items():
+            if iid not in items_by_id:
+                errors.append(f"battle_sim.json equipment {iid} ({eq['name_en']}): missing from items.json")
+        for gp in bs["gear_presets"]:
+            for slot, iid in gp["slots"].items():
+                if iid and iid not in eq_by_id:
+                    errors.append(f"battle_sim.json gear_preset {gp['id']} {slot}: unknown item {iid}")
+        for mp in bs["match_presets"]:
+            for side_key in ("sideA", "sideB"):
+                side = mp[side_key]
+                for slot, iid in side["gear"].items():
+                    if iid and iid not in eq_by_id:
+                        errors.append(f"battle_sim.json match_preset {mp['id']} {side_key} {slot}: unknown item {iid}")
+                for u in side["team"]:
+                    if u["id"] not in zees_by_id:
+                        errors.append(f"battle_sim.json match_preset {mp['id']} {side_key}: unknown zee {u['id']}")
+
+    if errors:
+        raise SystemExit("CONSISTENCY GATE FAILED:\n" + "\n".join(errors))
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--source", type=Path, default=DEFAULT_SOURCE)
+    parser.add_argument("--out", type=Path, default=OUT_DIR)
+    args = parser.parse_args()
+
+    source_root = args.source.resolve()
+    if not (source_root / "data" / "npc_kb").is_dir():
+        raise SystemExit(f"Source zeeverse repo not found at {source_root}")
+
+    gear_data = export_gear()
+    zees_data = export_zees(source_root)
+    items_data = export_items(source_root, gear_data)
+    payloads = {
+        "zees.json": zees_data,
+        "items.json": items_data,
+        "gear.json": gear_data,
+        "xp_curve.json": export_xp_curve(),
+        "elements.json": export_elements(source_root),
+        "mulcher.json": export_mulcher(),
+        "builds.json": export_builds(),
+        "quests.json": export_quests(),
+        "battle_sim.json": export_battle_sim(source_root, zees_data, items_data),
+    }
+    audit_sanitization(payloads)
+    audit_consistency(payloads)
+
+    args.out.mkdir(parents=True, exist_ok=True)
+    for filename, data in payloads.items():
+        target = args.out / filename
+        target.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(f"EXPORTED {target.name} ({target.stat().st_size:,} bytes)")
+    print("SANITIZATION & CONSISTENCY GATES: PASSED (0 leaks, 0 stale pre-1.21.0 rules)")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
