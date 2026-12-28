@@ -339,14 +339,17 @@
         const fracDealt = Math.min(1.0, dmg / Math.max(1, t.maxHp));
         score += fracDealt * (1.85 + 0.45 * threat);
 
-        // Focus-fire concentration: turning 3v3 -> 3v2 cuts enemy DPS by 33% and unlocks Mace <50% execute!
+        // Focus-fire concentration: always commit single-target attacks onto the most wounded viable target
         const hpFracBefore = t.hp / t.maxHp;
         const effFracBefore = Math.min(1.0, effHpBefore / Math.max(1, t.maxHp));
         const hpFracAfter = Math.max(0, (t.hp - hpLoss) / t.maxHp);
-        if (effFracBefore < 0.96) {
-          const focusScale = groupAttack ? 0.42 : 0.85;
-          score += (1 - effFracBefore) * focusScale * threat;
-          if (hpFracBefore < 0.50) score += (groupAttack ? 0.22 : 0.32) * threat;
+        if (effFracBefore < 0.98) {
+          if (groupAttack) {
+            score += (1 - effFracBefore) * 0.35 * threat;
+          } else {
+            score += (1 - effFracBefore) * 0.72 * threat;
+          }
+          if (hpFracBefore < 0.50) score += (groupAttack ? 0.18 : 0.28) * threat;
         }
 
         // Mace of Souls <50% HP threshold setup bonus
@@ -403,7 +406,8 @@
           if (hasTag(a, "curse")) {
             score -= (effHeal / a.maxHp) * 2.1;
           } else {
-            score += (effHeal / a.maxHp) * 0.95;
+            const leechUrgency = a.hp / a.maxHp < 0.55 ? 2.25 : 1.55;
+            score += (effHeal / a.maxHp) * leechUrgency;
           }
         }
       }
@@ -437,6 +441,8 @@
         const t = units[j];
         if (!t || t.hp <= 0 || t.side === a.side) continue;
         if (hasTag(t, "protected") || hasTag(t, "leaf_hide")) continue;
+        // Blocked / stealthed damage hits (and Bee Gone!) deal null and apply ZERO secondary control/debuffs
+        if ((dmgSpec || skId === "zoomba_evo_2") && (hasTag(t, "block") || (!groupAttack && hasTag(t, "stealth")))) continue;
         // Skip status bonus if target is already expected to die from damage
         if (dmgSpec && expectedKOs > 0 && targets.length === 1) continue;
 
@@ -475,7 +481,7 @@
           score += enemyHasHeal ? 0.48 : 0.15;
         }
         if (merged.defenceDebuff) {
-          score += 0.32 * (t.hp / t.maxHp) * threat;
+          score += 0.24 * threat;
         }
         if (merged.damageDebuff) {
           score += 0.35 * threat * proximity;

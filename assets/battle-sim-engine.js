@@ -544,7 +544,6 @@
       return f === "sacred-inaji" || f === "inaji";
     }
 
-    // Speed queue
     function currentSpeed(u) {
       let spdExtra = 0;
       for (let i = 0; i < u.gear.roundGrowth.length; i++) {
@@ -554,9 +553,10 @@
       return u.baseSpd + spdExtra * u.panel.pools.spdStaticMult;
     }
     const hasSpeedGrowth = units.some((u) => u.gear.roundGrowth.some((g) => g.kind === "spd"));
+    const tieMode = config.speedTie || "random", tieKeys = tieMode === "random" ? units.map(() => rng.random()) : null;
     let turnOrder = units.map((_, i) => i).sort((a, b) => {
       const diff = currentSpeed(units[b]) - currentSpeed(units[a]);
-      return Math.abs(diff) > 1e-9 ? diff : a - b;
+      return Math.abs(diff) > 1e-9 ? diff : (tieKeys ? tieKeys[a] - tieKeys[b] : (tieMode === "sideB" ? (units[b].side - units[a].side) || (a - b) : a - b));
     });
 
     // Active action context: preserves skill vs basic/round-tick dodge semantics (duel_model.py)

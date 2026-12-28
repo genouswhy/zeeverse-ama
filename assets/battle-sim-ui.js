@@ -133,6 +133,7 @@
   const state = {
     format: "3v3",
     defenderBonus: false,
+    speedTie: "random",
     batchCount: 100,
     seed: 2026,
     sideA: {
@@ -194,6 +195,7 @@
     return {
       format: state.format,
       defenderBonus: state.defenderBonus,
+      speedTie: state.speedTie,
       sideA: {
         ai: state.sideA.ai,
         ninaStart: state.sideA.ninaStart,
@@ -231,6 +233,9 @@
   const fmt5Btn = el("button", { type: "button", class: "pill-btn", "data-fmt": "5v5", "aria-pressed": "false", text: "5v5" });
   const modeSymBtn = el("button", { type: "button", class: "pill-btn", "data-mode": "sym", "aria-pressed": "true", text: isZh ? "公平 PvP (无加成)" : "Symmetric PvP (0%)" });
   const modeHeistBtn = el("button", { type: "button", class: "pill-btn", "data-mode": "heist", "aria-pressed": "false", text: isZh ? "Heist 攻防 (B 队守军 +20%)" : "Heist Raid (Team B +20%)" });
+  const tieRandBtn = el("button", { type: "button", class: "pill-btn", "data-tie": "random", "aria-pressed": "true", text: isZh ? "随机 50/50" : "Random 50/50" });
+  const tieABtn = el("button", { type: "button", class: "pill-btn", "data-tie": "sideA", "aria-pressed": "false", text: isZh ? "A 队先手" : "Team A First" });
+  const tieBBtn = el("button", { type: "button", class: "pill-btn", "data-tie": "sideB", "aria-pressed": "false", text: isZh ? "B 队先手" : "Team B First" });
 
   const batchInput = el("input", {
     id: "sim-batch-count", type: "number", min: "1", max: "1000", step: "1", value: String(state.batchCount),
@@ -250,6 +255,10 @@
       el("div", { class: "sim-group" }, [
         el("span", { class: "filter-label", text: isZh ? "规则" : "Rules" }),
         modeSymBtn, modeHeistBtn,
+      ]),
+      el("div", { class: "sim-group" }, [
+        el("span", { class: "filter-label", text: isZh ? "同速先手" : "Speed Ties" }),
+        tieRandBtn, tieABtn, tieBBtn,
       ]),
       el("div", { class: "sim-group sim-preset-group" }, [
         presetSelect,
@@ -351,6 +360,17 @@
     state.defenderBonus = defBonus;
     modeSymBtn.setAttribute("aria-pressed", String(!defBonus));
     modeHeistBtn.setAttribute("aria-pressed", String(defBonus));
+    markConfigChanged();
+  }
+
+  tieRandBtn.addEventListener("click", () => setSpeedTie("random"));
+  tieABtn.addEventListener("click", () => setSpeedTie("sideA"));
+  tieBBtn.addEventListener("click", () => setSpeedTie("sideB"));
+  function setSpeedTie(mode) {
+    state.speedTie = mode;
+    tieRandBtn.setAttribute("aria-pressed", String(mode === "random"));
+    tieABtn.setAttribute("aria-pressed", String(mode === "sideA"));
+    tieBBtn.setAttribute("aria-pressed", String(mode === "sideB"));
     markConfigChanged();
   }
 
@@ -794,8 +814,8 @@
         el("p", {
           class: "sim-side-sub",
           text: isZh
-            ? `${cfg.format} · ${cfg.defenderBonus ? "Heist 攻防 (B 队 +20%)" : "公平 PvP"} · 起始种子 ${batch.baseSeed} · 耗时 ${elapsedMs.toFixed(1)} ms`
-            : `${cfg.format} · ${cfg.defenderBonus ? "Heist (Team B +20%)" : "Symmetric PvP"} · Seed ${batch.baseSeed} · ${elapsedMs.toFixed(1)} ms`,
+            ? `${cfg.format} · ${cfg.defenderBonus ? "Heist 攻防 (B 队 +20%)" : "公平 PvP"} · ${cfg.speedTie === "sideA" ? "同速 A 队先手" : cfg.speedTie === "sideB" ? "同速 B 队先手" : "同速随机先手"} · 起始种子 ${batch.baseSeed} · 耗时 ${elapsedMs.toFixed(1)} ms`
+            : `${cfg.format} · ${cfg.defenderBonus ? "Heist (Team B +20%)" : "Symmetric PvP"} · ${cfg.speedTie === "sideA" ? "Speed Tie: Team A" : cfg.speedTie === "sideB" ? "Speed Tie: Team B" : "Speed Tie: Random"} · Seed ${batch.baseSeed} · ${elapsedMs.toFixed(1)} ms`,
         }),
       ]),
     ]);

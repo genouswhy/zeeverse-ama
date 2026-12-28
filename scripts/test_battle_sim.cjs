@@ -242,27 +242,73 @@ for (const z of zeesData.species) {
   assert.strictEqual(z.traits, undefined, `zees.json ${z.id} must not have traits recommendation`);
 }
 
-// 8. Tactical Lookahead AI ("tactical") determinism, strength & speed checks
+// 8. Mirror symmetry fairness + explicit speedTie modes + Tactical AI determinism & strength
 const p0 = simData.match_presets[0];
+const pDungeon = simData.match_presets.find((mp) => mp.id === "build_dungeon_entry");
+const pUmbra = simData.match_presets.find((mp) => mp.id === "umbra_5v5");
+
+// 8a. Explicit speedTie modes: sideA vs sideB exact opening queue check on identical mirror
+const qSideA = Engine.simulateMatch({
+  format: "3v3", defenderBonus: false, speedTie: "sideA",
+  sideA: { ai: "tactical", ninaStart: "dmg", gear: pDungeon.sideA.gear, team: pDungeon.sideA.team },
+  sideB: { ai: "tactical", ninaStart: "dmg", gear: pDungeon.sideA.gear, team: pDungeon.sideA.team },
+}, zeesData, simData, elementsData, { seed: 2026, recordLog: true }).log[0].queue;
+const qSideB = Engine.simulateMatch({
+  format: "3v3", defenderBonus: false, speedTie: "sideB",
+  sideA: { ai: "tactical", ninaStart: "dmg", gear: pDungeon.sideA.gear, team: pDungeon.sideA.team },
+  sideB: { ai: "tactical", ninaStart: "dmg", gear: pDungeon.sideA.gear, team: pDungeon.sideA.team },
+}, zeesData, simData, elementsData, { seed: 2026, recordLog: true }).log[0].queue;
+assert.strictEqual(qSideA[0], 1, "speedTie=sideA must put A.zoomba (idx 1) first");
+assert.strictEqual(qSideB[0], 4, "speedTie=sideB must put B.zoomba (idx 4) first");
+
+// 8b. Mirror fairness gate (default speedTie="random"): identical sides must converge within 43%-57% over 300 matches
+for (const mp of [pDungeon, p0, pUmbra]) {
+  for (const ai of ["auto", "tactical"]) {
+    const mir = Engine.runBatch({
+      format: mp.format, defenderBonus: false, speedTie: "random",
+      sideA: { ai, ninaStart: "dmg", gear: mp.sideA.gear, team: mp.sideA.team },
+      sideB: { ai, ninaStart: "dmg", gear: mp.sideA.gear, team: mp.sideA.team },
+    }, zeesData, simData, elementsData, 300, 2026);
+    const diff = Math.abs(mir.winRateA - mir.winRateB);
+    assert(diff <= 0.14, `Mirror bias on ${mp.id} (${ai}): A=${(mir.winRateA * 100).toFixed(1)}% vs B=${(mir.winRateB * 100).toFixed(1)}%`);
+  }
+}
+
+// 8c. Tactical AI determinism & strength under fair randomized speed ties
 const tacMirrorAuto = Engine.runBatch({
-  format: p0.format, defenderBonus: false,
+  format: p0.format, defenderBonus: false, speedTie: "random",
   sideA: { ai: "tactical", ninaStart: "dmg", gear: p0.sideA.gear, team: p0.sideA.team },
   sideB: { ai: "auto", ninaStart: "dmg", gear: p0.sideA.gear, team: p0.sideA.team },
-}, zeesData, simData, elementsData, 50, 4000);
+}, zeesData, simData, elementsData, 100, 4000);
 const tacMirrorAutoRepeat = Engine.runBatch({
-  format: p0.format, defenderBonus: false,
+  format: p0.format, defenderBonus: false, speedTie: "random",
   sideA: { ai: "tactical", ninaStart: "dmg", gear: p0.sideA.gear, team: p0.sideA.team },
   sideB: { ai: "auto", ninaStart: "dmg", gear: p0.sideA.gear, team: p0.sideA.team },
-}, zeesData, simData, elementsData, 50, 4000);
+}, zeesData, simData, elementsData, 100, 4000);
 assert.strictEqual(tacMirrorAuto.winsA, tacMirrorAutoRepeat.winsA, "Tactical AI must be deterministic");
 assert(tacMirrorAuto.winRateA >= 0.85, `Tactical mirror vs Auto expected >=85%, got ${(tacMirrorAuto.winRateA * 100).toFixed(1)}%`);
 
-const tacMirrorFocus = Engine.runBatch({
-  format: p0.format, defenderBonus: false,
-  sideA: { ai: "tactical", ninaStart: "dmg", gear: p0.sideA.gear, team: p0.sideA.team },
-  sideB: { ai: "focus", ninaStart: "dmg", gear: p0.sideA.gear, team: p0.sideA.team },
-}, zeesData, simData, elementsData, 50, 5000);
-assert(tacMirrorFocus.winRateA >= 0.60, `Tactical mirror vs Focus expected >=60%, got ${(tacMirrorFocus.winRateA * 100).toFixed(1)}%`);
+const pMidAtk = simData.match_presets.find((mp) => mp.id === "build_heist_atk_mid");
+const tacMidFocus = Engine.runBatch({
+  format: pMidAtk.format, defenderBonus: false, speedTie: "random",
+  sideA: { ai: "tactical", ninaStart: "dmg", gear: pMidAtk.sideA.gear, team: pMidAtk.sideA.team },
+  sideB: { ai: "focus", ninaStart: "dmg", gear: pMidAtk.sideA.gear, team: pMidAtk.sideA.team },
+}, zeesData, simData, elementsData, 100, 5000);
+assert(tacMidFocus.winRateA >= 0.60, `Tactical heist_atk_mid mirror vs Focus expected >=60%, got ${(tacMidFocus.winRateA * 100).toFixed(1)}%`);
+
+const tacDungeonFocus = Engine.runBatch({
+  format: pDungeon.format, defenderBonus: false, speedTie: "random",
+  sideA: { ai: "tactical", ninaStart: "dmg", gear: pDungeon.sideA.gear, team: pDungeon.sideA.team },
+  sideB: { ai: "focus", ninaStart: "dmg", gear: pDungeon.sideA.gear, team: pDungeon.sideA.team },
+}, zeesData, simData, elementsData, 100, 5000);
+assert(tacDungeonFocus.winRateA >= 0.85, `Tactical dungeon mirror vs Focus expected >=85%, got ${(tacDungeonFocus.winRateA * 100).toFixed(1)}%`);
+
+const tacUmbraFocus = Engine.runBatch({
+  format: pUmbra.format, defenderBonus: false, speedTie: "random",
+  sideA: { ai: "tactical", ninaStart: "dmg", gear: pUmbra.sideA.gear, team: pUmbra.sideA.team },
+  sideB: { ai: "focus", ninaStart: "dmg", gear: pUmbra.sideA.gear, team: pUmbra.sideA.team },
+}, zeesData, simData, elementsData, 100, 5000);
+assert(tacUmbraFocus.winRateA >= 0.70, `Tactical umbra 5v5 mirror vs Focus expected >=70%, got ${(tacUmbraFocus.winRateA * 100).toFixed(1)}%`);
 
 const buildPresets = simData.match_presets.filter((mp) => mp.id.startsWith("build_"));
 assert.strictEqual(buildPresets.length, 9, `Expected 9 build_* presets, got ${buildPresets.length}`);
@@ -295,5 +341,5 @@ assert(msTac100 < 1500, `100x 3v3 tactical too slow: ${msTac100}ms`);
 console.log(`ALL BATTLE SIMULATOR REGRESSION TESTS PASSED!`);
 console.log(`  Verified ${totalSteps} logged turns & ${totalKOs} victim-matched KOs across 250 full matches (0 P0-1/P0-2/P0-4/P0-5 violations)`);
 console.log(`  Production Engine Heist Lv.99 refs: ${heistPassed}/${heistCases.length} within ±1 | Karu->Sacred Inaji Devour=${karuDevour}`);
-console.log(`  Tactical AI verified: mirror vs auto=${(tacMirrorAuto.winRateA * 100).toFixed(0)}%, vs focus=${(tacMirrorFocus.winRateA * 100).toFixed(0)}% | 100x tactical=${msTac100.toFixed(1)} ms`);
+console.log(`  Tactical AI verified (fair random ties): vs auto=${(tacMirrorAuto.winRateA * 100).toFixed(0)}%, vs focus dungeon=${(tacDungeonFocus.winRateA * 100).toFixed(0)}% / mid=${(tacMidFocus.winRateA * 100).toFixed(0)}% / umbra=${(tacUmbraFocus.winRateA * 100).toFixed(0)}% | 100x tactical=${msTac100.toFixed(1)} ms`);
 console.log(`  Runtime box_explode verified: ${boxLv51.observed} Lv.51 (${boxLv51.exactChecks} exact=199) + ${boxLv99.observed} Lv.99 (${boxLv99.exactChecks} exact=600) | 300x 3v3=${ms300.toFixed(1)} ms`);
