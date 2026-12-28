@@ -966,6 +966,12 @@ tbody tr:last-child td { border-bottom: 0; }
   accent-color: var(--accent);
   cursor: pointer;
 }
+.zee-base-note {
+  font-size: .74rem;
+  line-height: 1.35;
+  white-space: normal;
+  max-width: 100%;
+}
 .zee-lv-bar {
   padding: .5rem .65rem;
   border-radius: 10px;

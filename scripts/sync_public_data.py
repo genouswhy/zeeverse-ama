@@ -427,9 +427,29 @@ def export_zees(source_root: Path) -> dict:
     zees.extend(EXTRA_ZEES)
     for z in zees:
         z["follower_perks"] = dict(ZEE_FOLLOWER_PERKS[z["id"]])
+    # Accessible-first display order: Standard Egg Pool -> World Boss / Main Quest ->
+    # Limited Foxes -> Event/Mount/Inaji -> Genesis/Mythic Rare NFTs (avoids putting
+    # high-base Genesis NFTs like Inti/Sacred Inaji on the first screen at Lv.1).
+    acq_rank = {
+        "standard": 0,
+        "world_boss": 1,
+        "quest_trade": 2,
+        "limited_box": 3,
+        "event_nft": 4,
+        "rare_nft": 5,
+    }
+    id_order = {
+        "chomp": 0, "gongo": 1, "taka": 2, "zoomba": 3, "drax": 4,
+        "trumpy": 5, "squill": 6, "hotpot": 7, "chaka": 8,
+        "moku": 9, "rako": 10,
+        "fipsa": 11, "wapsa": 12, "grapsa": 13, "gaisma": 14, "tumsa": 15, "kosma": 16,
+        "curve-llama": 17, "funky-curve-llama": 18, "inaji": 19,
+        "niska": 20, "matoka": 21, "shukti": 22, "sacred-inaji": 23, "inti": 24, "yutu": 25, "karu": 26,
+    }
+    zees.sort(key=lambda z: (acq_rank.get(z["acquisition"], 9), id_order.get(z["id"], 99), z["name"]))
     return {
         "verified_patch": "1.21.2",
-        "verified_date": "2026-12-27",
+        "verified_date": "2026-12-28",
         "count": len(zees),
         "stat_curve": {
             "brackets": [[20, 20], [40, 30], [60, 40], [80, 50], [99, 60]],

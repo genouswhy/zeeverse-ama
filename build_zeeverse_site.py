@@ -1064,7 +1064,7 @@ def zeedex_db_page(locale: str, zees_data: dict, elements_data: dict, media_mani
 
   <section id="zpanel-species">
     <div class="alert-banner info">
-      {"💡 图鉴说明：默认显示 Lv.1 纯裸装基础面板（不含装备与驯服加成）；拖动 Lv.1–99 滑块至 Lv.51 自动计入二阶 +10% 跃升、切换进化原画并点亮第 2 项随从副职业被动。需要叠加 7 槽装备进行 3v3/5v5 实战推演，可直达「战斗模拟」页。" if is_zh else "💡 Zeedex Note: Defaults to Lv.1 naked base stats (excluding gear & Taming). Dragging any slider to Lv.51+ applies the +10% EVO2 boost, swaps EVO2 portraits, and unlocks the 2nd follower life-skill perk. For 7-slot gear panels & 3v3/5v5 simulations, use the Battle Simulator."}
+      {"💡 图鉴说明：默认按「常规蛋池 → 世界 Boss / 主线宠 → 限量 / 活动 / 创世链上宠」排序，避免首屏创世高面板误导新手；默认展示 Lv.1 纯裸宠原始基础面板（不含萨满装备与驯兽加成）。拖动滑块至 Lv.51 自动计入二阶 +10% 跃升、切换进化原画并点亮第 2 项随从被动；如需叠加 7 槽装备进行 3v3/5v5 推演，可直达「战斗模拟」页。" if is_zh else "💡 Zeedex Note: Sorted with everyday Standard Pool & in-game Zees (Moku / Rako) first, followed by Limited/Event/Genesis NFTs so high-stat Genesis Zees don't distort Lv.1 baselines. Defaults to Lv.1 naked base stats (excluding Shaman gear & Taming bonuses). Dragging any slider to Lv.51+ applies the +10% EVO2 boost, swaps portraits, and unlocks the 2nd follower perk; for 7-slot gear panels & 3v3/5v5 simulations, use the Battle Simulator."}
     </div>
     <section class="controls-panel">
       <div class="filter-row">
@@ -1097,6 +1097,7 @@ def zeedex_db_page(locale: str, zees_data: dict, elements_data: dict, media_mani
           <button type="button" class="pill-btn" data-lv="51" aria-pressed="false">{"Lv.51 二阶" if is_zh else "Lv.51 EVO2"}</button>
           <button type="button" class="pill-btn" data-lv="99" aria-pressed="false">Lv.99</button>
         </div>
+        <span class="badge badge-official zee-base-note">{"裸宠原始基础面板 · 不含萨满装备与驯兽加成" if is_zh else "Naked base stats · excludes Shaman gear & Taming"}</span>
       </div>
       <details class="global-traits-details">
         <summary>
