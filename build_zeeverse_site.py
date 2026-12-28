@@ -384,7 +384,8 @@ def html_page(
         alternate_link = f'<link rel="alternate" hreflang="{alternate_lang}" href="{alternate}">\n'
 
     progress = '<div class="reading-progress" aria-hidden="true"></div>' if article else ""
-    engine_script = f'\n<script src="{root}battle-sim-engine.js" defer></script>' if (include_engine_js or include_sim_js) else ""
+    search_script = f'\n<script src="{root}battle-sim-search.js" defer></script>' if include_sim_js else ""
+    engine_script = f'{search_script}\n<script src="{root}battle-sim-engine.js" defer></script>' if (include_engine_js or include_sim_js) else ""
     tools_script = f'\n<script src="{root}tools.js" defer></script>' if include_tools_js else ""
     sim_script = (
         f'\n<script src="{root}battle-sim-ai.js" defer></script>\n<script src="{root}battle-sim-ui.js" defer></script>'
@@ -1695,6 +1696,7 @@ def battle_simulator_page(
             "elements": elements_data,
             "media": media_manifest,
             "_root": root,
+            "_assets": {"worker": "__SIM_WORKER_URL__"},
         },
         ensure_ascii=False,
         separators=(",", ":"),
@@ -2517,7 +2519,16 @@ def build(reports, output, embed_origin=None, media_base=None, image_base=None):
     assets = PROJECT / "assets"
     files = {
         name: (assets / name).read_bytes()
-        for name in ("site.css", "site.js", "tools.js", "battle-sim-engine.js", "battle-sim-ai.js", "battle-sim-ui.js")
+        for name in (
+            "site.css",
+            "site.js",
+            "tools.js",
+            "battle-sim-search.js",
+            "battle-sim-engine.js",
+            "battle-sim-ai.js",
+            "battle-sim-worker.js",
+            "battle-sim-ui.js",
+        )
     }
     for path in (assets / "fonts").iterdir():
         if path.is_file():
@@ -2729,18 +2740,26 @@ def build(reports, output, embed_origin=None, media_base=None, image_base=None):
 
     js_version = sha256(files["site.js"]).hexdigest()[:12]
     tools_version = sha256(files["tools.js"]).hexdigest()[:12]
+    sim_search_version = sha256(files["battle-sim-search.js"]).hexdigest()[:12]
     sim_eng_version = sha256(files["battle-sim-engine.js"]).hexdigest()[:12]
     sim_ai_version = sha256(files["battle-sim-ai.js"]).hexdigest()[:12]
+    sim_worker_version = sha256(files["battle-sim-worker.js"]).hexdigest()[:12]
     sim_ui_version = sha256(files["battle-sim-ui.js"]).hexdigest()[:12]
+    sim_worker_url = (
+        f"battle-sim-worker.js?v={sim_worker_version}"
+        f"&search={sim_search_version}&engine={sim_eng_version}&ai={sim_ai_version}"
+    )
     css_version = sha256(files["site.css"]).hexdigest()[:12]
     for filename in files:
         if filename.endswith(".html") and not filename.startswith("heist/"):
             content = files[filename].replace('site.css">', f'site.css?v={css_version}">', 1)
             content = content.replace('site.js" defer>', f'site.js?v={js_version}" defer>', 1)
             content = content.replace('tools.js" defer>', f'tools.js?v={tools_version}" defer>', 1)
+            content = content.replace('battle-sim-search.js" defer>', f'battle-sim-search.js?v={sim_search_version}" defer>', 1)
             content = content.replace('battle-sim-engine.js" defer>', f'battle-sim-engine.js?v={sim_eng_version}" defer>', 1)
             content = content.replace('battle-sim-ai.js" defer>', f'battle-sim-ai.js?v={sim_ai_version}" defer>', 1)
             content = content.replace('battle-sim-ui.js" defer>', f'battle-sim-ui.js?v={sim_ui_version}" defer>', 1)
+            content = content.replace("__SIM_WORKER_URL__", sim_worker_url)
             content = content.replace('site-search-index.js"', f'{search_index_src}"')
             content = content.replace('transcript-search.js"', f'{transcript_index_src}"')
             if embed_origin:

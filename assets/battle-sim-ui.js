@@ -129,6 +129,27 @@
     return next;
   }
 
+  const AI_LABELS = {
+    auto: isZh ? "标准自动模式" : "Standard Auto-Play",
+    spell: isZh ? "偏好技能自动" : "Skill-First Auto",
+    focus: isZh ? "智能集火自动" : "Smart Focus Auto",
+    tactical: isZh ? "战术前瞻（拟人手操）" : "Tactical Lookahead (Human-Like)",
+    expectimax: isZh ? "深度推演（多步博弈树 · 高分支有界采样）" : "Deep Search (Bounded Expectimax)",
+  };
+  const AI_SHORT = {
+    auto: isZh ? "标准自动" : "Standard Auto",
+    spell: isZh ? "偏好技能" : "Skill-First",
+    focus: isZh ? "智能集火" : "Smart Focus",
+    tactical: isZh ? "战术前瞻" : "Tactical",
+    expectimax: isZh ? "深度推演（有界 Expectimax）" : "Deep Search (Bounded Expectimax)",
+  };
+  const isExpectimaxCfg = (cfg) => Boolean(cfg && ((cfg.sideA && cfg.sideA.ai === "expectimax") || (cfg.sideB && cfg.sideB.ai === "expectimax")));
+  const canUseWorker = () => typeof Worker !== "undefined" && location.protocol !== "file:";
+  const getWorkerUrl = () => {
+    const rel = DATA._assets && DATA._assets.worker ? DATA._assets.worker : "battle-sim-worker.js";
+    return `${ROOT}${rel}`;
+  };
+
   /* ---------- Simulator Application State ---------- */
   const state = {
     format: "3v3",
@@ -158,6 +179,7 @@
     },
     batchResult: null,
     resultsStale: false,
+    configVersion: 0,
     openTraits: new Set(),
     openFormulas: new Set(),
     matchFilter: "all",
@@ -170,7 +192,36 @@
     logUnitFilter: "all",
     playTimer: null,
     playSpeed: 900,
+    // Async Web Worker lifecycle (monotonic IDs prevent stale-message overwrites)
+    activeRunId: 0,
+    activeReplayRunId: 0,
+    batchWorkers: [],
+    replayWorker: null,
+    runningProgress: null,
   };
+
+  function terminateBatchWorkers() {
+    for (const w of state.batchWorkers) {
+      try { w.terminate(); } catch { /* ignore */ }
+    }
+    state.batchWorkers = [];
+  }
+
+  function terminateReplayWorker() {
+    if (state.replayWorker) {
+      try { state.replayWorker.terminate(); } catch { /* ignore */ }
+      state.replayWorker = null;
+    }
+  }
+
+  function cancelActiveRun() {
+    state.activeRunId += 1;
+    terminateBatchWorkers();
+    if (state.runningProgress) {
+      state.runningProgress.cancelled = true;
+      renderProgressBanner();
+    }
+  }
 
   function stopAutoPlay() {
     if (state.playTimer) {
@@ -182,7 +233,9 @@
   }
 
   function markConfigChanged() {
+    state.configVersion += 1;
     stopAutoPlay();
+    syncBatchLimitUI();
     if (state.batchResult && !state.resultsStale) {
       state.resultsStale = true;
       renderBatchResults();
@@ -323,10 +376,42 @@
         }),
       ]),
     ]),
+    el("div", { id: "sim-expectimax-hint", class: "alert-banner info", style: "margin:.6rem 0 0;padding:.55rem .8rem;font-size:.86rem", hidden: true }),
   ]);
 
+  function maxBatchLimit() {
+    return isExpectimaxCfg(state) ? 100 : 1000;
+  }
+
+  function syncBatchLimitUI() {
+    const cap = maxBatchLimit();
+    batchInput.max = String(cap);
+    if (state.batchCount > cap) {
+      setBatchCount(cap);
+    }
+    const hint = document.getElementById("sim-expectimax-hint");
+    if (hint) {
+      const expOn = isExpectimaxCfg(state);
+      hint.hidden = !expOn;
+      if (expOn) {
+        hint.textContent = canUseWorker()
+          ? (isZh
+              ? "🧠 已启用「深度推演（有界 Expectimax）」：通过后台 Web Worker 多线程计算不卡界面，批量上限 100 局，支持随时取消或重启。"
+              : "🧠 Deep Search (Bounded Expectimax) active: runs off-thread in Web Workers (up to 100 matches/batch, cancellable anytime).")
+          : (isZh
+              ? "⚠️ 本地 file:// 协议无法启动 Web Worker，为防止页面卡死，「深度推演」仅支持在 HTTP/HTTPS 站点运行；其余 4 档 AI 可正常使用。"
+              : "⚠️ Web Workers are blocked on local file:// URLs. To prevent freezing the UI, Deep Search requires HTTP/HTTPS; the other 4 AI modes still work locally.");
+      }
+    }
+    for (const chip of toolbar.querySelectorAll(".sim-count-chip")) {
+      const n = Number(chip.dataset.count);
+      chip.disabled = n > cap;
+    }
+  }
+
   function setBatchCount(n) {
-    const clean = Math.max(1, Math.min(1000, Math.round(Number(n) || 1)));
+    const cap = maxBatchLimit();
+    const clean = Math.max(1, Math.min(cap, Math.round(Number(n) || 1)));
     state.batchCount = clean;
     batchInput.value = String(clean);
     const btn = document.getElementById("sim-run-batch");
@@ -487,10 +572,11 @@
       : (isZh ? (state.defenderBonus ? "B 队 · 守军 (+20%)" : "B 队（右方）") : (state.defenderBonus ? "Team B · Defender (+20%)" : "Team B"));
 
     const aiSel = el("select", { class: "sim-select sm", "aria-label": `${sideTitle} AI` }, [
-      ["auto", isZh ? "标准自动模式" : "Standard Auto-Play"],
-      ["spell", isZh ? "偏好技能自动" : "Skill-First Auto"],
-      ["focus", isZh ? "智能集火自动" : "Smart Focus Auto"],
-      ["tactical", isZh ? "战术前瞻（拟人手操）" : "Tactical Lookahead (Human-Like)"],
+      ["auto", AI_LABELS.auto],
+      ["spell", AI_LABELS.spell],
+      ["focus", AI_LABELS.focus],
+      ["tactical", AI_LABELS.tactical],
+      ["expectimax", AI_LABELS.expectimax],
     ].map(([v, txt]) => {
       const o = el("option", { value: v, text: txt });
       if (sc.ai === v) o.selected = true;
@@ -773,30 +859,187 @@
     );
   }
 
-  /* ---------- Execute Simulation & Render Results ---------- */
-  function executeSimulation(count) {
-    stopAutoPlay();
-    const cfg = snapshotConfig();
-    const t0 = performance.now();
-    const batch = Engine.runBatch(cfg, DATA.zees, SIM, ELEMENTS, count, state.seed);
-    const elapsedMs = performance.now() - t0;
-
-    state.batchResult = { batch, cfg, elapsedMs };
-    state.resultsStale = false;
-    state.matchFilter = "all";
-    state.matchSort = "index";
-    state.matchPage = 0;
-
-    renderBatchResults();
-    // Automatically open Match #1 in the Friendly Battle Log Viewer
-    openMatchReplay(batch.matches[0], cfg);
-
+  function renderProgressBanner() {
+    const p = state.runningProgress;
+    if (!p) return;
     resultsWrap.hidden = false;
-    replayWrap.hidden = false;
-    if (count === 1) {
-      replayWrap.scrollIntoView({ behavior: "smooth", block: "start" });
+    const pct = p.total > 0 ? Math.min(100, Math.round((p.done / p.total) * 100)) : 0;
+    const sec = ((performance.now() - p.startedAt) / 1000).toFixed(1);
+    const bar = el("div", {
+      id: "sim-progress-box",
+      class: "sim-winbar-box",
+      style: "margin-bottom:1rem;padding:1rem;border:1px solid var(--line);border-radius:12px;background:var(--surface)",
+    }, [
+      el("div", { style: "display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap;margin-bottom:.5rem" }, [
+        el("strong", {
+          id: "sim-progress-label",
+          text: p.error
+            ? (isZh ? `❌ 后台推演失败：${p.error}` : `❌ Worker error: ${p.error}`)
+            : p.cancelled
+              ? (isZh ? `⏹ 已取消深度推演（已完成 ${p.done} / ${p.total} 局）` : `⏹ Deep Search cancelled (${p.done} / ${p.total} matches completed)`)
+              : (isZh
+                  ? `🧠 深度推演后台计算中（${p.workers} 线程）：${p.done} / ${p.total} 局 (${pct}%) · 已用 ${sec}s`
+                  : `🧠 Deep Search running (${p.workers} workers): ${p.done} / ${p.total} (${pct}%) · ${sec}s`),
+        }),
+        (!p.cancelled && !p.error)
+          ? el("button", {
+              type: "button",
+              id: "sim-cancel-btn",
+              class: "mini-lv-btn",
+              text: isZh ? "⏹ 取消计算" : "⏹ Cancel",
+              onclick: () => cancelActiveRun(),
+            })
+          : null,
+      ]),
+      el("div", { style: "height:10px;border-radius:999px;background:var(--line);overflow:hidden" }, [
+        el("div", {
+          id: "sim-progress-fill",
+          style: `height:100%;width:${pct}%;background:${p.cancelled ? "var(--muted)" : "var(--accent)"};transition:width .15s ease`,
+        }),
+      ]),
+    ]);
+    if (!state.batchResult) {
+      resultsWrap.replaceChildren(bar);
     } else {
+      const existing = document.getElementById("sim-progress-box");
+      if (existing) existing.replaceWith(bar);
+      else resultsWrap.prepend(bar);
+    }
+  }
+
+  /* ---------- Execute Simulation & Render Results ---------- */
+  function executeSimulation(rawCount) {
+    stopAutoPlay();
+    terminateBatchWorkers();
+    terminateReplayWorker();
+    state.activeRunId += 1;
+    state.activeReplayRunId += 1;
+    const myRunId = state.activeRunId;
+    const myCfgVer = state.configVersion;
+
+    const cfg = snapshotConfig();
+    const useExpectimax = isExpectimaxCfg(cfg);
+    const count = Math.max(1, Math.min(useExpectimax ? 100 : 1000, Math.round(Number(rawCount) || 1)));
+
+    if (useExpectimax && !canUseWorker()) {
+      state.runningProgress = null;
+      resultsWrap.hidden = false;
+      resultsWrap.replaceChildren(el("div", {
+        class: "alert-banner",
+        id: "sim-file-origin-notice",
+        text: isZh
+          ? "⚠️ 检测到当前通过本地 file:// 打开页面，浏览器限制无法创建 Web Worker。为防止主线程卡死，「深度推演（有界 Expectimax）」请在本地 HTTP 服务或线上攻略站下使用；其余 4 档 AI（含战术前瞻）可直接在本地运行。"
+          : "⚠️ Local file:// origin blocks Web Workers in browsers. To avoid freezing the page, please use Deep Search (Bounded Expectimax) over HTTP/HTTPS; the other 4 AI modes work locally.",
+      }));
       resultsWrap.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+
+    if (!useExpectimax) {
+      state.runningProgress = null;
+      const t0 = performance.now();
+      const batch = Engine.runBatch(cfg, DATA.zees, SIM, ELEMENTS, count, state.seed);
+      const elapsedMs = performance.now() - t0;
+
+      state.batchResult = { batch, cfg, elapsedMs };
+      state.resultsStale = false;
+      state.matchFilter = "all";
+      state.matchSort = "index";
+      state.matchPage = 0;
+
+      renderBatchResults();
+      openMatchReplay(batch.matches[0], cfg);
+
+      resultsWrap.hidden = false;
+      replayWrap.hidden = false;
+      if (count === 1) {
+        replayWrap.scrollIntoView({ behavior: "smooth", block: "start" });
+      } else {
+        resultsWrap.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      return;
+    }
+
+    // Async Web Worker Pool for Bounded Expectimax (zero main-thread freeze)
+    const hw = (typeof navigator !== "undefined" && navigator.hardwareConcurrency) ? navigator.hardwareConcurrency : 2;
+    const poolSize = Math.max(1, Math.min(4, count, hw));
+    const seed0 = Number.isFinite(Number(state.seed)) ? Math.round(Number(state.seed)) : 1000;
+    const t0 = performance.now();
+
+    const buckets = Array.from({ length: poolSize }, () => []);
+    for (let i = 1; i <= count; i++) {
+      buckets[(i - 1) % poolSize].push(i);
+    }
+
+    state.runningProgress = { runId: myRunId, done: 0, total: count, workers: poolSize, startedAt: t0, cancelled: false, error: null };
+    renderProgressBanner();
+    resultsWrap.scrollIntoView({ behavior: "smooth", block: "start" });
+
+    const collected = [];
+    let finishedWorkers = 0;
+    const workerUrl = getWorkerUrl();
+
+    for (let wIdx = 0; wIdx < poolSize; wIdx++) {
+      const worker = new Worker(workerUrl);
+      state.batchWorkers.push(worker);
+      const myIndices = buckets[wIdx];
+
+      worker.onmessage = (ev) => {
+        if (state.activeRunId !== myRunId) return;
+        const msg = ev.data;
+        if (!msg) return;
+        if (msg.type === "ready") {
+          worker.postMessage({ type: "runChunk", runId: myRunId, cfg, indices: myIndices, baseSeed: seed0 });
+          return;
+        }
+        if (msg.runId !== myRunId) return;
+        if (msg.type === "progress") {
+          if (state.runningProgress && state.runningProgress.runId === myRunId) {
+            state.runningProgress.done += msg.delta || 1;
+            renderProgressBanner();
+          }
+          return;
+        }
+        if (msg.type === "chunkDone") {
+          for (let k = 0; k < msg.results.length; k++) collected.push(msg.results[k]);
+          finishedWorkers += 1;
+          if (finishedWorkers === poolSize) {
+            terminateBatchWorkers();
+            const elapsedMs = performance.now() - t0;
+            const batch = Engine.aggregateMatches(collected, seed0);
+            state.runningProgress = null;
+            state.batchResult = { batch, cfg, elapsedMs };
+            state.resultsStale = state.configVersion !== myCfgVer;
+            state.matchFilter = "all";
+            state.matchSort = "index";
+            state.matchPage = 0;
+            renderBatchResults();
+            resultsWrap.hidden = false;
+            replayWrap.hidden = false;
+            // Automatically open Match #1 replay asynchronously via Replay Worker!
+            openMatchReplay(batch.matches[0], cfg);
+          }
+          return;
+        }
+        if (msg.type === "error") {
+          terminateBatchWorkers();
+          if (state.runningProgress && state.runningProgress.runId === myRunId) {
+            state.runningProgress.error = msg.error || "Unknown error";
+            renderProgressBanner();
+          }
+        }
+      };
+
+      worker.onerror = (err) => {
+        if (state.activeRunId !== myRunId) return;
+        terminateBatchWorkers();
+        if (state.runningProgress && state.runningProgress.runId === myRunId) {
+          state.runningProgress.error = err && err.message ? err.message : "Worker load failed";
+          renderProgressBanner();
+        }
+      };
+
+      worker.postMessage({ type: "init", zees: DATA.zees, sim: SIM, elements: ELEMENTS });
     }
   }
 
@@ -808,14 +1051,15 @@
     const bPct = Math.round(batch.winRateB * 1000) / 10;
     const dPct = Math.round(batch.drawRate * 1000) / 10;
 
+    const aiModeTag = `A: ${AI_SHORT[cfg.sideA.ai] || cfg.sideA.ai} vs B: ${AI_SHORT[cfg.sideB.ai] || cfg.sideB.ai}`;
     const header = el("div", { class: "sim-sec-head" }, [
       el("div", {}, [
         el("h2", { text: isZh ? (isSingle ? "单局模拟结果" : `批量模拟统计（共 ${batch.count} 局）`) : (isSingle ? "Single Match Result" : `Batch Statistics (${batch.count} Matches)`) }),
         el("p", {
           class: "sim-side-sub",
           text: isZh
-            ? `${cfg.format} · ${cfg.defenderBonus ? "Heist 攻防 (B 队 +20%)" : "公平 PvP"} · ${cfg.speedTie === "sideA" ? "同速 A 队先手" : cfg.speedTie === "sideB" ? "同速 B 队先手" : "同速随机先手"} · 起始种子 ${batch.baseSeed} · 耗时 ${elapsedMs.toFixed(1)} ms`
-            : `${cfg.format} · ${cfg.defenderBonus ? "Heist (Team B +20%)" : "Symmetric PvP"} · ${cfg.speedTie === "sideA" ? "Speed Tie: Team A" : cfg.speedTie === "sideB" ? "Speed Tie: Team B" : "Speed Tie: Random"} · Seed ${batch.baseSeed} · ${elapsedMs.toFixed(1)} ms`,
+            ? `${cfg.format} · ${aiModeTag} · ${cfg.defenderBonus ? "Heist 攻防 (B 队 +20%)" : "公平 PvP"} · ${cfg.speedTie === "sideA" ? "同速 A 队先手" : cfg.speedTie === "sideB" ? "同速 B 队先手" : "同速随机先手"} · 起始种子 ${batch.baseSeed} · 耗时 ${elapsedMs.toFixed(1)} ms`
+            : `${cfg.format} · ${aiModeTag} · ${cfg.defenderBonus ? "Heist (Team B +20%)" : "Symmetric PvP"} · ${cfg.speedTie === "sideA" ? "Speed Tie: Team A" : cfg.speedTie === "sideB" ? "Speed Tie: Team B" : "Speed Tie: Random"} · Seed ${batch.baseSeed} · ${elapsedMs.toFixed(1)} ms`,
         }),
       ]),
     ]);
@@ -1018,13 +1262,73 @@
   /* ---------- Friendly Battle Log Viewer & Interactive Replay ---------- */
   function openMatchReplay(matchSummary, cfg) {
     stopAutoPlay();
+    terminateReplayWorker();
+    state.activeReplayRunId += 1;
+    const myReplayRunId = state.activeReplayRunId;
     state.activeMatchIndex = matchSummary.index;
+    renderMatchExplorer();
+
+    if (isExpectimaxCfg(cfg) && canUseWorker()) {
+      replayWrap.hidden = false;
+      replayWrap.replaceChildren(el("div", {
+        id: "sim-replay-loading",
+        class: "alert-banner info",
+        text: isZh
+          ? `⏳ 正在后台 Web Worker 生成第 #${matchSummary.index} 局（Seed ${matchSummary.seed}）完整逐手战报，页面保持流畅可操作…`
+          : `⏳ Generating Match #${matchSummary.index} (Seed ${matchSummary.seed}) turn-by-turn replay in a background Web Worker…`,
+      }));
+
+      const worker = new Worker(getWorkerUrl());
+      state.replayWorker = worker;
+      worker.onmessage = (ev) => {
+        if (state.activeReplayRunId !== myReplayRunId) return;
+        const msg = ev.data;
+        if (!msg) return;
+        if (msg.type === "ready") {
+          worker.postMessage({
+            type: "replay",
+            runId: myReplayRunId,
+            matchIndex: matchSummary.index,
+            seed: matchSummary.seed,
+            cfg,
+          });
+          return;
+        }
+        if (msg.runId !== myReplayRunId) return;
+        if (msg.type === "replayDone") {
+          terminateReplayWorker();
+          state.activeReplay = { matchIndex: msg.matchIndex, replay: msg.replay, cfg };
+          state.replayStep = msg.replay.log.length - 1;
+          state.logFilter = "all";
+          state.logUnitFilter = "all";
+          renderReplayViewer();
+          return;
+        }
+        if (msg.type === "error") {
+          terminateReplayWorker();
+          replayWrap.replaceChildren(el("div", {
+            class: "alert-banner",
+            text: isZh ? `❌ 战报回放生成失败：${msg.error}` : `❌ Replay failed: ${msg.error}`,
+          }));
+        }
+      };
+      worker.onerror = (err) => {
+        if (state.activeReplayRunId !== myReplayRunId) return;
+        terminateReplayWorker();
+        replayWrap.replaceChildren(el("div", {
+          class: "alert-banner",
+          text: isZh ? `❌ 战报回放 Worker 异常：${err && err.message ? err.message : "load failed"}` : `❌ Replay worker error`,
+        }));
+      };
+      worker.postMessage({ type: "init", zees: DATA.zees, sim: SIM, elements: ELEMENTS });
+      return;
+    }
+
     const replay = Engine.simulateMatch(cfg, DATA.zees, SIM, ELEMENTS, { seed: matchSummary.seed, recordLog: true });
     state.activeReplay = { matchIndex: matchSummary.index, replay, cfg };
     state.replayStep = replay.log.length - 1;
     state.logFilter = "all";
     state.logUnitFilter = "all";
-    renderMatchExplorer();
     renderReplayViewer();
   }
 
@@ -1517,5 +1821,6 @@
   // Initial mount (auto-apply ?preset=<id> deep-link from Builds page when present)
   const urlPreset = new URLSearchParams(location.search).get("preset");
   if (urlPreset) applyMatchPreset(urlPreset, false);
+  syncBatchLimitUI();
   renderBuilders();
 })();

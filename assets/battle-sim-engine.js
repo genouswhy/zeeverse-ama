@@ -1,6 +1,7 @@
 /* Zeeverse 3v3 / 5v5 Battle Simulation Engine (browser + Node.js UMD, zero dependencies).
  * Implements v1.21.2 live combat rules, 20-level stat curve, Lv.0-20 Trait Power-Ups,
- * 7-slot team equipment & set passives, and deterministic seeded replay logging.
+ * 7-slot team equipment & set passives, deterministic seeded replay logging, and
+ * explicit-state single-source-of-truth stepping shared with bounded Expectimax search.
  */
 (function (root, factory) {
   if (typeof module === "object" && module.exports) {
@@ -12,6 +13,12 @@
   "use strict";
 
   const MAX_ACTIONS = 260;
+  const STACKABLE_TAGS = new Set(["hot", "burn", "leech", "attack", "bomb"]);
+  const WEB_DISTRIBUTION_CAP = 16;
+  const WEB_SAMPLED_DRAWS = 6;
+  const WEB_MAX_TRANSITIONS = 2500;
+  const WEB_EXPECTIMAX_NODES = 16;
+  const WEB_EXPECTIMAX_MAX_STEPS = 18;
 
   /* ---------- Deterministic Seeded PRNG (sfc32) ---------- */
   function createRng(seedInput) {
@@ -39,11 +46,13 @@
       c = (c + t) | 0;
       return (t >>> 0) / 4294967296;
     }
-    // Warm up
     for (let i = 0; i < 12; i++) next();
-    return {
+    const rng = {
       random: next,
       chance(p) {
+        return p > 0 && (p >= 1 || next() < p);
+      },
+      bernoulli(p) {
         return p > 0 && (p >= 1 || next() < p);
       },
       choice(arr) {
@@ -59,10 +68,14 @@
         }
         return items[items.length - 1];
       },
+      choices(items, weights) {
+        return [this.weighted(items, weights)];
+      },
     };
+    return rng;
   }
 
-  /* ---------- Exact Vitality Stat Curve (level_panel.py + basic_model.heist_99_base) ---------- */
+  /* ---------- Exact Vitality Stat Curve (level_panel + Lv.99 scaling) ---------- */
   function roundHalfEven(x) {
     const f = Math.floor(x);
     const d = x - f;
@@ -204,7 +217,6 @@
       }
     }
 
-    // Parse compact combat flags from passives
     const flags = {
       lifesteal: 0,
       maxHitCap: 0,
@@ -276,7 +288,6 @@
     const ninaOpenDmg = fl.switchStats && ninaStart === "dmg" ? fl.switchStats.dmgPct : 0;
     const ninaOpenDef = fl.switchStats && ninaStart === "def" ? fl.switchStats.defPct : 0;
 
-    // Static equipped panel (always active at full HP)
     const hpMult = Math.max(0.05, 1 + tr.hpPct + gp.hp + defenderPct);
     const dmgBaseMult = Math.max(0.05, 1 + tr.dmgPct + gp.dmg + defenderPct + birdPct);
     const dmgOpenMult = Math.max(0.05, 1 + tr.dmgPct + gp.dmg + defenderPct + birdPct + elemOpeningPct + ninaOpenDmg);
@@ -319,7 +330,6 @@
         spd: finalSpd,
         executeDmg,
       },
-      // Pre-computed additive pools for fast combat evaluation
       pools: {
         dmgBaseFlat: base.dmg + gf.dmg,
         dmgStaticPct: tr.dmgPct + gp.dmg + defenderPct + birdPct,
@@ -376,13 +386,149 @@
     return calcPowerDamage(A, B, power, match, elemFactors);
   }
 
-  /* ---------- Core Combat Engine ---------- */
-  function simulateMatch(config, zeesData, simData, elementsData, options) {
-    const opts = options || {};
-    const recordLog = Boolean(opts.recordLog);
-    const seed = opts.seed != null ? opts.seed : 1000;
-    const rng = createRng(seed);
+  /* ---------- Explicit Fork-Safe Combat State (Single Source of Truth) ---------- */
+  function tagKind(key) {
+    const idx = key.indexOf("\0");
+    return idx >= 0 ? key.slice(0, idx) : key;
+  }
 
+  class SimUnit {
+    constructor(maxHp, storesInjuries) {
+      this.hp = maxHp;
+      this.shield = 0;
+      this.tags = {};
+      this.cd = {};
+      this.charge = 0;
+      this.stored = 0;
+      this.copied = -1;
+      this.shield_buffs = 0;
+      this.effect_serial = 0;
+      this.boxes_left = 0;
+      this.stores_injuries = Boolean(storesInjuries);
+      this.injury_limit = null;
+      this.removed_healing_modifier = 0;
+      this.gear_rounds = 0;
+      this.damage_this_turn = 0;
+      this.shatter_bonus = 0.0;
+    }
+
+    fork() {
+      const c = Object.create(SimUnit.prototype);
+      c.hp = this.hp;
+      c.shield = this.shield;
+      c.tags = Object.assign({}, this.tags);
+      c.cd = Object.assign({}, this.cd);
+      c.charge = this.charge;
+      c.stored = this.stored;
+      c.copied = this.copied;
+      c.shield_buffs = this.shield_buffs;
+      c.effect_serial = this.effect_serial;
+      c.boxes_left = this.boxes_left;
+      c.stores_injuries = this.stores_injuries;
+      c.injury_limit = this.injury_limit;
+      c.removed_healing_modifier = this.removed_healing_modifier;
+      c.gear_rounds = this.gear_rounds;
+      c.damage_this_turn = this.damage_this_turn;
+      c.shatter_bonus = this.shatter_bonus;
+      return c;
+    }
+  }
+
+  class SimBoard {
+    constructor(units, actor, turnOrder, roundNum) {
+      this.units = units;
+      this.actor = actor;
+      this.turn_order = turnOrder;
+      this.round_num = roundNum || 1;
+    }
+
+    fork() {
+      const cloned = new Array(this.units.length);
+      for (let i = 0; i < this.units.length; i++) cloned[i] = this.units[i].fork();
+      return new SimBoard(cloned, this.actor, this.turn_order, this.round_num);
+    }
+  }
+
+  // Pure tag helpers operating on SimUnit.tags ({ [key]: [turns, val] })
+  function hasTag(u, kind) {
+    if (Object.prototype.hasOwnProperty.call(u.tags, kind)) return true;
+    if (!STACKABLE_TAGS.has(kind)) return false;
+    const keys = Object.keys(u.tags);
+    const prefix = kind + "\0";
+    for (let i = 0; i < keys.length; i++) {
+      if (keys[i].indexOf(prefix) === 0) return true;
+    }
+    return false;
+  }
+
+  function getTagTuple(u, kind) {
+    if (Object.prototype.hasOwnProperty.call(u.tags, kind)) return u.tags[kind];
+    if (!STACKABLE_TAGS.has(kind)) return null;
+    const keys = Object.keys(u.tags);
+    const prefix = kind + "\0";
+    for (let i = 0; i < keys.length; i++) {
+      if (keys[i].indexOf(prefix) === 0) return u.tags[keys[i]];
+    }
+    return null;
+  }
+
+  function sumTag(u, kind) {
+    let s = 0;
+    const keys = Object.keys(u.tags);
+    for (let i = 0; i < keys.length; i++) {
+      if (tagKind(keys[i]) === kind) s += Number(u.tags[keys[i]][1]) || 0;
+    }
+    return s;
+  }
+
+  function clearTag(u, kind) {
+    if (!STACKABLE_TAGS.has(kind)) {
+      delete u.tags[kind];
+      return;
+    }
+    const keys = Object.keys(u.tags);
+    for (let i = 0; i < keys.length; i++) {
+      if (tagKind(keys[i]) === kind) delete u.tags[keys[i]];
+    }
+  }
+
+  function addTag(u, kind, turns, value) {
+    const val = value !== undefined ? value : 1;
+    let key = kind;
+    if (STACKABLE_TAGS.has(kind)) {
+      if (Object.prototype.hasOwnProperty.call(u.tags, kind)) {
+        u.effect_serial += 1;
+        key = kind + "\0" + u.effect_serial;
+      }
+    } else {
+      delete u.tags[kind];
+    }
+    u.tags[key] = [turns, val];
+  }
+
+  /* ---------- Build Static Match Context + Opening SimBoard ---------- */
+  function buildCfgMap(skills) {
+    const cfg = {};
+    const keys = Object.keys(skills);
+    for (let i = 0; i < keys.length; i++) {
+      const k = keys[i];
+      const s = skills[k];
+      const d = Object.assign({}, s.data || {});
+      if (d.blockShield && !d.shield) {
+        d.shield = d.blockShield;
+      }
+      cfg[k] = {
+        id: k,
+        targetTeam: s.target_team,
+        targetType: s.target_type,
+        cooldown: s.cd || 0,
+        data: d,
+      };
+    }
+    return cfg;
+  }
+
+  function createMatchContext(config, zeesData, simData, elementsData, rng) {
     const zeesById = {};
     for (let i = 0; i < zeesData.species.length; i++) {
       zeesById[zeesData.species[i].id] = zeesData.species[i];
@@ -394,9 +540,9 @@
 
     const sideConfigs = [config.sideA, config.sideB];
     const sideGear = [null, null];
-    const units = [];
+    const unitsMeta = [];
+    const initUnits = [];
 
-    // Build fighters (Side 0 = A, Side 1 = B)
     for (let side = 0; side < 2; side++) {
       const sc = sideConfigs[side];
       const roster = (sc.team || []).slice(0, formatSize);
@@ -431,8 +577,8 @@
         const kit = (lv >= 51 || kitInfo.single_stage) ? kitInfo.evo2.slice() : kitInfo.evo1.slice();
         const innate = kitInfo.innate || [];
 
-        const unit = {
-          idx: units.length,
+        const meta = {
+          idx: unitsMeta.length,
           side,
           slotInTeam: r,
           id: slotSpec.id,
@@ -449,1163 +595,1444 @@
           gear: gearEval.flags,
           ninaStart: sc.ninaStart || "dmg",
           maxHp: panel.final.hp,
-          hp: panel.final.hp,
-          shield: 0,
           crt: panel.final.crt,
           baseSpd: panel.final.spd,
-          // Mutable combat state
-          tags: [], // array of { id, kind, turns, value, source? }
-          cd: {},
-          charge: 0,
-          stored: 0,
-          storesInjuries: innate.indexOf("injury_store") >= 0,
-          copied: -1,
-          shieldBuffs: 0,
-          boxesLeft: 0,
-          gearRounds: 0,
-          damageThisTurn: 0,
-          shatterBonus: 0,
-          // Telemetry
-          stats: {
-            dmgDealt: 0,
-            dmgTaken: 0,
-            healingDone: 0,
-            shieldGained: 0,
-            kills: 0,
-            crits: 0,
-            dodges: 0,
-            skillsCast: 0,
-            basicCast: 0,
-            lethalSaves: 0,
-            shatters: 0,
-          },
         };
-        if (gearEval.flags.lifesteal > 0) {
-          unit.tags.push({ kind: "leech", turns: -1, value: gearEval.flags.lifesteal });
-        }
-        if (gearEval.flags.lethalSave > 0) {
-          unit.tags.push({ kind: "kill_shield", turns: -1, value: gearEval.flags.lethalSave });
-        }
-        units.push(unit);
+        unitsMeta.push(meta);
+
+        const su = new SimUnit(panel.final.hp, innate.indexOf("injury_store") >= 0);
+        if (gearEval.flags.lifesteal > 0) addTag(su, "leech", -1, gearEval.flags.lifesteal);
+        if (gearEval.flags.lethalSave > 0) addTag(su, "kill_shield", -1, gearEval.flags.lethalSave);
+        initUnits.push(su);
       }
     }
 
-    if (units.length < 2) {
-      return { winner: 0, rounds: 0, turns: 0, seed, units: [], log: [] };
-    }
-
-    // Tag helpers
-    function hasTag(u, kind) {
-      for (let i = 0; i < u.tags.length; i++) if (u.tags[i].kind === kind) return true;
-      return false;
-    }
-    function getTag(u, kind) {
-      for (let i = 0; i < u.tags.length; i++) if (u.tags[i].kind === kind) return u.tags[i];
-      return null;
-    }
-    function sumTag(u, kind) {
-      let s = 0;
-      for (let i = 0; i < u.tags.length; i++) if (u.tags[i].kind === kind) s += Number(u.tags[i].value) || 0;
-      return s;
-    }
-    function clearTag(u, kind) {
-      for (let i = u.tags.length - 1; i >= 0; i--) {
-        if (u.tags[i].kind === kind) u.tags.splice(i, 1);
-      }
-    }
-    function addTag(u, kind, turns, value, source) {
-      const stackable = kind === "hot" || kind === "burn" || kind === "leech" || kind === "attack" || kind === "bomb";
-      if (!stackable) clearTag(u, kind);
-      u.tags.push({ kind, turns, value: value !== undefined ? value : 1, source: source !== undefined ? source : null });
-    }
-
-    function liveSide(side) {
-      const res = [];
-      for (let i = 0; i < units.length; i++) {
-        if (units[i].side === side && units[i].hp > 0) res.push(i);
-      }
-      return res;
-    }
-    function checkWinner() {
-      const aAlive = liveSide(0).length > 0;
-      const bAlive = liveSide(1).length > 0;
-      if (aAlive && bAlive) return null;
-      if (!aAlive && !bAlive) return 0;
-      return aAlive ? 1 : -1;
-    }
-    function effectiveForm(u) {
-      return u.copied >= 0 ? units[u.copied].id : u.id;
-    }
-    function effectiveKit(u) {
-      return u.copied >= 0 ? units[u.copied].kit : u.kit;
-    }
-    function isRonin(u) {
-      const f = effectiveForm(u);
-      return f === "sacred-inaji" || f === "inaji";
-    }
-
-    function currentSpeed(u) {
-      let spdExtra = 0;
-      for (let i = 0; i < u.gear.roundGrowth.length; i++) {
-        const g = u.gear.roundGrowth[i];
-        if (g.kind === "spd") spdExtra += g.value * Math.min(u.gearRounds, g.maxRounds);
-      }
-      return u.baseSpd + spdExtra * u.panel.pools.spdStaticMult;
-    }
-    const hasSpeedGrowth = units.some((u) => u.gear.roundGrowth.some((g) => g.kind === "spd"));
-    const tieMode = config.speedTie || "random", tieKeys = tieMode === "random" ? units.map(() => rng.random()) : null;
-    let turnOrder = units.map((_, i) => i).sort((a, b) => {
-      const diff = currentSpeed(units[b]) - currentSpeed(units[a]);
-      return Math.abs(diff) > 1e-9 ? diff : (tieKeys ? tieKeys[a] - tieKeys[b] : (tieMode === "sideB" ? (units[b].side - units[a].side) || (a - b) : a - b));
+    const hasSpeedGrowth = unitsMeta.some((m) => m.gear.roundGrowth.some((g) => g.kind === "spd"));
+    const tieMode = config.speedTie || "random";
+    const tieKeys = (tieMode === "random" && rng) ? unitsMeta.map(() => rng.random()) : null;
+    const initOrder = unitsMeta.map((_, i) => i).sort((a, b) => {
+      const diff = unitsMeta[b].baseSpd - unitsMeta[a].baseSpd;
+      return Math.abs(diff) > 1e-9
+        ? diff
+        : (tieKeys ? tieKeys[a] - tieKeys[b] : (tieMode === "sideB" ? (unitsMeta[b].side - unitsMeta[a].side) || (a - b) : a - b));
     });
 
-    // Active action context: preserves skill vs basic/round-tick dodge semantics (duel_model.py)
-    let inSkillCast = false;
+    const ctx = {
+      config,
+      sideConfigs,
+      sideGear,
+      skills,
+      cfgMap: buildCfgMap(skills),
+      elemTable,
+      elemFactors,
+      unitsMeta,
+      hasSpeedGrowth,
+    };
+    const initialBoard = new SimBoard(initUnits, initOrder.length ? initOrder[0] : 0, initOrder, 1);
+    return { ctx, initialBoard };
+  }
 
-    // Event collector for the active step
-    let currentEvents = null;
-    function pushEvt(evt) {
-      if (recordLog && currentEvents) currentEvents.push(evt);
+  /* ---------- Pure State Rules (Shared 1:1 by Settlement & Expectimax) ---------- */
+  function liveSideState(ctx, board, side) {
+    const res = [];
+    for (let i = 0; i < board.units.length; i++) {
+      if (ctx.unitsMeta[i].side === side && board.units[i].hp > 0) res.push(i);
+    }
+    return res;
+  }
+
+  function checkWinnerState(ctx, board) {
+    let aAlive = false;
+    let bAlive = false;
+    for (let i = 0; i < board.units.length; i++) {
+      if (board.units[i].hp > 0) {
+        if (ctx.unitsMeta[i].side === 0) aAlive = true;
+        else bAlive = true;
+        if (aAlive && bAlive) return null;
+      }
+    }
+    if (!aAlive && !bAlive) return 0;
+    return aAlive ? 1 : -1;
+  }
+
+  function effectiveFormState(ctx, board, i) {
+    const c = board.units[i].copied;
+    return ctx.unitsMeta[c >= 0 ? c : i].id;
+  }
+
+  function effectiveKitState(ctx, board, i) {
+    const c = board.units[i].copied;
+    return ctx.unitsMeta[c >= 0 ? c : i].kit;
+  }
+
+  function isRoninState(ctx, board, i) {
+    const f = effectiveFormState(ctx, board, i);
+    return f === "sacred-inaji" || f === "inaji";
+  }
+
+  function currentSpeedState(ctx, board, i) {
+    const meta = ctx.unitsMeta[i];
+    const u = board.units[i];
+    let spdExtra = 0;
+    for (let k = 0; k < meta.gear.roundGrowth.length; k++) {
+      const g = meta.gear.roundGrowth[k];
+      if (g.kind === "spd") spdExtra += g.value * Math.min(u.gear_rounds, g.maxRounds);
+    }
+    return meta.baseSpd + spdExtra * meta.panel.pools.spdStaticMult;
+  }
+
+  function dynamicAtkState(ctx, board, attackerIdx, targetIdx, isAliveCaster) {
+    const meta = ctx.unitsMeta[attackerIdx];
+    const u = board.units[attackerIdx];
+    const fl = meta.gear;
+    let delta = sumTag(u, "attack") + sumTag(u, "weaken") + 0.5 * Math.min(u.shield_buffs, 12) + u.shatter_bonus;
+    if (fl.elemHpDmg && fl.elemHpDmg.element === meta.element && u.hp > fl.elemHpDmg.hpNeeded * meta.maxHp) {
+      delta += fl.elemHpDmg.dmgBonus;
+    }
+    if (fl.switchStats) {
+      const isDmgRound = (u.gear_rounds + (meta.ninaStart === "def" ? 1 : 0)) % 2 === 0;
+      if (isDmgRound) delta += fl.switchStats.dmgPct;
+    }
+    for (let i = 0; i < fl.roundGrowth.length; i++) {
+      const g = fl.roundGrowth[i];
+      if (g.kind === "dmg") delta += g.value * Math.min(u.gear_rounds, g.maxRounds);
+    }
+    if (isAliveCaster && fl.lowHpExecute && targetIdx >= 0) {
+      const tMeta = ctx.unitsMeta[targetIdx];
+      const t = board.units[targetIdx];
+      if (t.hp < fl.lowHpExecute.hpPct * tMeta.maxHp) {
+        delta += fl.lowHpExecute.dmgBonus;
+      }
+    }
+    return meta.panel.pools.dmgBaseFlat * Math.max(0.05, 1 + meta.panel.pools.dmgStaticPct + delta);
+  }
+
+  function dynamicDefState(ctx, board, targetIdx, pierce) {
+    const meta = ctx.unitsMeta[targetIdx];
+    const u = board.units[targetIdx];
+    const fl = meta.gear;
+    let delta = sumTag(u, "defense");
+    if (fl.switchStats) {
+      const isDefRound = (u.gear_rounds + (meta.ninaStart === "def" ? 1 : 0)) % 2 === 1;
+      if (isDefRound) delta += fl.switchStats.defPct;
+    }
+    for (let i = 0; i < fl.roundGrowth.length; i++) {
+      const g = fl.roundGrowth[i];
+      if (g.kind === "def") delta += g.value * Math.min(u.gear_rounds, g.maxRounds);
+    }
+    return meta.panel.pools.defBaseFlat * Math.max(0.05, 1 + meta.panel.pools.defStaticPct + delta) * (1 - (pierce || 0));
+  }
+
+  function computeRawHitState(ctx, board, attackerIdx, targetIdx, power, isBasic) {
+    const aMeta = ctx.unitsMeta[attackerIdx];
+    const tMeta = ctx.unitsMeta[targetIdx];
+    const pierce = isBasic ? aMeta.gear.basicPierce : 0;
+    const A = dynamicAtkState(ctx, board, attackerIdx, targetIdx, board.units[attackerIdx].hp > 0);
+    const B = dynamicDefState(ctx, board, targetIdx, pierce);
+    const match = ctx.elemTable[aMeta.element + "/" + tMeta.element] || "neutral";
+    const calc = calcPowerDamage(A, B, power, match, ctx.elemFactors);
+    return { raw: calc.raw, normal: calc.normal, match: calc.match, pierce };
+  }
+
+  function legalActionsState(ctx, board) {
+    const actorIdx = board.actor;
+    const u = board.units[actorIdx];
+    if (checkWinnerState(ctx, board) !== null) return [];
+    if (hasTag(u, "stun")) return [{ skill: "pass", target: actorIdx }];
+    const side = ctx.unitsMeta[actorIdx].side;
+    const friends = liveSideState(ctx, board, side);
+    const foes = liveSideState(ctx, board, 1 - side);
+    const visible = foes.filter((j) => !hasTag(board.units[j], "stealth"));
+    const boxes = visible.filter((j) => hasTag(board.units[j], "box"));
+    const taunts = visible.filter((j) => hasTag(board.units[j], "taunt"));
+    const forced = boxes.length ? boxes : (taunts.length ? taunts : foes);
+
+    const moves = [];
+    const kit = effectiveKitState(ctx, board, actorIdx);
+    const silenced = hasTag(u, "silence");
+    const splash = hasTag(u, "splash");
+
+    for (let i = 0; i < kit.length; i++) {
+      const sk = kit[i];
+      if ((u.cd[sk] || 0) > 0 || (silenced && sk !== "direct_attack")) continue;
+      const cfg = ctx.skills[sk];
+      if (!cfg) continue;
+      let targets = [];
+      if (cfg.target_type === "self") {
+        targets = [actorIdx];
+      } else if (cfg.target_type === "all" || (splash && (sk === "direct_attack" || sk === "rako_evo_1"))) {
+        targets = (cfg.target_team === "other" && visible.length !== foes.length) ? forced : [-1];
+      } else if (cfg.target_team === "same") {
+        targets = friends;
+      } else if (cfg.target_team === "other") {
+        targets = forced;
+      } else if (cfg.target_team === "both") {
+        targets = friends.concat(forced);
+      }
+      if (sk === "zoomba_evo_2") {
+        targets = targets.filter((j) => j < 0 || !hasTag(board.units[j], "box"));
+      }
+      for (let t = 0; t < targets.length; t++) {
+        moves.push({ skill: sk, target: targets[t] });
+      }
+    }
+    return moves.length ? moves : [{ skill: "pass", target: actorIdx }];
+  }
+
+  function healingAmountState(ctx, board, targetIdx, rawAmount) {
+    const meta = ctx.unitsMeta[targetIdx];
+    const u = board.units[targetIdx];
+    const wound = getTagTuple(u, "wound");
+    const woundVal = wound ? wound[1] : 0;
+    return Math.ceil(rawAmount * (1 + meta.gear.moreHeal) * Math.max(0, 1 - woundVal));
+  }
+
+  function cleanseUnitState(ctx, board, targetIdx, rt) {
+    const u = board.units[targetIdx];
+    const debuffs = ["burn", "stun", "blind", "curse", "silence", "weaken", "wound"];
+    const removed = [];
+    const keys = Object.keys(u.tags);
+    for (let i = keys.length - 1; i >= 0; i--) {
+      const k = keys[i];
+      const kind = tagKind(k);
+      if (debuffs.indexOf(kind) >= 0 || (kind === "defense" && u.tags[k][1] < 0)) {
+        removed.push(kind);
+        delete u.tags[k];
+      }
+    }
+    releaseProtectionState(ctx, board, targetIdx, rt);
+    if (removed.length && rt && rt.events) rt.events.push({ type: "cleanse", target: targetIdx, removed });
+  }
+
+  function addShieldState(ctx, board, targetIdx, rawAmount, sourceName, rt) {
+    const u = board.units[targetIdx];
+    const meta = ctx.unitsMeta[targetIdx];
+    if (u.hp <= 0 || rawAmount <= 0) return 0;
+    const amount = Math.ceil(rawAmount * (1 + meta.gear.moreShield) - 1e-9);
+    if (amount <= 0) return 0;
+    u.shield += amount;
+    if (rt && rt.stats) rt.stats[targetIdx].shieldGained += amount;
+    if (rt && rt.events) rt.events.push({ type: "shield", target: targetIdx, amount, source: sourceName || "" });
+    return amount;
+  }
+
+  function releaseProtectionState(ctx, board, targetIdx, rt) {
+    const u = board.units[targetIdx];
+    const prot = u.tags.protected;
+    if (!prot) return;
+    delete u.tags.protected;
+    if (prot[1] > 0) {
+      doHealState(ctx, board, targetIdx, ctx.unitsMeta[targetIdx].maxHp * prot[1], targetIdx, true, "lethal_save_heal", rt);
+    }
+  }
+
+  function applyLeechState(ctx, board, attackerIdx, damage, rt) {
+    if (attackerIdx == null || damage <= 0) return;
+    const u = board.units[attackerIdx];
+    const meta = ctx.unitsMeta[attackerIdx];
+    if (u.hp <= 0) return;
+    const rates = [];
+    const keys = Object.keys(u.tags);
+    for (let i = 0; i < keys.length; i++) {
+      if (tagKind(keys[i]) === "leech") rates.push(u.tags[keys[i]][1]);
+    }
+    if (meta.gear.missingHpLifesteal) {
+      const frac = u.hp / meta.maxHp;
+      if (frac > 0 && frac < 1) {
+        const band = Math.min(4, Math.floor((1 - frac) / meta.gear.missingHpLifesteal.step));
+        const rate = (band + 1) * meta.gear.missingHpLifesteal.ratePerStep;
+        if (rate > 0) rates.push(rate);
+      }
+    }
+    for (let i = 0; i < rates.length; i++) {
+      if (u.hp > 0) doHealState(ctx, board, attackerIdx, damage * rates[i], attackerIdx, false, "leech", rt);
+    }
+  }
+
+  function doHealState(ctx, board, targetIdx, rawAmount, sourceIdx, allowLeech, reason, rt) {
+    const u = board.units[targetIdx];
+    const meta = ctx.unitsMeta[targetIdx];
+    if (u.hp <= 0 || rawAmount <= 0) return 0;
+    const amount = healingAmountState(ctx, board, targetIdx, rawAmount);
+    if (amount <= 0) return 0;
+
+    const missing = Math.max(0, meta.maxHp - u.hp);
+    const overflow = Math.max(0, amount - missing);
+    const effective = Math.min(missing, amount);
+
+    const curse = u.tags.curse;
+    if (curse) {
+      if (effective <= 0) return 0;
+      const refl = u.tags.reflect;
+      const reflRate = refl ? refl[1] : 0;
+      const curseSource = Array.isArray(curse[1]) ? curse[1][1] : null;
+      const dmgToSelf = Math.ceil(effective * (1 - reflRate));
+      if (curseSource != null && reflRate > 0) {
+        applyDamageState(ctx, board, curseSource, Math.ceil(effective * reflRate), {
+          sourceIdx: targetIdx,
+          kind: "reflect",
+          hitLog: { type: "reflect", from: targetIdx },
+        }, rt);
+      }
+      if (curseSource != null && allowLeech !== false) {
+        applyLeechState(ctx, board, curseSource, dmgToSelf, rt);
+      }
+      if (rt && rt.events) rt.events.push({ type: "curse_damage", target: targetIdx, amount: dmgToSelf, source: curseSource });
+      applyDamageState(ctx, board, targetIdx, dmgToSelf, { sourceIdx: curseSource, kind: "curse" }, rt);
+      return 0;
     }
 
-    function snapshotUnits() {
-      return units.map((u) => ({
-        idx: u.idx,
-        side: u.side,
+    u.hp = Math.min(meta.maxHp, u.hp + effective);
+    if (rt && rt.stats) {
+      const owner = (sourceIdx != null && rt.stats[sourceIdx]) ? sourceIdx : targetIdx;
+      rt.stats[owner].healingDone += effective;
+    }
+
+    let overShield = 0;
+    if (overflow > 0 && meta.gear.overflowShield > 0) {
+      overShield = addShieldState(ctx, board, targetIdx, Math.floor(overflow * meta.gear.overflowShield), "overheal", rt);
+    }
+    if (isRoninState(ctx, board, targetIdx)) {
+      u.charge = Math.min(10, u.charge + 1);
+    }
+    if ((effective > 0 || overShield > 0) && rt && rt.events) {
+      rt.events.push({ type: "heal", target: targetIdx, amount: effective, overflowShield: overShield, reason: reason || "heal" });
+    }
+    return effective;
+  }
+
+  function dispelUnitState(ctx, board, targetIdx, receiverIdx, rt) {
+    const u = board.units[targetIdx];
+    const r = receiverIdx != null ? board.units[receiverIdx] : null;
+    const buffs = ["attack", "taunt", "block", "reflect", "leech", "splash", "hot", "damage_reduce"];
+    const removed = [];
+    if (u.shield_buffs > 0) {
+      if (r) r.shield_buffs += u.shield_buffs;
+      u.shield_buffs = 0;
+      removed.push("shield_attack");
+    }
+    const keys = Object.keys(u.tags);
+    for (let i = keys.length - 1; i >= 0; i--) {
+      const k = keys[i];
+      const kind = tagKind(k);
+      if (buffs.indexOf(kind) < 0) continue;
+      const [turns, val] = u.tags[k];
+      if (kind === "leech" && turns < 0) continue;
+      delete u.tags[k];
+      removed.push(kind);
+      if (r) addTag(r, kind, turns, val);
+    }
+    if (removed.length && rt && rt.events) {
+      rt.events.push({ type: r ? "steal_buff" : "dispel", target: targetIdx, receiver: receiverIdx, removed });
+    }
+  }
+
+  function checkAvoidedState(ctx, board, attackerIdx, targetIdx, optsAv, rt) {
+    const o = optsAv || {};
+    const a = board.units[attackerIdx];
+    const t = board.units[targetIdx];
+    const aMeta = ctx.unitsMeta[attackerIdx];
+    const tMeta = ctx.unitsMeta[targetIdx];
+    if (hasTag(t, "protected") || hasTag(t, "leaf_hide")) {
+      if (rt && rt.events) rt.events.push({ type: "avoided", attacker: attackerIdx, target: targetIdx, reason: "protected" });
+      return true;
+    }
+    const block = t.tags.block;
+    if (block) {
+      delete t.tags.block;
+      let followShield = 0;
+      if (block[1] > 0) followShield = addShieldState(ctx, board, targetIdx, tMeta.maxHp * block[1], "block_shield", rt);
+      if (rt && rt.events) rt.events.push({ type: "blocked", attacker: attackerIdx, target: targetIdx, followShield });
+      return true;
+    }
+    if (o.dodge !== false && o.aimed !== false && hasTag(t, "stealth")) {
+      if (rt && rt.events) rt.events.push({ type: "avoided", attacker: attackerIdx, target: targetIdx, reason: "stealth" });
+      return true;
+    }
+    if (o.dodge === false || aMeta.side === tMeta.side) return false;
+    if (hasTag(a, "blind")) {
+      if (rt.rng.chance(0.5)) {
+        if (rt.stats) rt.stats[targetIdx].dodges += 1;
+        if (rt.events) rt.events.push({ type: "avoided", attacker: attackerIdx, target: targetIdx, reason: "blind" });
+        return true;
+      }
+      return false;
+    }
+    if (aMeta.gear.noDodge) return false;
+    const useSkillDodge = o.isSkill !== undefined ? o.isSkill : rt.inSkillCast;
+    const dodgeProb = useSkillDodge ? tMeta.gear.abilityDodge : tMeta.crt;
+    if (dodgeProb > 0 && rt.rng.chance(dodgeProb)) {
+      if (rt.stats) rt.stats[targetIdx].dodges += 1;
+      if (rt.events) rt.events.push({ type: "avoided", attacker: attackerIdx, target: targetIdx, reason: useSkillDodge ? "ability_dodge" : "dodge" });
+      return true;
+    }
+    return false;
+  }
+
+  function resolveReflectState(ctx, board, attackerIdx, defenderIdx, raw, storedMode, rt) {
+    const t = board.units[defenderIdx];
+    const tMeta = ctx.unitsMeta[defenderIdx];
+    const refl = t.tags.reflect;
+    if (!refl) return raw;
+    const rate = refl[1];
+    const reflAmt = storedMode ? Math.ceil(raw * rate) : Math.round(raw * rate);
+    if (reflAmt > 0 && !checkAvoidedState(ctx, board, defenderIdx, attackerIdx, { dodge: true, aimed: false }, rt)) {
+      const res = applyDamageState(ctx, board, attackerIdx, reflAmt, {
+        sourceIdx: defenderIdx,
+        leechFrom: defenderIdx,
+        kind: "reflect",
+        hitLog: { type: "reflect", from: defenderIdx },
+      }, rt);
+      const dealt = res && res.totalInflicted ? res.totalInflicted : 0;
+      if (dealt > 0) {
+        if (t.stores_injuries || effectiveFormState(ctx, board, defenderIdx) === "trumpy") {
+          const limit = Math.round(0.4 * tMeta.maxHp);
+          t.stored = Math.min(limit, t.stored + Math.ceil(dealt * 2.5));
+        }
+        if (isRoninState(ctx, board, defenderIdx)) {
+          t.charge = Math.min(10, t.charge + 1);
+        }
+      }
+    }
+    return raw * (1 - rate);
+  }
+
+  function triggerShieldShatterState(ctx, board, sourceIdx, brokenTargetIdx, triggeringDamage, rt) {
+    if (sourceIdx == null) return;
+    const srcMeta = ctx.unitsMeta[sourceIdx];
+    const tgtMeta = ctx.unitsMeta[brokenTargetIdx];
+    if (!srcMeta || srcMeta.side === tgtMeta.side || !srcMeta.gear.shatter) return;
+    const { teamDmgBonus, burstRatio, maxStacks } = srcMeta.gear.shatter;
+    const allies = liveSideState(ctx, board, srcMeta.side);
+    for (let i = 0; i < allies.length; i++) {
+      const ally = board.units[allies[i]];
+      ally.shatter_bonus = Math.min(maxStacks * teamDmgBonus, ally.shatter_bonus + teamDmgBonus);
+    }
+    if (rt && rt.stats) rt.stats[sourceIdx].shatters += 1;
+    const burst = Math.round(triggeringDamage * burstRatio);
+    if (rt && rt.events) {
+      rt.events.push({ type: "shatter", source: sourceIdx, brokenTarget: brokenTargetIdx, burst, stackBonus: board.units[sourceIdx].shatter_bonus });
+    }
+    if (burst > 0) {
+      const foes = liveSideState(ctx, board, tgtMeta.side).sort((a, b) => (a === brokenTargetIdx ? 1 : b === brokenTargetIdx ? -1 : a - b));
+      for (let i = 0; i < foes.length; i++) {
+        const j = foes[i];
+        if (board.units[j].hp <= 0) continue;
+        let amt = burst;
+        if (hasTag(board.units[j], "reflect") && !hasTag(board.units[j], "protected")) {
+          amt = Math.ceil(resolveReflectState(ctx, board, sourceIdx, j, burst, true, rt));
+        }
+        applyDamageState(ctx, board, j, amt, { sourceIdx, kind: "shatter" }, rt);
+      }
+    }
+  }
+
+  function applyDamageState(ctx, board, targetIdx, rawAmount, optsDmg, rt) {
+    const o = optsDmg || {};
+    const u = board.units[targetIdx];
+    const meta = ctx.unitsMeta[targetIdx];
+    if (u.hp <= 0 || hasTag(u, "protected") || hasTag(u, "leaf_hide")) return 0;
+
+    let amount = Math.max(0, Math.round(rawAmount));
+    if (meta.gear.maxHitCap > 0) {
+      const cap = Math.floor(meta.maxHp * meta.gear.maxHitCap);
+      const capped = u.shield + Math.max(0, cap - u.damage_this_turn);
+      if (amount > capped) amount = capped;
+    }
+
+    const killShield = u.tags.kill_shield;
+    if (killShield && amount >= u.hp + u.shield) {
+      const healRate = killShield[1];
+      const allies = liveSideState(ctx, board, meta.side);
+      for (let i = 0; i < allies.length; i++) delete board.units[allies[i]].tags.kill_shield;
+      addTag(u, "protected", -1, healRate);
+      addTag(u, "stun", 1, 1);
+      if (rt && rt.stats) rt.stats[targetIdx].lethalSaves += 1;
+      if (rt && rt.events) rt.events.push({ type: "lethal_save", target: targetIdx, healRate });
+      return 0;
+    }
+
+    if (o.leechFrom != null) applyLeechState(ctx, board, o.leechFrom, amount, rt);
+
+    const hadShield = u.shield > 0;
+    const blockedByShield = Math.min(u.shield, amount);
+    u.shield -= blockedByShield;
+    const hpLoss = Math.min(u.hp, amount - blockedByShield);
+    u.hp -= hpLoss;
+    if (meta.gear.maxHitCap > 0) u.damage_this_turn += hpLoss;
+
+    if (u.shield <= 0) {
+      u.shield = 0;
+      u.shield_buffs = 0;
+      clearTag(u, "thorns");
+      clearTag(u, "bomb");
+    }
+
+    const totalInflicted = blockedByShield + hpLoss;
+    const dmgOwner = o.sourceIdx != null ? o.sourceIdx : o.leechFrom;
+    if (rt && rt.stats) {
+      rt.stats[targetIdx].dmgTaken += totalInflicted;
+      if (dmgOwner != null && ctx.unitsMeta[dmgOwner] && ctx.unitsMeta[dmgOwner].side !== meta.side) {
+        rt.stats[dmgOwner].dmgDealt += totalInflicted;
+      }
+    }
+
+    if (o.hitLog && rt && rt.events) {
+      if (o.hitLog.type === "box_explode") {
+        rt.events.push({ type: "box_explode", target: targetIdx, amount: totalInflicted, shieldAbsorbed: blockedByShield });
+      } else if (o.hitLog.type === "burn_tick") {
+        rt.events.push({ type: "burn_tick", target: targetIdx, source: o.hitLog.source, damage: totalInflicted, shieldAbsorbed: blockedByShield });
+      } else if (o.hitLog.type === "reflect") {
+        if (totalInflicted > 0) rt.events.push({ type: "reflect", from: o.hitLog.from, to: targetIdx, amount: totalInflicted });
+      } else {
+        rt.events.push({
+          type: "hit",
+          attacker: o.hitLog.attacker,
+          target: targetIdx,
+          damage: totalInflicted,
+          hpLoss,
+          shieldAbsorbed: blockedByShield,
+          crit: Boolean(o.hitLog.crit),
+          match: o.hitLog.match || "neutral",
+        });
+      }
+    }
+
+    if (u.hp <= 0) {
+      u.hp = 0;
+      if (rt && rt.stats && dmgOwner != null && ctx.unitsMeta[dmgOwner] && ctx.unitsMeta[dmgOwner].side !== meta.side) {
+        rt.stats[dmgOwner].kills += 1;
+      }
+      if (rt && rt.events) rt.events.push({ type: "ko", target: targetIdx, killer: dmgOwner });
+    }
+
+    if (hadShield && u.shield <= 0) {
+      triggerShieldShatterState(ctx, board, dmgOwner, targetIdx, amount, rt);
+    }
+    return { hpLoss, blockedByShield, totalInflicted };
+  }
+
+  function boxExplosionState(ctx, board, victimIdx, boxPower, boxOwnerIdx, rt) {
+    const victim = board.units[victimIdx];
+    const vMeta = ctx.unitsMeta[victimIdx];
+    if (victim.hp <= 0) return;
+    if (checkAvoidedState(ctx, board, victimIdx, victimIdx, { dodge: false }, rt)) return;
+    let raw = vMeta.level === 99
+      ? (boxPower * 600) / 74
+      : (boxPower * 1560) / (300 + Math.max(0, dynamicDefState(ctx, board, victimIdx, 0)));
+    const refl = victim.tags.reflect;
+    if (refl) raw *= (1 - refl[1]);
+    const dmg = Math.round(raw);
+    applyDamageState(ctx, board, victimIdx, dmg, { sourceIdx: boxOwnerIdx, kind: "box", hitLog: { type: "box_explode" } }, rt);
+  }
+
+  function reduceCopyCdState(ctx, board, ownerIdx) {
+    const u = board.units[ownerIdx];
+    const kit = ctx.unitsMeta[ownerIdx].kit;
+    for (let i = 0; i < kit.length; i++) {
+      const k = kit[i];
+      if (k.indexOf("lama_") === 0 && k.indexOf("evo_1") > 0 && u.cd[k] > 0) {
+        u.cd[k] -= 1;
+        if (u.cd[k] <= 0) delete u.cd[k];
+      }
+    }
+  }
+
+  function settleHitState(ctx, board, attackerIdx, targetIdx, power, optsHit, rt) {
+    const o = optsHit || {};
+    const a = board.units[attackerIdx];
+    const t = board.units[targetIdx];
+    const aMeta = ctx.unitsMeta[attackerIdx];
+    if (a.hp <= 0 || t.hp <= 0) return null;
+
+    const box = t.tags.box;
+    if (box) {
+      const remaining = t.boxes_left || 3;
+      const correct = rt.rng.chance(1 / remaining);
+      t.boxes_left = remaining - 1;
+      if (correct || t.boxes_left <= 1) {
+        delete t.tags.box;
+        t.boxes_left = 0;
+      }
+      const victim = correct ? targetIdx : attackerIdx;
+      const blasts = correct ? remaining - 1 : 1;
+      if (rt.events) rt.events.push({ type: "box_guess", attacker: attackerIdx, owner: targetIdx, correct, blasts });
+      for (let b = 0; b < blasts; b++) {
+        if (board.units[victim].hp > 0) boxExplosionState(ctx, board, victim, box[1], targetIdx, rt);
+      }
+      if (!correct) reduceCopyCdState(ctx, board, targetIdx);
+      return null;
+    }
+
+    if (checkAvoidedState(ctx, board, attackerIdx, targetIdx, { dodge: true, aimed: o.aimed, isSkill: !o.basic }, rt)) {
+      return null;
+    }
+
+    const calc = computeRawHitState(ctx, board, attackerIdx, targetIdx, power, o.basic);
+    const isCrit = o.basic && rt.rng.chance(aMeta.crt);
+    if (isCrit && rt.stats) rt.stats[attackerIdx].crits += 1;
+    let raw = calc.normal * (isCrit ? 2 : 1);
+
+    const dmgRed = t.tags.damage_reduce;
+    if (dmgRed) raw *= (1 - dmgRed[1]);
+
+    const thorns = t.tags.thorns;
+    const afterReflect = Math.round(resolveReflectState(ctx, board, attackerIdx, targetIdx, raw, false, rt));
+
+    if (o.basic && aMeta.gear.spiritBounce && rt.rng.chance(aMeta.gear.spiritBounce.chance)) {
+      const { primaryScale, secondaryScale } = aMeta.gear.spiritBounce;
+      const extra1 = Math.ceil(afterReflect * primaryScale);
+      const others = liveSideState(ctx, board, 1 - aMeta.side).filter((x) => x !== targetIdx);
+      let bounceTarget = null;
+      let extra2 = 0;
+      if (others.length >= 2) {
+        bounceTarget = rt.rng.choice(others);
+        extra2 = Math.ceil(afterReflect * secondaryScale);
+      }
+      if (rt.events) {
+        rt.events.push({ type: "spirit_bounce", attacker: attackerIdx, primary: targetIdx, extra1, secondary: bounceTarget, extra2 });
+      }
+      applyDamageState(ctx, board, targetIdx, extra1, { sourceIdx: attackerIdx, leechFrom: attackerIdx, kind: "spirit_bounce" }, rt);
+      if (bounceTarget != null && extra2 > 0) {
+        applyDamageState(ctx, board, bounceTarget, extra2, { sourceIdx: attackerIdx, leechFrom: attackerIdx, kind: "spirit_bounce" }, rt);
+      }
+    }
+
+    const shieldBefore = t.shield;
+    applyDamageState(ctx, board, targetIdx, afterReflect, {
+      sourceIdx: attackerIdx,
+      leechFrom: attackerIdx,
+      kind: o.basic ? "basic" : "skill",
+      hitLog: { attacker: attackerIdx, crit: isCrit, match: calc.match },
+    }, rt);
+
+    if (hasTag(t, "protected")) {
+      if (shieldBefore > 0 && t.shield <= 0) return afterReflect;
+      return null;
+    }
+
+    if (thorns && a.hp > 0) {
+      addTag(a, "stun", 1, 1);
+      if (rt.events) rt.events.push({ type: "status", target: attackerIdx, kind: "stun", turns: 1, reason: "thorns" });
+      if (thorns[1] > 1 && t.shield > 0) t.tags.thorns = [-1, thorns[1] - 1];
+      else delete t.tags.thorns;
+    }
+
+    return afterReflect;
+  }
+
+  function tickUnitState(ctx, board, uIdx, phase, oldSnapshot, rt) {
+    const u = board.units[uIdx];
+    const uMeta = ctx.unitsMeta[uIdx];
+    if (u.hp <= 0) return;
+    const old = oldSnapshot || Object.assign({}, u.tags);
+    const entries = Object.keys(old);
+    for (let i = 0; i < entries.length; i++) {
+      const entry = entries[i];
+      const prior = old[entry];
+      const [turns, val] = prior;
+      if (u.tags[entry] !== prior || turns < 0 || u.hp <= 0) continue;
+      const kind = tagKind(entry);
+      const timing = (kind === "hot" || kind === "burn") ? "round"
+        : (kind === "box" || kind === "bomb" || kind === "leaf_hide") ? "begin"
+        : "end";
+      if (timing !== phase) continue;
+
+      if (kind === "hot") {
+        const srcIdx = Array.isArray(val) ? val[0] : uIdx;
+        const healVal = Array.isArray(val) ? val[1] : val;
+        doHealState(ctx, board, uIdx, healVal, srcIdx, true, "hot", rt);
+      } else if (kind === "burn") {
+        const srcIdx = Array.isArray(val) ? val[0] : uIdx;
+        const power = Array.isArray(val) ? val[2] : val;
+        const calc = computeRawHitState(ctx, board, srcIdx, uIdx, power, false);
+        let amt = calc.normal;
+        if (!checkAvoidedState(ctx, board, srcIdx, uIdx, { dodge: false }, rt)) {
+          if (ctx.unitsMeta[srcIdx].side !== uMeta.side) {
+            amt = resolveReflectState(ctx, board, srcIdx, uIdx, amt, false, rt);
+          }
+          applyDamageState(ctx, board, uIdx, Math.round(amt), {
+            sourceIdx: srcIdx,
+            leechFrom: srcIdx !== uIdx ? srcIdx : null,
+            kind: "burn",
+            hitLog: { type: "burn_tick", source: srcIdx },
+          }, rt);
+        }
+      }
+
+      if (turns <= 1) {
+        if (kind === "copy") u.copied = -1;
+        if (kind === "box") {
+          const extraBoxes = Math.max(0, u.boxes_left - 1);
+          for (let b = 0; b < extraBoxes; b++) {
+            const foes = liveSideState(ctx, board, 1 - uMeta.side);
+            if (!foes.length) break;
+            boxExplosionState(ctx, board, rt.rng.choice(foes), val, uIdx, rt);
+            reduceCopyCdState(ctx, board, uIdx);
+          }
+          u.boxes_left = 0;
+        }
+        if (kind === "bomb" && u.shield > 0) {
+          const foes = liveSideState(ctx, board, 1 - uMeta.side);
+          const pool = u.shield;
+          u.shield = 0;
+          u.shield_buffs = 0;
+          clearTag(u, "thorns");
+          clearTag(u, "bomb");
+          if (foes.length) {
+            const each = Math.ceil(pool / foes.length);
+            if (rt.events) rt.events.push({ type: "bomb_explode", source: uIdx, total: pool, each });
+            for (let f = 0; f < foes.length; f++) {
+              if (!checkAvoidedState(ctx, board, uIdx, foes[f], { dodge: true, aimed: false }, rt)) {
+                applyDamageState(ctx, board, foes[f], each, {
+                  sourceIdx: uIdx,
+                  leechFrom: uIdx,
+                  kind: "bomb",
+                  hitLog: { attacker: uIdx, crit: false, match: "neutral" },
+                }, rt);
+              }
+            }
+          }
+        }
+        if (kind === "leaf_hide") {
+          delete u.tags[entry];
+          const foes = liveSideState(ctx, board, 1 - uMeta.side);
+          if (rt.events) rt.events.push({ type: "leaf_ambush", source: uIdx, count: foes.length });
+          for (let f = 0; f < foes.length; f++) {
+            settleHitState(ctx, board, uIdx, foes[f], val || 75, { aimed: false, basic: false }, rt);
+          }
+          continue;
+        }
+        delete u.tags[entry];
+        if (kind === "stun") releaseProtectionState(ctx, board, uIdx, rt);
+      } else {
+        u.tags[entry] = [turns - 1, val];
+      }
+    }
+  }
+
+  function runRoundStartState(ctx, board, rt) {
+    for (let i = 0; i < board.units.length; i++) {
+      if (board.units[i].hp > 0) board.units[i].gear_rounds += 1;
+    }
+
+    for (let i = 0; i < board.units.length; i++) {
+      const u = board.units[i];
+      const meta = ctx.unitsMeta[i];
+      if (u.hp > 0 && meta.gear.roundCdReset > 0 && Object.keys(u.cd).length > 0) {
+        if (rt.rng.chance(meta.gear.roundCdReset)) {
+          u.cd = {};
+          if (rt.events) rt.events.push({ type: "cd_reset", target: i });
+        }
+      }
+    }
+
+    for (let side = 0; side < 2; side++) {
+      const team = liveSideState(ctx, board, side);
+      if (team.length && ctx.sideGear[side].flags.switchStats) {
+        const u0 = board.units[team[0]];
+        const m0 = ctx.unitsMeta[team[0]];
+        const isDmg = (u0.gear_rounds + (m0.ninaStart === "def" ? 1 : 0)) % 2 === 0;
+        if (rt.events) rt.events.push({ type: "nina_switch", side, stance: isDmg ? "dmg" : "def" });
+      }
+    }
+
+    for (let side = 0; side < 2; side++) {
+      const team = liveSideState(ctx, board, side);
+      if (team.length >= 2 && ctx.sideGear[side].flags.hpEqualize) {
+        let ratioSum = 0;
+        for (let i = 0; i < team.length; i++) {
+          ratioSum += board.units[team[i]].hp / ctx.unitsMeta[team[i]].maxHp;
+        }
+        const avg = ratioSum / team.length;
+        for (let i = 0; i < team.length; i++) {
+          board.units[team[i]].hp = Math.max(1, Math.round(ctx.unitsMeta[team[i]].maxHp * avg));
+        }
+        if (rt.events) rt.events.push({ type: "hp_equalize", side, pct: Math.round(avg * 1000) / 10 });
+      }
+    }
+
+    for (let side = 0; side < 2; side++) {
+      const team = liveSideState(ctx, board, side);
+      const fl = ctx.sideGear[side].flags;
+      if (team.length && fl.maxStackPulse > 0 && fl.roundGrowth.length > 0) {
+        const ready = team.filter((idx) => fl.roundGrowth.every((g) => board.units[idx].gear_rounds >= g.maxRounds));
+        if (ready.length) {
+          const sourceIdx = ready.reduce((best, cur) => (ctx.unitsMeta[cur].level > ctx.unitsMeta[best].level ? cur : best), ready[0]);
+          const foes = liveSideState(ctx, board, 1 - side);
+          if (rt.events) rt.events.push({ type: "mainframe_pulse", side, source: sourceIdx });
+          for (let f = 0; f < foes.length; f++) {
+            const calc = computeRawHitState(ctx, board, sourceIdx, foes[f], fl.maxStackPulse, false);
+            if (!checkAvoidedState(ctx, board, sourceIdx, foes[f], { dodge: false }, rt)) {
+              applyDamageState(ctx, board, foes[f], calc.normal, {
+                sourceIdx,
+                leechFrom: sourceIdx,
+                kind: "pulse",
+                hitLog: { attacker: sourceIdx, crit: false, match: calc.match },
+              }, rt);
+            }
+          }
+        }
+      }
+    }
+
+    if (ctx.hasSpeedGrowth) {
+      const oldOrder = board.turn_order;
+      board.turn_order = oldOrder.slice().sort((a, b) => {
+        const diff = currentSpeedState(ctx, board, b) - currentSpeedState(ctx, board, a);
+        return Math.abs(diff) > 1e-9 ? diff : oldOrder.indexOf(a) - oldOrder.indexOf(b);
+      });
+    }
+
+    for (let i = 0; i < board.units.length; i++) {
+      if (board.units[i].hp > 0) tickUnitState(ctx, board, i, "round", null, rt);
+    }
+  }
+
+  function executeSkillState(ctx, board, actorIdx, skillId, targetIdx, rt) {
+    const a = board.units[actorIdx];
+    const aMeta = ctx.unitsMeta[actorIdx];
+    const cfg = ctx.skills[skillId];
+    const d = cfg.data || {};
+    const foes = liveSideState(ctx, board, 1 - aMeta.side);
+
+    if (rt.stats) {
+      if (skillId === "direct_attack") rt.stats[actorIdx].basicCast += 1;
+      else rt.stats[actorIdx].skillsCast += 1;
+    }
+
+    if (d.copy) {
+      a.copied = targetIdx;
+      if (ctx.unitsMeta[targetIdx].id === "trumpy") a.stores_injuries = true;
+      addTag(a, "copy", 1, 1);
+      if (rt.events) rt.events.push({ type: "copy", actor: actorIdx, target: targetIdx });
+      return;
+    }
+
+    if (d.boxDamage) {
+      addTag(a, "box", 1, d.boxDamage.value);
+      a.boxes_left = 3;
+      if (rt.events) rt.events.push({ type: "status", target: actorIdx, kind: "box", turns: 1 });
+      return;
+    }
+
+    if (d.absorb) {
+      const stored = a.stored;
+      if (targetIdx >= 0 && ctx.unitsMeta[targetIdx].side === aMeta.side) {
+        doHealState(ctx, board, targetIdx, stored, actorIdx, true, "absorb_heal", rt);
+      } else if (targetIdx >= 0 && hasTag(board.units[targetIdx], "box")) {
+        settleHitState(ctx, board, actorIdx, targetIdx, 0, { aimed: true, basic: false }, rt);
+      } else if (targetIdx >= 0 && stored > 0 && !checkAvoidedState(ctx, board, actorIdx, targetIdx, { dodge: true, aimed: true, isSkill: true }, rt)) {
+        const dealt = Math.ceil(resolveReflectState(ctx, board, actorIdx, targetIdx, stored, true, rt));
+        applyDamageState(ctx, board, targetIdx, dealt, {
+          sourceIdx: actorIdx,
+          leechFrom: actorIdx,
+          kind: "absorb",
+          hitLog: { attacker: actorIdx, crit: false, match: "neutral" },
+        }, rt);
+      }
+      a.stored = 0;
+      return;
+    }
+
+    if (d.explosiveShield) {
+      const added = addShieldState(ctx, board, actorIdx, aMeta.maxHp * d.explosiveShield.value, "explosive_shield", rt);
+      addTag(a, "bomb", d.explosiveShield.turns, added);
+      if (rt.events) rt.events.push({ type: "status", target: actorIdx, kind: "bomb", turns: d.explosiveShield.turns });
+      return;
+    }
+
+    if (d.leafHide) {
+      addTag(a, "taunt", d.taunt ? d.taunt.turns : 1, 1);
+      addTag(a, "leaf_hide", d.leafHide.turns, d.leafHide.aoePower);
+      if (rt.events) {
+        rt.events.push({ type: "status", target: actorIdx, kind: "taunt", turns: 1 });
+        rt.events.push({ type: "status", target: actorIdx, kind: "leaf_hide", turns: d.leafHide.turns });
+      }
+      return;
+    }
+
+    const empowered = skillId.indexOf("fox_") === 0 && d.empowered && a.charge >= 3;
+    const extra = empowered ? d.empowered : {};
+    if (empowered) {
+      a.charge = 0;
+      if (rt.events) rt.events.push({ type: "empowered", actor: actorIdx });
+    }
+
+    const groupAttack = cfg.target_type === "all" || (hasTag(a, "splash") && (skillId === "direct_attack" || skillId === "rako_evo_1"));
+    let targets = groupAttack
+      ? (cfg.target_team === "same" ? liveSideState(ctx, board, aMeta.side) : foes.slice())
+      : [targetIdx];
+
+    const aim = targetIdx >= 0
+      ? targetIdx
+      : (targets.find((j) => !hasTag(board.units[j], "stealth")) ?? (targets[0] ?? -1));
+
+    const dmgSpec = d.damage || null;
+    if (dmgSpec && dmgSpec.weight) {
+      const hitsCount = rt.rng.choices([1, 2, 3], dmgSpec.weight)[0];
+      targets = [];
+      for (let h = 0; h < hitsCount; h++) targets.push(targetIdx);
+    } else if (dmgSpec && dmgSpec.bounceModifier != null && targetIdx >= 0) {
+      const bounces = Math.max(0, foes.length - 2);
+      targets = [targetIdx];
+      for (let b = 0; b < bounces; b++) targets.push(-2);
+    } else if (skillId === "ronin_action_2") {
+      const extraHits = Math.min(a.charge, 10);
+      targets = [targetIdx];
+      for (let b = 0; b < extraHits; b++) targets.push(-2);
+    }
+
+    let totalDealt = 0;
+    let lastTarget = targetIdx;
+
+    for (let n = 0; n < targets.length; n++) {
+      let j = targets[n];
+      if (j === -2) {
+        const liveFoes = liveSideState(ctx, board, 1 - aMeta.side);
+        const others = liveFoes.filter((x) => x !== lastTarget);
+        const choices = skillId === "ronin_action_2" ? others : (others.length ? others : liveFoes);
+        if (!choices.length) break;
+        j = rt.rng.choice(choices);
+      }
+      lastTarget = j;
+      const t = board.units[j];
+      const tMeta = ctx.unitsMeta[j];
+      if (!t || t.hp <= 0) continue;
+
+      if (skillId === "ronin_action_2") {
+        const dealt = settleHitState(ctx, board, actorIdx, j, dmgSpec.value, { aimed: j === targetIdx, basic: false }, rt);
+        if (dealt != null && d.shieldModifier) {
+          addShieldState(ctx, board, actorIdx, Math.floor(dealt * d.shieldModifier.value), "ronin_shield", rt);
+        }
+        continue;
+      }
+
+      if (skillId === "fox_grass_evo_2" && empowered) {
+        if (hasTag(t, "stealth")) {
+          delete t.tags.stealth;
+          if (rt.events) rt.events.push({ type: "reveal", target: j });
+        }
+      }
+
+      if (dmgSpec) {
+        const mult = (1 + (extra.value || 0)) * Math.pow(1 + (dmgSpec.bounceModifier || 0), n);
+        const power = dmgSpec.value * mult;
+        const hpBefore = t.hp;
+        const dealt = settleHitState(ctx, board, actorIdx, j, power, { aimed: j === aim, basic: skillId === "direct_attack" }, rt);
+        if (dealt == null) {
+          if (dmgSpec.bounceModifier != null) break;
+          continue;
+        }
+        totalDealt += dealt;
+        if (skillId === "fox_evo_1") a.charge = Math.min(3, a.charge + 1);
+        if (d.bloodthirst) {
+          const basis = (skillId === "karu_action0" || skillId === "karu_action1") ? dealt : (hpBefore - t.hp);
+          doHealState(ctx, board, actorIdx, basis * d.bloodthirst.value, actorIdx, false, "bloodthirst", rt);
+        }
+      } else if (skillId === "zoomba_evo_2") {
+        if (hasTag(t, "box") || checkAvoidedState(ctx, board, actorIdx, j, { dodge: true, aimed: true, isSkill: true }, rt)) continue;
+      }
+
+      if (t.hp <= 0 || (dmgSpec && hasTag(t, "protected"))) continue;
+
+      const merged = Object.assign({}, d, extra);
+      const firstStunOnly = Boolean(d.firstStun || skillId === "chomp_evo_1" || skillId === "yutu_action0");
+
+      const statusMap = [
+        ["stun", "stun"],
+        ["blind", "blind"],
+        ["silence", "silence"],
+        ["curse", "healToDamage"],
+        ["wound", "healReduction"],
+        ["stealth", "stealth"],
+        ["splash", "targetAllBuff"],
+        ["weaken", "damageDebuff"],
+        ["defense", "defenceDebuff"],
+        ["taunt", "taunt"],
+        ["damage_reduce", "damageReduce"],
+      ];
+      for (let s = 0; s < statusMap.length; s++) {
+        const [kind, field] = statusMap[s];
+        if (!merged[field]) continue;
+        if (kind === "stun" && n > 0 && firstStunOnly) continue;
+        const spec = merged[field];
+        let val = kind === "curse" ? ["source", actorIdx] : (spec.value !== undefined ? spec.value : 1);
+        if (kind === "defense" && skillId === "niska_action0") {
+          const cur = t.tags.defense;
+          val = Math.max(-0.8, (cur ? cur[1] : 0) + val);
+        }
+        addTag(t, kind, spec.turns || 1, val);
+        if (rt.events) {
+          rt.events.push({ type: "status", target: j, kind, turns: spec.turns || 1, value: kind === "curse" ? 1 : val });
+        }
+      }
+
+      if (d.dispel) dispelUnitState(ctx, board, j, null, rt);
+      if (d.stealBuffs) dispelUnitState(ctx, board, j, actorIdx, rt);
+      if (merged.reveal && hasTag(t, "stealth")) {
+        delete t.tags.stealth;
+        if (rt.events) rt.events.push({ type: "reveal", target: j });
+      }
+      if (merged.burn) {
+        addTag(t, "burn", merged.burn.turns, [actorIdx, "power", merged.burn.value]);
+        if (rt.events) rt.events.push({ type: "status", target: j, kind: "burn", turns: merged.burn.turns });
+      }
+      if (d.reflect) {
+        addTag(t, "reflect", d.reflect.turns || 1, d.reflect.value);
+        if (rt.events) rt.events.push({ type: "status", target: j, kind: "reflect", turns: d.reflect.turns || 1, value: d.reflect.value });
+      }
+      if (d.bloodthirst && !dmgSpec) {
+        addTag(t, "leech", 1, d.bloodthirst.value);
+        if (rt.events) rt.events.push({ type: "status", target: j, kind: "leech", turns: 1, value: d.bloodthirst.value });
+      }
+      if (d.heal) {
+        doHealState(ctx, board, j, aMeta.maxHp * d.heal.value, actorIdx, true, "skill_heal", rt);
+      }
+      if (d.cleanse) {
+        cleanseUnitState(ctx, board, j, rt);
+      }
+      if (d.healOvertime) {
+        addTag(t, "hot", d.healOvertime.turns, [actorIdx, tMeta.maxHp * d.healOvertime.value]);
+        if (rt.events) rt.events.push({ type: "status", target: j, kind: "hot", turns: d.healOvertime.turns });
+      }
+      if (d.blockShield) {
+        addTag(t, "block", -1, d.blockShield.value || 0);
+        if (rt.events) rt.events.push({ type: "status", target: j, kind: "block", turns: -1 });
+      } else if (d.shield) {
+        addShieldState(ctx, board, j, tMeta.maxHp * d.shield.value, skillId, rt);
+      }
+      if (d.thorns) {
+        addTag(t, "thorns", -1, d.thorns);
+        if (rt.events) rt.events.push({ type: "status", target: j, kind: "thorns", turns: -1 });
+      }
+      if (d.shieldAttackBuff) {
+        t.shield_buffs += 1;
+        if (rt.events) rt.events.push({ type: "status", target: j, kind: "shield_attack", turns: -1, value: d.shieldAttackBuff });
+      }
+      if (d.damageBuff) {
+        addTag(t, "attack", d.damageBuff.turns || 1, d.damageBuff.value);
+        if (rt.events) rt.events.push({ type: "status", target: j, kind: "attack", turns: d.damageBuff.turns || 1, value: d.damageBuff.value });
+      }
+    }
+
+    if (skillId === "ronin_action_2") a.charge = 0;
+    if (d.damageToShield && totalDealt > 0) {
+      addShieldState(ctx, board, actorIdx, Math.floor(totalDealt * d.damageToShield), skillId, rt);
+    }
+  }
+
+  /**
+   * Mutate `board` in-place through one complete turn + end-of-turn aging + round-start +
+   * next actor BeginTurn tick. Used verbatim by BOTH real match settlement AND Expectimax!
+   */
+  function stepTurn(ctx, board, move, rng, stats, events, roundEvents) {
+    const actingIdx = board.actor;
+    const u = board.units[actingIdx];
+    const preTags = Object.assign({}, u.tags);
+    const rt = { rng, stats: stats || null, events: events || null, inSkillCast: false };
+
+    const cdKeys = Object.keys(u.cd);
+    for (let c = 0; c < cdKeys.length; c++) {
+      u.cd[cdKeys[c]] -= 1;
+      if (u.cd[cdKeys[c]] <= 0) delete u.cd[cdKeys[c]];
+    }
+
+    if (move.skill !== "pass") {
+      rt.inSkillCast = move.skill !== "direct_attack";
+      try {
+        executeSkillState(ctx, board, actingIdx, move.skill, move.target, rt);
+      } finally {
+        rt.inSkillCast = false;
+      }
+      const cdVal = (ctx.skills[move.skill] && ctx.skills[move.skill].cd) || 0;
+      if (cdVal > 0 && !(ctx.skills[move.skill].data && ctx.skills[move.skill].data.absorb)) {
+        u.cd[move.skill] = cdVal;
+      }
+    } else if (rt.events) {
+      rt.events.push({ type: "stun_skip", actor: actingIdx });
+    }
+
+    // End-of-turn aging ONLY for tags present before this action
+    tickUnitState(ctx, board, actingIdx, "end", preTags, rt);
+
+    for (let i = 0; i < board.units.length; i++) board.units[i].damage_this_turn = 0;
+
+    const keepTurn = Boolean(ctx.skills[move.skill] && ctx.skills[move.skill].data && ctx.skills[move.skill].data.copy && u.hp > 0);
+    if (!keepTurn && checkWinnerState(ctx, board) === null) {
+      const cursor = board.turn_order.indexOf(actingIdx);
+      const len = board.turn_order.length;
+      for (let step = 1; step <= len; step++) {
+        const pos = (cursor + step) % len;
+        if (pos === 0) {
+          board.round_num += 1;
+          rt.events = roundEvents || null;
+          runRoundStartState(ctx, board, rt);
+          if (checkWinnerState(ctx, board) !== null) break;
+        }
+        const nextIdx = board.turn_order[pos];
+        if (board.units[nextIdx].hp > 0) {
+          rt.events = roundEvents || null;
+          tickUnitState(ctx, board, nextIdx, "begin", null, rt);
+          if (board.units[nextIdx].hp > 0 || checkWinnerState(ctx, board) !== null) {
+            board.actor = nextIdx;
+            break;
+          }
+        }
+      }
+    }
+    return board;
+  }
+
+  /* ---------- Web Expectimax EncounterAdapter (with 4-State Perspective Flip) ---------- */
+  function createWebExpectimaxAdapter(ctx, board, perspectiveFlip, opts) {
+    const flip = Boolean(perspectiveFlip);
+    const o = opts || {};
+    const sides = ctx.unitsMeta.map((m) => (flip ? 1 - m.side : m.side));
+    const maximum = ctx.unitsMeta.map((m) => m.maxHp);
+    const kits = ctx.unitsMeta.map((m) => m.kit);
+    const profiles = ctx.unitsMeta.map((m) => ({
+      level: m.level,
+      visual: m.id,
+      pvp: true,
+      native_effects: m.gear.lethalSave > 0 ? [{ effectId: "KillShield" }] : [],
+    }));
+
+    return {
+      sides,
+      maximum,
+      profiles,
+      kits,
+      cfg: ctx.cfgMap,
+      turnOrder: board.turn_order,
+      initial: board,
+      remainingWaves: 0,
+      totalWaves: 1,
+      distributionCap: o.distributionCap != null ? o.distributionCap : WEB_DISTRIBUTION_CAP,
+      sampledDraws: o.sampledDraws != null ? o.sampledDraws : WEB_SAMPLED_DRAWS,
+      maxTransitions: o.maxTransitions != null ? o.maxTransitions : WEB_MAX_TRANSITIONS,
+      basicEdges: null,
+      roninEdges: null,
+
+      // Preserve exact 4-state contract: null (ongoing), 0 (draw), +1 (acting-side win), -1 (acting-side loss).
+      terminal(b) {
+        const result = checkWinnerState(ctx, b);
+        if (result === null || result === 0) return result;
+        return flip ? -result : result;
+      },
+
+      form(b, i) {
+        return effectiveFormState(ctx, b, i);
+      },
+
+      candidates(b) {
+        const raw = legalActionsState(ctx, b);
+        const actor = b.actor;
+        const out = [];
+        for (let i = 0; i < raw.length; i++) {
+          const m = raw[i];
+          if (m.skill === "trumpy_evo_2" && !b.units[actor].stored) continue;
+          out.push([m.skill, m.target]);
+        }
+        return out.length ? out : raw.map((m) => [m.skill, m.target]);
+      },
+
+      advance(b, action, rng) {
+        const child = b.fork();
+        return stepTurn(ctx, child, { skill: action[0], target: action[1] }, rng, null, null, null);
+      },
+
+      hitProfile(b, i, j) {
+        const calc = computeRawHitState(ctx, b, i, j, 95, true);
+        const crt = ctx.unitsMeta[i].crt;
+        return {
+          normal: calc.normal,
+          critical: 2 * calc.normal,
+          mean_if_landed_estimate: calc.normal * (1 + crt),
+        };
+      },
+
+      burnTickDamage(b, j) {
+        const u = b.units[j];
+        if (!u.hp) return 0.0;
+        let total = 0.0;
+        const keys = Object.keys(u.tags);
+        for (let k = 0; k < keys.length; k++) {
+          if (tagKind(keys[k]) !== "burn") continue;
+          const [turns, val] = u.tags[keys[k]];
+          if (turns < 0) continue;
+          const srcIdx = Array.isArray(val) ? val[0] : j;
+          const power = Array.isArray(val) ? val[2] : val;
+          total += computeRawHitState(ctx, b, srcIdx, j, power, false).normal;
+        }
+        return total;
+      },
+
+      healingAmount(b, j, base) {
+        return healingAmountState(ctx, b, j, base);
+      },
+
+      cleanse(b, j) {
+        cleanseUnitState(ctx, b, j, null);
+      },
+    };
+  }
+
+  function resolveSearchCore() {
+    if (typeof globalThis !== "undefined" && globalThis.ZeeExpectimaxCore) {
+      return globalThis.ZeeExpectimaxCore;
+    }
+    if (typeof require === "function") {
+      return require("./battle-sim-search.js");
+    }
+    return null;
+  }
+
+  function pickExpectimaxAction(ctx, board, matchSeed, turnNum, opts) {
+    const SearchCore = resolveSearchCore();
+    if (!SearchCore) throw new Error("ZeeExpectimaxCore is not loaded");
+    const actorSide = ctx.unitsMeta[board.actor].side;
+    const adapter = createWebExpectimaxAdapter(ctx, board, actorSide === 1, opts);
+    const rows = SearchCore.search(adapter, board, {
+      policy: {
+        expectationNodes: (opts && opts.nodes != null) ? opts.nodes : WEB_EXPECTIMAX_NODES,
+        maxSteps: (opts && opts.maxSteps != null) ? opts.maxSteps : WEB_EXPECTIMAX_MAX_STEPS,
+        returns: 2,
+        averageBasics: false,
+        optimized: true,
+        opponent: new SearchCore.OpponentPolicy(null),
+        replyWidth: 2,
+        tactics: true,
+        seed: String(matchSeed) + ":" + String(turnNum),
+      },
+      deadline: (opts && opts.deadline !== undefined) ? opts.deadline : null,
+    });
+    if (!rows.length) {
+      const moves = legalActionsState(ctx, board);
+      return { move: moves[0] || { skill: "pass", target: board.actor }, rows };
+    }
+    return {
+      move: { skill: rows[0].action[0], target: rows[0].action[1] },
+      rows,
+    };
+  }
+
+  /* ---------- Legacy AI View Adapter (Zero Change to battle-sim-ai.js) ---------- */
+  function buildAiUnitsView(ctx, board) {
+    return board.units.map((u, idx) => {
+      const meta = ctx.unitsMeta[idx];
+      const tagsArr = [];
+      const keys = Object.keys(u.tags);
+      for (let i = 0; i < keys.length; i++) {
+        const k = keys[i];
+        const kind = tagKind(k);
+        const [turns, val] = u.tags[k];
+        if (kind === "burn" && Array.isArray(val)) {
+          tagsArr.push({ kind, turns, value: val[2], source: val[0] });
+        } else if (kind === "curse" && Array.isArray(val)) {
+          tagsArr.push({ kind, turns, value: 1, source: val[1] });
+        } else if (kind === "hot" && Array.isArray(val)) {
+          tagsArr.push({ kind, turns, value: val[1], source: val[0] });
+        } else {
+          tagsArr.push({ kind, turns, value: val, source: null });
+        }
+      }
+      return {
+        idx,
+        side: meta.side,
+        id: meta.id,
+        role: meta.role,
+        maxHp: meta.maxHp,
         hp: u.hp,
-        maxHp: u.maxHp,
+        shield: u.shield,
+        gear: meta.gear,
+        crt: meta.crt,
+        charge: u.charge,
+        stored: u.stored,
+        shieldBuffs: u.shield_buffs,
+        damageThisTurn: u.damage_this_turn,
+        tags: tagsArr,
+      };
+    });
+  }
+
+  function aiHasTag(u, kind) {
+    for (let i = 0; i < u.tags.length; i++) if (u.tags[i].kind === kind) return true;
+    return false;
+  }
+  function aiGetTag(u, kind) {
+    for (let i = 0; i < u.tags.length; i++) if (u.tags[i].kind === kind) return u.tags[i];
+    return null;
+  }
+  function aiSumTag(u, kind) {
+    let s = 0;
+    for (let i = 0; i < u.tags.length; i++) if (u.tags[i].kind === kind) s += Number(u.tags[i].value) || 0;
+    return s;
+  }
+
+  function snapshotBoardUnits(ctx, board) {
+    return board.units.map((u, idx) => {
+      const meta = ctx.unitsMeta[idx];
+      const tagsList = [];
+      const keys = Object.keys(u.tags);
+      for (let i = 0; i < keys.length; i++) {
+        const k = keys[i];
+        const kind = tagKind(k);
+        const [turns, val] = u.tags[k];
+        if (kind === "leech" && turns < 0) continue;
+        tagsList.push({ kind, turns, value: typeof val === "number" ? val : undefined });
+      }
+      return {
+        idx,
+        side: meta.side,
+        hp: u.hp,
+        maxHp: meta.maxHp,
         shield: u.shield,
         alive: u.hp > 0,
         charge: u.charge,
         stored: u.stored,
-        shatterBonus: u.shatterBonus,
+        shatterBonus: u.shatter_bonus,
         cd: Object.assign({}, u.cd),
-        tags: u.tags
-          .filter((t) => t.kind !== "leech" || t.turns > 0)
-          .map((t) => ({ kind: t.kind, turns: t.turns, value: typeof t.value === "number" ? t.value : undefined })),
-      }));
+        tags: tagsList,
+      };
+    });
+  }
+
+  function makeUnitStats() {
+    return {
+      dmgDealt: 0,
+      dmgTaken: 0,
+      healingDone: 0,
+      shieldGained: 0,
+      kills: 0,
+      crits: 0,
+      dodges: 0,
+      skillsCast: 0,
+      basicCast: 0,
+      lethalSaves: 0,
+      shatters: 0,
+    };
+  }
+
+  /* ---------- Main Match Simulator ---------- */
+  function simulateMatch(config, zeesData, simData, elementsData, options) {
+    const opts = options || {};
+    const recordLog = Boolean(opts.recordLog);
+    const seed = opts.seed != null ? opts.seed : 1000;
+    const rng = createRng(seed);
+
+    const { ctx, initialBoard } = createMatchContext(config, zeesData, simData, elementsData, rng);
+    if (ctx.unitsMeta.length < 2) {
+      return { winner: 0, rounds: 0, turns: 0, seed, units: [], log: [] };
     }
 
-    /* ---------- Damage, Shield, Heal & Status Resolution ---------- */
-    function dynamicAtk(u, target, isAliveCaster) {
-      const fl = u.gear;
-      let delta = sumTag(u, "attack") + sumTag(u, "weaken") + 0.5 * Math.min(u.shieldBuffs, 12) + u.shatterBonus;
-      if (fl.elemHpDmg && fl.elemHpDmg.element === u.element && u.hp > fl.elemHpDmg.hpNeeded * u.maxHp) {
-        delta += fl.elemHpDmg.dmgBonus;
-      }
-      if (fl.switchStats) {
-        const isDmgRound = (u.gearRounds + (u.ninaStart === "def" ? 1 : 0)) % 2 === 0;
-        if (isDmgRound) delta += fl.switchStats.dmgPct;
-      }
-      for (let i = 0; i < fl.roundGrowth.length; i++) {
-        const g = fl.roundGrowth[i];
-        if (g.kind === "dmg") delta += g.value * Math.min(u.gearRounds, g.maxRounds);
-      }
-      if (isAliveCaster && fl.lowHpExecute && target && target.hp < fl.lowHpExecute.hpPct * target.maxHp) {
-        delta += fl.lowHpExecute.dmgBonus;
-      }
-      return u.panel.pools.dmgBaseFlat * Math.max(0.05, 1 + u.panel.pools.dmgStaticPct + delta);
-    }
+    const board = initialBoard;
+    const stats = ctx.unitsMeta.map(() => makeUnitStats());
+    const aiMod = (typeof globalThis !== "undefined" && globalThis.ZeeBattleAI)
+      || (typeof require === "function" ? require("./battle-sim-ai.js") : null);
 
-    function dynamicDef(u, pierce) {
-      const fl = u.gear;
-      let delta = sumTag(u, "defense");
-      if (fl.switchStats) {
-        const isDefRound = (u.gearRounds + (u.ninaStart === "def" ? 1 : 0)) % 2 === 1;
-        if (isDefRound) delta += fl.switchStats.defPct;
-      }
-      for (let i = 0; i < fl.roundGrowth.length; i++) {
-        const g = fl.roundGrowth[i];
-        if (g.kind === "def") delta += g.value * Math.min(u.gearRounds, g.maxRounds);
-      }
-      return u.panel.pools.defBaseFlat * Math.max(0.05, 1 + u.panel.pools.defStaticPct + delta) * (1 - (pierce || 0));
-    }
-
-    function computeRawHit(attackerIdx, targetIdx, power, isBasic) {
-      const a = units[attackerIdx];
-      const t = units[targetIdx];
-      const pierce = isBasic ? a.gear.basicPierce : 0;
-      const A = dynamicAtk(a, t, a.hp > 0);
-      const B = dynamicDef(t, pierce);
-      const match = elemTable[a.element + "/" + t.element] || "neutral";
-      const calc = calcPowerDamage(A, B, power, match, elemFactors);
-      return { raw: calc.raw, normal: calc.normal, match: calc.match, pierce };
-    }
-
-    function addShield(targetIdx, rawAmount, sourceName) {
-      const u = units[targetIdx];
-      if (u.hp <= 0 || rawAmount <= 0) return 0;
-      const amount = Math.ceil(rawAmount * (1 + u.gear.moreShield) - 1e-9);
-      if (amount <= 0) return 0;
-      u.shield += amount;
-      u.stats.shieldGained += amount;
-      pushEvt({ type: "shield", target: targetIdx, amount, source: sourceName || "" });
-      return amount;
-    }
-
-    function doHeal(targetIdx, rawAmount, sourceIdx, allowLeech, reason) {
-      const u = units[targetIdx];
-      if (u.hp <= 0 || rawAmount <= 0) return 0;
-      const woundTag = getTag(u, "wound");
-      const woundVal = woundTag ? woundTag.value : 0;
-      const amount = Math.ceil(rawAmount * (1 + u.gear.moreHeal) * Math.max(0, 1 - woundVal));
-      if (amount <= 0) return 0;
-
-      const missing = Math.max(0, u.maxHp - u.hp);
-      const overflow = Math.max(0, amount - missing);
-      const effective = Math.min(missing, amount);
-
-      const curse = getTag(u, "curse");
-      if (curse) {
-        if (effective <= 0) return 0;
-        const reflTag = getTag(u, "reflect");
-        const reflRate = reflTag ? reflTag.value : 0;
-        const dmgToSelf = Math.ceil(effective * (1 - reflRate));
-        if (curse.source != null && reflRate > 0) {
-          applyDamage(curse.source, Math.ceil(effective * reflRate), {
-            sourceIdx: targetIdx,
-            kind: "reflect",
-            hitLog: { type: "reflect", from: targetIdx },
-          });
-        }
-        if (curse.source != null && allowLeech !== false) {
-          applyLeech(curse.source, dmgToSelf);
-        }
-        pushEvt({ type: "curse_damage", target: targetIdx, amount: dmgToSelf, source: curse.source });
-        applyDamage(targetIdx, dmgToSelf, { sourceIdx: curse.source, kind: "curse" });
-        return 0;
-      }
-
-      u.hp = Math.min(u.maxHp, u.hp + effective);
-      if (sourceIdx != null && units[sourceIdx]) units[sourceIdx].stats.healingDone += effective;
-      else u.stats.healingDone += effective;
-
-      let overShield = 0;
-      if (overflow > 0 && u.gear.overflowShield > 0) {
-        overShield = addShield(targetIdx, Math.floor(overflow * u.gear.overflowShield), "overheal");
-      }
-      if (isRonin(u)) {
-        u.charge = Math.min(10, u.charge + 1);
-      }
-      if (effective > 0 || overShield > 0) {
-        pushEvt({ type: "heal", target: targetIdx, amount: effective, overflowShield: overShield, reason: reason || "heal" });
-      }
-      return effective;
-    }
-
-    function applyLeech(attackerIdx, damage) {
-      if (attackerIdx == null || damage <= 0) return;
-      const u = units[attackerIdx];
-      if (u.hp <= 0) return;
-      const rates = [];
-      for (let i = 0; i < u.tags.length; i++) {
-        if (u.tags[i].kind === "leech") rates.push(u.tags[i].value);
-      }
-      if (u.gear.missingHpLifesteal) {
-        const frac = u.hp / u.maxHp;
-        if (frac > 0 && frac < 1) {
-          const band = Math.min(4, Math.floor((1 - frac) / u.gear.missingHpLifesteal.step));
-          const rate = (band + 1) * u.gear.missingHpLifesteal.ratePerStep;
-          if (rate > 0) rates.push(rate);
-        }
-      }
-      for (let i = 0; i < rates.length; i++) {
-        if (u.hp > 0) doHeal(attackerIdx, damage * rates[i], attackerIdx, false, "leech");
-      }
-    }
-
-    function releaseProtection(targetIdx) {
-      const u = units[targetIdx];
-      const prot = getTag(u, "protected");
-      if (!prot) return;
-      clearTag(u, "protected");
-      if (prot.value > 0) {
-        doHeal(targetIdx, u.maxHp * prot.value, targetIdx, true, "lethal_save_heal");
-      }
-    }
-
-    function cleanseUnit(targetIdx) {
-      const u = units[targetIdx];
-      const debuffs = ["burn", "stun", "blind", "curse", "silence", "weaken", "wound"];
-      const removed = [];
-      for (let i = u.tags.length - 1; i >= 0; i--) {
-        const t = u.tags[i];
-        if (debuffs.indexOf(t.kind) >= 0 || (t.kind === "defense" && t.value < 0)) {
-          removed.push(t.kind);
-          u.tags.splice(i, 1);
-        }
-      }
-      releaseProtection(targetIdx);
-      if (removed.length) pushEvt({ type: "cleanse", target: targetIdx, removed });
-    }
-
-    function dispelUnit(targetIdx, receiverIdx) {
-      const u = units[targetIdx];
-      const r = receiverIdx != null ? units[receiverIdx] : null;
-      const buffs = ["attack", "taunt", "block", "reflect", "leech", "splash", "hot", "damage_reduce"];
-      const removed = [];
-      if (u.shieldBuffs > 0) {
-        if (r) r.shieldBuffs += u.shieldBuffs;
-        u.shieldBuffs = 0;
-        removed.push("shield_attack");
-      }
-      for (let i = u.tags.length - 1; i >= 0; i--) {
-        const t = u.tags[i];
-        if (buffs.indexOf(t.kind) < 0) continue;
-        if (t.kind === "leech" && t.turns < 0) continue; // permanent gear leech cannot be dispelled
-        u.tags.splice(i, 1);
-        removed.push(t.kind);
-        if (r) addTag(r, t.kind, t.turns, t.value, t.source);
-      }
-      if (removed.length) pushEvt({ type: r ? "steal_buff" : "dispel", target: targetIdx, receiver: receiverIdx, removed });
-    }
-
-    function triggerShieldShatter(sourceIdx, brokenTargetIdx, triggeringDamage) {
-      if (sourceIdx == null) return;
-      const src = units[sourceIdx];
-      if (!src || src.side === units[brokenTargetIdx].side || !src.gear.shatter) return;
-      const { teamDmgBonus, burstRatio, maxStacks } = src.gear.shatter;
-      const allies = liveSide(src.side);
-      for (let i = 0; i < allies.length; i++) {
-        const ally = units[allies[i]];
-        ally.shatterBonus = Math.min(maxStacks * teamDmgBonus, ally.shatterBonus + teamDmgBonus);
-      }
-      src.stats.shatters += 1;
-      const burst = Math.round(triggeringDamage * burstRatio);
-      pushEvt({ type: "shatter", source: sourceIdx, brokenTarget: brokenTargetIdx, burst, stackBonus: src.shatterBonus });
-      if (burst > 0) {
-        const foes = liveSide(units[brokenTargetIdx].side).sort((a, b) => (a === brokenTargetIdx ? 1 : b === brokenTargetIdx ? -1 : a - b));
-        for (let i = 0; i < foes.length; i++) {
-          const j = foes[i];
-          if (units[j].hp <= 0) continue;
-          let amt = burst;
-          if (hasTag(units[j], "reflect") && !hasTag(units[j], "protected")) {
-            amt = Math.ceil(resolveReflect(sourceIdx, j, burst, true));
-          }
-          applyDamage(j, amt, { sourceIdx, kind: "shatter" });
-        }
-      }
-    }
-
-    function applyDamage(targetIdx, rawAmount, optsDmg) {
-      const o = optsDmg || {};
-      const u = units[targetIdx];
-      if (u.hp <= 0 || hasTag(u, "protected") || hasTag(u, "leaf_hide")) return 0;
-
-      let amount = Math.max(0, Math.round(rawAmount));
-      if (u.gear.maxHitCap > 0) {
-        const cap = Math.floor(u.maxHp * u.gear.maxHitCap);
-        const capped = u.shield + Math.max(0, cap - u.damageThisTurn);
-        if (amount > capped) amount = capped;
-      }
-
-      const killShield = getTag(u, "kill_shield");
-      if (killShield && amount >= u.hp + u.shield) {
-        const healRate = killShield.value;
-        const allies = liveSide(u.side);
-        for (let i = 0; i < allies.length; i++) clearTag(units[allies[i]], "kill_shield");
-        addTag(u, "protected", -1, healRate);
-        addTag(u, "stun", 1, 1);
-        u.stats.lethalSaves += 1;
-        pushEvt({ type: "lethal_save", target: targetIdx, healRate });
-        return 0;
-      }
-
-      if (o.leechFrom != null) applyLeech(o.leechFrom, amount);
-
-      const hadShield = u.shield > 0;
-      const blockedByShield = Math.min(u.shield, amount);
-      u.shield -= blockedByShield;
-      const hpLoss = Math.min(u.hp, amount - blockedByShield);
-      u.hp -= hpLoss;
-      if (u.gear.maxHitCap > 0) u.damageThisTurn += hpLoss;
-
-      if (u.shield <= 0) {
-        u.shield = 0;
-        u.shieldBuffs = 0;
-        clearTag(u, "thorns");
-        clearTag(u, "bomb");
-      }
-
-      const totalInflicted = blockedByShield + hpLoss;
-      u.stats.dmgTaken += totalInflicted;
-      const dmgOwner = o.sourceIdx != null ? o.sourceIdx : o.leechFrom;
-      if (dmgOwner != null && units[dmgOwner] && units[dmgOwner].side !== u.side) {
-        units[dmgOwner].stats.dmgDealt += totalInflicted;
-      }
-
-      if (o.hitLog) {
-        if (o.hitLog.type === "box_explode") {
-          pushEvt({ type: "box_explode", target: targetIdx, amount: totalInflicted, shieldAbsorbed: blockedByShield });
-        } else if (o.hitLog.type === "burn_tick") {
-          pushEvt({ type: "burn_tick", target: targetIdx, source: o.hitLog.source, damage: totalInflicted, shieldAbsorbed: blockedByShield });
-        } else if (o.hitLog.type === "reflect") {
-          if (totalInflicted > 0) pushEvt({ type: "reflect", from: o.hitLog.from, to: targetIdx, amount: totalInflicted });
-        } else {
-          pushEvt({
-            type: "hit",
-            attacker: o.hitLog.attacker,
-            target: targetIdx,
-            damage: totalInflicted,
-            hpLoss,
-            shieldAbsorbed: blockedByShield,
-            crit: Boolean(o.hitLog.crit),
-            match: o.hitLog.match || "neutral",
-          });
-        }
-      }
-
-      if (u.hp <= 0) {
-        u.hp = 0;
-        if (dmgOwner != null && units[dmgOwner] && units[dmgOwner].side !== u.side) {
-          units[dmgOwner].stats.kills += 1;
-        }
-        pushEvt({ type: "ko", target: targetIdx, killer: dmgOwner });
-      }
-
-      if (hadShield && u.shield <= 0) {
-        triggerShieldShatter(dmgOwner, targetIdx, amount);
-      }
-      return { hpLoss, blockedByShield, totalInflicted };
-    }
-
-    function checkAvoided(attackerIdx, targetIdx, optsAv) {
-      const o = optsAv || {};
-      const a = units[attackerIdx];
-      const t = units[targetIdx];
-      if (hasTag(t, "protected") || hasTag(t, "leaf_hide")) {
-        pushEvt({ type: "avoided", attacker: attackerIdx, target: targetIdx, reason: "protected" });
-        return true;
-      }
-      const block = getTag(t, "block");
-      if (block) {
-        clearTag(t, "block");
-        let followShield = 0;
-        if (block.value > 0) followShield = addShield(targetIdx, t.maxHp * block.value, "block_shield");
-        pushEvt({ type: "blocked", attacker: attackerIdx, target: targetIdx, followShield });
-        return true;
-      }
-      if (o.dodge !== false && o.aimed !== false && hasTag(t, "stealth")) {
-        pushEvt({ type: "avoided", attacker: attackerIdx, target: targetIdx, reason: "stealth" });
-        return true;
-      }
-      if (o.dodge === false || a.side === t.side) return false;
-      const blind = hasTag(a, "blind");
-      if (blind) {
-        if (rng.chance(0.5)) {
-          t.stats.dodges += 1;
-          pushEvt({ type: "avoided", attacker: attackerIdx, target: targetIdx, reason: "blind" });
-          return true;
-        }
-        return false;
-      }
-      if (a.gear.noDodge) return false;
-      const useSkillDodge = o.isSkill !== undefined ? o.isSkill : inSkillCast;
-      const dodgeProb = useSkillDodge ? t.gear.abilityDodge : t.crt;
-      if (dodgeProb > 0 && rng.chance(dodgeProb)) {
-        t.stats.dodges += 1;
-        pushEvt({ type: "avoided", attacker: attackerIdx, target: targetIdx, reason: useSkillDodge ? "ability_dodge" : "dodge" });
-        return true;
-      }
-      return false;
-    }
-
-    function resolveReflect(attackerIdx, defenderIdx, raw, storedMode) {
-      const t = units[defenderIdx];
-      const refl = getTag(t, "reflect");
-      if (!refl) return raw;
-      const rate = refl.value;
-      const reflAmt = storedMode ? Math.ceil(raw * rate) : Math.round(raw * rate);
-      if (reflAmt > 0 && !checkAvoided(defenderIdx, attackerIdx, { dodge: true, aimed: false })) {
-        const res = applyDamage(attackerIdx, reflAmt, {
-          sourceIdx: defenderIdx,
-          leechFrom: defenderIdx,
-          kind: "reflect",
-          hitLog: { type: "reflect", from: defenderIdx },
-        });
-        const dealt = res && res.totalInflicted ? res.totalInflicted : 0;
-        if (dealt > 0) {
-          if (t.storesInjuries || effectiveForm(t) === "trumpy") {
-            const limit = Math.round(0.4 * t.maxHp);
-            t.stored = Math.min(limit, t.stored + Math.ceil(dealt * 2.5));
-          }
-          if (isRonin(t)) {
-            t.charge = Math.min(10, t.charge + 1);
-          }
-        }
-      }
-      return raw * (1 - rate);
-    }
-
-    function boxExplosion(victimIdx, boxPower, boxOwnerIdx) {
-      const victim = units[victimIdx];
-      if (victim.hp <= 0) return;
-      if (checkAvoided(victimIdx, victimIdx, { dodge: false })) return;
-      // Exact skill_model.py box_explosion formula: Lv.99 PvP calibrated 600/74, else inverse-defense curve
-      let raw = victim.level === 99
-        ? (boxPower * 600) / 74
-        : (boxPower * 1560) / (300 + Math.max(0, dynamicDef(victim, 0)));
-      const refl = getTag(victim, "reflect");
-      if (refl) raw *= (1 - refl.value);
-      const dmg = Math.round(raw);
-      applyDamage(victimIdx, dmg, { sourceIdx: boxOwnerIdx, kind: "box", hitLog: { type: "box_explode" } });
-    }
-
-    function reduceCopyCd(u) {
-      for (let i = 0; i < u.kit.length; i++) {
-        const k = u.kit[i];
-        if (k.indexOf("lama_") === 0 && k.indexOf("evo_1") > 0 && u.cd[k] > 0) {
-          u.cd[k] -= 1;
-          if (u.cd[k] <= 0) delete u.cd[k];
-        }
-      }
-    }
-
-    function settleHit(attackerIdx, targetIdx, power, optsHit) {
-      const o = optsHit || {};
-      const a = units[attackerIdx];
-      const t = units[targetIdx];
-      if (a.hp <= 0 || t.hp <= 0) return null;
-
-      // Mystery Box interception
-      const box = getTag(t, "box");
-      if (box) {
-        const remaining = t.boxesLeft || 3;
-        const correct = rng.chance(1 / remaining);
-        t.boxesLeft = remaining - 1;
-        if (correct || t.boxesLeft <= 1) {
-          clearTag(t, "box");
-          t.boxesLeft = 0;
-        }
-        const victim = correct ? targetIdx : attackerIdx;
-        const blasts = correct ? remaining - 1 : 1;
-        pushEvt({ type: "box_guess", attacker: attackerIdx, owner: targetIdx, correct, blasts });
-        for (let b = 0; b < blasts; b++) {
-          if (units[victim].hp > 0) boxExplosion(victim, box.value, targetIdx);
-        }
-        if (!correct) reduceCopyCd(t);
-        return null;
-      }
-
-      if (checkAvoided(attackerIdx, targetIdx, { dodge: true, aimed: o.aimed, isSkill: !o.basic })) {
-        return null;
-      }
-
-      const calc = computeRawHit(attackerIdx, targetIdx, power, o.basic);
-      const isCrit = o.basic && rng.chance(a.crt);
-      if (isCrit) a.stats.crits += 1;
-      let raw = calc.normal * (isCrit ? 2 : 1);
-
-      // Moku Pile On 40% damage reduction
-      const dmgRed = getTag(t, "damage_reduce");
-      if (dmgRed) raw *= (1 - dmgRed.value);
-
-      const thorns = getTag(t, "thorns");
-      const afterReflect = Math.round(resolveReflect(attackerIdx, targetIdx, raw, false));
-
-      // Fox Staff (Blossoming Wand) 10% spirit bounce on basic attack
-      if (o.basic && a.gear.spiritBounce && rng.chance(a.gear.spiritBounce.chance)) {
-        const { primaryScale, secondaryScale } = a.gear.spiritBounce;
-        const extra1 = Math.ceil(afterReflect * primaryScale);
-        const others = liveSide(1 - a.side).filter((x) => x !== targetIdx);
-        let bounceTarget = null;
-        let extra2 = 0;
-        if (others.length >= 2) {
-          bounceTarget = rng.choice(others);
-          extra2 = Math.ceil(afterReflect * secondaryScale);
-        }
-        pushEvt({ type: "spirit_bounce", attacker: attackerIdx, primary: targetIdx, extra1, secondary: bounceTarget, extra2 });
-        applyDamage(targetIdx, extra1, { sourceIdx: attackerIdx, leechFrom: attackerIdx, kind: "spirit_bounce" });
-        if (bounceTarget != null && extra2 > 0) {
-          applyDamage(bounceTarget, extra2, { sourceIdx: attackerIdx, leechFrom: attackerIdx, kind: "spirit_bounce" });
-        }
-      }
-
-      const shieldBefore = t.shield;
-      applyDamage(targetIdx, afterReflect, {
-        sourceIdx: attackerIdx,
-        leechFrom: attackerIdx,
-        kind: o.basic ? "basic" : "skill",
-        hitLog: { attacker: attackerIdx, crit: isCrit, match: calc.match },
-      });
-
-      if (hasTag(t, "protected")) {
-        if (shieldBefore > 0 && t.shield <= 0) return afterReflect;
-        return null;
-      }
-
-      if (thorns && a.hp > 0) {
-        addTag(a, "stun", 1, 1);
-        pushEvt({ type: "status", target: attackerIdx, kind: "stun", turns: 1, reason: "thorns" });
-        if (thorns.value > 1 && t.shield > 0) thorns.value -= 1;
-        else clearTag(t, "thorns");
-      }
-
-      return afterReflect;
-    }
-
-    function tickUnit(uIdx, phase) {
-      const u = units[uIdx];
-      if (u.hp <= 0) return;
-      const snapshot = u.tags.slice();
-      for (let i = 0; i < snapshot.length; i++) {
-        const tag = snapshot[i];
-        if (u.tags.indexOf(tag) < 0 || tag.turns < 0 || u.hp <= 0) continue;
-        const timing = (tag.kind === "hot" || tag.kind === "burn") ? "round"
-          : (tag.kind === "box" || tag.kind === "bomb" || tag.kind === "leaf_hide") ? "begin"
-          : "end";
-        if (timing !== phase) continue;
-
-        if (tag.kind === "hot") {
-          doHeal(uIdx, tag.value, tag.source, true, "hot");
-        } else if (tag.kind === "burn") {
-          const srcIdx = tag.source != null ? tag.source : uIdx;
-          const power = tag.value;
-          const calc = computeRawHit(srcIdx, uIdx, power, false);
-          let amt = calc.normal;
-          if (!checkAvoided(srcIdx, uIdx, { dodge: false })) {
-            if (units[srcIdx].side !== u.side) {
-              amt = resolveReflect(srcIdx, uIdx, amt, false);
-            }
-            applyDamage(uIdx, Math.round(amt), { sourceIdx: srcIdx, leechFrom: srcIdx !== uIdx ? srcIdx : null, kind: "burn", hitLog: { type: "burn_tick", source: srcIdx } });
-          }
-        }
-
-        if (tag.turns <= 1) {
-          if (tag.kind === "copy") u.copied = -1;
-          if (tag.kind === "box") {
-            const extraBoxes = Math.max(0, u.boxesLeft - 1);
-            for (let b = 0; b < extraBoxes; b++) {
-              const foes = liveSide(1 - u.side);
-              if (!foes.length) break;
-              boxExplosion(rng.choice(foes), tag.value, uIdx);
-              reduceCopyCd(u);
-            }
-            u.boxesLeft = 0;
-          }
-          if (tag.kind === "bomb" && u.shield > 0) {
-            const foes = liveSide(1 - u.side);
-            const pool = u.shield;
-            u.shield = 0;
-            u.shieldBuffs = 0;
-            clearTag(u, "thorns");
-            clearTag(u, "bomb");
-            if (foes.length) {
-              const each = Math.ceil(pool / foes.length);
-              pushEvt({ type: "bomb_explode", source: uIdx, total: pool, each });
-              for (let f = 0; f < foes.length; f++) {
-                if (!checkAvoided(uIdx, foes[f], { dodge: true, aimed: false })) {
-                  applyDamage(foes[f], each, { sourceIdx: uIdx, leechFrom: uIdx, kind: "bomb", hitLog: { attacker: uIdx, crit: false, match: "neutral" } });
-                }
-              }
-            }
-          }
-          if (tag.kind === "leaf_hide") {
-            const pos = u.tags.indexOf(tag);
-            if (pos >= 0) u.tags.splice(pos, 1);
-            const foes = liveSide(1 - u.side);
-            pushEvt({ type: "leaf_ambush", source: uIdx, count: foes.length });
-            for (let f = 0; f < foes.length; f++) {
-              settleHit(uIdx, foes[f], tag.value || 75, { aimed: false, basic: false });
-            }
-            continue;
-          }
-          const idx = u.tags.indexOf(tag);
-          if (idx >= 0) u.tags.splice(idx, 1);
-          if (tag.kind === "stun") releaseProtection(uIdx);
-        } else {
-          tag.turns -= 1;
-        }
-      }
-    }
-
-    function runRoundStart() {
-      for (let i = 0; i < units.length; i++) {
-        if (units[i].hp > 0) units[i].gearRounds += 1;
-      }
-
-      // Soulkeeper Bottoms 8% cooldown reset
-      for (let i = 0; i < units.length; i++) {
-        const u = units[i];
-        if (u.hp > 0 && u.gear.roundCdReset > 0 && Object.keys(u.cd).length > 0) {
-          if (rng.chance(u.gear.roundCdReset)) {
-            u.cd = {};
-            pushEvt({ type: "cd_reset", target: i });
-          }
-        }
-      }
-
-      // Nina Wach'a round stance alternation event
-      for (let side = 0; side < 2; side++) {
-        const team = liveSide(side);
-        if (team.length && sideGear[side].flags.switchStats) {
-          const u0 = units[team[0]];
-          const isDmg = (u0.gearRounds + (u0.ninaStart === "def" ? 1 : 0)) % 2 === 0;
-          pushEvt({ type: "nina_switch", side, stance: isDmg ? "dmg" : "def" });
-        }
-      }
-
-      // Judicator's Staff HP Equalize (before Burn/HoT; does not count as Heal)
-      for (let side = 0; side < 2; side++) {
-        const team = liveSide(side);
-        if (team.length >= 2 && sideGear[side].flags.hpEqualize) {
-          let ratioSum = 0;
-          for (let i = 0; i < team.length; i++) ratioSum += units[team[i]].hp / units[team[i]].maxHp;
-          const avg = ratioSum / team.length;
-          for (let i = 0; i < team.length; i++) {
-            units[team[i]].hp = Math.max(1, Math.round(units[team[i]].maxHp * avg));
-          }
-          pushEvt({ type: "hp_equalize", side, pct: Math.round(avg * 1000) / 10 });
-        }
-      }
-
-      // Mainframe max-stack AoE Overload pulse
-      for (let side = 0; side < 2; side++) {
-        const team = liveSide(side);
-        const fl = sideGear[side].flags;
-        if (team.length && fl.maxStackPulse > 0 && fl.roundGrowth.length > 0) {
-          const ready = team.filter((idx) => fl.roundGrowth.every((g) => units[idx].gearRounds >= g.maxRounds));
-          if (ready.length) {
-            const sourceIdx = ready.reduce((best, cur) => (units[cur].level > units[best].level ? cur : best), ready[0]);
-            const foes = liveSide(1 - side);
-            pushEvt({ type: "mainframe_pulse", side, source: sourceIdx });
-            for (let f = 0; f < foes.length; f++) {
-              const calc = computeRawHit(sourceIdx, foes[f], fl.maxStackPulse, false);
-              if (!checkAvoided(sourceIdx, foes[f], { dodge: false })) {
-                applyDamage(foes[f], calc.normal, { sourceIdx, leechFrom: sourceIdx, kind: "pulse", hitLog: { attacker: sourceIdx, crit: false, match: calc.match } });
-              }
-            }
-          }
-        }
-      }
-
-      // Dynamic speed re-sort if Mainframe Bottom active
-      if (hasSpeedGrowth) {
-        turnOrder = turnOrder.slice().sort((a, b) => {
-          const diff = currentSpeed(units[b]) - currentSpeed(units[a]);
-          return Math.abs(diff) > 1e-9 ? diff : turnOrder.indexOf(a) - turnOrder.indexOf(b);
-        });
-      }
-
-      // Periodic Burn & HoT ticks
-      for (let i = 0; i < units.length; i++) {
-        if (units[i].hp > 0) tickUnit(i, "round");
-      }
-    }
-
-    function legalActions(actorIdx) {
-      const u = units[actorIdx];
-      if (hasTag(u, "stun")) return [{ skill: "pass", target: actorIdx }];
-      const friends = liveSide(u.side);
-      const foes = liveSide(1 - u.side);
-      const visible = foes.filter((j) => !hasTag(units[j], "stealth"));
-      const boxes = visible.filter((j) => hasTag(units[j], "box"));
-      const taunts = visible.filter((j) => hasTag(units[j], "taunt"));
-      const forced = boxes.length ? boxes : (taunts.length ? taunts : foes);
-
-      const moves = [];
-      const kit = effectiveKit(u);
-      const silenced = hasTag(u, "silence");
-      const splash = hasTag(u, "splash");
-
-      for (let i = 0; i < kit.length; i++) {
-        const sk = kit[i];
-        if ((u.cd[sk] || 0) > 0 || (silenced && sk !== "direct_attack")) continue;
-        const cfg = skills[sk];
-        if (!cfg) continue;
-        let targets = [];
-        if (cfg.target_type === "self") {
-          targets = [actorIdx];
-        } else if (cfg.target_type === "all" || (splash && (sk === "direct_attack" || sk === "rako_evo_1"))) {
-          targets = (cfg.target_team === "other" && visible.length !== foes.length) ? forced : [-1];
-        } else if (cfg.target_team === "same") {
-          targets = friends;
-        } else if (cfg.target_team === "other") {
-          targets = forced;
-        } else if (cfg.target_team === "both") {
-          targets = friends.concat(forced);
-        }
-        if (sk === "zoomba_evo_2") {
-          targets = targets.filter((j) => j < 0 || !hasTag(units[j], "box"));
-        }
-        for (let t = 0; t < targets.length; t++) {
-          moves.push({ skill: sk, target: targets[t] });
-        }
-      }
-      return moves.length ? moves : [{ skill: "pass", target: actorIdx }];
-    }
-
-    function pickAutoAction(actorIdx, policy) {
-      const moves = legalActions(actorIdx);
-      if (moves.length === 1) return moves[0];
-      const aiMod = (typeof globalThis !== "undefined" && globalThis.ZeeBattleAI)
-        || (typeof require === "function" ? require("./battle-sim-ai.js") : null);
-      if (aiMod && typeof aiMod.pickAction === "function") {
-        return aiMod.pickAction({
-          actorIdx, policy, moves, units, skills, turnOrder, round, sideGear, rng,
-          computeRawHit, hasTag, getTag, sumTag, liveSide,
-        });
-      }
-      return rng.choice(moves);
-    }
-
-    function executeSkill(actorIdx, skillId, targetIdx) {
-      const a = units[actorIdx];
-      const cfg = skills[skillId];
-      const d = cfg.data || {};
-      const foes = liveSide(1 - a.side);
-
-      if (skillId === "direct_attack") a.stats.basicCast += 1;
-      else a.stats.skillsCast += 1;
-
-      if (d.copy) {
-        a.copied = targetIdx;
-        if (units[targetIdx].id === "trumpy") a.storesInjuries = true;
-        addTag(a, "copy", 1, 1);
-        pushEvt({ type: "copy", actor: actorIdx, target: targetIdx });
-        return;
-      }
-
-      if (d.boxDamage) {
-        addTag(a, "box", 1, d.boxDamage.value);
-        a.boxesLeft = 3;
-        pushEvt({ type: "status", target: actorIdx, kind: "box", turns: 1 });
-        return;
-      }
-
-      if (d.absorb) {
-        const stored = a.stored;
-        if (targetIdx >= 0 && units[targetIdx].side === a.side) {
-          doHeal(targetIdx, stored, actorIdx, true, "absorb_heal");
-        } else if (targetIdx >= 0 && hasTag(units[targetIdx], "box")) {
-          settleHit(actorIdx, targetIdx, 0, { aimed: true, basic: false });
-        } else if (targetIdx >= 0 && stored > 0 && !checkAvoided(actorIdx, targetIdx, { dodge: true, aimed: true, isSkill: true })) {
-          const dealt = Math.ceil(resolveReflect(actorIdx, targetIdx, stored, true));
-          applyDamage(targetIdx, dealt, { sourceIdx: actorIdx, leechFrom: actorIdx, kind: "absorb", hitLog: { attacker: actorIdx, crit: false, match: "neutral" } });
-        }
-        a.stored = 0;
-        return;
-      }
-
-      if (d.explosiveShield) {
-        const added = addShield(actorIdx, a.maxHp * d.explosiveShield.value, "explosive_shield");
-        addTag(a, "bomb", d.explosiveShield.turns, added);
-        pushEvt({ type: "status", target: actorIdx, kind: "bomb", turns: d.explosiveShield.turns });
-        return;
-      }
-
-      if (d.leafHide) {
-        addTag(a, "taunt", d.taunt ? d.taunt.turns : 1, 1);
-        addTag(a, "leaf_hide", d.leafHide.turns, d.leafHide.aoePower);
-        pushEvt({ type: "status", target: actorIdx, kind: "taunt", turns: 1 });
-        pushEvt({ type: "status", target: actorIdx, kind: "leaf_hide", turns: d.leafHide.turns });
-        return;
-      }
-
-      const empowered = skillId.indexOf("fox_") === 0 && d.empowered && a.charge >= 3;
-      const extra = empowered ? d.empowered : {};
-      if (empowered) {
-        a.charge = 0;
-        pushEvt({ type: "empowered", actor: actorIdx });
-      }
-
-      const groupAttack = cfg.target_type === "all" || (hasTag(a, "splash") && (skillId === "direct_attack" || skillId === "rako_evo_1"));
-      let targets = groupAttack
-        ? (cfg.target_team === "same" ? liveSide(a.side) : foes.slice())
-        : [targetIdx];
-
-      const aim = targetIdx >= 0
-        ? targetIdx
-        : (targets.find((j) => !hasTag(units[j], "stealth")) ?? (targets[0] ?? -1));
-
-      const dmgSpec = d.damage || null;
-      if (dmgSpec && dmgSpec.weight) {
-        const hitsCount = rng.weighted([1, 2, 3], dmgSpec.weight);
-        targets = [];
-        for (let h = 0; h < hitsCount; h++) targets.push(targetIdx);
-      } else if (dmgSpec && dmgSpec.bounceModifier != null && targetIdx >= 0) {
-        const bounces = Math.max(0, foes.length - 2);
-        targets = [targetIdx];
-        for (let b = 0; b < bounces; b++) targets.push(-2);
-      } else if (skillId === "ronin_action_2") {
-        const extraHits = Math.min(a.charge, 10);
-        targets = [targetIdx];
-        for (let b = 0; b < extraHits; b++) targets.push(-2);
-      }
-
-      let totalDealt = 0;
-      let lastTarget = targetIdx;
-
-      for (let n = 0; n < targets.length; n++) {
-        let j = targets[n];
-        if (j === -2) {
-          const liveFoes = liveSide(1 - a.side);
-          const others = liveFoes.filter((x) => x !== lastTarget);
-          const choices = skillId === "ronin_action_2" ? others : (others.length ? others : liveFoes);
-          if (!choices.length) break;
-          j = rng.choice(choices);
-        }
-        lastTarget = j;
-        const t = units[j];
-        if (!t || t.hp <= 0) continue;
-
-        if (skillId === "ronin_action_2") {
-          const dealt = settleHit(actorIdx, j, dmgSpec.value, { aimed: j === targetIdx, basic: false });
-          if (dealt != null && d.shieldModifier) {
-            addShield(actorIdx, Math.floor(dealt * d.shieldModifier.value), "ronin_shield");
-          }
-          continue;
-        }
-
-        if (skillId === "fox_grass_evo_2" && empowered) {
-          if (hasTag(t, "stealth")) {
-            clearTag(t, "stealth");
-            pushEvt({ type: "reveal", target: j });
-          }
-        }
-
-        if (dmgSpec) {
-          const mult = (1 + (extra.value || 0)) * Math.pow(1 + (dmgSpec.bounceModifier || 0), n);
-          const power = dmgSpec.value * mult;
-          const hpBefore = t.hp;
-          const dealt = settleHit(actorIdx, j, power, { aimed: j === aim, basic: skillId === "direct_attack" });
-          if (dealt == null) {
-            if (dmgSpec.bounceModifier != null) break;
-            continue;
-          }
-          totalDealt += dealt;
-          if (skillId === "fox_evo_1") a.charge = Math.min(3, a.charge + 1);
-          if (d.bloodthirst) {
-            const basis = (skillId === "karu_action0" || skillId === "karu_action1") ? dealt : (hpBefore - t.hp);
-            doHeal(actorIdx, basis * d.bloodthirst.value, actorIdx, false, "bloodthirst");
-          }
-        } else if (skillId === "zoomba_evo_2") {
-          if (hasTag(t, "box") || checkAvoided(actorIdx, j, { dodge: true, aimed: true, isSkill: true })) continue;
-        }
-
-        if (t.hp <= 0 || (dmgSpec && hasTag(t, "protected"))) continue;
-
-        const merged = Object.assign({}, d, extra);
-        const firstStunOnly = Boolean(d.firstStun || skillId === "chomp_evo_1" || skillId === "yutu_action0");
-
-        const statusMap = [
-          ["stun", "stun"],
-          ["blind", "blind"],
-          ["silence", "silence"],
-          ["curse", "healToDamage"],
-          ["wound", "healReduction"],
-          ["stealth", "stealth"],
-          ["splash", "targetAllBuff"],
-          ["weaken", "damageDebuff"],
-          ["defense", "defenceDebuff"],
-          ["taunt", "taunt"],
-          ["damage_reduce", "damageReduce"],
-        ];
-        for (let s = 0; s < statusMap.length; s++) {
-          const [kind, field] = statusMap[s];
-          if (!merged[field]) continue;
-          if (kind === "stun" && n > 0 && firstStunOnly) continue;
-          const spec = merged[field];
-          let val = spec.value !== undefined ? spec.value : 1;
-          if (kind === "defense" && skillId === "niska_action0") {
-            const cur = getTag(t, "defense");
-            val = Math.max(-0.8, (cur ? cur.value : 0) + val);
-          }
-          addTag(t, kind, spec.turns || 1, val, kind === "curse" ? actorIdx : null);
-          pushEvt({ type: "status", target: j, kind, turns: spec.turns || 1, value: val });
-        }
-
-        if (d.dispel) dispelUnit(j, null);
-        if (d.stealBuffs) dispelUnit(j, actorIdx);
-        if (merged.reveal && hasTag(t, "stealth")) {
-          clearTag(t, "stealth");
-          pushEvt({ type: "reveal", target: j });
-        }
-        if (merged.burn) {
-          addTag(t, "burn", merged.burn.turns, merged.burn.value, actorIdx);
-          pushEvt({ type: "status", target: j, kind: "burn", turns: merged.burn.turns });
-        }
-        if (d.reflect) {
-          addTag(t, "reflect", d.reflect.turns || 1, d.reflect.value);
-          pushEvt({ type: "status", target: j, kind: "reflect", turns: d.reflect.turns || 1, value: d.reflect.value });
-        }
-        if (d.bloodthirst && !dmgSpec) {
-          addTag(t, "leech", 1, d.bloodthirst.value);
-          pushEvt({ type: "status", target: j, kind: "leech", turns: 1, value: d.bloodthirst.value });
-        }
-        if (d.heal) {
-          doHeal(j, a.maxHp * d.heal.value, actorIdx, true, "skill_heal");
-        }
-        if (d.cleanse) {
-          cleanseUnit(j);
-        }
-        if (d.healOvertime) {
-          addTag(t, "hot", d.healOvertime.turns, t.maxHp * d.healOvertime.value, actorIdx);
-          pushEvt({ type: "status", target: j, kind: "hot", turns: d.healOvertime.turns });
-        }
-        if (d.blockShield) {
-          addTag(t, "block", -1, d.blockShield.value || 0);
-          pushEvt({ type: "status", target: j, kind: "block", turns: -1 });
-        } else if (d.shield) {
-          addShield(j, t.maxHp * d.shield.value, skillId);
-        }
-        if (d.thorns) {
-          addTag(t, "thorns", -1, d.thorns);
-          pushEvt({ type: "status", target: j, kind: "thorns", turns: -1 });
-        }
-        if (d.shieldAttackBuff) {
-          t.shieldBuffs += 1;
-          pushEvt({ type: "status", target: j, kind: "shield_attack", turns: -1, value: d.shieldAttackBuff });
-        }
-        if (d.damageBuff) {
-          addTag(t, "attack", d.damageBuff.turns || 1, d.damageBuff.value);
-          pushEvt({ type: "status", target: j, kind: "attack", turns: d.damageBuff.turns || 1, value: d.damageBuff.value });
-        }
-      }
-
-      if (skillId === "ronin_action_2") a.charge = 0;
-      if (d.damageToShield && totalDealt > 0) {
-        addShield(actorIdx, Math.floor(totalDealt * d.damageToShield), skillId);
-      }
-    }
-
-    /* ---------- Main Combat Loop ---------- */
     const log = [];
-    let round = 1;
     let turns = 0;
-    let actor = turnOrder[0];
 
     if (recordLog) {
       log.push({
         step: 0,
         round: 1,
         kind: "start",
-        queue: turnOrder.slice(),
+        queue: board.turn_order.slice(),
         events: [],
-        snapshot: snapshotUnits(),
+        snapshot: snapshotBoardUnits(ctx, board),
       });
     }
 
-    while (turns < MAX_ACTIONS && checkWinner() === null) {
-      const u = units[actor];
+    while (turns < MAX_ACTIONS && checkWinnerState(ctx, board) === null) {
+      const u = board.units[board.actor];
       if (u.hp <= 0) {
-        // Advance to next alive
-        const curPos = turnOrder.indexOf(actor);
+        const curPos = board.turn_order.indexOf(board.actor);
         let found = -1;
-        for (let step = 1; step <= turnOrder.length; step++) {
-          const nextIdx = turnOrder[(curPos + step) % turnOrder.length];
-          if (units[nextIdx].hp > 0) { found = nextIdx; break; }
+        for (let step = 1; step <= board.turn_order.length; step++) {
+          const nextIdx = board.turn_order[(curPos + step) % board.turn_order.length];
+          if (board.units[nextIdx].hp > 0) { found = nextIdx; break; }
         }
         if (found < 0) break;
-        actor = found;
+        board.actor = found;
         continue;
       }
 
       turns += 1;
-      const actingIdx = u.idx;
-      currentEvents = recordLog ? [] : null;
-      const preTags = u.tags.slice();
+      const actingIdx = board.actor;
+      const actorSide = ctx.unitsMeta[actingIdx].side;
+      const sidePolicy = (ctx.sideConfigs[actorSide] && ctx.sideConfigs[actorSide].ai) || "auto";
+      const moves = legalActionsState(ctx, board);
 
-      // Select legal action BEFORE decrementing cooldowns (matches skill_model.py begin_action)
-      const sidePolicy = (sideConfigs[u.side] && sideConfigs[u.side].ai) || "auto";
-      const move = pickAutoAction(actingIdx, sidePolicy);
-
-      // Tick down acting unit's existing cooldowns
-      const cdKeys = Object.keys(u.cd);
-      for (let c = 0; c < cdKeys.length; c++) {
-        u.cd[cdKeys[c]] -= 1;
-        if (u.cd[cdKeys[c]] <= 0) delete u.cd[cdKeys[c]];
-      }
-
-      if (move.skill !== "pass") {
-        inSkillCast = move.skill !== "direct_attack";
-        try {
-          executeSkill(actingIdx, move.skill, move.target);
-        } finally {
-          inSkillCast = false;
-        }
-        const cdVal = (skills[move.skill] && skills[move.skill].cd) || 0;
-        if (cdVal > 0 && !(skills[move.skill].data && skills[move.skill].data.absorb)) {
-          u.cd[move.skill] = cdVal;
-        }
+      let move;
+      if (moves.length === 1) {
+        move = moves[0];
+      } else if (sidePolicy === "expectimax") {
+        move = pickExpectimaxAction(ctx, board, seed, turns, opts.expectimaxOpts).move;
+      } else if (aiMod && typeof aiMod.pickAction === "function") {
+        const aiUnits = buildAiUnitsView(ctx, board);
+        move = aiMod.pickAction({
+          actorIdx: actingIdx,
+          policy: sidePolicy,
+          moves,
+          units: aiUnits,
+          skills: ctx.skills,
+          turnOrder: board.turn_order,
+          round: board.round_num,
+          sideGear: ctx.sideGear,
+          rng,
+          computeRawHit: (aIdx, tIdx, power, isBasic) => computeRawHitState(ctx, board, aIdx, tIdx, power, isBasic),
+          hasTag: aiHasTag,
+          getTag: aiGetTag,
+          sumTag: aiSumTag,
+          liveSide: (side) => liveSideState(ctx, board, side),
+        });
       } else {
-        pushEvt({ type: "stun_skip", actor: actingIdx });
+        move = rng.choice(moves);
       }
 
-      // End-of-turn aging ONLY for tags that existed before this action
-      for (let i = 0; i < preTags.length; i++) {
-        const tag = preTags[i];
-        if (u.tags.indexOf(tag) < 0 || tag.turns < 0 || u.hp <= 0) continue;
-        if (tag.kind === "hot" || tag.kind === "burn" || tag.kind === "box" || tag.kind === "bomb" || tag.kind === "leaf_hide") continue;
-        if (tag.turns <= 1) {
-          if (tag.kind === "copy") u.copied = -1;
-          const idx = u.tags.indexOf(tag);
-          if (idx >= 0) u.tags.splice(idx, 1);
-          if (tag.kind === "stun") releaseProtection(actingIdx);
-        } else {
-          tag.turns -= 1;
-        }
-      }
+      const stepRound = board.round_num;
+      const turnEvents = recordLog ? [] : null;
+      const roundEvents = recordLog ? [] : null;
 
-      for (let i = 0; i < units.length; i++) units[i].damageThisTurn = 0;
-
-      const stepRound = round;
-      const roundEvents = [];
-      let keepTurn = Boolean(skills[move.skill] && skills[move.skill].data && skills[move.skill].data.copy && u.hp > 0);
-
-      if (!keepTurn && checkWinner() === null) {
-        const cursor = turnOrder.indexOf(actingIdx);
-        for (let step = 1; step <= turnOrder.length; step++) {
-          const pos = (cursor + step) % turnOrder.length;
-          if (pos === 0) {
-            round += 1;
-            const savedEvents = currentEvents;
-            currentEvents = recordLog ? roundEvents : null;
-            runRoundStart();
-            currentEvents = savedEvents;
-            if (checkWinner() !== null) break;
-          }
-          const nextIdx = turnOrder[pos];
-          if (units[nextIdx].hp > 0) {
-            const savedEvents = currentEvents;
-            currentEvents = recordLog ? roundEvents : null;
-            tickUnit(nextIdx, "begin");
-            currentEvents = savedEvents;
-            if (units[nextIdx].hp > 0 || checkWinner() !== null) {
-              actor = nextIdx;
-              break;
-            }
-          }
-        }
-      }
+      stepTurn(ctx, board, move, rng, stats, turnEvents, roundEvents);
 
       if (recordLog) {
         log.push({
           step: turns,
           round: stepRound,
-          nextRound: round,
+          nextRound: board.round_num,
           kind: "turn",
           actor: actingIdx,
-          side: u.side,
+          side: actorSide,
           skill: move.skill,
           target: move.target,
-          events: currentEvents,
+          events: turnEvents,
           roundEvents,
-          snapshot: snapshotUnits(),
+          snapshot: snapshotBoardUnits(ctx, board),
         });
       }
     }
 
-    const winner = checkWinner() ?? 0;
+    const winner = checkWinnerState(ctx, board) ?? 0;
     const teamStats = [0, 1].map((side) => {
-      const members = units.filter((u) => u.side === side);
-      const alive = members.filter((u) => u.hp > 0).length;
-      const hp = members.reduce((s, u) => s + u.hp, 0);
-      const maxHp = members.reduce((s, u) => s + u.maxHp, 0);
-      const shield = members.reduce((s, u) => s + u.shield, 0);
+      let alive = 0;
+      let total = 0;
+      let hp = 0;
+      let maxHp = 0;
+      let shield = 0;
+      for (let i = 0; i < board.units.length; i++) {
+        if (ctx.unitsMeta[i].side !== side) continue;
+        total += 1;
+        if (board.units[i].hp > 0) alive += 1;
+        hp += board.units[i].hp;
+        maxHp += ctx.unitsMeta[i].maxHp;
+        shield += board.units[i].shield;
+      }
       return {
         alive,
-        total: members.length,
+        total,
         hp,
         maxHp,
         hpPct: maxHp ? Math.round((hp / maxHp) * 1000) / 10 : 0,
@@ -1614,35 +2041,35 @@
     });
 
     const highlights = {
-      lethalSaves: units.reduce((s, u) => s + u.stats.lethalSaves, 0),
-      shatters: units.reduce((s, u) => s + u.stats.shatters, 0),
-      crits: units.reduce((s, u) => s + u.stats.crits, 0),
-      dodges: units.reduce((s, u) => s + u.stats.dodges, 0),
+      lethalSaves: stats.reduce((s, x) => s + x.lethalSaves, 0),
+      shatters: stats.reduce((s, x) => s + x.shatters, 0),
+      crits: stats.reduce((s, x) => s + x.crits, 0),
+      dodges: stats.reduce((s, x) => s + x.dodges, 0),
     };
 
     return {
       winner,
-      rounds: round,
+      rounds: board.round_num,
       turns,
       seed,
       teamStats,
       highlights,
-      units: units.map((u) => ({
-        idx: u.idx,
-        side: u.side,
-        id: u.id,
-        name: u.name,
-        stage: u.stage,
-        level: u.level,
-        element: u.element,
-        role: u.role,
-        maxHp: u.maxHp,
-        hp: u.hp,
-        shield: u.shield,
-        alive: u.hp > 0,
-        spd: u.baseSpd,
-        crt: u.crt,
-        stats: u.stats,
+      units: ctx.unitsMeta.map((m, i) => ({
+        idx: m.idx,
+        side: m.side,
+        id: m.id,
+        name: m.name,
+        stage: m.stage,
+        level: m.level,
+        element: m.element,
+        role: m.role,
+        maxHp: m.maxHp,
+        hp: board.units[i].hp,
+        shield: board.units[i].shield,
+        alive: board.units[i].hp > 0,
+        spd: m.baseSpd,
+        crt: m.crt,
+        stats: stats[i],
       })),
       log,
     };
@@ -1659,10 +2086,8 @@
     return [Math.max(0, center - margin), Math.min(1, center + margin)];
   }
 
-  function runBatch(config, zeesData, simData, elementsData, count, baseSeed) {
-    const n = Math.max(1, Math.min(1000, Math.round(Number(count) || 1)));
-    const seed0 = Number.isFinite(Number(baseSeed)) ? Math.round(Number(baseSeed)) : 1000;
-
+  function aggregateMatches(matchResults, baseSeed) {
+    const n = matchResults.length;
     let winsA = 0;
     let winsB = 0;
     let draws = 0;
@@ -1674,13 +2099,13 @@
     let bWinAliveSum = 0;
     let aWinHpPctSum = 0;
     let bWinHpPctSum = 0;
-
     const unitAgg = [];
     const matches = [];
 
     for (let i = 0; i < n; i++) {
-      const mSeed = seed0 + i;
-      const res = simulateMatch(config, zeesData, simData, elementsData, { seed: mSeed, recordLog: false });
+      const item = matchResults[i];
+      const res = item.res || item;
+      const index = item.index != null ? item.index : (i + 1);
       if (res.winner === 1) {
         winsA += 1;
         aWinAliveSum += res.teamStats[0].alive;
@@ -1716,8 +2141,8 @@
       }
 
       matches.push({
-        index: i + 1,
-        seed: mSeed,
+        index,
+        seed: res.seed,
         winner: res.winner,
         rounds: res.rounds,
         turns: res.turns,
@@ -1731,19 +2156,20 @@
       });
     }
 
+    matches.sort((a, b) => a.index - b.index);
     return {
       count: n,
-      baseSeed: seed0,
+      baseSeed,
       winsA,
       winsB,
       draws,
-      winRateA: winsA / n,
-      winRateB: winsB / n,
-      drawRate: draws / n,
+      winRateA: n ? winsA / n : 0,
+      winRateB: n ? winsB / n : 0,
+      drawRate: n ? draws / n : 0,
       ciA: wilsonCI(winsA, n),
       ciB: wilsonCI(winsB, n),
-      avgTurns: totalTurns / n,
-      avgRounds: totalRounds / n,
+      avgTurns: n ? totalTurns / n : 0,
+      avgRounds: n ? totalRounds / n : 0,
       minTurns: minTurns === Infinity ? 0 : minTurns,
       maxTurns,
       avgAliveOnWinA: winsA ? aWinAliveSum / winsA : 0,
@@ -1769,6 +2195,19 @@
     };
   }
 
+  function runBatch(config, zeesData, simData, elementsData, count, baseSeed) {
+    const n = Math.max(1, Math.min(1000, Math.round(Number(count) || 1)));
+    const seed0 = Number.isFinite(Number(baseSeed)) ? Math.round(Number(baseSeed)) : 1000;
+    const results = new Array(n);
+    for (let i = 0; i < n; i++) {
+      results[i] = {
+        index: i + 1,
+        res: simulateMatch(config, zeesData, simData, elementsData, { seed: seed0 + i, recordLog: false }),
+      };
+    }
+    return aggregateMatches(results, seed0);
+  }
+
   return {
     vitality,
     scaleCoreStat,
@@ -1779,6 +2218,20 @@
     previewHit,
     simulateMatch,
     runBatch,
+    aggregateMatches,
     createRng,
+    // Single-source-of-truth state primitives & Expectimax adapter (for tests & workers)
+    SimUnit,
+    SimBoard,
+    createMatchContext,
+    legalActionsState,
+    stepTurn,
+    checkWinnerState,
+    computeRawHitState,
+    createWebExpectimaxAdapter,
+    pickExpectimaxAction,
+    WEB_DISTRIBUTION_CAP,
+    WEB_SAMPLED_DRAWS,
+    WEB_MAX_TRANSITIONS,
   };
 });

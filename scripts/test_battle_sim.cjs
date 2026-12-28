@@ -68,7 +68,7 @@ const unitPanels = {
 };
 assert.strictEqual(Math.round(unitPanels.yutu.traits.dmgPct * 10000), 3000, "Yutu trait dmgPct must be 0.30");
 
-// All 9 parametrized cases from E:\develop\zeeverse\tests\test_heist_damage.py:32-34
+// All 9 parametrized Lv.99 Heist reference damage cases
 const heistCases = [
   { name: "(3,0,0,False)", atk: "karu", aEl: "dark_matter", def: "ronin_mythic", dEl: "neutral", shatter: 0, low: false, expected: 2501 },
   { name: "(3,0,0.2,False)", atk: "karu", aEl: "dark_matter", def: "ronin_mythic", dEl: "neutral", shatter: 0.2, low: false, expected: 2816 },
@@ -337,6 +337,465 @@ Engine.runBatch({
 }, zeesData, simData, elementsData, 100, 12000);
 const msTac100 = performance.now() - t1;
 assert(msTac100 < 1500, `100x 3v3 tactical too slow: ${msTac100}ms`);
+
+// 10. Gate 6a: Single-source-of-truth parity on Lv.51+ Moku (leaf_hide + taunt + BeginTurn power=75 leaf_ambush + damage_reduce),
+//     gongo_evo_1, niska_action0, lama copy, and gearRounds.
+const SearchCore = require(path.join(ROOT, "assets", "battle-sim-search.js"));
+{
+  const nakedGear = presetsById.naked.slots;
+  const cfgMoku = {
+    format: "3v3", defenderBonus: false, speedTie: "sideA",
+    sideA: { ai: "expectimax", ninaStart: "dmg", gear: nakedGear, team: [
+      { id: "moku", level: 60, traits: [] },
+      { id: "gongo", level: 60, traits: [] },
+      { id: "funky-curve-llama", level: 60, traits: [] },
+    ] },
+    sideB: { ai: "auto", ninaStart: "dmg", gear: nakedGear, team: [
+      { id: "niska", level: 60, traits: [] },
+      { id: "chomp", level: 60, traits: [] },
+      { id: "zoomba", level: 60, traits: [] },
+    ] },
+  };
+  const { ctx, initialBoard } = Engine.createMatchContext(cfgMoku, zeesData, simData, elementsData, Engine.createRng(777));
+  const adapterA = Engine.createWebExpectimaxAdapter(ctx, initialBoard, false);
+
+  // Force Moku (idx 0) to act first and cast moku_evo_2 (Leaf Hide: taunt + leaf_hide + BeginTurn power=75 AoE)
+  const b0 = initialBoard.fork();
+  b0.turn_order = [0, 3, 1, 4, 2, 5];
+  b0.actor = 0;
+  const rngSim = Engine.createRng(12345);
+  const rngAdv = Engine.createRng(12345);
+  const simAfterLeaf = b0.fork();
+  const evts = [];
+  Engine.stepTurn(ctx, simAfterLeaf, { skill: "moku_evo_2", target: 0 }, rngSim, null, evts, []);
+  const advAfterLeaf = adapterA.advance(b0, ["moku_evo_2", 0], rngAdv);
+  assert(SearchCore.boardEqual(simAfterLeaf, advAfterLeaf), "Moku leaf_hide stepTurn vs adapter.advance must match 1:1");
+  assert(simAfterLeaf.units[0].tags.taunt && simAfterLeaf.units[0].tags.leaf_hide, "Moku must hold both taunt and leaf_hide");
+
+  // Enemy Niska (idx 3) MUST be forced by Moku's taunt to target idx 0, and hit MUST be negated by leaf_hide!
+  const niskaMoves = adapterA.candidates(advAfterLeaf);
+  const niskaDirects = niskaMoves.filter(([sk]) => sk === "direct_attack");
+  assert.deepStrictEqual(niskaDirects, [["direct_attack", 0]], "Enemy must be forced to target leaf_hide+taunt Moku");
+  const hpBeforeHit = advAfterLeaf.units[0].hp;
+  const afterNiskaHit = adapterA.advance(advAfterLeaf, ["direct_attack", 0], Engine.createRng(99));
+  assert.strictEqual(afterNiskaHit.units[0].hp, hpBeforeHit, "leaf_hide must negate enemy attack");
+
+  // Advance round back to Moku's BeginTurn -> leaf_hide expires and triggers power=75 AoE leaf_ambush on all foes!
+  const bPreAmbush = simAfterLeaf.fork();
+  bPreAmbush.actor = 5; // last actor in queue -> wraps to round 2 and Moku (idx 0) BeginTurn!
+  bPreAmbush.units[5].tags.stun = [1, 1];
+  const rEvts = [];
+  const afterAmbush = bPreAmbush.fork();
+  Engine.stepTurn(ctx, afterAmbush, { skill: "pass", target: 5 }, Engine.createRng(55), null, [], rEvts);
+  const advAmbush = adapterA.advance(bPreAmbush, ["pass", 5], Engine.createRng(55));
+  assert(SearchCore.boardEqual(afterAmbush, advAmbush), "BeginTurn leaf_ambush + gearRounds must match 1:1");
+  assert(rEvts.some((e) => e.type === "leaf_ambush"), "BeginTurn expiry must trigger leaf_ambush");
+  assert(!afterAmbush.units[0].tags.leaf_hide, "leaf_hide must clear after leaf_ambush");
+  assert.strictEqual(afterAmbush.units[0].gear_rounds, 1, "gear_rounds must increment on round start");
+  assert(
+    afterAmbush.units[3].hp < bPreAmbush.units[3].hp ||
+    afterAmbush.units[4].hp < bPreAmbush.units[4].hp ||
+    afterAmbush.units[5].hp < bPreAmbush.units[5].hp,
+    "leaf_ambush power=75 AoE must damage opposing units"
+  );
+
+  // Verify moku_evo_1 (damage_reduce), gongo_evo_1 (+50% ATK), niska_action0 (DEF debuff), and lama copy parity
+  for (const [actorIdx, sk, tgt, checkFn] of [
+    [0, "moku_evo_1", 0, (b) => Boolean(b.units[0].tags.damage_reduce && b.units[0].tags.taunt)],
+    [1, "gongo_evo_1", 0, (b) => Boolean(b.units[0].tags.attack && b.units[0].tags.hot)],
+    [3, "niska_action0", 0, (b) => Boolean(b.units[0].tags.defense && b.units[0].tags.defense[1] < 0)],
+    [2, "lama_legendary_evo_1", 3, (b) => b.units[2].copied === 3 && b.actor === 2],
+  ]) {
+    const startB = initialBoard.fork();
+    startB.turn_order = [0, 1, 2, 3, 4, 5];
+    startB.actor = actorIdx;
+    const sB = startB.fork();
+    Engine.stepTurn(ctx, sB, { skill: sk, target: tgt }, Engine.createRng(321), null, [], []);
+    const aB = adapterA.advance(startB, [sk, tgt], Engine.createRng(321));
+    assert(SearchCore.boardEqual(sB, aB), `${sk} parity mismatch`);
+    if (sk !== "niska_action0" || sB.units[0].hp < startB.units[0].hp) {
+      assert(checkFn(aB), `${sk} postcondition check failed`);
+    }
+  }
+}
+
+// 11. Gate 6b: Exact 16 vs 17 branch boundary + maxTransitions=2500 accounting (incl. discarded partials)
+//     + Adversarial 41M-path Rako seed 2027 Turn 50 & 10-charge 5v5 Sacred Inaji (<200ms bounded!)
+{
+  let calls16 = 0;
+  const dist16 = SearchCore.distribution(
+    (b, a, rng) => { calls16 += 1; return rng.choice(Array.from({ length: 16 }, (_, i) => i)); },
+    null, null, { cap: 16, sampledDraws: 6, seedTag: "bound16" }
+  );
+  assert.strictEqual(dist16.exact, true, "16 branches must stay exact");
+  assert.strictEqual(dist16.edges.length, 16);
+  assert.strictEqual(calls16, 16);
+
+  let calls17 = 0;
+  const dist17 = SearchCore.distribution(
+    (b, a, rng) => { calls17 += 1; return rng.choice(Array.from({ length: 17 }, (_, i) => i)); },
+    null, null, { cap: 16, sampledDraws: 6, seedTag: "bound17" }
+  );
+  assert.strictEqual(dist17.exact, false, "17 branches must discard partial exact tree and sample 6 complete draws");
+  assert.strictEqual(dist17.edges.length, 6);
+  assert.strictEqual(calls17, 1 + 6, "1 discarded partial + 6 fallback draws must all be counted");
+
+  // Concrete adversarial 41,229,056-path board: REAL 5v5 Auto replay from seed 2027 to Turn 50
+  // Team A: Lv.51 Rako + 2x Lv.99 Zoomba + 2x Lv.99 Squill (4x Lv.20 HP traits) w/ Fox Staff (100740004) + Soulkeeper Bottoms (100220084)
+  // Team B: 3x Lv.99 Squill + 2x Lv.99 Zoomba (4x Lv.20 HP traits) w/ Soulkeeper Bottoms (100220084)
+  const hpTraits = [
+    { stat: "hp", level: 20 }, { stat: "hp", level: 20 },
+    { stat: "hp", level: 20 }, { stat: "hp", level: 20 },
+  ];
+  const cfg41M = {
+    format: "5v5", defenderBonus: false, speedTie: "random",
+    sideA: { ai: "auto", ninaStart: "dmg", gear: { weapon: "100740004", pants: "100220084" }, team: [
+      { id: "rako", level: 51, traits: [] },
+      { id: "zoomba", level: 99, traits: hpTraits },
+      { id: "squill", level: 99, traits: hpTraits },
+      { id: "zoomba", level: 99, traits: hpTraits },
+      { id: "squill", level: 99, traits: hpTraits },
+    ] },
+    sideB: { ai: "auto", ninaStart: "dmg", gear: { pants: "100220084" }, team: [
+      { id: "squill", level: 99, traits: hpTraits },
+      { id: "zoomba", level: 99, traits: hpTraits },
+      { id: "squill", level: 99, traits: hpTraits },
+      { id: "zoomba", level: 99, traits: hpTraits },
+      { id: "squill", level: 99, traits: hpTraits },
+    ] },
+  };
+  const rng41M = Engine.createRng(2027);
+  const { ctx: ctx41M, initialBoard: b41MInit } = Engine.createMatchContext(cfg41M, zeesData, simData, elementsData, rng41M);
+  // Prove real Fox Staff (100740004) spiritBounce and Soulkeeper Bottoms (100220084) roundCdReset actually parsed!
+  assert(ctx41M.unitsMeta[0].gear.spiritBounce !== null, "Fox Staff 100740004 must enable spiritBounce on Team A");
+  assert(ctx41M.unitsMeta[0].gear.roundCdReset > 0 && ctx41M.unitsMeta[5].gear.roundCdReset > 0, "Soulkeeper Bottoms 100220084 must enable roundCdReset on both sides");
+
+  const b41M = b41MInit.fork();
+  const aiHelper = require(path.join(ROOT, "assets", "battle-sim-ai.js"));
+  let turn41M = 0;
+  while (Engine.checkWinnerState(ctx41M, b41M) === null && turn41M < 50) {
+    turn41M += 1;
+    if (turn41M === 50) break;
+    const actingIdx = b41M.actor;
+    const moves = Engine.legalActionsState(ctx41M, b41M);
+    const move = moves.length === 1 ? moves[0] : aiHelper.pickAction({
+      actorIdx: actingIdx,
+      policy: "auto",
+      moves,
+      units: b41M.units.map((u, i) => Object.assign({}, ctx41M.unitsMeta[i], {
+        hp: u.hp, shield: u.shield, alive: u.hp > 0, cd: u.cd, tags: u.tags,
+        charge: u.charge, stored: u.stored, copied: u.copied, gearRounds: u.gear_rounds,
+      })),
+      skills: ctx41M.skills,
+      turnOrder: b41M.turn_order,
+      round: b41M.round_num,
+      sideGear: ctx41M.sideGear,
+      rng: rng41M,
+      computeRawHit: (a, j, p, ib) => Engine.computeRawHitState(ctx41M, b41M, a, j, p, ib),
+      hasTag: (u, k) => Boolean(u.tags[k]),
+      getTag: (u, k) => u.tags[k],
+      sumTag: () => 0,
+      liveSide: (s) => b41M.units.map((_, i) => i).filter((i) => b41M.units[i].hp > 0 && ctx41M.unitsMeta[i].side === s),
+    });
+    Engine.stepTurn(ctx41M, b41M, move, rng41M, null, null, null);
+  }
+  const alive41M = b41M.units.filter((u) => u.hp > 0).length;
+  const cdResetEligible41M = b41M.units.filter((u, i) => u.hp > 0 && ctx41M.unitsMeta[i].gear.roundCdReset > 0 && Object.keys(u.cd).length > 0).length;
+  const cursor41M = b41M.turn_order.indexOf(b41M.actor);
+  const isLastInRound41M = b41M.turn_order.slice(cursor41M + 1).every((idx) => b41M.units[idx].hp <= 0);
+  assert.strictEqual(turn41M, 50, "Real Seed 2027 Auto replay must reach Turn 50");
+  assert.strictEqual(b41M.actor, 0, "Turn 50 actor must be Rako (idx 0)");
+  assert.strictEqual(b41M.round_num, 5, "Turn 50 must occur at end of Round 5 before Round 6");
+  assert.strictEqual(alive41M, 10, `Expected all 10 units alive at Turn 50, got ${alive41M}`);
+  assert(cdResetEligible41M >= 8, `Expected >= 8 units with real CDs eligible for roundCdReset, got ${cdResetEligible41M}`);
+  assert.strictEqual(isLastInRound41M, true, "Rako must be last living actor in Round 5 so attack triggers round-start cdReset");
+  assert(Boolean(b41M.units[0].tags.splash), "Rako must hold real splash buff at Turn 50");
+
+  const tAdv1 = performance.now();
+  const res41M = Engine.pickExpectimaxAction(ctx41M, b41M, 2027, 50);
+  const ms41M = performance.now() - tAdv1;
+  assert(res41M.rows.length > 0, "41M-path adversarial move must return valid action");
+  assert(res41M.rows[0].sampled > 0, "41M-path adversarial action must trigger bounded sampling (exact=false)");
+  assert(res41M.rows[0].transitions_used <= Engine.WEB_MAX_TRANSITIONS, `41M-path transitions exceeded strict cap ${Engine.WEB_MAX_TRANSITIONS}: ${res41M.rows[0].transitions_used}`);
+  assert(res41M.rows[0].completed_nodes >= 16, `41M-path expected completed_nodes>=16, got ${res41M.rows[0].completed_nodes}`);
+  assert(ms41M < 200, `41M-path adversarial search exceeded 200ms: ${ms41M.toFixed(1)}ms`);
+
+  // High-charge (10 stacks) 5v5 Sacred Inaji bounce adversarial test
+  const cfgRonin10 = {
+    format: "5v5", defenderBonus: false, speedTie: "sideA",
+    sideA: { ai: "expectimax", ninaStart: "dmg", gear: presetsById.soul_shield.slots, team: [
+      { id: "sacred-inaji", level: 99, traits: [] },
+      { id: "zoomba", level: 99, traits: [] },
+      { id: "squill", level: 99, traits: [] },
+      { id: "matoka", level: 99, traits: [] },
+      { id: "niska", level: 99, traits: [] },
+    ] },
+    sideB: { ai: "auto", ninaStart: "dmg", gear: presetsById.soul_shield.slots, team: [
+      { id: "karu", level: 99, traits: [] },
+      { id: "yutu", level: 99, traits: [] },
+      { id: "zoomba", level: 99, traits: [] },
+      { id: "squill", level: 99, traits: [] },
+      { id: "trumpy", level: 99, traits: [] },
+    ] },
+  };
+  const { ctx: ctxR10, initialBoard: bR10 } = Engine.createMatchContext(cfgRonin10, zeesData, simData, elementsData, Engine.createRng(3030));
+  bR10.actor = 0;
+  bR10.units[0].charge = 10;
+  const tAdv2 = performance.now();
+  const resR10 = Engine.pickExpectimaxAction(ctxR10, bR10, 3030, 12);
+  const msR10 = performance.now() - tAdv2;
+  assert(resR10.rows.length > 0 && resR10.rows[0].sampled > 0, "10-charge Ronin must trigger bounded sampling");
+  assert(resR10.rows[0].transitions_used <= Engine.WEB_MAX_TRANSITIONS, `10-charge Ronin exceeded strict cap ${Engine.WEB_MAX_TRANSITIONS}: ${resR10.rows[0].transitions_used}`);
+  assert(msR10 < 200, `10-charge 5v5 Ronin exceeded 200ms: ${msR10.toFixed(1)}ms`);
+  console.log(`  Gate 6b adversarial caps verified: real 41M-path Rako Turn 50=${ms41M.toFixed(1)}ms (${res41M.rows[0].transitions_used} trans, nodes=${res41M.rows[0].completed_nodes}) | 10-charge 5v5 Ronin=${msR10.toFixed(1)}ms (${resR10.rows[0].transitions_used} trans)`);
+}
+
+// 12. Gate 6c: Complete Side-B Perspective Flip (4-state terminal null-guard, depth>=2, lethal, anti-blunder, symmetry, beats auto, batch==replay)
+{
+  const nakedGear = presetsById.naked.slots;
+  const cfgSym = {
+    format: "3v3", defenderBonus: false, speedTie: "sideA",
+    sideA: { ai: "auto", ninaStart: "dmg", gear: nakedGear, team: [
+      { id: "karu", level: 99, traits: [] },
+      { id: "yutu", level: 99, traits: [] },
+      { id: "zoomba", level: 99, traits: [] },
+    ] },
+    sideB: { ai: "expectimax", ninaStart: "dmg", gear: nakedGear, team: [
+      { id: "karu", level: 99, traits: [] },
+      { id: "yutu", level: 99, traits: [] },
+      { id: "zoomba", level: 99, traits: [] },
+    ] },
+  };
+  const { ctx, initialBoard } = Engine.createMatchContext(cfgSym, zeesData, simData, elementsData, Engine.createRng(888));
+  const adA = Engine.createWebExpectimaxAdapter(ctx, initialBoard, false);
+  const adB = Engine.createWebExpectimaxAdapter(ctx, initialBoard, true);
+
+  // Exact 4-state terminal contract for BOTH perspectives (Round 4 P0-1 regression!)
+  const bOngoing = initialBoard.fork();
+  assert(Object.is(adA.terminal(bOngoing), null), "Side A ongoing must be strict null");
+  assert(Object.is(adB.terminal(bOngoing), null), "Side B ongoing must be strict null (NEVER -0!)");
+
+  const bDraw = initialBoard.fork();
+  for (const u of bDraw.units) u.hp = 0;
+  assert(Object.is(adA.terminal(bDraw), 0), "Side A draw must be 0");
+  assert(Object.is(adB.terminal(bDraw), 0), "Side B draw must be +0");
+
+  const bWinA = initialBoard.fork();
+  for (let i = 3; i < 6; i++) bWinA.units[i].hp = 0;
+  assert.strictEqual(adA.terminal(bWinA), 1);
+  assert.strictEqual(adB.terminal(bWinA), -1);
+
+  const bWinB = initialBoard.fork();
+  for (let i = 0; i < 3; i++) bWinB.units[i].hp = 0;
+  assert.strictEqual(adA.terminal(bWinB), -1);
+  assert.strictEqual(adB.terminal(bWinB), 1);
+
+  // Live non-terminal Side-B search must produce non-empty candidates, expand depth >= 2, and take exact 1-hit lethal!
+  const bLethal = initialBoard.fork();
+  bLethal.actor = 3; // Team B Karu
+  bLethal.turn_order = [3, 0, 1, 2, 4, 5];
+  bLethal.units[0].hp = 200; // 1-hit lethal target!
+  bLethal.units[1].hp = 0;
+  bLethal.units[2].hp = 0;
+  bLethal.units[3].hp = 100; // If Side B doesn't kill idx 0 right now, idx 0 kills B!
+  bLethal.units[4].hp = 0;
+  bLethal.units[5].hp = 0;
+  const pickB = Engine.pickExpectimaxAction(ctx, bLethal, 999, 1);
+  assert(pickB.rows.length >= 2, "Side B live non-terminal board must produce multiple candidates");
+  assert(pickB.move.target === 0 || pickB.move.target === -1, `Side B must pick lethal attack on idx 0, got ${JSON.stringify(pickB.move)}`);
+  assert(pickB.rows[0].frontier_score > 0.7, `Side B lethal score should be high, got ${pickB.rows[0].frontier_score}`);
+
+  // Non-lethal live Side-B board expands depth >= 2
+  const bDepth = initialBoard.fork();
+  bDepth.actor = 3;
+  const resDepthB = Engine.pickExpectimaxAction(ctx, bDepth, 1001, 1);
+  assert(resDepthB.rows.length > 0 && resDepthB.rows[0].metrics.deepest >= 2, `Side B must expand depth >= 2, got ${JSON.stringify(resDepthB.rows[0].metrics)}`);
+
+  // Side-B forced-loss anti-blunder: Side B Zoomba (idx 5) at low HP facing Side A Karu (idx 0) who threatens 1-hit KO next turn.
+  // Self-heal/cleanse (zoomba_evo_1) or lethal finish beats non-lethal blunder; verify Side B picks the strictly higher-value survival/kill line!
+  const bBlunder = initialBoard.fork();
+  bBlunder.actor = 5; // Side B Zoomba
+  bBlunder.turn_order = [5, 0, 1, 2, 3, 4];
+  bBlunder.units[1].hp = 0; bBlunder.units[2].hp = 0;
+  bBlunder.units[3].hp = 0; bBlunder.units[4].hp = 0;
+  bBlunder.units[0].hp = 180; // 1-hit killable by direct_attack/zoomba_evo_2, NOT by zoomba_evo_1 (heal)!
+  bBlunder.units[5].hp = 150; // If Side B wastes turn on zoomba_evo_1 (self-heal ~700 HP still loses to Karu), Karu kills Side B!
+  const pickBlunder = Engine.pickExpectimaxAction(ctx, bBlunder, 1002, 1);
+  const healRow = pickBlunder.rows.find((r) => r.action[0] === "zoomba_evo_1");
+  const topRow = pickBlunder.rows[0];
+  assert(topRow.action[0] !== "zoomba_evo_1", `Side B blundered into heal instead of avoiding forced loss: ${JSON.stringify(topRow.action)}`);
+  assert(healRow && topRow.frontier_score > healRow.frontier_score + 0.3, `Side B must strongly penalize forced-loss blunder (${topRow.frontier_score} vs ${healRow && healRow.frontier_score})`);
+
+  // Side-B vs Side-A tactical parity: blind, cleanse_stun, prefer_heal, and taunt rotation (guard_due / guard_fragile)
+  const cfgTac = {
+    format: "3v3", defenderBonus: false, speedTie: "sideA",
+    sideA: { ai: "expectimax", ninaStart: "dmg", gear: nakedGear, team: [
+      { id: "zoomba", level: 99, traits: [] },
+      { id: "trumpy", level: 99, traits: [] },
+      { id: "drax", level: 99, traits: [] },
+    ] },
+    sideB: { ai: "expectimax", ninaStart: "dmg", gear: nakedGear, team: [
+      { id: "zoomba", level: 99, traits: [] },
+      { id: "trumpy", level: 99, traits: [] },
+      { id: "drax", level: 99, traits: [] },
+    ] },
+  };
+  const { ctx: ctxTac, initialBoard: bTacInit } = Engine.createMatchContext(cfgTac, zeesData, simData, elementsData, Engine.createRng(889));
+  const tacAdA = Engine.createWebExpectimaxAdapter(ctxTac, bTacInit, false);
+  const tacAdB = Engine.createWebExpectimaxAdapter(ctxTac, bTacInit, true);
+
+  // (a) blind parity (Side A idx 0 vs Side B idx 3 Zoomba: drops damaging skill zoomba_evo_2 while preserving basic + non-attack zoomba_evo_1)
+  for (const [ad, idx, label] of [[tacAdA, 0, "A"], [tacAdB, 3, "B"]]) {
+    const bb = bTacInit.fork();
+    bb.actor = idx;
+    bb.units[idx].tags.blind = [1, 1];
+    const trace = [];
+    const kept = SearchCore.tacticalActions(ad, bb, ad.candidates(bb), trace);
+    assert(trace.includes("blind"), `Side ${label} blind tactic did not fire: ${JSON.stringify(trace)}`);
+    assert(kept.every(([sk]) => sk !== "zoomba_evo_2"), `Side ${label} blind must drop damaging skill zoomba_evo_2, got ${JSON.stringify(kept)}`);
+    assert(kept.some(([sk]) => sk === "zoomba_evo_1"), `Side ${label} blind must keep non-attack zoomba_evo_1, got ${JSON.stringify(kept)}`);
+  }
+  // (b) cleanse_stun parity (Side A idx 0 cleanses stunned idx 1 vs Side B idx 3 cleanses stunned idx 4 via AoE zoomba_evo_1)
+  for (const [ad, idx, allyIdx, label] of [[tacAdA, 0, 1, "A"], [tacAdB, 3, 4, "B"]]) {
+    const bc = bTacInit.fork();
+    bc.actor = idx;
+    bc.units[allyIdx].tags.stun = [1, 1];
+    const trace = [];
+    const kept = SearchCore.tacticalActions(ad, bc, ad.candidates(bc), trace);
+    assert(trace.includes("cleanse_stun"), `Side ${label} cleanse_stun tactic did not fire: ${JSON.stringify(trace)}`);
+    assert.deepStrictEqual(kept, [["zoomba_evo_1", -1]], `Side ${label} cleanse_stun must select AoE cleanse zoomba_evo_1`);
+  }
+  // (c) taunt rotation parity: healthy Trumpy triggers guard_due; fragile Trumpy triggers guard_fragile on BOTH sides
+  for (const [ad, tIdx, dIdx, order, label] of [
+    [tacAdA, 1, 2, [1, 2, 0, 3, 4, 5], "A"],
+    [tacAdB, 4, 5, [4, 5, 3, 0, 1, 2], "B"],
+  ]) {
+    const bg = bTacInit.fork();
+    bg.turn_order = order;
+    bg.actor = tIdx;
+    bg.units[dIdx].cd.drax_evo_1 = 1;
+    const tDue = [];
+    const keptDue = SearchCore.tacticalActions(ad, bg, ad.candidates(bg), tDue);
+    assert(tDue.includes("guard_due"), `Side ${label} healthy Trumpy must trigger guard_due: ${JSON.stringify(tDue)}`);
+    assert.deepStrictEqual(keptDue, [["trumpy_evo_1", tIdx]]);
+
+    const bf = bg.fork();
+    bf.units[tIdx].hp = 400;
+    bf.units[tIdx].stored = 2000;
+    const tFrag = [];
+    const keptFrag = SearchCore.tacticalActions(ad, bf, ad.candidates(bf), tFrag);
+    assert(tFrag.includes("guard_fragile"), `Side ${label} fragile Trumpy must trigger guard_fragile: ${JSON.stringify(tFrag)}`);
+    assert(keptFrag.some(([sk]) => sk === "trumpy_evo_2"), `Side ${label} guard_fragile must retain self-heal trumpy_evo_2`);
+  }
+  // (d) prefer_heal parity on BOTH Side A (idx 1) and Side B (idx 4)
+  for (const [ad, tIdx, foeIdx, label] of [[tacAdA, 1, 3, "A"], [tacAdB, 4, 0, "B"]]) {
+    const bh = bTacInit.fork();
+    bh.actor = tIdx;
+    bh.units[tIdx].hp = Math.floor(ctxTac.unitsMeta[tIdx].maxHp * 0.55);
+    bh.units[tIdx].stored = 2000;
+    const mockRows = [
+      { action: ["direct_attack", foeIdx], frontier_score: 0.60, terminal_mass: 0.0 },
+      { action: ["trumpy_evo_2", tIdx], frontier_score: 0.59, terminal_mass: 0.0 },
+    ];
+    const reordered = SearchCore.preferHeal(ad, bh, mockRows);
+    assert.strictEqual(reordered[0].action[0], "trumpy_evo_2", `Side ${label} preferHeal must promote trumpy_evo_2 within 0.025 margin`);
+  }
+
+  // Batch vs Replay bit-for-bit determinism + Expectimax beats Auto from BOTH Side A and Side B!
+  const expAvsAuto = Engine.runBatch({
+    format: "3v3", defenderBonus: false, speedTie: "random",
+    sideA: { ai: "expectimax", ninaStart: "dmg", gear: pDungeon.sideA.gear, team: pDungeon.sideA.team },
+    sideB: { ai: "auto", ninaStart: "dmg", gear: pDungeon.sideA.gear, team: pDungeon.sideA.team },
+  }, zeesData, simData, elementsData, 16, 7000);
+  assert(expAvsAuto.winRateA >= 0.75, `Side A Expectimax vs Auto expected >=75%, got ${(expAvsAuto.winRateA * 100).toFixed(1)}%`);
+
+  const expBvsAuto = Engine.runBatch({
+    format: "3v3", defenderBonus: false, speedTie: "random",
+    sideA: { ai: "auto", ninaStart: "dmg", gear: pDungeon.sideA.gear, team: pDungeon.sideA.team },
+    sideB: { ai: "expectimax", ninaStart: "dmg", gear: pDungeon.sideA.gear, team: pDungeon.sideA.team },
+  }, zeesData, simData, elementsData, 16, 7000);
+  assert(expBvsAuto.winRateB >= 0.75, `Side B Expectimax vs Auto expected >=75%, got ${(expBvsAuto.winRateB * 100).toFixed(1)}%`);
+
+  // Verify full batch summary === single logged replay (winner, turns, rounds, teamStats, highlights, log)
+  const sampleM = expBvsAuto.matches[0];
+  const sampleRep = Engine.simulateMatch({
+    format: "3v3", defenderBonus: false, speedTie: "random",
+    sideA: { ai: "auto", ninaStart: "dmg", gear: pDungeon.sideA.gear, team: pDungeon.sideA.team },
+    sideB: { ai: "expectimax", ninaStart: "dmg", gear: pDungeon.sideA.gear, team: pDungeon.sideA.team },
+  }, zeesData, simData, elementsData, { seed: sampleM.seed, recordLog: true });
+  assert.strictEqual(sampleRep.winner, sampleM.winner, "Expectimax batch vs replay winner mismatch");
+  assert.strictEqual(sampleRep.turns, sampleM.turns, "Expectimax batch vs replay turns mismatch");
+  assert.strictEqual(sampleRep.rounds, sampleM.rounds, "Expectimax batch vs replay rounds mismatch");
+  assert.strictEqual(sampleRep.teamStats[0].alive, sampleM.aAlive, "Expectimax batch vs replay teamStats[0].alive mismatch");
+  assert.strictEqual(sampleRep.teamStats[0].total, sampleM.aTotal, "Expectimax batch vs replay teamStats[0].total mismatch");
+  assert.strictEqual(sampleRep.teamStats[0].hpPct, sampleM.aHpPct, "Expectimax batch vs replay teamStats[0].hpPct mismatch");
+  assert.strictEqual(sampleRep.teamStats[1].alive, sampleM.bAlive, "Expectimax batch vs replay teamStats[1].alive mismatch");
+  assert.strictEqual(sampleRep.teamStats[1].total, sampleM.bTotal, "Expectimax batch vs replay teamStats[1].total mismatch");
+  assert.strictEqual(sampleRep.teamStats[1].hpPct, sampleM.bHpPct, "Expectimax batch vs replay teamStats[1].hpPct mismatch");
+  assert.deepStrictEqual(sampleRep.highlights, sampleM.highlights, "Expectimax batch vs replay highlights mismatch");
+  assert.strictEqual(sampleRep.log.filter((e) => e.kind === "turn").length, sampleM.turns, "Replay turn log count must match turns");
+
+  // Mirror Expectimax vs Expectimax symmetry (20 matches -> balanced within [25%, 75%])
+  const expMirror = Engine.runBatch({
+    format: "3v3", defenderBonus: false, speedTie: "random",
+    sideA: { ai: "expectimax", ninaStart: "dmg", gear: pDungeon.sideA.gear, team: pDungeon.sideA.team },
+    sideB: { ai: "expectimax", ninaStart: "dmg", gear: pDungeon.sideA.gear, team: pDungeon.sideA.team },
+  }, zeesData, simData, elementsData, 20, 7500);
+  assert(expMirror.winRateA >= 0.25 && expMirror.winRateA <= 0.75,
+    `Expectimax mirror bias: A=${(expMirror.winRateA * 100).toFixed(1)}% B=${(expMirror.winRateB * 100).toFixed(1)}%`);
+  console.log(`  Gate 6c Side-A/Side-B Expectimax verified: A vs auto=${(expAvsAuto.winRateA * 100).toFixed(0)}%, B vs auto=${(expBvsAuto.winRateB * 100).toFixed(0)}%, mirror A=${(expMirror.winRateA * 100).toFixed(0)}%`);
+}
+
+// 13. Gate 8: Public hygiene, 10-float weight whitelist, byte-identical search core & versioned assets
+{
+  const wKeys = Object.keys(SearchCore.DEFAULT_WEIGHTS).sort();
+  assert.deepStrictEqual(wKeys, [
+    "alive", "capacity", "health", "initiative", "level",
+    "pressure", "ready", "reserve", "shield", "tempo",
+  ], "DEFAULT_WEIGHTS must contain ONLY the 10 whitelisted public keys");
+  for (const k of wKeys) {
+    assert(typeof SearchCore.DEFAULT_WEIGHTS[k] === "number" && Number.isFinite(SearchCore.DEFAULT_WEIGHTS[k]));
+  }
+
+  const forbidden = [
+    ["room", "-0"].join(""),
+    ["LOCAL", "APPDATA"].join(""),
+    ["qq", ".com"].join(""),
+    ["5991", "08838"].join(""),
+    ["auth", "_dict"].join(""),
+    ["tdk", "_token"].join(""),
+    ["E:\\", "develop\\zeeverse"].join(""),
+  ];
+  const scanFiles = [
+    path.join(ROOT, "assets", "battle-sim-search.js"),
+    path.join(ROOT, "assets", "battle-sim-engine.js"),
+    path.join(ROOT, "assets", "battle-sim-ai.js"),
+    path.join(ROOT, "assets", "battle-sim-worker.js"),
+    path.join(ROOT, "assets", "battle-sim-ui.js"),
+    path.join(ROOT, "scripts", "test_battle_sim.cjs"),
+    path.join(ROOT, "build_zeeverse_site.py"),
+  ];
+  for (const fp of scanFiles) {
+    const txt = fs.readFileSync(fp, "utf-8");
+    for (const needle of forbidden) {
+      assert(!txt.includes(needle), `Public hygiene violation: found forbidden token "${needle}" in ${path.basename(fp)}`);
+    }
+  }
+
+  const distDir = path.join(ROOT, "dist", "zeeverse-ama-site");
+  const distSearch = path.join(distDir, "battle-sim-search.js");
+  if (fs.existsSync(distSearch)) {
+    const srcBuf = fs.readFileSync(path.join(ROOT, "assets", "battle-sim-search.js"));
+    const distBuf = fs.readFileSync(distSearch);
+    assert(srcBuf.equals(distBuf), "assets/battle-sim-search.js and dist/zeeverse-ama-site/battle-sim-search.js must be byte-identical");
+    const simHtml = fs.readFileSync(path.join(distDir, "zh", "tools", "battle-simulator.html"), "utf-8");
+    assert(/battle-sim-search\.js\?v=[0-9a-f]{12}/.test(simHtml), "Built HTML missing versioned battle-sim-search.js");
+    assert(/battle-sim-engine\.js\?v=[0-9a-f]{12}/.test(simHtml), "Built HTML missing versioned battle-sim-engine.js");
+    assert(/battle-sim-ai\.js\?v=[0-9a-f]{12}/.test(simHtml), "Built HTML missing versioned battle-sim-ai.js");
+    assert(/battle-sim-ui\.js\?v=[0-9a-f]{12}/.test(simHtml), "Built HTML missing versioned battle-sim-ui.js");
+    assert(/battle-sim-worker\.js\?v=[0-9a-f]{12}&search=[0-9a-f]{12}&engine=[0-9a-f]{12}&ai=[0-9a-f]{12}/.test(simHtml), "Built HTML missing versioned worker + dependency hashes");
+  }
+}
 
 console.log(`ALL BATTLE SIMULATOR REGRESSION TESTS PASSED!`);
 console.log(`  Verified ${totalSteps} logged turns & ${totalKOs} victim-matched KOs across 250 full matches (0 P0-1/P0-2/P0-4/P0-5 violations)`);
