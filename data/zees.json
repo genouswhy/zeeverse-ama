@@ -601,11 +601,11 @@
         "crit": 0.15,
         "spd": 201
       },
-      "note_en": "Introduced in v1.21.0 as Mulcher's signature drop (1% Egg). Base Lv.1 stats verified in v1.21.2 (340 HP / 50 DMG / 47 DEF / 15% CRT / 201 SPD). Follower perks: Farming (Moku) + Firemaking (Molko). Avoid bringing low-level Moku to high Umbra floors.",
-      "note_zh": "1.21.0 随世界 Boss Mulcher 上线的草系坦克（蛋掉率 1.00%），1.21.2 实盘核实裸装 1 级面板为 340 HP / 50 DMG / 47 DEF / 15% CRT / 201 SPD。随从副职业被动为 Farming，进化 Molko 后解锁 Firemaking。低级带练时放嘲讽易被高阶副本集火。",
+      "note_en": "Introduced in v1.21.0 as Mulcher's signature drop (1% Egg). Naked Lv.1 (340 HP / 50 DMG / 47 DEF / 15% CRT / 201 SPD) and Lv.51 Molko (1,980 HP / 315 DMG / 308 DEF / 15% CRT / 201 SPD) stats verified in v1.21.2. Evolves into Molko at Coyote using Lv.50 Moku + any 2x Lv.50 Grass Zees (no duplicate Moku Eggs needed) + 150,000 Gold ($VEE). Follower perks: Farming (Moku) + Firemaking (Molko).",
+      "note_zh": "1.21.0 随世界 Boss Mulcher 上线的草系坦克（蛋掉率 1.00%），v1.21.2 核实裸装 Lv.1（340 HP / 50 DMG / 47 DEF / 15% CRT / 201 SPD）与进化后 Lv.51 Molko（1,980 HP / 315 DMG / 308 DEF / 15% CRT / 201 SPD）面板。在 Coyote 处可用 Lv.50 Moku + 任意 2 只 Lv.50 草系 Zee（如 Drax / Gongo，无需 3 颗 Moku 蛋）+ 15 万 Gold（$VEE）进化为 Molko；二阶技能 Fall Back 化作落叶堆嘲讽并在下回合前免疫一切伤害，下回合起身攻击敌方全体（代替常规行动）。随从副职业被动为 Farming，进化 Molko 后解锁 Firemaking。",
       "abilities": [
-        "Pile On — Taunts enemies for 1 turn and reduces incoming damage by 40%.",
-        "Fall Back (Molko) — Hides in a leaf pile while taunting, negating damage until next turn before rising to hit all enemies."
+        "Pile On — Taunts for 1 turn and takes 40% less damage.",
+        "Fall Back (Molko) — Crumbles into its leaf pile and taunts. Takes no damage until its next turn. On that turn it rises and hits all enemies instead of acting."
       ],
       "follower_perks": {
         "mode": "evo_split",
