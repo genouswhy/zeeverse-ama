@@ -546,7 +546,7 @@
       "element": "Fire",
       "acquisition": "standard",
       "acquisition_en": "Standard Egg Pool",
-      "acquisition_zh": "常规蛋池（前期过渡）",
+      "acquisition_zh": "常规蛋池（单刷火宠 / 过渡）",
       "lv1": {
         "hp": 280,
         "dmg": 56,
@@ -561,8 +561,8 @@
         "crit": 0.2,
         "spd": 194
       },
-      "note_en": "Accessible Fire starter needed for The Oath quest, but lower base stats and a non-attack buff turn make it best for backline/transition rather than priority evolution.",
-      "note_zh": "基础面板偏低且二阶 Buff 技能会空转一回合，适合 The Oath 任务与前期后排过渡；第一只进化优先留给 Zoomba / Chomp / Taka。",
+      "note_en": "Accessible Fire starter needed for The Oath quest. For 5v5 dungeons, prioritize evolving Zoomba / Chomp / Taka first; however, evolved Chakari is actually a great budget main DPS for uncontested solo Mulcher runs (high standard Fire DMG/CRIT, Burn, plus 30% DR/reflect/leech).",
+      "note_zh": "The Oath 任务必备常规火宠。5v5 副本开荒建议优先进化 Zoomba / Chomp / Taka；但在无竞争单刷世界 Boss Mulcher 时，进化后的 Chakari 反而非常顺手（常规火宠最高攻暴底子 + 灼烧，二阶减伤/反伤/吸血拉满容错，配 Hotpot 轮换吃 Flatten 很稳）。",
       "abilities": [
         "Flaming Breath - Chaka bites the target dealing instant damage and sets it on fire, dealing damage at the start of each round for 2 rounds. Ability Power: 105",
         "Fly-Bye - Chaka lifts up into the air and breathes fire upon the enemy team, dealing damage and revealing any enemies that have Stealth.",

@@ -178,9 +178,9 @@ ACQUISITION_INFO = {
     "Hotpot": ("standard", "Standard Egg Pool", "常规蛋池（叠盾坦克）",
                "Fire shield-stacking tank that taunts, builds thick shields, and converts shield value into burst damage with lifesteal.",
                "火系叠盾坦克：嘲讽加自盾并可将护盾值转化为高额单体爆发与吸血。"),
-    "Chaka": ("standard", "Standard Egg Pool", "常规蛋池（前期过渡）",
-              "Accessible Fire starter needed for The Oath quest, but lower base stats and a non-attack buff turn make it best for backline/transition rather than priority evolution.",
-              "基础面板偏低且二阶 Buff 技能会空转一回合，适合 The Oath 任务与前期后排过渡；第一只进化优先留给 Zoomba / Chomp / Taka。"),
+    "Chaka": ("standard", "Standard Egg Pool", "常规蛋池（单刷火宠 / 过渡）",
+              "Accessible Fire starter needed for The Oath quest. For 5v5 dungeons, prioritize evolving Zoomba / Chomp / Taka first; however, evolved Chakari is actually a great budget main DPS for uncontested solo Mulcher runs (high standard Fire DMG/CRIT, Burn, plus 30% DR/reflect/leech).",
+              "The Oath 任务必备常规火宠。5v5 副本开荒建议优先进化 Zoomba / Chomp / Taka；但在无竞争单刷世界 Boss Mulcher 时，进化后的 Chakari 反而非常顺手（常规火宠最高攻暴底子 + 灼烧，二阶减伤/反伤/吸血拉满容错，配 Hotpot 轮换吃 Flatten 很稳）。"),
 }
 
 EXTRA_ZEES = [
@@ -903,7 +903,7 @@ def export_elements(source_root: Path) -> dict:
 def export_builds() -> dict:
     return {
         "verified_patch": "1.21.2",
-        "verified_date": "2026-12-27",
+        "verified_date": "2026-12-28",
         "modes": [
             {"id": "dungeons", "zh": "地牢推图 & 练级", "en": "Dungeons & Leveling", "desc_zh": "覆盖经典 3v3、主线 The Well / The Ship / The Wicker 与 5v5 暗影推图。", "desc_en": "Classic 3v3, campaign dungeons (The Well / The Ship / The Wicker), and 5v5 Umbra clears."},
             {"id": "mulcher", "zh": "世界 Boss · Mulcher", "en": "World Boss · Mulcher", "desc_zh": "强制自动 + 单宠上场：区分平民零神装轮换与高配竞速 Top Damage。", "desc_en": "Forced auto-play + 1 active Zee: budget zero-turn swap solo vs. competitive Top Damage."},
@@ -989,15 +989,15 @@ def export_builds() -> dict:
                 "tier": "budget",
                 "tier_zh": "平民单刷",
                 "tier_en": "Budget Solo",
-                "title_zh": "零神装单刷轮换流（卡 3 回合节奏硬扛 Flatten）",
-                "title_en": "Zero-Endgame-Gear Solo Rotation (Swap on Turn 3 Flatten)",
-                "summary_zh": "利用世界 Boss「强制自动 + 单宠上场 + 换宠零回合」机制，无需顶配神装也能靠切肉盾稳磨击杀。",
-                "summary_en": "Abuses open-world zero-turn swaps around Mulcher's fixed 2x Fall Season -> Turn 3 Flatten rhythm to solo cleanly on budget gear.",
+                "title_zh": "零神装单刷轮换流（Chakari 主 C + Hotpot 硬扛 Flatten）",
+                "title_en": "Zero-Endgame-Gear Solo Rotation (Chakari DPS + Hotpot Flatten Swap)",
+                "summary_zh": "利用世界 Boss「强制自动 + 单宠上场 + 换宠零回合」机制，无人抢伤时用进化 Chaka（Chakari）主攻、Hotpot 专吃第 3 回合 Flatten，无需神装也能稳磨单杀。",
+                "summary_en": "For uncontested solos, lead evolved Chaka (Chakari) for Fire Burn + DR/reflect/leech and zero-turn swap Hotpot in right after the 2nd Fall Season to soak Turn-3 Flatten.",
                 "zees": [
-                    {"id": "hotpot", "role_zh": "火系厚盾坦 / 扛 Flatten", "role_en": "Fire Tank / Flatten Soaker"},
-                    {"id": "chaka", "role_zh": "后排火系补刀（勿首发）", "role_en": "Backline Fire DPS (Don't Lead)"},
-                    {"id": "drax", "role_zh": "耐扛备胎吃第 3 回合重击", "role_en": "Spare Tank to Eat Turn 3"},
-                    {"id": "chomp", "role_zh": "高输出补位", "role_en": "Backup DPS"},
+                    {"id": "chaka", "role_zh": "无竞争单刷主 C（灼烧 + 减伤反伤吸血）", "role_en": "Uncontested Solo Main DPS (Burn + DR/Reflect/Leech)"},
+                    {"id": "hotpot", "role_zh": "火系叠盾坦（专吃第 3 回合 Flatten）", "role_en": "Fire Shield Tank (Swap in for Turn-3 Flatten)"},
+                    {"id": "drax", "role_zh": "耐扛备胎补位扛重击", "role_en": "Spare Tank Backup Soaker"},
+                    {"id": "chomp", "role_zh": "常规高输出补位", "role_en": "Backup Standard DPS"},
                 ],
                 "gear": [
                     {"id": "101710018", "label_zh": "Potion of Fortuity (+12%暴击)", "label_en": "Potion of Fortuity (+12% CRT)"},
@@ -1007,14 +1007,14 @@ def export_builds() -> dict:
                     {"id": "100220061", "label_zh": "进阶首选单件 Celestial Mask", "label_en": "Best 1st Upgrade: Celestial Mask"},
                 ],
                 "tips_zh": [
-                    "盯着 Mulcher 出招次数：连续 2 次 Fall Season 后，立刻切肉盾/备用宠上去硬吃第 3 回合 Flatten，下回合再切回主力输出。",
-                    "不要用 Zoomba / Zuulu 抢 Mulcher 输出（1 宠自动模式下群奶/护盾会大量空转）；Chaka 放后排避免满血空放 Buff。",
-                    "日常刷 Boss 优先喝便宜的 Fortuity + Guarding，跳过昂贵的 Potion of Power；纯单刷不用喝速度药（Swiftness）。",
+                    "盯着 Mulcher 出招次数：连续 2 次 Fall Season 后，立刻零回合切 Hotpot（或耐扛替补）上去硬吃第 3 回合 Flatten，下回合再切回 Chakari 继续输出。",
+                    "无竞争单刷时，进化 Chaka（Chakari）是常规火宠最舒服的主力（Lv.51 基础 DMG 330 / CRIT 20% + 灼烧，Burn-e-rang 减伤反伤吸血大幅提高容错）；仅在多人抢第一拼速度时才把 Chaka 放后排防空转。",
+                    "Zoomba / Zuulu 适合 5v5 地牢但单挑 Mulcher 效率低（1 宠自动会浪费回合放奶/盾）；战前优先喝便宜的 Fortuity + Guarding，跳过昂贵的 Potion of Power，纯单刷不用喝速度药（Swiftness）。",
                 ],
                 "tips_en": [
-                    "Count attacks: right after the 2nd Fall Season, swap in a tank/spare Zee to eat Turn-3 Flatten, then swap your DPS back next turn.",
-                    "Avoid Zoomba/Zuulu for 1-Zee auto Mulcher DPS (support skills waste turns), and keep Chaka off the lead slot.",
-                    "Drink affordable Fortuity + Guarding before engaging; skip expensive Potion of Power, and skip Swiftness when soloing.",
+                    "Count attacks: right after the 2nd Fall Season, zero-turn swap Hotpot (or a spare tank) in to eat Turn-3 Flatten, then swap Chakari right back in next turn.",
+                    "When soloing uncontested, evolved Chaka (Chakari) is the comfiest standard Fire lead (Lv.51 330 DMG / 20% CRIT + Burn + Burn-e-rang DR/reflect/leech); only move Chaka to the backline in contested multiplayer races.",
+                    "Avoid Zoomba/Zuulu for 1-Zee auto Mulcher DPS (support casts waste turns); drink affordable Fortuity + Guarding before engaging, skip pricey Potion of Power, and skip Swiftness when soloing.",
                 ],
             },
             {
@@ -1028,8 +1028,8 @@ def export_builds() -> dict:
                 "summary_zh": "专为多人同场竞速第一打造：全攻击向火宠首发 + 零回合切满血替补保 Pacha +40% 增伤 + 灵魂锤盾最优数学期望。",
                 "summary_en": "Maximizes single-target DPS against Mulcher: all-offensive Fire leads, zero-turn full-HP swaps for Pacha +40%, and Mace + Shield of Souls.",
                 "zees": [
-                    {"id": "matoka", "role_zh": "T1 火系顶配首发（全攻+灼烧）", "role_en": "T1 Fire Lead (All-Attack + Burn)"},
-                    {"id": "fipsa", "role_zh": "T2 火狐主力（多段充能灼烧）", "role_en": "T2 Fire Fox (Multi-Hit Burn)"},
+                    {"id": "matoka", "role_zh": "稀缺火系顶配首发（全攻+灼烧）", "role_en": "Rare Fire Lead (All-Attack + Burn)"},
+                    {"id": "fipsa", "role_zh": "限量火狐主力（多段充能灼烧）", "role_en": "Fire Fox DPS (Multi-Hit Burn)"},
                     {"id": "chaka", "role_zh": "满血火系替补（残局保血线）", "role_en": "Full-HP Fire Reserve"},
                     {"id": "mulcher", "role_zh": "目标：Lv.70 草系 120k HP", "role_en": "Target: Lv.70 Grass 120k HP"},
                 ],
@@ -1405,7 +1405,7 @@ def export_quests() -> dict:
 def export_mulcher() -> dict:
     return {
         "verified_patch": "1.21.2",
-        "verified_date": "2026-12-27",
+        "verified_date": "2026-12-28",
         "boss": {
             "name": "Mulcher",
             "level": 70,

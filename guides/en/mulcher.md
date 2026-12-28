@@ -6,9 +6,9 @@ category: Combat & Dungeons
 icon: 🌿
 order: 3
 verified_patch: 1.21.2
-verified_date: 2026-12-27
+verified_date: 2026-12-28
 confidence: official
-summary: Budget-friendly solo tactics (zero-turn swaps around the 3-turn cycle, cheap potions & speed sniping), the full 12-item 100% drop table, plus optional endgame gear math.
+summary: Budget-friendly solo tactics (Chaka/Chakari + Hotpot zero-turn swaps around the 3-turn cycle, cheap potions & speed sniping), the full 12-item 100% drop table, plus optional endgame gear math.
 ---
 
 ## 1. Core Specs & Fastest Route
@@ -35,12 +35,25 @@ You do **not** need top-tier legendary gear to solo Mulcher. Understanding the *
    - Your **only live manual control**—and biggest lever—is **swapping Zees**, which **does not consume your attack turn** in open-world fights!
 2. **Swap Around the Visible 3-Turn Pattern to Soak `Flatten`**:
    - Mulcher follows a rock-solid cycle: **2 light team AoEs (`Fall Season`), followed on the very next turn (Turn 3) by a heavy single-target `Flatten`** (Mulcher is immune to Stun, and Taunt cannot redirect `Flatten`).
-   - **Tactic**: Simply count its attacks—**right after the 2nd `Fall Season`, swap in a tankier or spare Zee to eat Turn 3 `Flatten`**, then swap your main DPS right back in next turn. Even with modest gear, rotating cleanly keeps your damage dealer alive to finish solo.
-3. **Fire Picks & Lineup Order (Budget vs. High-End)**:
+   - **Tactic**: Simply count its attacks—**right after the 2nd `Fall Season`, swap in a tankier Zee (such as `Hotpot / Maocai`) or spare Zee to eat Turn-3 `Flatten`**, then swap your main DPS right back in next turn. Even with modest gear, rotating cleanly keeps your damage dealer alive to finish solo.
+3. **Fire Picks & Lineup Order (No-Competition Solo vs. Multiplayer Race)**:
    - **Fire + Burn**: Elemental advantage over Grass plus steady round-start Burn ticks carry damage nicely even without epic gear.
-   - **Common Fire Order**: Keep **`Chaka` in the backline rather than leading**—under forced auto-play, leading with Chaka wastes an early turn popping `Burn-e-rang` (buff/leech, zero instant damage) while still at full HP.
-   - **Caveat on `Zoomba / Zuulu` for Mulcher**: While Zoomba is a top 5v5 dungeon support, Mulcher is a **1-Zee auto-play** fight with no debuffs to cleanse—unevolved `Zoomba` has no Burn and wastes turns on heal/shield; evolved `Zuulu` only gets utility from its 3-turn Burn + Blind while auto still burns turns on support casts, making it weak for top-DPS races.
-   - **If You Already Own Rare Fire Leads**: `Matoka` (T1) or `Fox / Fipsa` (T2) are the strongest leads because every ability deals direct offensive damage with zero dead turns.
+   - **No-Competition Budget Solo (No Rare Fire NFTs): Evolved `Chaka (Chakari)` Is Actually Great!**
+     - While `Chaka` is usually sidelined for 5v5 dungeons or tight multiplayer DPS races, **when nobody else is competing for Top Damage**, evolved **`Chaka / Chakari`** becomes the most comfortable, cost-effective standard Fire main DPS:
+       - **Best Standard Fire Offense**: Lv.51 base `DMG 330 / CRIT 20%` (well above `Hotpot` and `Zoomba` at `315 / 10%`, and only `7` DMG behind scarce `Matoka / Fipsa`);
+       - **Reliable Burn**: `Flaming Breath` (Power `105` + 2-turn Burn) keeps steady direct and DoT pressure;
+       - **`Burn-e-rang` Shines Solo**: Grants 30% damage reduction + **30% reflect** (bouncing a huge chunk of `Flatten` back) + next-turn **+50% DMG & 50% Lifesteal**. Skipping one direct hit doesn't hurt when you aren't racing other players, and the sustain makes solo kills far safer;
+     - **Comfiest Budget Pair**: Lead with **`Chaka / Chakari`** for DPS and swap in **`Hotpot / Maocai`** right after the 2nd `Fall Season` to soak `Flatten` (covering Chakari's squishier `1,848` Lv.51 HP), then swap Chakari right back in.
+   - **Multiplayer Top-Damage Races (When Competing)**:
+     - If you own scarce Fire leads **`Matoka`** or **`Fox / Fipsa`**, lead with them—every ability deals direct offensive damage with zero dead turns (fewer rounds also means eating fewer `Flatten` hits);
+     - If racing other players with standard Zees, keep **`Chaka` in the backline rather than leading** so auto-play doesn't drop a turn popping `Burn-e-rang` at full HP while competitors pull ahead.
+
+| Standard Fire Zee | No-Competition Solo Role | Practical Verdict |
+| --- | --- | --- |
+| **Chaka / Chakari** | **Main Solo Fire DPS + Sustain** | Highest base DMG/CRIT among standard Fire Zees with 2-turn Burn; `Burn-e-rang` DR/reflect/leech makes uncontested solos very smooth; pair with a tank swap for `Flatten`. |
+| **Hotpot / Maocai** | **Fire Shield Tank / `Flatten` Soaker** | Much tankier than Chaka (`26.5%` max HP shield + shield-to-damage lifesteal), but noticeably slower solo; ideal partner to swap in for Turn-3 `Flatten`. |
+| **Zoomba / Zuulu** | Utility Only (Weak for Mulcher) | Top 5v5 dungeon healer, but in a 1-Zee auto World Boss fight unevolved `Zoomba` has no Burn and wastes turns; evolved `Zuulu` gets `Bee Gone!` (3-turn Burn + 30% Blind) yet auto still burns turns on heals/shields, trailing `Chakari`. |
+
 4. **Pre-Battle Potion Value & How Speed / Last-Hit Sniping Really Works**:
    - Because combat is forced auto, drink buff potions **before** engaging.
    - **Best Value Potions**: Skip **`Potion of Power`** (+12% DMG)—it is usually too pricey for routine runs. **`Potion of Fortuity`** (+12% CRT) and **`Potion of Guarding`** (+12% DEF) deliver much better value.
