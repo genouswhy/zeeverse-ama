@@ -75,97 +75,174 @@ function expandSearchTerms(terms) {
   });
 }
 
-// 1. Unified Global Portal Search (Zees + Items + Guides + AMA + Lazy Transcripts)
-const globalQuery = document.getElementById("global-query");
-if (globalQuery) {
-  const wrap = document.getElementById("global-search-wrap");
-  const panel = document.getElementById("global-results");
-  const locale = document.documentElement.lang.startsWith("zh") ? "zh" : "en";
-  const prefix = wrap.dataset.rootPrefix || "";
-  const localePrefix = locale === "zh" ? "zh/" : "";
-  const indexSrc = wrap.dataset.searchIndex;
-  const transcriptSrc = wrap.dataset.transcriptIndex;
+// 0. Grouped Top Navigation Dropdowns & Mobile Drawer
+const navGroups = Array.from(document.querySelectorAll(".nav-group"));
+if (navGroups.length) {
+  const canHover = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const closeTimers = new WeakMap();
+  const hoverOpenAt = new WeakMap();
+  const setGroupOpen = (grp, open) => {
+    const t = closeTimers.get(grp);
+    if (t) { clearTimeout(t); closeTimers.delete(grp); }
+    grp.classList.toggle("is-open", open);
+    const btn = grp.querySelector(".nav-trigger");
+    const menu = grp.querySelector(".nav-menu");
+    if (btn) btn.setAttribute("aria-expanded", String(open));
+    if (menu) menu.hidden = !open;
+    if (!open) hoverOpenAt.delete(grp);
+  };
+  const closeAllGroups = (except = null) => {
+    for (const g of navGroups) if (g !== except) setGroupOpen(g, false);
+  };
+  for (const grp of navGroups) {
+    const btn = grp.querySelector(".nav-trigger");
+    if (!btn) continue;
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const justHovered = grp.classList.contains("is-open") && (performance.now() - (hoverOpenAt.get(grp) || 0) < 400);
+      if (justHovered) {
+        hoverOpenAt.delete(grp);
+        return;
+      }
+      const willOpen = !grp.classList.contains("is-open");
+      closeAllGroups(grp);
+      setGroupOpen(grp, willOpen);
+    });
+    if (canHover) {
+      grp.addEventListener("mouseenter", () => {
+        const wasOpen = grp.classList.contains("is-open");
+        closeAllGroups(grp);
+        setGroupOpen(grp, true);
+        if (!wasOpen) hoverOpenAt.set(grp, performance.now());
+      });
+      grp.addEventListener("mouseleave", () => {
+        const timer = setTimeout(() => setGroupOpen(grp, false), 140);
+        closeTimers.set(grp, timer);
+      });
+    }
+  }
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest(".nav-group")) closeAllGroups();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeAllGroups();
+  });
+}
 
-  let searchData = null;
-  let searchState = "idle";
-  let transcriptMap = null;
-  let transcriptState = "idle";
+const drawerToggle = document.getElementById("nav-drawer-toggle");
+const mobileDrawer = document.getElementById("mobile-nav-drawer");
+if (drawerToggle && mobileDrawer) {
+  const setDrawer = (open) => {
+    mobileDrawer.hidden = !open;
+    drawerToggle.setAttribute("aria-expanded", String(open));
+    const bars = drawerToggle.querySelector(".menu-bars");
+    if (bars) bars.textContent = open ? "✕" : "☰";
+  };
+  drawerToggle.addEventListener("click", () => setDrawer(mobileDrawer.hidden));
+  mobileDrawer.addEventListener("click", (e) => {
+    if (e.target.closest("a")) setDrawer(false);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !mobileDrawer.hidden) setDrawer(false);
+  });
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 928 && !mobileDrawer.hidden) setDrawer(false);
+  });
+}
+
+// 1. Unified Global Search Engine (shared by Homepage bar & Top-Bar Quick-Search Modal)
+let sharedSearchData = null;
+let sharedSearchState = "idle";
+let sharedTranscriptMap = null;
+let sharedTranscriptState = "idle";
+const searchListeners = new Set();
+
+function notifySearchListeners() {
+  for (const fn of searchListeners) fn();
+}
+
+function loadSharedSearchIndex(src) {
+  if (sharedSearchState !== "idle" || !src) return;
+  sharedSearchState = "loading";
+  const s = document.createElement("script");
+  s.src = src;
+  s.onload = () => {
+    sharedSearchData = globalThis.zeeverseSearchIndex || null;
+    delete globalThis.zeeverseSearchIndex;
+    sharedSearchState = sharedSearchData ? "ready" : "failed";
+    s.remove();
+    notifySearchListeners();
+  };
+  s.onerror = () => {
+    sharedSearchState = "failed";
+    s.remove();
+    notifySearchListeners();
+  };
+  document.head.append(s);
+}
+
+function loadSharedTranscripts(src) {
+  if (sharedTranscriptState !== "idle" || !src) return;
+  sharedTranscriptState = "loading";
+  const s = document.createElement("script");
+  s.src = src;
+  s.onload = () => {
+    sharedTranscriptMap = new Map();
+    for (const [day, records] of Object.entries(globalThis.zeeverseTranscriptData || {})) {
+      const passages = records.map(([anchor, seconds, text]) => ({
+        anchor,
+        seconds,
+        text,
+        low: normalizeText(text).toLowerCase(),
+      }));
+      sharedTranscriptMap.set(day, passages);
+    }
+    delete globalThis.zeeverseTranscriptData;
+    sharedTranscriptState = "ready";
+    s.remove();
+    notifySearchListeners();
+  };
+  s.onerror = () => {
+    sharedTranscriptState = "failed";
+    s.remove();
+  };
+  document.head.append(s);
+}
+
+function attachGlobalSearch(inputEl, panelEl, containerEl, onNavigate = null) {
+  if (!inputEl || !panelEl || !containerEl) return null;
+  const locale = document.documentElement.lang.startsWith("zh") ? "zh" : "en";
+  const prefix = containerEl.dataset.rootPrefix || "";
+  const localePrefix = locale === "zh" ? "zh/" : "";
+  const indexSrc = containerEl.dataset.searchIndex;
+  const transcriptSrc = containerEl.dataset.transcriptIndex;
 
   const labels = locale === "zh"
     ? {
         loading: "正在加载全站索引…",
-        db: "图鉴与物品库",
+        db: "图鉴、工具与链接",
         guides: "攻略百科",
         ama: "AMA 档案与原声",
         empty: "未找到匹配结果，试试输入英文专名或更换关键词。",
         found: "共命中 {n} 条结果",
         transcript: "原始转录",
-        clear: "按 Esc 清空",
+        clear: "按 Esc 关闭",
       }
     : {
         loading: "Loading site index…",
-        db: "Zeedex & Items DB",
+        db: "Zeedex, Items, Tools & Links",
         guides: "Strategy Guides",
         ama: "AMA Recaps & Transcripts",
         empty: "No matches found. Try an English item/Zee name or shorter keyword.",
         found: "{n} matching results",
         transcript: "Transcript",
-        clear: "Esc to clear",
+        clear: "Esc to close",
       };
 
-  function ensureSearchIndex() {
-    if (searchState !== "idle" || !indexSrc) return;
-    searchState = "loading";
-    const s = document.createElement("script");
-    s.src = indexSrc;
-    s.onload = () => {
-      searchData = globalThis.zeeverseSearchIndex || null;
-      delete globalThis.zeeverseSearchIndex;
-      searchState = searchData ? "ready" : "failed";
-      s.remove();
-      if (globalQuery.value.trim()) renderGlobalResults();
-    };
-    s.onerror = () => {
-      searchState = "failed";
-      s.remove();
-      if (globalQuery.value.trim()) renderGlobalResults();
-    };
-    document.head.append(s);
-  }
+  const matchesExpanded = (haystack, termGroups) =>
+    termGroups.every((alts) => alts.some((a) => haystack.includes(a)));
 
-  function ensureTranscripts() {
-    if (transcriptState !== "idle" || !transcriptSrc) return;
-    transcriptState = "loading";
-    const s = document.createElement("script");
-    s.src = transcriptSrc;
-    s.onload = () => {
-      transcriptMap = new Map();
-      for (const [day, records] of Object.entries(globalThis.zeeverseTranscriptData || {})) {
-        const passages = records.map(([anchor, seconds, text]) => ({
-          anchor,
-          seconds,
-          text,
-          low: normalizeText(text).toLowerCase(),
-        }));
-        transcriptMap.set(day, passages);
-      }
-      delete globalThis.zeeverseTranscriptData;
-      transcriptState = "ready";
-      s.remove();
-      if (globalQuery.value.trim()) renderGlobalResults();
-    };
-    s.onerror = () => {
-      transcriptState = "failed";
-      s.remove();
-    };
-    document.head.append(s);
-  }
-
-  function matchesExpanded(haystack, termGroups) {
-    return termGroups.every((alts) => alts.some((a) => haystack.includes(a)));
-  }
-
-  function formatClock(sec) {
+  const formatClock = (sec) => {
     if (sec == null) return "";
     const m = Math.floor(sec / 60);
     const s = sec % 60;
@@ -173,7 +250,7 @@ if (globalQuery) {
     const mm = String(m % 60).padStart(2, "0");
     const ss = String(s).padStart(2, "0");
     return h ? `${h}:${mm}:${ss}` : `${mm}:${ss}`;
-  }
+  };
 
   function renderGroup(title, hits, highlightRe) {
     if (!hits.length) return null;
@@ -189,6 +266,7 @@ if (globalQuery) {
       const a = document.createElement("a");
       a.className = "global-hit";
       a.href = hit.href;
+      if (onNavigate) a.addEventListener("click", onNavigate);
       const top = document.createElement("span");
       top.className = "global-hit-title";
       top.append(makeHighlightFragment(hit.title, highlightRe));
@@ -212,18 +290,18 @@ if (globalQuery) {
     return sec;
   }
 
-  function renderGlobalResults() {
-    const raw = normalizeText(globalQuery.value).trim();
+  function renderResults() {
+    const raw = normalizeText(inputEl.value).trim();
     if (!raw) {
-      panel.hidden = true;
-      panel.replaceChildren();
+      panelEl.hidden = true;
+      panelEl.replaceChildren();
       return;
     }
-    ensureSearchIndex();
-    ensureTranscripts();
-    panel.hidden = false;
-    if (searchState !== "ready" || !searchData) {
-      panel.textContent = labels.loading;
+    loadSharedSearchIndex(indexSrc);
+    loadSharedTranscripts(transcriptSrc);
+    panelEl.hidden = false;
+    if (sharedSearchState !== "ready" || !sharedSearchData) {
+      panelEl.textContent = labels.loading;
       return;
     }
     const terms = raw.toLowerCase().split(" ").filter(Boolean);
@@ -247,8 +325,8 @@ if (globalQuery) {
     };
 
     const dbScored = [];
-    for (let i = 0; i < (searchData.db || []).length; i++) {
-      const entry = searchData.db[i];
+    for (let i = 0; i < (sharedSearchData.db || []).length; i++) {
+      const entry = sharedSearchData.db[i];
       const title = locale === "zh" ? entry.title_zh : entry.title_en;
       const titlesLow = [
         normalizeText(entry.title_en).toLowerCase(),
@@ -274,8 +352,8 @@ if (globalQuery) {
     const dbHits = dbScored.slice(0, 6).map((x) => x.hit);
 
     const guideScored = [];
-    for (let i = 0; i < (searchData.guides || []).length; i++) {
-      const g = searchData.guides[i];
+    for (let i = 0; i < (sharedSearchData.guides || []).length; i++) {
+      const g = sharedSearchData.guides[i];
       if (g.locale !== locale) continue;
       const titleLow = normalizeText(g.title).toLowerCase();
       const hay = normalizeText(g.title + " " + g.summary + " " + g.body).toLowerCase();
@@ -300,8 +378,8 @@ if (globalQuery) {
     const guideHits = guideScored.map((x) => x.hit);
 
     const amaScored = [];
-    for (let i = 0; i < (searchData.ama || []).length; i++) {
-      const r = searchData.ama[i];
+    for (let i = 0; i < (sharedSearchData.ama || []).length; i++) {
+      const r = sharedSearchData.ama[i];
       if (r.locale !== locale) continue;
       const titleLow = normalizeText(`${r.day} ${r.topic}`).toLowerCase();
       const hay = normalizeText(r.day + " " + r.topic + " " + r.body).toLowerCase();
@@ -325,8 +403,8 @@ if (globalQuery) {
     amaScored.sort((a, b) => b.score - a.score || a.idx - b.idx);
     const amaHits = amaScored.slice(0, 5).map((x) => x.hit);
 
-    if (transcriptMap && amaHits.length < 7) {
-      for (const [day, passages] of transcriptMap.entries()) {
+    if (sharedTranscriptMap && amaHits.length < 7) {
+      for (const [day, passages] of sharedTranscriptMap.entries()) {
         for (const p of passages) {
           if (terms.every((t) => p.low.includes(t))) {
             const idx = p.low.indexOf(terms[0]);
@@ -360,35 +438,93 @@ if (globalQuery) {
     if (g1) frag.append(g1);
     if (g2) frag.append(g2);
     if (g3) frag.append(g3);
-    panel.replaceChildren(frag);
+    panelEl.replaceChildren(frag);
   }
 
-  globalQuery.addEventListener("focus", () => {
-    ensureSearchIndex();
-    ensureTranscripts();
+  searchListeners.add(() => {
+    if (inputEl.value.trim()) renderResults();
+  });
+  inputEl.addEventListener("focus", () => {
+    loadSharedSearchIndex(indexSrc);
+    loadSharedTranscripts(transcriptSrc);
   }, {once: true});
-  globalQuery.addEventListener("input", renderGlobalResults);
+  inputEl.addEventListener("input", renderResults);
+  return { renderResults, preload: () => loadSharedSearchIndex(indexSrc) };
+}
+
+const globalQuery = document.getElementById("global-query");
+if (globalQuery) {
+  const wrap = document.getElementById("global-search-wrap");
+  const panel = document.getElementById("global-results");
+  const api = attachGlobalSearch(globalQuery, panel, wrap);
   globalQuery.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
       globalQuery.value = "";
-      renderGlobalResults();
+      api?.renderResults();
       globalQuery.blur();
-    }
-  });
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "/" && !event.altKey && !event.ctrlKey && !event.metaKey
-        && !event.target.closest("input, textarea, select, [contenteditable]")) {
-      event.preventDefault();
-      globalQuery.focus();
     }
   });
   window.addEventListener("load", () => {
     if ("requestIdleCallback" in window) {
-      window.requestIdleCallback(ensureSearchIndex, {timeout: 1200});
+      window.requestIdleCallback(() => api?.preload(), {timeout: 1200});
     } else {
-      window.setTimeout(ensureSearchIndex, 200);
+      window.setTimeout(() => api?.preload(), 200);
     }
   }, {once: true});
+}
+
+const searchModal = document.getElementById("nav-search-modal");
+const searchOpenBtn = document.getElementById("nav-search-open");
+const modalQuery = document.getElementById("nav-search-query");
+const modalResults = document.getElementById("nav-search-results");
+if (searchModal && searchOpenBtn && modalQuery && modalResults) {
+  const closeModal = () => {
+    searchModal.hidden = true;
+    document.body.style.overflow = "";
+  };
+  const modalApi = attachGlobalSearch(modalQuery, modalResults, searchModal, closeModal);
+  const openModal = () => {
+    if (mobileDrawer && !mobileDrawer.hidden) {
+      mobileDrawer.hidden = true;
+      drawerToggle?.setAttribute("aria-expanded", "false");
+    }
+    searchModal.hidden = false;
+    document.body.style.overflow = "hidden";
+    modalApi?.preload();
+    modalQuery.focus();
+    modalQuery.select();
+  };
+  searchOpenBtn.addEventListener("click", () => {
+    if (globalQuery && window.scrollY < 260) {
+      globalQuery.focus();
+      globalQuery.scrollIntoView({behavior: "smooth", block: "center"});
+    } else {
+      openModal();
+    }
+  });
+  searchModal.querySelectorAll("[data-search-close]").forEach((el) => el.addEventListener("click", closeModal));
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !searchModal.hidden) {
+      closeModal();
+      return;
+    }
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+      event.preventDefault();
+      if (searchModal.hidden) openModal();
+      else closeModal();
+      return;
+    }
+    if (event.key === "/" && !event.altKey && !event.ctrlKey && !event.metaKey
+        && !event.target.closest("input, textarea, select, [contenteditable]")) {
+      if (globalQuery) {
+        event.preventDefault();
+        globalQuery.focus();
+      } else if (!document.getElementById("query")) {
+        event.preventDefault();
+        openModal();
+      }
+    }
+  });
 }
 
 // 2. AMA Archive Page Search (preserved 100%)

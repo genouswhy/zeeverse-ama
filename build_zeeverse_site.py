@@ -78,19 +78,27 @@ COPY = {
     "en": {
         "lang": "en",
         "site_title": "Zeeverse Guide & AMA Archive",
-        "brand_note": "Guide & AMA",
+        "brand_note": "Hub",
         "skip": "Skip to content",
+        "nav_group_guides": "Guides",
+        "nav_group_db": "Database",
+        "nav_group_tools": "Tools",
         "nav_guides": "Start Here",
         "nav_quests": "Quests",
+        "nav_mulcher": "World Boss Mulcher",
         "nav_builds": "Builds",
         "nav_zees": "Zeedex",
         "nav_items": "Items & Gear",
         "nav_economy": "Economy",
         "nav_xp": "XP Calc",
         "nav_sim": "Battle Sim",
-        "nav_treasure": "Treasure",
+        "nav_treasure": "Treasure Maps",
         "nav_ama": "AMA",
+        "nav_links": "Links",
         "nav_heist": "Heist",
+        "menu_label": "Toggle navigation menu",
+        "quick_search": "Search entire site",
+        "quick_search_placeholder": "Search Zees, items, quests, builds, guides, links, or AMAs…",
         "archive": "All AMAs",
         "archive_title": "Zeeverse AMA archive",
         "intro": "Write-ups of the biweekly community call, kept in English and Chinese: what the team said, when it lands, and what is still unconfirmed.",
@@ -147,19 +155,27 @@ COPY = {
     "zh": {
         "lang": "zh-CN",
         "site_title": "Zeeverse 综合攻略站与 AMA 档案",
-        "brand_note": "攻略站 · AMA",
+        "brand_note": "百科",
         "skip": "跳到正文",
+        "nav_group_guides": "攻略",
+        "nav_group_db": "图鉴",
+        "nav_group_tools": "工具",
         "nav_guides": "新手入门",
         "nav_quests": "任务攻略",
+        "nav_mulcher": "世界 Boss Mulcher",
         "nav_builds": "常用 Build",
         "nav_zees": "Zee 全图鉴",
         "nav_items": "装备与物品",
         "nav_economy": "代币与经济",
         "nav_xp": "升级计算器",
         "nav_sim": "战斗模拟",
-        "nav_treasure": "藏宝图",
+        "nav_treasure": "藏宝图点位",
         "nav_ama": "AMA 档案",
+        "nav_links": "链接与致谢",
         "nav_heist": "金库提案",
+        "menu_label": "展开或收起导航菜单",
+        "quick_search": "全站快捷搜索",
+        "quick_search_placeholder": "搜宠物、物品、任务、Build、攻略、链接或 AMA…",
         "archive": "全部 AMA",
         "archive_title": "Zeeverse AMA 档案",
         "intro": "双周社区通话的中英文纪要，记录团队的说法、时间点和仍待确认的细节。",
@@ -242,21 +258,107 @@ def html_page(
     loc = locale_prefix_for(locale)
     home = root + loc + "index.html"
 
-    nav_items = [
-        ("guides", words["nav_guides"], root + loc + "guides/index.html"),
-        ("quests", words["nav_quests"], root + loc + "quests/index.html"),
-        ("builds", words["nav_builds"], root + loc + "builds/index.html"),
-        ("zees", words["nav_zees"], root + loc + "db/zees.html"),
-        ("items", words["nav_items"], root + loc + "db/items.html"),
-        ("economy", words["nav_economy"], root + loc + "economy/index.html"),
-        ("xp", words["nav_xp"], root + loc + "tools/xp-calculator.html"),
-        ("sim", words["nav_sim"], root + loc + "tools/battle-simulator.html"),
-        ("treasure", words["nav_treasure"], root + loc + "tools/treasure-maps.html"),
-        ("ama", words["nav_ama"], root + loc + "ama/index.html"),
+    is_zh = locale == "zh"
+    nav_schema = [
+        {
+            "kind": "group",
+            "id": "group-guides",
+            "label": words["nav_group_guides"],
+            "keys": {"guides", "quests", "mulcher", "economy"},
+            "items": [
+                ("guides", "🧭", words["nav_guides"], "3 步开荒、世界地图与升级进化" if is_zh else "Starter roadmap, map & evolution", root + loc + "guides/index.html"),
+                ("quests", "📜", words["nav_quests"], "主线三章 + 10 条独立图文" if is_zh else "Campaign + 10 standalone quests", root + loc + "quests/index.html"),
+                ("mulcher", "🌿", words["nav_mulcher"], "平民单刷、30m 刷新与 100% 掉落" if is_zh else "Solo tactics, 30m respawn & drops", root + loc + "guides/mulcher.html"),
+                ("economy", "💰", words["nav_economy"], "$VEE / Gold / Spirit 互转速查" if is_zh else "$VEE / Gold / Spirit pathfinder", root + loc + "economy/index.html"),
+            ],
+        },
+        {
+            "kind": "group",
+            "id": "group-db",
+            "label": words["nav_group_db"],
+            "keys": {"zees", "items", "treasure"},
+            "items": [
+                ("zees", "🐉", words["nav_zees"], "27 宠面板、随从被动与 7 属性克制" if is_zh else "27 Zees, follower perks & wheel", root + loc + "db/zees.html"),
+                ("items", "🛡️", words["nav_items"], "9 套实盘套装与 408 物品原画" if is_zh else "9 gear sets & 408 official items", root + loc + "db/items.html"),
+                ("treasure", "🗺️", words["nav_treasure"], "9 处 v1.21+ 实拍线索与挖宝站位" if is_zh else "9 verified parchment clue spots", root + loc + "tools/treasure-maps.html"),
+            ],
+        },
+        {"kind": "link", "key": "builds", "icon": "⚔️", "label": words["nav_builds"], "href": root + loc + "builds/index.html"},
+        {
+            "kind": "group",
+            "id": "group-tools",
+            "label": words["nav_group_tools"],
+            "keys": {"sim", "xp"},
+            "items": [
+                ("sim", "🎮", words["nav_sim"], "3v3/5v5 装备面板、批量推演与日志" if is_zh else "3v3/5v5 gear panels & batch replay", root + loc + "tools/battle-simulator.html"),
+                ("xp", "⚡", words["nav_xp"], "Lv.1–99 经验、场次与回体测算" if is_zh else "Lv.1–99 runs & energy calculator", root + loc + "tools/xp-calculator.html"),
+            ],
+        },
+        {"kind": "link", "key": "ama", "icon": "🎙️", "label": words["nav_ama"], "href": root + loc + "ama/index.html"},
+        {"kind": "link", "key": "links", "icon": "🔗", "label": words["nav_links"], "href": root + loc + "links/index.html"},
     ]
-    nav_html = "".join(
-        f'<a href="{href}"{" aria-current=\"page\"" if key == active_nav else ""}>{escape(label)}</a>'
-        for key, label, href in nav_items
+
+    nav_parts = []
+    drawer_parts = []
+    for entry in nav_schema:
+        if entry["kind"] == "link":
+            cur = ' aria-current="page"' if entry["key"] == active_nav else ""
+            nav_parts.append(f'<a class="nav-link" href="{entry["href"]}"{cur}>{escape(entry["label"])}</a>')
+            drawer_parts.append(
+                f'<a class="drawer-direct" href="{entry["href"]}"{cur}>'
+                f'<span aria-hidden="true">{entry["icon"]}</span><span>{escape(entry["label"])}</span></a>'
+            )
+        else:
+            group_active = active_nav in entry["keys"]
+            active_cls = " is-active" if group_active else ""
+            menu_links = []
+            drawer_sub = []
+            for key, icon, label, sub, href in entry["items"]:
+                cur = ' aria-current="page"' if key == active_nav else ""
+                menu_links.append(
+                    f'<a class="nav-menu-item" href="{href}"{cur}>'
+                    f'<span class="nav-menu-icon" aria-hidden="true">{icon}</span>'
+                    f'<span class="nav-menu-text"><strong>{escape(label)}</strong><small>{escape(sub)}</small></span></a>'
+                )
+                drawer_sub.append(
+                    f'<a class="drawer-item" href="{href}"{cur}>'
+                    f'<span aria-hidden="true">{icon}</span>'
+                    f'<span><strong>{escape(label)}</strong><small>{escape(sub)}</small></span></a>'
+                )
+            nav_parts.append(
+                f'<div class="nav-group" data-nav-group="{entry["id"]}">'
+                f'<button type="button" class="nav-trigger{active_cls}" aria-expanded="false" aria-haspopup="true">'
+                f'<span>{escape(entry["label"])}</span><span class="nav-caret" aria-hidden="true">▾</span></button>'
+                f'<div class="nav-menu" role="menu" hidden>{"".join(menu_links)}</div></div>'
+            )
+            drawer_parts.append(
+                f'<div class="drawer-group"><div class="drawer-group-title">{escape(entry["label"])}</div>'
+                f'<div class="drawer-subgrid">{"".join(drawer_sub)}</div></div>'
+            )
+
+    nav_html = "".join(nav_parts)
+    drawer_html = (
+        f'<div id="mobile-nav-drawer" class="mobile-drawer" hidden>'
+        f'<div class="wrap mobile-drawer-inner">{"".join(drawer_parts)}</div></div>'
+    )
+    search_modal = (
+        f'<div id="nav-search-modal" class="search-modal" role="dialog" aria-modal="true" '
+        f'aria-label="{escape(words["quick_search"])}" hidden '
+        f'data-root-prefix="{root}" data-search-index="{root}site-search-index.js" '
+        f'data-transcript-index="{root}transcript-search.js">'
+        f'<div class="search-modal-backdrop" data-search-close></div>'
+        f'<div class="search-modal-card">'
+        f'<div class="search-modal-bar">'
+        f'<label class="search-field" style="max-width:100%;flex:1">'
+        f'<span class="magnifier" aria-hidden="true"></span>'
+        f'<input id="nav-search-query" type="search" autocomplete="off" '
+        f'aria-label="{escape(words["quick_search"])}" '
+        f'placeholder="{escape(words["quick_search_placeholder"])}">'
+        f'</label>'
+        f'<button type="button" class="search-modal-close" data-search-close aria-label="{"关闭" if is_zh else "Close"}">Esc</button>'
+        f'</div>'
+        f'<div id="nav-search-results" class="search-modal-results" aria-live="polite" hidden></div>'
+        f'</div></div>'
     )
 
     switcher = ""
@@ -292,6 +394,7 @@ def html_page(
   <a href="https://zeeverse.com/news/" target="_blank" rel="noopener">Release Notes</a>
   <a href="https://gamedocs.zeeverse.com/" target="_blank" rel="noopener">Game Docs</a>
   <a href="{root}{loc}ama/index.html">{escape(words["nav_ama"])}</a>
+  <a href="{root}{loc}links/index.html">{escape(words["nav_links"])}</a>
 </span>
 </div></footer>"""
 
@@ -309,10 +412,17 @@ def html_page(
 <header class="bar"><div class="wrap">
 <a class="brand" href="{home}"><strong>Zeeverse</strong><span>{words["brand_note"]}</span></a>
 <nav class="site-nav" aria-label="Primary">{nav_html}</nav>
-<div class="actions">{switcher}
+<div class="actions">
+<button class="nav-search-btn" type="button" id="nav-search-open" aria-label="{escape(words["quick_search"])}" title="{escape(words["quick_search"])} (/)">
+<span class="magnifier" aria-hidden="true"></span><kbd aria-hidden="true">/</kbd>
+</button>{switcher}
 <button class="theme" type="button" data-dark="{words["dark"]}" data-light="{words["light"]}" hidden>
 <span class="moon" aria-hidden="true">☾</span><span class="sun" aria-hidden="true">☀</span>
-</button></div></div>{progress}</header>
+</button>
+<button class="nav-menu-btn" type="button" id="nav-drawer-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="{escape(words["menu_label"])}">
+<span class="menu-bars" aria-hidden="true">☰</span>
+</button></div></div>{progress}{drawer_html}</header>
+{search_modal}
 {contents}
 {footer}
 <script src="{root}site.js" defer></script>{engine_script}{tools_script}{sim_script}
@@ -911,7 +1021,7 @@ def portal_home_page(locale: str, guides: list[dict], latest_ama: tuple, ama_cou
         f"""<section class="portal-section">
   <div class="section-head">
     <h2>{escape(words["credits_heading"])}</h2>
-    <span style="color:var(--muted);font-size:.84rem">{"向长期深耕 Zeeverse 的中文社区创作者致敬" if is_zh else "Built on the shoulders of dedicated Zeeverse community creators"}</span>
+    <a class="section-more" href="{root}{loc}links/index.html">{"全部官方与社区链接 →" if is_zh else "All Official & Community Links →"}</a>
   </div>
   <div class="credit-grid">
     <article class="credit-card">
@@ -1319,6 +1429,145 @@ def xp_calculator_page(locale: str, xp_data: dict) -> str:
   </section>
 </div>
 <script id="page-data" type="application/json">{payload}</script>
+</main>"""
+
+
+def links_page(locale: str, rel_path: str) -> str:
+    is_zh = locale == "zh"
+    root = root_prefix_for(rel_path)
+    loc = locale_prefix_for(locale)
+    heist_href = root + ("heist/index.html" if is_zh else "heist/en.html")
+
+    official_cards = [
+        ("🌐", "Zeeverse 官网主页" if is_zh else "Official Website", "Official",
+         "官方门户、游戏介绍、世界观与活动入口。" if is_zh else "Main official Zeeverse portal, lore, events, and ecosystem links.",
+         "https://zee-verse.com/", "zee-verse.com"),
+        ("🎮", "网页版直接游玩" if is_zh else "Play in Browser", "Web Client",
+         "官方 WebGL 客户端入口，无需下载即可直连大世界。" if is_zh else "Official browser client—jump straight into Zeme with no download.",
+         "https://play.zeeverse.com/", "play.zeeverse.com"),
+        ("📘", "官方游戏文档 & 图鉴" if is_zh else "Official Game Docs", "Game Docs",
+         "官方 Zeedex 基础面板、技能说明、机制与开发路线图。" if is_zh else "Official Zeedex base stats, gameplay mechanics, and live roadmap.",
+         "https://gamedocs.zeeverse.com/", "gamedocs.zeeverse.com"),
+        ("📰", "官方更新公告" if is_zh else "Release Notes & News", "Patch Notes",
+         "所有大版本更新日志、装备平衡调整与活动通知原文。" if is_zh else "Official patch notes, gear rebalances, and seasonal announcements.",
+         "https://zeeverse.com/news/", "zeeverse.com/news/"),
+        ("𝕏", "官方 X / Twitter" if is_zh else "Official X / Twitter", "@ZeeverseGame",
+         "最新动态、维护提醒、AMA 预告与社区活动发布。" if is_zh else "Live updates, maintenance alerts, AMA schedules, and announcements.",
+         "https://x.com/ZeeverseGame", "x.com/ZeeverseGame"),
+        ("💬", "官方 Discord 社区" if is_zh else "Official Discord", "Community",
+         "官方公告频道、中文交流区、交易频道与 Bug 反馈。" if is_zh else "Official announcements, dev-log, trading, regional chats, and support.",
+         "https://discord.gg/NnHk3hfTmZ", "discord.gg/NnHk3hfTmZ"),
+        ("▶️", "官方 YouTube" if is_zh else "Official YouTube", "@ZeeverseGame",
+         "官方宣传片、版本前瞻视频与玩法展示。" if is_zh else "Official trailers, patch previews, and gameplay showcases.",
+         "https://www.youtube.com/@ZeeverseGame", "youtube.com/@ZeeverseGame"),
+        ("✍️", "官方 Medium 博客" if is_zh else "Official Medium", "Blog",
+         "团队长文公告、经济设计与早期开发日志归档。" if is_zh else "Long-form dev blogs, economy write-ups, and historical posts.",
+         "https://zeeverse.medium.com/", "zeeverse.medium.com"),
+        ("✈️", "官方 Telegram 频道" if is_zh else "Official Telegram", "Chat & News",
+         "官方电报交流群与公告广播频道（下方附公告频道直链）。" if is_zh else "Official Telegram community group (announcement channel linked below).",
+         "https://t.me/zeeversegame", "t.me/zeeversegame"),
+    ]
+    official_html = "".join(
+        f'<a class="link-card" href="{url}" target="_blank" rel="noopener">'
+        f'<div class="link-card-head"><span class="link-card-title"><span aria-hidden="true">{icon}</span>{escape(title)}</span>'
+        f'<span class="badge badge-mono">{escape(tag)}</span></div>'
+        f'<p>{escape(desc)}</p><span class="link-card-url">{escape(short)} ↗</span></a>'
+        for icon, title, tag, desc, url, short in official_cards
+    )
+
+    return f"""<main class="wrap tool-page" id="main">
+<section class="hero">
+  <div class="hero-top">
+    <p class="kicker">Zeeverse · {"官方入口、社区作者与站长主页" if is_zh else "Official Links, Creators & Maintainer"}</p>
+    <span class="patch-pill">v{CURRENT_PATCH} · {"全部外链已核验" if is_zh else "Verified Directory"}</span>
+  </div>
+  <h1>{"官方链接、社区攻略作者与站长主页" if is_zh else "Official Links, Community Creators & Maintainer"}</h1>
+  <p class="intro">{"一站汇总 Zeeverse 官方主页、游戏入口、文档与社媒频道，致谢核心社区攻略作者 關關 与 Jayden，并附上本站维护者主页。建议收藏本页防钓鱼。" if is_zh else "Verified directory of official Zeeverse portals, social channels, download stores, community guide creators (GuanGuan & Jayden), and the site maintainer—bookmark safely to avoid phishing lookalikes."}</p>
+  <div class="alert-banner info" style="margin-top:.9rem;margin-bottom:0">
+    {"🔒 安全防钓鱼提醒：官方网页客户端仅认准 play.zeeverse.com，官网为 zee-verse.com / zeeverse.com，官方文档为 gamedocs.zeeverse.com。本站为纯静态玩家攻略站，绝不索要钱包连接、签名或私钥。" if is_zh else "🔒 Anti-Phishing Notice: The only official web client is play.zeeverse.com, official portals are zee-verse.com / zeeverse.com, and official docs are gamedocs.zeeverse.com. This static community hub never asks to connect a wallet or sign transactions."}
+  </div>
+</section>
+
+<section class="portal-section">
+  <div class="section-head">
+    <h2>{"一、Zeeverse 官方主页、文档与社交媒体" if is_zh else "1. Official Zeeverse Portals & Socials"}</h2>
+    <span style="color:var(--muted);font-size:.84rem">{"均核验自官网 zee-verse.com 与 gamedocs.zeeverse.com" if is_zh else "Verified directly from zee-verse.com & gamedocs.zeeverse.com"}</span>
+  </div>
+  <div class="link-grid">{official_html}</div>
+  <div class="link-strip">
+    <div class="link-strip-row">
+      <strong>{"📱 客户端下载" if is_zh else "📱 Downloads"}</strong>
+      <a class="link-chip" href="https://store.epicgames.com/p/zeeverse-92a34e" target="_blank" rel="noopener">Epic Games Store ↗</a>
+      <a class="link-chip" href="https://apps.apple.com/lv/app/zeeverse/id6755680403" target="_blank" rel="noopener">App Store (iOS) ↗</a>
+      <a class="link-chip" href="https://play.google.com/store/apps/details?id=com.zeeverse.zee" target="_blank" rel="noopener">Google Play (Android) ↗</a>
+      <a class="link-chip" href="https://t.me/zeeverseannouncement" target="_blank" rel="noopener">{"Telegram 公告频道 ↗" if is_zh else "Telegram Announcements ↗"}</a>
+    </div>
+    <div class="link-strip-row">
+      <strong>{"🏪 市场与合集" if is_zh else "🏪 Market & NFTs"}</strong>
+      <a class="link-chip" href="https://zeeverse.com/app/account?tab=market" target="_blank" rel="noopener">{"官方 Market ↗" if is_zh else "Official Market ↗"}</a>
+      <a class="link-chip" href="https://opensea.io/collection/zeeverse-masks" target="_blank" rel="noopener">OpenSea · Masks ↗</a>
+      <a class="link-chip" href="https://opensea.io/collection/zeeverse-items" target="_blank" rel="noopener">OpenSea · Items ↗</a>
+      <a class="link-chip" href="https://opensea.io/collection/zeeverse-lands" target="_blank" rel="noopener">OpenSea · Lands ↗</a>
+      <a class="link-chip" href="https://gamedocs.zeeverse.com/gameplay/roadmap-wip" target="_blank" rel="noopener">{"官方路线图 ↗" if is_zh else "Official Roadmap ↗"}</a>
+    </div>
+  </div>
+</section>
+
+<section class="portal-section">
+  <div class="section-head">
+    <h2>{"二、特别致谢：社区攻略作者主页" if is_zh else "2. Community Guide Creators & Credits"}</h2>
+    <span style="color:var(--muted);font-size:.84rem">{"感谢长期无私分享的 Zeeverse 社区先驱" if is_zh else "Huge thanks to the creators who documented Zeeverse early"}</span>
+  </div>
+  <div class="credit-grid">
+    <article class="credit-card">
+      <div class="credit-card-top">
+        <h3>{"關關（GuanGuan） · Notion 图文全攻略主页" if is_zh else "GuanGuan · Notion Written Guide Hub"}</h3>
+        <span class="badge badge-official">{"图文原出处" if is_zh else "Written Guides"}</span>
+      </div>
+      <p>{"本站账号注册与钱包流转、10 条经典任务全流程、萨满技能表、经济体系及高频社区冷知识的核心参考来源。全站各任务与专题页内均保留了对应的原站直链致谢。" if is_zh else "Core reference for wallet setup, all 10 classic quest walkthroughs, Shamanism spells, economy basics, and community tips—credited with direct links across every related guide and quest page."}</p>
+      <div class="spotlight-links">
+        <a class="btn-link primary" href="https://guanguangjo.notion.site/Zeeverse-94424c0cd9c24a6d9c23f0afba1bb48b" target="_blank" rel="noopener">{"访问關關 Notion 主页 ↗" if is_zh else "Open GuanGuan's Notion ↗"}</a>
+        <a class="btn-link" href="{root}{loc}quests/index.html">{"站内任务攻略专区 →" if is_zh else "On-Site Quests Hub →"}</a>
+      </div>
+    </article>
+    <article class="credit-card">
+      <div class="credit-card-top">
+        <h3>{"Jayden（@jaydenyapTV） · YouTube 视频教程主页" if is_zh else "Jayden (@jaydenyapTV) · YouTube Channel"}</h3>
+        <span class="badge badge-verified">{"视频原出处" if is_zh else "Video Walkthroughs"}</span>
+      </div>
+      <p>{"本站主支线任务实机演示、防卡关细节（Kleg 任务道具、真理药水、The Oath 流程等）与生活技能实操的核心视频参考来源；任务攻略支持按章节时间戳直跳原视频。" if is_zh else "Core video walkthrough source for step-by-step quests, anti-softlock details (Kleg quest items, Potion of Truth, The Oath), and life-skill demos—linked with exact timestamps in our quest guides."}</p>
+      <div class="spotlight-links">
+        <a class="btn-link primary" href="https://www.youtube.com/@jaydenyapTV" target="_blank" rel="noopener">{"访问 @jaydenyapTV 频道 ↗" if is_zh else "Visit @jaydenyapTV ↗"}</a>
+        <a class="btn-link" href="https://www.youtube.com/watch?v=BHaNoaDcevI" target="_blank" rel="noopener">{"任务合集视频 ↗" if is_zh else "Quest Tutorials Video ↗"}</a>
+      </div>
+    </article>
+  </div>
+  <div class="link-strip" style="margin-top:.9rem">
+    <div class="link-strip-row">
+      <strong>{"🧰 社区生态站" if is_zh else "🧰 Community"}</strong>
+      <a class="link-chip" href="https://zeeverse.tools/" target="_blank" rel="noopener">Zeeverse.tools ↗</a>
+    </div>
+  </div>
+</section>
+
+<section class="portal-section">
+  <div class="section-head">
+    <h2>{"三、本站维护者（站长主页）" if is_zh else "3. Site Maintainer"}</h2>
+    <span style="color:var(--muted);font-size:.84rem">{"攻略纠错、实盘数据核对与新工具建议欢迎随时交流" if is_zh else "Feedback, patch corrections, and new tool ideas are always welcome"}</span>
+  </div>
+  <article class="maintainer-card">
+    <div class="credit-card-top">
+      <h3>{"@genouswhy · Zeeverse 玩家攻略百科 & AMA 档案站长" if is_zh else "@genouswhy · Zeeverse Guide Hub & AMA Archive Maintainer"}</h3>
+      <span class="badge badge-mono">Maintainer</span>
+    </div>
+    <p>{"持续整理双语社区 AMA 原声转录、v1.21+ 实盘机制核验、Zee 全图鉴与 3v3/5v5 战斗模拟器、以及藏宝图点位整理。欢迎在 X / Twitter 上交流攻略心得、反馈页面问题或提交新的藏宝图与实测线索！" if is_zh else "Maintaining the bilingual AMA audio archive, v1.21+ gameplay guides, Zeedex & 3v3/5v5 Battle Simulator, and Treasure Map tracker. Reach out on X / Twitter for strategy chats, bug reports, or new dig spot tips!"}</p>
+    <div class="spotlight-links">
+      <a class="btn-link primary" href="https://x.com/genouswhy" target="_blank" rel="noopener">{"𝕏 访问站长推特 @genouswhy ↗" if is_zh else "𝕏 Follow @genouswhy on X ↗"}</a>
+      <a class="btn-link" href="https://github.com/genouswhy/zeeverse-ama" target="_blank" rel="noopener">{"GitHub 仓库 ↗" if is_zh else "GitHub Repo ↗"}</a>
+      <a class="btn-link" href="{heist_href}">{"站内提案：Heist 金库祭坛 →" if is_zh else "Proposal: Heist Vault Altar →"}</a>
+    </div>
+  </article>
+</section>
 </main>"""
 
 
@@ -2188,6 +2437,16 @@ def build_global_search_index(datasets: dict, guides: dict, quest_guides: dict, 
             "search": f"treasure map 藏宝图 挖宝 #{sp['num']} {sp['region']} {sp['region_zh']} {sp['title_en']} {sp['title_zh']} {sp['landmark_en']} {sp['landmark_zh']} {sp['route_en']} {sp['route_zh']}".lower(),
         })
 
+    db_entries.append({
+        "title_en": "Official Links, Community Creators (GuanGuan / Jayden) & Maintainer (@genouswhy)",
+        "title_zh": "官方主页、推特、Discord、關關 / Jayden 与站长 @genouswhy 链接导航",
+        "sub_en": "Verified zee-verse.com, play.zeeverse.com, gamedocs, @ZeeverseGame X/Discord/YouTube, App Store/Epic, GuanGuan, Jayden & @genouswhy.",
+        "sub_zh": "核验版 Zeeverse 官网、网页游玩、官方文档、官推/Discord/下载入口、關關 Notion、Jayden YouTube 与站长 @genouswhy 推特主页。",
+        "badge": "Links",
+        "path": "links/index.html",
+        "search": "official links twitter x.com discord youtube medium telegram epic app store google play opensea market guanguan jayden jaydenyaptv genouswhy 官网 官方 推特 社区 链接 致谢 下载 關關 站长",
+    })
+
     guide_entries = []
     for locale, glist in guides.items():
         for g in glist:
@@ -2363,7 +2622,7 @@ def build(reports, output, embed_origin=None, media_base=None, image_base=None):
             files[rel_g] = html_page(
                 locale, rel_g, f"{g['title']} · {SITE_NAME}",
                 guide_page(locale, g, glist, datasets["mulcher"], rel_g),
-                article=True, active_nav="guides",
+                article=True, active_nav=("mulcher" if g["slug"] == "mulcher" else "guides"),
             )
 
         rel_quests = f"{prefix}quests/index.html"
@@ -2431,6 +2690,13 @@ def build(reports, output, embed_origin=None, media_base=None, image_base=None):
             active_nav="treasure", include_tools_js=True,
         )
 
+        rel_links = f"{prefix}links/index.html"
+        files[rel_links] = html_page(
+            locale, rel_links, f"{words['nav_links']} · {SITE_NAME}",
+            links_page(locale, rel_links),
+            active_nav="links",
+        )
+
         # Preserve legacy toolbox URL cleanly for backward compatibility
         rel_toolbox = f"{prefix}tools/toolbox.html"
         files[rel_toolbox] = html_page(
@@ -2462,6 +2728,8 @@ def build(reports, output, embed_origin=None, media_base=None, image_base=None):
             content = content.replace('tools.js" defer>', f'tools.js?v={tools_version}" defer>', 1)
             content = content.replace('battle-sim-engine.js" defer>', f'battle-sim-engine.js?v={sim_eng_version}" defer>', 1)
             content = content.replace('battle-sim-ui.js" defer>', f'battle-sim-ui.js?v={sim_ui_version}" defer>', 1)
+            content = content.replace('site-search-index.js"', f'{search_index_src}"')
+            content = content.replace('transcript-search.js"', f'{transcript_index_src}"')
             if embed_origin:
                 prefix = root_prefix_for(filename)
                 script = f'<script src="{prefix}surf-bridge.js" data-parent-origin="{escape(embed_origin)}"></script>\n'
