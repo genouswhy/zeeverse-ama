@@ -900,6 +900,40 @@ def export_elements(source_root: Path) -> dict:
     }
 
 
+def _build_traits(spec: tuple[tuple[str, int], ...]) -> list[dict]:
+    return [{"stat": s, "level": lv} for s, lv in spec]
+
+
+TRAIT_TEMPLATES: dict[str, dict] = {
+    "2hp2def_5":   {"traits": _build_traits((("hp", 5), ("hp", 5), ("def", 5), ("def", 5))),       "zh": "2血2防 Lv.5",  "en": "2HP+2DEF L5"},
+    "4hp_5":       {"traits": _build_traits((("hp", 5), ("hp", 5), ("hp", 5), ("hp", 5))),         "zh": "4血 Lv.5",     "en": "4HP L5"},
+    "3dmg1spd_5":  {"traits": _build_traits((("dmg", 5), ("dmg", 5), ("dmg", 5), ("spd", 5))),     "zh": "3攻1速 Lv.5",  "en": "3DMG+1SPD L5"},
+    "4dmg_5":      {"traits": _build_traits((("dmg", 5), ("dmg", 5), ("dmg", 5), ("dmg", 5))),     "zh": "4攻 Lv.5",     "en": "4DMG L5"},
+    "2hp2def_10":  {"traits": _build_traits((("hp", 10), ("hp", 10), ("def", 10), ("def", 10))),   "zh": "2血2防 Lv.10", "en": "2HP+2DEF L10"},
+    "2hp2dmg_10":  {"traits": _build_traits((("hp", 10), ("hp", 10), ("dmg", 10), ("dmg", 10))),   "zh": "2血2攻 Lv.10", "en": "2HP+2DMG L10"},
+    "4hp_10":      {"traits": _build_traits((("hp", 10), ("hp", 10), ("hp", 10), ("hp", 10))),     "zh": "4血 Lv.10",    "en": "4HP L10"},
+    "3dmg1spd_10": {"traits": _build_traits((("dmg", 10), ("dmg", 10), ("dmg", 10), ("spd", 10))), "zh": "3攻1速 Lv.10", "en": "3DMG+1SPD L10"},
+    "4dmg_10":     {"traits": _build_traits((("dmg", 10), ("dmg", 10), ("dmg", 10), ("dmg", 10))), "zh": "4攻 Lv.10",    "en": "4DMG L10"},
+    "2hp2dmg_20":  {"traits": _build_traits((("hp", 20), ("hp", 20), ("dmg", 20), ("dmg", 20))),   "zh": "2血2攻 Lv.20", "en": "2HP+2DMG L20"},
+    "4hp_20":      {"traits": _build_traits((("hp", 20), ("hp", 20), ("hp", 20), ("hp", 20))),     "zh": "4血 Lv.20",    "en": "4HP L20"},
+    "3dmg1spd_20": {"traits": _build_traits((("dmg", 20), ("dmg", 20), ("dmg", 20), ("spd", 20))), "zh": "3攻1速 Lv.20", "en": "3DMG+1SPD L20"},
+    "2dmg2spd_20": {"traits": _build_traits((("dmg", 20), ("dmg", 20), ("spd", 20), ("spd", 20))), "zh": "2攻2速 Lv.20", "en": "2DMG+2SPD L20"},
+    "4dmg_20":     {"traits": _build_traits((("dmg", 20), ("dmg", 20), ("dmg", 20), ("dmg", 20))), "zh": "4攻 Lv.20",    "en": "4DMG L20"},
+}
+
+
+def _bz(zid: str, role_zh: str, role_en: str, tpl: str | None = None, stage: str | None = None) -> dict:
+    row: dict = {"id": zid, "role_zh": role_zh, "role_en": role_en}
+    if stage:
+        row["stage"] = stage
+    if tpl:
+        t = TRAIT_TEMPLATES[tpl]
+        row["traits"] = t["traits"]
+        row["traits_zh"] = t["zh"]
+        row["traits_en"] = t["en"]
+    return row
+
+
 def export_builds() -> dict:
     return {
         "verified_patch": "1.21.2",
@@ -964,9 +998,9 @@ def export_builds() -> dict:
                     "sim_preset": "build_dungeon_entry",
                 },
                 "zees": [
-                    {"id": "drax", "stage": "evo1", "role_zh": "草·嘲讽格挡坦", "role_en": "Grass · Taunt Block Tank"},
-                    {"id": "zoomba", "stage": "evo1", "role_zh": "火·群奶净化核", "role_en": "Fire · AoE Heal/Cleanse"},
-                    {"id": "chomp", "stage": "evo1", "role_zh": "水·首跳点晕主C", "role_en": "Water · Stun Main DPS"},
+                    _bz("drax", "草·嘲讽格挡坦", "Grass · Taunt Block Tank", "2hp2def_5", "evo1"),
+                    _bz("zoomba", "火·群奶净化核", "Fire · AoE Heal/Cleanse", "4hp_5", "evo1"),
+                    _bz("chomp", "水·首跳点晕主C", "Water · Stun Main DPS", "3dmg1spd_5", "evo1"),
                 ],
                 "gear": [
                     {"id": "100420026", "label_zh": "鸟人面具（混色+10%伤）", "label_en": "Bird Person Mask (+10% mixed)"},
@@ -1006,11 +1040,11 @@ def export_builds() -> dict:
                     "sim_preset": "build_dungeon_mid",
                 },
                 "zees": [
-                    {"id": "drax", "role_zh": "Draxotl 嘲讽爆盾主坦", "role_en": "Draxotl Taunt Shield Tank"},
-                    {"id": "zoomba", "role_zh": "Zuulu 群奶净化+盲烧", "role_en": "Zuulu Heal/Cleanse + Burn"},
-                    {"id": "rako", "role_zh": "Rakoru 潜影转全体爆发", "role_en": "Rakoru Stealth AoE Burst"},
-                    {"id": "chomp", "role_zh": "Crunch 点晕+潜影点杀", "role_en": "Crunch Stun + Burst"},
-                    {"id": "taka", "role_zh": "Tonka 群体清增益输出", "role_en": "Tonka AoE Dispel DPS"},
+                    _bz("drax", "Draxotl 嘲讽爆盾主坦", "Draxotl Taunt Shield Tank", "2hp2def_10"),
+                    _bz("zoomba", "Zuulu 群奶净化+盲烧", "Zuulu Heal/Cleanse + Burn", "4hp_10"),
+                    _bz("rako", "Rakoru 潜影转全体爆发", "Rakoru Stealth AoE Burst", "3dmg1spd_10"),
+                    _bz("chomp", "Crunch 点晕+潜影点杀", "Crunch Stun + Burst", "3dmg1spd_10"),
+                    _bz("taka", "Tonka 群体清增益输出", "Tonka AoE Dispel DPS", "3dmg1spd_10"),
                 ],
                 "gear": [
                     {"id": "100220061", "label_zh": "Celestial Mask（20%吸血）", "label_en": "Celestial Mask (20% Lifesteal)"},
@@ -1050,11 +1084,11 @@ def export_builds() -> dict:
                     "sim_preset": "build_dungeon_endgame",
                 },
                 "zees": [
-                    {"id": "sacred-inaji", "role_zh": "半伤嘲讽反伤+充能主坦", "role_en": "Reflect Taunt + Surge Tank"},
-                    {"id": "inti", "role_zh": "抢速窃益+群体清增益", "role_en": "Speed Lead + Buff Steal"},
-                    {"id": "yutu", "role_zh": "弹射眩晕+全队灼烧压血", "role_en": "Bounce Stun + Team Burn"},
-                    {"id": "karu", "role_zh": "高额吸血单群收割核", "role_en": "50% Leech Sweeper"},
-                    {"id": "zoomba", "role_zh": "Zuulu 群奶净化稳盘", "role_en": "Zuulu Cleanse/Heal Anchor"},
+                    _bz("sacred-inaji", "半伤嘲讽反伤+充能主坦", "Reflect Taunt + Surge Tank", "2hp2dmg_20"),
+                    _bz("inti", "抢速窃益+群体清增益", "Speed Lead + Buff Steal", "3dmg1spd_20"),
+                    _bz("yutu", "弹射眩晕+全队灼烧压血", "Bounce Stun + Team Burn", "3dmg1spd_20"),
+                    _bz("karu", "高额吸血单群收割核", "50% Leech Sweeper", "4dmg_20"),
+                    _bz("zoomba", "Zuulu 群奶净化稳盘", "Zuulu Cleanse/Heal Anchor", "4hp_20"),
                 ],
                 "gear": [
                     {"id": "100220061", "label_zh": "Celestial Mask（20%吸血）", "label_en": "Celestial Mask (20% Lifesteal)"},
@@ -1095,10 +1129,10 @@ def export_builds() -> dict:
                     "sim_preset": "",
                 },
                 "zees": [
-                    {"id": "chaka", "role_zh": "2× Chakari 无竞争单刷主 C（灼烧+反伤吸血）", "role_en": "2× Chakari Solo Main DPS (Burn + Leech)"},
-                    {"id": "hotpot", "role_zh": "2× Maocai 叠盾（第 3 轮切入硬吃 Flatten）", "role_en": "2× Maocai (Zero-Turn Swap for T3 Flatten)"},
-                    {"id": "drax", "role_zh": "Draxotl 备胎扛伤兜底", "role_en": "Draxotl Spare Tank Soaker"},
-                    {"id": "mulcher", "role_zh": "目标·Lv.70 草系 120k HP", "role_en": "Target · Lv.70 Grass 120k HP"},
+                    _bz("chaka", "2× Chakari 无竞争单刷主 C（灼烧+反伤吸血）", "2× Chakari Solo Main DPS (Burn + Leech)", "4dmg_5"),
+                    _bz("hotpot", "2× Maocai 叠盾（第 3 轮切入硬吃 Flatten）", "2× Maocai (Zero-Turn Swap for T3 Flatten)", "2hp2def_5"),
+                    _bz("drax", "Draxotl 备胎扛伤兜底", "Draxotl Spare Tank Soaker", "2hp2def_5"),
+                    _bz("mulcher", "目标·Lv.70 草系 120k HP", "Target · Lv.70 Grass 120k HP"),
                 ],
                 "gear": [
                     {"id": "100220061", "label_zh": "Celestial Mask（单件质变·20%吸血）", "label_en": "Celestial Mask (Key 1st Piece · 20% Leech)"},
@@ -1138,10 +1172,10 @@ def export_builds() -> dict:
                     "sim_preset": "",
                 },
                 "zees": [
-                    {"id": "chaka", "role_zh": "2× Chakari 常规火系主力轮换", "role_en": "2× Chakari Standard Fire Leads"},
-                    {"id": "hotpot", "role_zh": "2× Maocai 第 3 轮零回合吃 Flatten", "role_en": "2× Maocai Turn-3 Flatten Soakers"},
-                    {"id": "drax", "role_zh": "Draxotl 兜底抗重击", "role_en": "Draxotl Backup Tank"},
-                    {"id": "mulcher", "role_zh": "目标·Lv.70 草系 120k HP", "role_en": "Target · Lv.70 Grass 120k HP"},
+                    _bz("chaka", "2× Chakari 常规火系主力轮换", "2× Chakari Standard Fire Leads", "4dmg_10"),
+                    _bz("hotpot", "2× Maocai 第 3 轮零回合吃 Flatten", "2× Maocai Turn-3 Flatten Soakers", "2hp2def_10"),
+                    _bz("drax", "Draxotl 兜底抗重击", "Draxotl Backup Tank", "2hp2def_10"),
+                    _bz("mulcher", "目标·Lv.70 草系 120k HP", "Target · Lv.70 Grass 120k HP"),
                 ],
                 "gear": [
                     {"id": "100220061", "label_zh": "Celestial Mask（20%吸血）", "label_en": "Celestial Mask (20% Lifesteal)"},
@@ -1181,10 +1215,10 @@ def export_builds() -> dict:
                     "sim_preset": "",
                 },
                 "zees": [
-                    {"id": "matoka", "role_zh": "稀缺火系顶配首发（全攻+灼烧）", "role_en": "Rare Fire Lead (All-Attack + Burn)"},
-                    {"id": "fipsa", "role_zh": "火狐主力（多段充能灼烧）", "role_en": "Fire Fox DPS (Multi-Hit Burn)"},
-                    {"id": "chaka", "role_zh": "满血火系替补（残局保 80% 血线）", "role_en": "Full-HP Fire Reserve (>80% HP)"},
-                    {"id": "mulcher", "role_zh": "目标·Lv.70 草系 120k HP", "role_en": "Target · Lv.70 Grass 120k HP"},
+                    _bz("matoka", "稀缺火系顶配首发（全攻+灼烧）", "Rare Fire Lead (All-Attack + Burn)", "4dmg_20"),
+                    _bz("fipsa", "火狐主力（多段充能灼烧）", "Fire Fox DPS (Multi-Hit Burn)", "4dmg_20"),
+                    _bz("chaka", "满血火系替补（残局保 80% 血线）", "Full-HP Fire Reserve (>80% HP)", "4dmg_20"),
+                    _bz("mulcher", "目标·Lv.70 草系 120k HP", "Target · Lv.70 Grass 120k HP"),
                 ],
                 "gear": [
                     {"id": "100220061", "label_zh": "Celestial Mask（20%吸血）", "label_en": "Celestial Mask (20% Lifesteal)"},
@@ -1226,9 +1260,9 @@ def export_builds() -> dict:
                     "sim_preset": "build_heist_atk_entry",
                 },
                 "zees": [
-                    {"id": "chomp", "role_zh": "Crunch 首跳点晕+潜影点杀", "role_en": "Crunch Stun + Untargetable Burst"},
-                    {"id": "zoomba", "role_zh": "Zuulu 群奶净化+盲烧压血", "role_en": "Zuulu Cleanse/Heal + Burn"},
-                    {"id": "drax", "role_zh": "Draxotl 嘲讽爆盾保核心", "role_en": "Draxotl Taunt Shield Anchor"},
+                    _bz("chomp", "Crunch 首跳点晕+潜影点杀", "Crunch Stun + Untargetable Burst", "3dmg1spd_5"),
+                    _bz("zoomba", "Zuulu 群奶净化+盲烧压血", "Zuulu Cleanse/Heal + Burn", "4hp_5"),
+                    _bz("drax", "Draxotl 嘲讽爆盾保核心", "Draxotl Taunt Shield Anchor", "2hp2def_5"),
                 ],
                 "gear": [
                     {"id": "100420026", "label_zh": "鸟人面具（混属性+10%）", "label_en": "Bird Person Mask (+10% mixed)"},
@@ -1268,9 +1302,9 @@ def export_builds() -> dict:
                     "sim_preset": "build_heist_atk_mid",
                 },
                 "zees": [
-                    {"id": "inaji", "role_zh": "半伤嘲讽反伤+充能核心", "role_en": "Half-DMG Reflect + Surge Core"},
-                    {"id": "chomp", "role_zh": "Crunch 点晕控场+潜影斩杀", "role_en": "Crunch Stun + Stealth Burst"},
-                    {"id": "zoomba", "role_zh": "Zuulu 群奶驱散+盲烧补伤", "role_en": "Zuulu Cleanse/Heal + Burn"},
+                    _bz("inaji", "半伤嘲讽反伤+充能核心", "Half-DMG Reflect + Surge Core", "2hp2dmg_10"),
+                    _bz("chomp", "Crunch 点晕控场+潜影斩杀", "Crunch Stun + Stealth Burst", "3dmg1spd_10"),
+                    _bz("zoomba", "Zuulu 群奶驱散+盲烧补伤", "Zuulu Cleanse/Heal + Burn", "4hp_10"),
                 ],
                 "gear": [
                     {"id": "100220061", "label_zh": "Celestial Mask（20%吸血）", "label_en": "Celestial Mask (20% Lifesteal)"},
@@ -1310,9 +1344,9 @@ def export_builds() -> dict:
                     "sim_preset": "build_heist_atk_endgame",
                 },
                 "zees": [
-                    {"id": "zoomba", "role_zh": "Zuulu 群奶净化+盲烧稳盘", "role_en": "Zuulu Cleanse/Heal + Blind/Burn"},
-                    {"id": "yutu", "role_zh": "弹射点晕+全队灼烧压血线", "role_en": "Bounce Stun + Team Burn"},
-                    {"id": "sacred-inaji", "role_zh": "半伤嘲讽反伤+充能爆发核", "role_en": "Reflect Taunt + Surge Carry"},
+                    _bz("zoomba", "Zuulu 群奶净化+盲烧稳盘", "Zuulu Cleanse/Heal + Blind/Burn", "4hp_20"),
+                    _bz("yutu", "弹射点晕+全队灼烧压血线", "Bounce Stun + Team Burn", "3dmg1spd_20"),
+                    _bz("sacred-inaji", "半伤嘲讽反伤+充能爆发核", "Reflect Taunt + Surge Carry", "2hp2dmg_20"),
                 ],
                 "gear": [
                     {"id": "100220061", "label_zh": "Celestial Mask（20%吸血）", "label_en": "Celestial Mask (20% Lifesteal)"},
@@ -1353,9 +1387,9 @@ def export_builds() -> dict:
                     "sim_preset": "build_heist_def_entry",
                 },
                 "zees": [
-                    {"id": "chomp", "role_zh": "水·首跳点晕+潜影威胁最高", "role_en": "Water · High-Threat Stun/Burst"},
-                    {"id": "taka", "role_zh": "草·群攻清增益+护盾增攻", "role_en": "Grass · AoE Dispel + Shield ATK"},
-                    {"id": "hotpot", "role_zh": "火·嘲讽叠盾+群伤转盾", "role_en": "Fire · Taunt Shield + AoE Drain"},
+                    _bz("chomp", "水·首跳点晕+潜影威胁最高", "Water · High-Threat Stun/Burst", "3dmg1spd_5"),
+                    _bz("taka", "草·群攻清增益+护盾增攻", "Grass · AoE Dispel + Shield ATK", "3dmg1spd_5"),
+                    _bz("hotpot", "火·嘲讽叠盾+群伤转盾", "Fire · Taunt Shield + AoE Drain", "2hp2def_5"),
                 ],
                 "gear": [
                     {"id": "100420026", "label_zh": "鸟人面具（混属性+10%）", "label_en": "Bird Person Mask (+10% mixed)"},
@@ -1395,9 +1429,9 @@ def export_builds() -> dict:
                     "sim_preset": "build_heist_def_mid",
                 },
                 "zees": [
-                    {"id": "fipsa", "role_zh": "火狐·多段灼烧+强化眩晕", "role_en": "Fire Fox · Burn + Empowered Stun"},
-                    {"id": "wapsa", "role_zh": "水狐·弹射伤害+强化沉默", "role_en": "Water Fox · Bounce + Silence"},
-                    {"id": "grapsa", "role_zh": "草狐·群攻清场+强化破潜", "role_en": "Grass Fox · AoE + Reveal Stealth"},
+                    _bz("fipsa", "火狐·多段灼烧+强化眩晕", "Fire Fox · Burn + Empowered Stun", "3dmg1spd_10"),
+                    _bz("wapsa", "水狐·弹射伤害+强化沉默", "Water Fox · Bounce + Silence", "3dmg1spd_10"),
+                    _bz("grapsa", "草狐·群攻清场+强化破潜", "Grass Fox · AoE + Reveal Stealth", "3dmg1spd_10"),
                 ],
                 "gear": [
                     {"id": "100220061", "label_zh": "Celestial Mask（20%吸血）", "label_en": "Celestial Mask (20% Lifesteal)"},
@@ -1437,9 +1471,9 @@ def export_builds() -> dict:
                     "sim_preset": "build_heist_def_endgame",
                 },
                 "zees": [
-                    {"id": "inti", "role_zh": "抢速窃益清场（无创世换 Matoka）", "role_en": "Speed Buff-Steal (Alt: Matoka)"},
-                    {"id": "yutu", "role_zh": "弹射点晕群烧（无创世换 Matoka）", "role_en": "Bounce Stun/Burn (Alt: Matoka)"},
-                    {"id": "karu", "role_zh": "50% 吸血群斩（无创世换 Niska）", "role_en": "50% Leech AoE (Alt: Niska)"},
+                    _bz("inti", "抢速窃益清场（无创世换 Matoka）", "Speed Buff-Steal (Alt: Matoka)", "2dmg2spd_20"),
+                    _bz("yutu", "弹射点晕群烧（无创世换 Matoka）", "Bounce Stun/Burn (Alt: Matoka)", "2dmg2spd_20"),
+                    _bz("karu", "50% 吸血群斩（无创世换 Niska）", "50% Leech AoE (Alt: Niska)", "4dmg_20"),
                 ],
                 "gear": [
                     {"id": "100220061", "label_zh": "Celestial Mask（20%吸血）", "label_en": "Celestial Mask (20% Lifesteal)"},
@@ -2293,18 +2327,22 @@ def export_battle_sim(source_root: Path, zees_data: dict, items_data: dict) -> d
                 "team": [{"id": "matoka", "level": 99}, {"id": "matoka", "level": 99}, {"id": "niska", "level": 99}, {"id": "niska", "level": 99}, {"id": "moku", "level": 99}],
             },
         },
-        # ---- 9 Build-Page Verified Presets (Smart Focus vs Auto) ----
+        # ---- 9 Build-Page Verified Presets (Tactical Lookahead Human AI + Recommended 4-Trait Power Ups vs Auto) ----
         {
             "id": "build_dungeon_entry",
             "format": "3v3",
             "defender_bonus": False,
-            "label_zh": "Build 实测 · 地牢入门 3v3：Lv.50 Drax+Zoomba+Chomp (鸟人+利爪+礼仪盾) vs Lv.56 自动波次",
-            "label_en": "Build · Dungeon Entry 3v3: Lv.50 Drax+Zoomba+Chomp (Bird+Claw+Cerem) vs Lv.56 Auto",
+            "label_zh": "Build 实测 · 地牢入门 3v3：Lv.50 Drax+Zoomba+Chomp (鸟人+L5词条·战术前瞻) vs Lv.56 自动波次",
+            "label_en": "Build · Dungeon Entry 3v3: Lv.50 Drax+Zoomba+Chomp (Bird+L5 Traits · Tactical) vs Lv.56 Auto",
             "sideA": {
-                "ai": "focus",
+                "ai": "tactical",
                 "nina_start": "dmg",
                 "gear": {"mask": "100420026", "shirt": "100420027", "pants": "100420028", "weapon": "100420029", "offhand": "100730005", "ring": "", "necklace": ""},
-                "team": [{"id": "drax", "level": 50}, {"id": "zoomba", "level": 50}, {"id": "chomp", "level": 50}],
+                "team": [
+                    {"id": "drax", "level": 50, "traits": TRAIT_TEMPLATES["2hp2def_5"]["traits"]},
+                    {"id": "zoomba", "level": 50, "traits": TRAIT_TEMPLATES["4hp_5"]["traits"]},
+                    {"id": "chomp", "level": 50, "traits": TRAIT_TEMPLATES["3dmg1spd_5"]["traits"]},
+                ],
             },
             "sideB": {
                 "ai": "auto",
@@ -2317,13 +2355,19 @@ def export_battle_sim(source_root: Path, zees_data: dict, items_data: dict) -> d
             "id": "build_dungeon_mid",
             "format": "5v5",
             "defender_bonus": False,
-            "label_zh": "Build 实测 · 暗影进阶 5v5：Lv.76 Drax+Zoomba+Rako+Chomp+Taka (天体+灵魂锤盾) vs Lv.82 暗影波次",
-            "label_en": "Build · Dungeon Mid 5v5: Lv.76 Drax+Zoomba+Rako+Chomp+Taka (Cel+Soul+Mace+Sh) vs Lv.82 Auto",
+            "label_zh": "Build 实测 · 暗影进阶 5v5：Lv.76 Drax+Zoomba+Rako+Chomp+Taka (L10词条·战术前瞻) vs Lv.82 暗影波次",
+            "label_en": "Build · Dungeon Mid 5v5: Lv.76 Drax+Zoomba+Rako+Chomp+Taka (L10 Traits · Tactical) vs Lv.82 Auto",
             "sideA": {
-                "ai": "focus",
+                "ai": "tactical",
                 "nina_start": "dmg",
                 "gear": {"mask": "100220061", "shirt": "100220086", "pants": "100220084", "weapon": "100220042", "offhand": "100220041", "ring": "103010009", "necklace": "103010010"},
-                "team": [{"id": "drax", "level": 76}, {"id": "zoomba", "level": 76}, {"id": "rako", "level": 76}, {"id": "chomp", "level": 76}, {"id": "taka", "level": 76}],
+                "team": [
+                    {"id": "drax", "level": 76, "traits": TRAIT_TEMPLATES["2hp2def_10"]["traits"]},
+                    {"id": "zoomba", "level": 76, "traits": TRAIT_TEMPLATES["4hp_10"]["traits"]},
+                    {"id": "rako", "level": 76, "traits": TRAIT_TEMPLATES["3dmg1spd_10"]["traits"]},
+                    {"id": "chomp", "level": 76, "traits": TRAIT_TEMPLATES["3dmg1spd_10"]["traits"]},
+                    {"id": "taka", "level": 76, "traits": TRAIT_TEMPLATES["3dmg1spd_10"]["traits"]},
+                ],
             },
             "sideB": {
                 "ai": "auto",
@@ -2336,13 +2380,19 @@ def export_battle_sim(source_root: Path, zees_data: dict, items_data: dict) -> d
             "id": "build_dungeon_endgame",
             "format": "5v5",
             "defender_bonus": False,
-            "label_zh": "Build 实测 · 暗影 30F 高阶：Lv.86 圣浪人+Inti+Yutu+Karu+Zoomba vs Lv.93 精英波次",
-            "label_en": "Build · Umbra 30F Endgame: Lv.86 Sacred Inaji+Inti+Yutu+Karu+Zoomba vs Lv.93 Elites",
+            "label_zh": "Build 实测 · 暗影 30F 高阶：Lv.86 圣浪人+Inti+Yutu+Karu+Zoomba (L20词条·战术前瞻) vs Lv.93 精英波次",
+            "label_en": "Build · Umbra 30F Endgame: Lv.86 Sacred Inaji+Inti+Yutu+Karu+Zoomba (L20 · Tactical) vs Lv.93 Elites",
             "sideA": {
-                "ai": "focus",
+                "ai": "tactical",
                 "nina_start": "dmg",
                 "gear": {"mask": "100220061", "shirt": "100220086", "pants": "100220084", "weapon": "100220042", "offhand": "100220041", "ring": "103010009", "necklace": "103010010"},
-                "team": [{"id": "sacred-inaji", "level": 86}, {"id": "inti", "level": 86}, {"id": "yutu", "level": 86}, {"id": "karu", "level": 86}, {"id": "zoomba", "level": 86}],
+                "team": [
+                    {"id": "sacred-inaji", "level": 86, "traits": TRAIT_TEMPLATES["2hp2dmg_20"]["traits"]},
+                    {"id": "inti", "level": 86, "traits": TRAIT_TEMPLATES["3dmg1spd_20"]["traits"]},
+                    {"id": "yutu", "level": 86, "traits": TRAIT_TEMPLATES["3dmg1spd_20"]["traits"]},
+                    {"id": "karu", "level": 86, "traits": TRAIT_TEMPLATES["4dmg_20"]["traits"]},
+                    {"id": "zoomba", "level": 86, "traits": TRAIT_TEMPLATES["4hp_20"]["traits"]},
+                ],
             },
             "sideB": {
                 "ai": "auto",
@@ -2355,114 +2405,162 @@ def export_battle_sim(source_root: Path, zees_data: dict, items_data: dict) -> d
             "id": "build_heist_atk_entry",
             "format": "3v3",
             "defender_bonus": True,
-            "label_zh": "Build 实测 · Heist 进攻入门：Lv.75 Chomp+Zoomba+Drax (鸟人+利爪+礼仪盾) 破 +20% 守军",
-            "label_en": "Build · Heist Attack Entry: Lv.75 Chomp+Zoomba+Drax (Bird) vs +20% Auto Vault",
+            "label_zh": "Build 实测 · Heist 进攻入门：Lv.75 Chomp+Zoomba+Drax (鸟人+L5词条·战术前瞻) 破 +20% 守军",
+            "label_en": "Build · Heist Attack Entry: Lv.75 Chomp+Zoomba+Drax (Bird+L5 · Tactical) vs +20% Auto Vault",
             "sideA": {
-                "ai": "focus",
+                "ai": "tactical",
                 "nina_start": "dmg",
                 "gear": {"mask": "100420026", "shirt": "100420027", "pants": "100420028", "weapon": "100420029", "offhand": "100730005", "ring": "", "necklace": ""},
-                "team": [{"id": "chomp", "level": 75}, {"id": "zoomba", "level": 75}, {"id": "drax", "level": 75}],
+                "team": [
+                    {"id": "chomp", "level": 75, "traits": TRAIT_TEMPLATES["3dmg1spd_5"]["traits"]},
+                    {"id": "zoomba", "level": 75, "traits": TRAIT_TEMPLATES["4hp_5"]["traits"]},
+                    {"id": "drax", "level": 75, "traits": TRAIT_TEMPLATES["2hp2def_5"]["traits"]},
+                ],
             },
             "sideB": {
                 "ai": "auto",
                 "nina_start": "dmg",
                 "gear": {"mask": "100420026", "shirt": "100420027", "pants": "100420028", "weapon": "100420029", "offhand": "100730005", "ring": "", "necklace": ""},
-                "team": [{"id": "drax", "level": 75}, {"id": "zoomba", "level": 75}, {"id": "trumpy", "level": 75}],
+                "team": [
+                    {"id": "drax", "level": 75, "traits": TRAIT_TEMPLATES["2hp2def_5"]["traits"]},
+                    {"id": "zoomba", "level": 75, "traits": TRAIT_TEMPLATES["4hp_5"]["traits"]},
+                    {"id": "trumpy", "level": 75, "traits": TRAIT_TEMPLATES["2hp2def_5"]["traits"]},
+                ],
             },
         },
         {
             "id": "build_heist_atk_mid",
             "format": "3v3",
             "defender_bonus": True,
-            "label_zh": "Build 实测 · Heist 进攻进阶：Lv.99 Inaji+Chomp+Zoomba (天体+灵魂锤盾) 破三狐守军",
-            "label_en": "Build · Heist Attack Mid: Lv.99 Inaji+Chomp+Zoomba vs Tri-Fox +20% Vault",
+            "label_zh": "Build 实测 · Heist 进攻进阶：Lv.99 Inaji+Chomp+Zoomba (L10词条·战术前瞻) 破三狐守军",
+            "label_en": "Build · Heist Attack Mid: Lv.99 Inaji+Chomp+Zoomba (L10 · Tactical) vs Tri-Fox +20% Vault",
             "sideA": {
-                "ai": "focus",
+                "ai": "tactical",
                 "nina_start": "dmg",
                 "gear": {"mask": "100220061", "shirt": "100220086", "pants": "100220084", "weapon": "100220042", "offhand": "100220041", "ring": "103010009", "necklace": "103010010"},
-                "team": [{"id": "inaji", "level": 99}, {"id": "chomp", "level": 99}, {"id": "zoomba", "level": 99}],
+                "team": [
+                    {"id": "inaji", "level": 99, "traits": TRAIT_TEMPLATES["2hp2dmg_10"]["traits"]},
+                    {"id": "chomp", "level": 99, "traits": TRAIT_TEMPLATES["3dmg1spd_10"]["traits"]},
+                    {"id": "zoomba", "level": 99, "traits": TRAIT_TEMPLATES["4hp_10"]["traits"]},
+                ],
             },
             "sideB": {
                 "ai": "auto",
                 "nina_start": "dmg",
                 "gear": {"mask": "100220061", "shirt": "100220086", "pants": "100220084", "weapon": "100220042", "offhand": "100620000", "ring": "103010009", "necklace": "103010010"},
-                "team": [{"id": "fipsa", "level": 99}, {"id": "wapsa", "level": 99}, {"id": "grapsa", "level": 99}],
+                "team": [
+                    {"id": "fipsa", "level": 99, "traits": TRAIT_TEMPLATES["3dmg1spd_10"]["traits"]},
+                    {"id": "wapsa", "level": 99, "traits": TRAIT_TEMPLATES["3dmg1spd_10"]["traits"]},
+                    {"id": "grapsa", "level": 99, "traits": TRAIT_TEMPLATES["3dmg1spd_10"]["traits"]},
+                ],
             },
         },
         {
             "id": "build_heist_atk_endgame",
             "format": "3v3",
             "defender_bonus": True,
-            "label_zh": "Build 实测 · Heist 进攻高阶：Lv.99 Zoomba+Yutu+圣浪人 破双 Matoka+Niska 号角守军",
-            "label_en": "Build · Heist Attack Endgame: Lv.99 Zoomba+Yutu+Sacred Inaji vs 2xMatoka+Niska Vault",
+            "label_zh": "Build 实测 · Heist 进攻高阶：Lv.99 Zoomba+Yutu+圣浪人 (L20词条·战术前瞻) 破双 Matoka+Niska",
+            "label_en": "Build · Heist Attack Endgame: Lv.99 Zoomba+Yutu+Sacred Inaji (L20 · Tactical) vs 2xMatoka+Niska",
             "sideA": {
-                "ai": "focus",
+                "ai": "tactical",
                 "nina_start": "dmg",
                 "gear": {"mask": "100220061", "shirt": "100220086", "pants": "100220084", "weapon": "100220042", "offhand": "100220041", "ring": "103010009", "necklace": "103010010"},
-                "team": [{"id": "zoomba", "level": 99}, {"id": "yutu", "level": 99}, {"id": "sacred-inaji", "level": 99}],
+                "team": [
+                    {"id": "zoomba", "level": 99, "traits": TRAIT_TEMPLATES["4hp_20"]["traits"]},
+                    {"id": "yutu", "level": 99, "traits": TRAIT_TEMPLATES["3dmg1spd_20"]["traits"]},
+                    {"id": "sacred-inaji", "level": 99, "traits": TRAIT_TEMPLATES["2hp2dmg_20"]["traits"]},
+                ],
             },
             "sideB": {
                 "ai": "auto",
                 "nina_start": "dmg",
                 "gear": {"mask": "100220061", "shirt": "100220086", "pants": "100220084", "weapon": "100220042", "offhand": "100620000", "ring": "103010009", "necklace": "103010010"},
-                "team": [{"id": "matoka", "level": 99}, {"id": "matoka", "level": 99}, {"id": "niska", "level": 99}],
+                "team": [
+                    {"id": "matoka", "level": 99, "traits": TRAIT_TEMPLATES["4dmg_20"]["traits"]},
+                    {"id": "matoka", "level": 99, "traits": TRAIT_TEMPLATES["4dmg_20"]["traits"]},
+                    {"id": "niska", "level": 99, "traits": TRAIT_TEMPLATES["3dmg1spd_20"]["traits"]},
+                ],
             },
         },
         {
             "id": "build_heist_def_entry",
             "format": "3v3",
             "defender_bonus": True,
-            "label_zh": "Build 实测 · Heist 防守入门：B 队自动守军 Chomp+Taka+Hotpot (鸟人+20%) 抗智能攻方",
-            "label_en": "Build · Heist Defense Entry: Team B Auto Chomp+Taka+Hotpot (+20%) vs Smart Raider",
+            "label_zh": "Build 实测 · Heist 防守入门：B 队自动 Chomp+Taka+Hotpot (鸟人+L5词条+20%) 抗战术前瞻攻方",
+            "label_en": "Build · Heist Defense Entry: Team B Auto Chomp+Taka+Hotpot (L5 +20%) vs Tactical Raider",
             "sideA": {
-                "ai": "focus",
+                "ai": "tactical",
                 "nina_start": "dmg",
                 "gear": {"mask": "100420026", "shirt": "100420027", "pants": "100420028", "weapon": "100420029", "offhand": "100730005", "ring": "", "necklace": ""},
-                "team": [{"id": "chomp", "level": 75}, {"id": "zoomba", "level": 75}, {"id": "drax", "level": 75}],
+                "team": [
+                    {"id": "chomp", "level": 75, "traits": TRAIT_TEMPLATES["3dmg1spd_5"]["traits"]},
+                    {"id": "zoomba", "level": 75, "traits": TRAIT_TEMPLATES["4hp_5"]["traits"]},
+                    {"id": "drax", "level": 75, "traits": TRAIT_TEMPLATES["2hp2def_5"]["traits"]},
+                ],
             },
             "sideB": {
                 "ai": "auto",
                 "nina_start": "dmg",
                 "gear": {"mask": "100420026", "shirt": "100420027", "pants": "100420028", "weapon": "100420029", "offhand": "100730005", "ring": "", "necklace": ""},
-                "team": [{"id": "chomp", "level": 75}, {"id": "taka", "level": 75}, {"id": "hotpot", "level": 75}],
+                "team": [
+                    {"id": "chomp", "level": 75, "traits": TRAIT_TEMPLATES["3dmg1spd_5"]["traits"]},
+                    {"id": "taka", "level": 75, "traits": TRAIT_TEMPLATES["3dmg1spd_5"]["traits"]},
+                    {"id": "hotpot", "level": 75, "traits": TRAIT_TEMPLATES["2hp2def_5"]["traits"]},
+                ],
             },
         },
         {
             "id": "build_heist_def_mid",
             "format": "3v3",
             "defender_bonus": True,
-            "label_zh": "Build 实测 · Heist 防守进阶：B 队自动三狐号角 (+20%) 抗大脚怪破盾攻方",
-            "label_en": "Build · Heist Defense Mid: Team B Auto Tri-Fox Nina (+20%) vs Shield-Break Raider",
+            "label_zh": "Build 实测 · Heist 防守进阶：B 队自动三狐号角 (L10词条+20%) 抗战术前瞻破盾攻方",
+            "label_en": "Build · Heist Defense Mid: Team B Auto Tri-Fox Nina (L10 +20%) vs Tactical Raider",
             "sideA": {
-                "ai": "focus",
+                "ai": "tactical",
                 "nina_start": "dmg",
                 "gear": {"mask": "100220062", "shirt": "100220086", "pants": "100220084", "weapon": "100740004", "offhand": "100620000", "ring": "103010009", "necklace": "103010010"},
-                "team": [{"id": "chomp", "level": 99}, {"id": "taka", "level": 99}, {"id": "zoomba", "level": 99}],
+                "team": [
+                    {"id": "chomp", "level": 99, "traits": TRAIT_TEMPLATES["3dmg1spd_10"]["traits"]},
+                    {"id": "taka", "level": 99, "traits": TRAIT_TEMPLATES["3dmg1spd_10"]["traits"]},
+                    {"id": "zoomba", "level": 99, "traits": TRAIT_TEMPLATES["4hp_10"]["traits"]},
+                ],
             },
             "sideB": {
                 "ai": "auto",
                 "nina_start": "dmg",
                 "gear": {"mask": "100220061", "shirt": "100220086", "pants": "100220084", "weapon": "100220042", "offhand": "100620000", "ring": "103010009", "necklace": "103010010"},
-                "team": [{"id": "fipsa", "level": 99}, {"id": "wapsa", "level": 99}, {"id": "grapsa", "level": 99}],
+                "team": [
+                    {"id": "fipsa", "level": 99, "traits": TRAIT_TEMPLATES["3dmg1spd_10"]["traits"]},
+                    {"id": "wapsa", "level": 99, "traits": TRAIT_TEMPLATES["3dmg1spd_10"]["traits"]},
+                    {"id": "grapsa", "level": 99, "traits": TRAIT_TEMPLATES["3dmg1spd_10"]["traits"]},
+                ],
             },
         },
         {
             "id": "build_heist_def_endgame",
             "format": "3v3",
             "defender_bonus": True,
-            "label_zh": "Build 实测 · Heist 防守高阶：B 队自动创世三核号角 (+20%) 抗双 Niska+Karu 破阵",
-            "label_en": "Build · Heist Defense Endgame: Team B Auto Inti+Yutu+Karu Nina (+20%) vs 2xNiska+Karu",
+            "label_zh": "Build 实测 · Heist 防守高阶：B 队自动创世三核号角 (L20词条+20%) 抗战术前瞻破阵",
+            "label_en": "Build · Heist Defense Endgame: Team B Auto Inti+Yutu+Karu Nina (L20 +20%) vs Tactical Raider",
             "sideA": {
-                "ai": "focus",
+                "ai": "tactical",
                 "nina_start": "dmg",
                 "gear": {"mask": "100220062", "shirt": "100220086", "pants": "100220084", "weapon": "100220042", "offhand": "100620000", "ring": "103010009", "necklace": "103010010"},
-                "team": [{"id": "niska", "level": 99}, {"id": "niska", "level": 99}, {"id": "karu", "level": 99}],
+                "team": [
+                    {"id": "niska", "level": 99, "traits": TRAIT_TEMPLATES["3dmg1spd_20"]["traits"]},
+                    {"id": "niska", "level": 99, "traits": TRAIT_TEMPLATES["3dmg1spd_20"]["traits"]},
+                    {"id": "karu", "level": 99, "traits": TRAIT_TEMPLATES["4dmg_20"]["traits"]},
+                ],
             },
             "sideB": {
                 "ai": "auto",
                 "nina_start": "dmg",
                 "gear": {"mask": "100220061", "shirt": "100220086", "pants": "100220084", "weapon": "100220042", "offhand": "100620000", "ring": "103010009", "necklace": "103010010"},
-                "team": [{"id": "inti", "level": 99}, {"id": "yutu", "level": 99}, {"id": "karu", "level": 99}],
+                "team": [
+                    {"id": "inti", "level": 99, "traits": TRAIT_TEMPLATES["2dmg2spd_20"]["traits"]},
+                    {"id": "yutu", "level": 99, "traits": TRAIT_TEMPLATES["2dmg2spd_20"]["traits"]},
+                    {"id": "karu", "level": 99, "traits": TRAIT_TEMPLATES["4dmg_20"]["traits"]},
+                ],
             },
         },
     ]
@@ -2562,6 +2660,16 @@ def audit_consistency(payloads: dict[str, dict]) -> None:
         sp = (b.get("evidence") or {}).get("sim_preset") or ""
         if sp and preset_ids and sp not in preset_ids:
             errors.append(f"builds.json {b['id']}: unknown sim_preset '{sp}'")
+        for z in b.get("zees") or []:
+            if z["id"] == "mulcher":
+                continue
+            tr = z.get("traits") or []
+            if len(tr) != 4 or not z.get("traits_zh") or not z.get("traits_en"):
+                errors.append(f"builds.json {b['id']} {z['id']}: missing 4-trait Power Up template")
+            else:
+                for slot in tr:
+                    if slot.get("stat") not in ("hp", "dmg", "def", "crt", "spd", "none") or not (0 <= int(slot.get("level", -1)) <= 20):
+                        errors.append(f"builds.json {b['id']} {z['id']}: invalid trait slot {slot}")
     for m in payloads["builds.json"]["modes"]:
         if tiers_by_mode.get(m["id"]) != {"entry", "mid", "endgame"}:
             errors.append(f"builds.json mode {m['id']}: expected tiers entry/mid/endgame, got {tiers_by_mode.get(m['id'])}")

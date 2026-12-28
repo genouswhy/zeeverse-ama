@@ -62,21 +62,81 @@
       "zees": [
         {
           "id": "drax",
-          "stage": "evo1",
           "role_zh": "草·嘲讽格挡坦",
-          "role_en": "Grass · Taunt Block Tank"
+          "role_en": "Grass · Taunt Block Tank",
+          "stage": "evo1",
+          "traits": [
+            {
+              "stat": "hp",
+              "level": 5
+            },
+            {
+              "stat": "hp",
+              "level": 5
+            },
+            {
+              "stat": "def",
+              "level": 5
+            },
+            {
+              "stat": "def",
+              "level": 5
+            }
+          ],
+          "traits_zh": "2血2防 Lv.5",
+          "traits_en": "2HP+2DEF L5"
         },
         {
           "id": "zoomba",
-          "stage": "evo1",
           "role_zh": "火·群奶净化核",
-          "role_en": "Fire · AoE Heal/Cleanse"
+          "role_en": "Fire · AoE Heal/Cleanse",
+          "stage": "evo1",
+          "traits": [
+            {
+              "stat": "hp",
+              "level": 5
+            },
+            {
+              "stat": "hp",
+              "level": 5
+            },
+            {
+              "stat": "hp",
+              "level": 5
+            },
+            {
+              "stat": "hp",
+              "level": 5
+            }
+          ],
+          "traits_zh": "4血 Lv.5",
+          "traits_en": "4HP L5"
         },
         {
           "id": "chomp",
-          "stage": "evo1",
           "role_zh": "水·首跳点晕主C",
-          "role_en": "Water · Stun Main DPS"
+          "role_en": "Water · Stun Main DPS",
+          "stage": "evo1",
+          "traits": [
+            {
+              "stat": "dmg",
+              "level": 5
+            },
+            {
+              "stat": "dmg",
+              "level": 5
+            },
+            {
+              "stat": "dmg",
+              "level": 5
+            },
+            {
+              "stat": "spd",
+              "level": 5
+            }
+          ],
+          "traits_zh": "3攻1速 Lv.5",
+          "traits_en": "3DMG+1SPD L5"
         }
       ],
       "gear": [
@@ -140,27 +200,127 @@
         {
           "id": "drax",
           "role_zh": "Draxotl 嘲讽爆盾主坦",
-          "role_en": "Draxotl Taunt Shield Tank"
+          "role_en": "Draxotl Taunt Shield Tank",
+          "traits": [
+            {
+              "stat": "hp",
+              "level": 10
+            },
+            {
+              "stat": "hp",
+              "level": 10
+            },
+            {
+              "stat": "def",
+              "level": 10
+            },
+            {
+              "stat": "def",
+              "level": 10
+            }
+          ],
+          "traits_zh": "2血2防 Lv.10",
+          "traits_en": "2HP+2DEF L10"
         },
         {
           "id": "zoomba",
           "role_zh": "Zuulu 群奶净化+盲烧",
-          "role_en": "Zuulu Heal/Cleanse + Burn"
+          "role_en": "Zuulu Heal/Cleanse + Burn",
+          "traits": [
+            {
+              "stat": "hp",
+              "level": 10
+            },
+            {
+              "stat": "hp",
+              "level": 10
+            },
+            {
+              "stat": "hp",
+              "level": 10
+            },
+            {
+              "stat": "hp",
+              "level": 10
+            }
+          ],
+          "traits_zh": "4血 Lv.10",
+          "traits_en": "4HP L10"
         },
         {
           "id": "rako",
           "role_zh": "Rakoru 潜影转全体爆发",
-          "role_en": "Rakoru Stealth AoE Burst"
+          "role_en": "Rakoru Stealth AoE Burst",
+          "traits": [
+            {
+              "stat": "dmg",
+              "level": 10
+            },
+            {
+              "stat": "dmg",
+              "level": 10
+            },
+            {
+              "stat": "dmg",
+              "level": 10
+            },
+            {
+              "stat": "spd",
+              "level": 10
+            }
+          ],
+          "traits_zh": "3攻1速 Lv.10",
+          "traits_en": "3DMG+1SPD L10"
         },
         {
           "id": "chomp",
           "role_zh": "Crunch 点晕+潜影点杀",
-          "role_en": "Crunch Stun + Burst"
+          "role_en": "Crunch Stun + Burst",
+          "traits": [
+            {
+              "stat": "dmg",
+              "level": 10
+            },
+            {
+              "stat": "dmg",
+              "level": 10
+            },
+            {
+              "stat": "dmg",
+              "level": 10
+            },
+            {
+              "stat": "spd",
+              "level": 10
+            }
+          ],
+          "traits_zh": "3攻1速 Lv.10",
+          "traits_en": "3DMG+1SPD L10"
         },
         {
           "id": "taka",
           "role_zh": "Tonka 群体清增益输出",
-          "role_en": "Tonka AoE Dispel DPS"
+          "role_en": "Tonka AoE Dispel DPS",
+          "traits": [
+            {
+              "stat": "dmg",
+              "level": 10
+            },
+            {
+              "stat": "dmg",
+              "level": 10
+            },
+            {
+              "stat": "dmg",
+              "level": 10
+            },
+            {
+              "stat": "spd",
+              "level": 10
+            }
+          ],
+          "traits_zh": "3攻1速 Lv.10",
+          "traits_en": "3DMG+1SPD L10"
         }
       ],
       "gear": [
@@ -224,27 +384,127 @@
         {
           "id": "sacred-inaji",
           "role_zh": "半伤嘲讽反伤+充能主坦",
-          "role_en": "Reflect Taunt + Surge Tank"
+          "role_en": "Reflect Taunt + Surge Tank",
+          "traits": [
+            {
+              "stat": "hp",
+              "level": 20
+            },
+            {
+              "stat": "hp",
+              "level": 20
+            },
+            {
+              "stat": "dmg",
+              "level": 20
+            },
+            {
+              "stat": "dmg",
+              "level": 20
+            }
+          ],
+          "traits_zh": "2血2攻 Lv.20",
+          "traits_en": "2HP+2DMG L20"
         },
         {
           "id": "inti",
           "role_zh": "抢速窃益+群体清增益",
-          "role_en": "Speed Lead + Buff Steal"
+          "role_en": "Speed Lead + Buff Steal",
+          "traits": [
+            {
+              "stat": "dmg",
+              "level": 20
+            },
+            {
+              "stat": "dmg",
+              "level": 20
+            },
+            {
+              "stat": "dmg",
+              "level": 20
+            },
+            {
+              "stat": "spd",
+              "level": 20
+            }
+          ],
+          "traits_zh": "3攻1速 Lv.20",
+          "traits_en": "3DMG+1SPD L20"
         },
         {
           "id": "yutu",
           "role_zh": "弹射眩晕+全队灼烧压血",
-          "role_en": "Bounce Stun + Team Burn"
+          "role_en": "Bounce Stun + Team Burn",
+          "traits": [
+            {
+              "stat": "dmg",
+              "level": 20
+            },
+            {
+              "stat": "dmg",
+              "level": 20
+            },
+            {
+              "stat": "dmg",
+              "level": 20
+            },
+            {
+              "stat": "spd",
+              "level": 20
+            }
+          ],
+          "traits_zh": "3攻1速 Lv.20",
+          "traits_en": "3DMG+1SPD L20"
         },
         {
           "id": "karu",
           "role_zh": "高额吸血单群收割核",
-          "role_en": "50% Leech Sweeper"
+          "role_en": "50% Leech Sweeper",
+          "traits": [
+            {
+              "stat": "dmg",
+              "level": 20
+            },
+            {
+              "stat": "dmg",
+              "level": 20
+            },
+            {
+              "stat": "dmg",
+              "level": 20
+            },
+            {
+              "stat": "dmg",
+              "level": 20
+            }
+          ],
+          "traits_zh": "4攻 Lv.20",
+          "traits_en": "4DMG L20"
         },
         {
           "id": "zoomba",
           "role_zh": "Zuulu 群奶净化稳盘",
-          "role_en": "Zuulu Cleanse/Heal Anchor"
+          "role_en": "Zuulu Cleanse/Heal Anchor",
+          "traits": [
+            {
+              "stat": "hp",
+              "level": 20
+            },
+            {
+              "stat": "hp",
+              "level": 20
+            },
+            {
+              "stat": "hp",
+              "level": 20
+            },
+            {
+              "stat": "hp",
+              "level": 20
+            }
+          ],
+          "traits_zh": "4血 Lv.20",
+          "traits_en": "4HP L20"
         }
       ],
       "gear": [
@@ -308,17 +568,77 @@
         {
           "id": "chaka",
           "role_zh": "2× Chakari 无竞争单刷主 C（灼烧+反伤吸血）",
-          "role_en": "2× Chakari Solo Main DPS (Burn + Leech)"
+          "role_en": "2× Chakari Solo Main DPS (Burn + Leech)",
+          "traits": [
+            {
+              "stat": "dmg",
+              "level": 5
+            },
+            {
+              "stat": "dmg",
+              "level": 5
+            },
+            {
+              "stat": "dmg",
+              "level": 5
+            },
+            {
+              "stat": "dmg",
+              "level": 5
+            }
+          ],
+          "traits_zh": "4攻 Lv.5",
+          "traits_en": "4DMG L5"
         },
         {
           "id": "hotpot",
           "role_zh": "2× Maocai 叠盾（第 3 轮切入硬吃 Flatten）",
-          "role_en": "2× Maocai (Zero-Turn Swap for T3 Flatten)"
+          "role_en": "2× Maocai (Zero-Turn Swap for T3 Flatten)",
+          "traits": [
+            {
+              "stat": "hp",
+              "level": 5
+            },
+            {
+              "stat": "hp",
+              "level": 5
+            },
+            {
+              "stat": "def",
+              "level": 5
+            },
+            {
+              "stat": "def",
+              "level": 5
+            }
+          ],
+          "traits_zh": "2血2防 Lv.5",
+          "traits_en": "2HP+2DEF L5"
         },
         {
           "id": "drax",
           "role_zh": "Draxotl 备胎扛伤兜底",
-          "role_en": "Draxotl Spare Tank Soaker"
+          "role_en": "Draxotl Spare Tank Soaker",
+          "traits": [
+            {
+              "stat": "hp",
+              "level": 5
+            },
+            {
+              "stat": "hp",
+              "level": 5
+            },
+            {
+              "stat": "def",
+              "level": 5
+            },
+            {
+              "stat": "def",
+              "level": 5
+            }
+          ],
+          "traits_zh": "2血2防 Lv.5",
+          "traits_en": "2HP+2DEF L5"
         },
         {
           "id": "mulcher",
@@ -387,17 +707,77 @@
         {
           "id": "chaka",
           "role_zh": "2× Chakari 常规火系主力轮换",
-          "role_en": "2× Chakari Standard Fire Leads"
+          "role_en": "2× Chakari Standard Fire Leads",
+          "traits": [
+            {
+              "stat": "dmg",
+              "level": 10
+            },
+            {
+              "stat": "dmg",
+              "level": 10
+            },
+            {
+              "stat": "dmg",
+              "level": 10
+            },
+            {
+              "stat": "dmg",
+              "level": 10
+            }
+          ],
+          "traits_zh": "4攻 Lv.10",
+          "traits_en": "4DMG L10"
         },
         {
           "id": "hotpot",
           "role_zh": "2× Maocai 第 3 轮零回合吃 Flatten",
-          "role_en": "2× Maocai Turn-3 Flatten Soakers"
+          "role_en": "2× Maocai Turn-3 Flatten Soakers",
+          "traits": [
+            {
+              "stat": "hp",
+              "level": 10
+            },
+            {
+              "stat": "hp",
+              "level": 10
+            },
+            {
+              "stat": "def",
+              "level": 10
+            },
+            {
+              "stat": "def",
+              "level": 10
+            }
+          ],
+          "traits_zh": "2血2防 Lv.10",
+          "traits_en": "2HP+2DEF L10"
         },
         {
           "id": "drax",
           "role_zh": "Draxotl 兜底抗重击",
-          "role_en": "Draxotl Backup Tank"
+          "role_en": "Draxotl Backup Tank",
+          "traits": [
+            {
+              "stat": "hp",
+              "level": 10
+            },
+            {
+              "stat": "hp",
+              "level": 10
+            },
+            {
+              "stat": "def",
+              "level": 10
+            },
+            {
+              "stat": "def",
+              "level": 10
+            }
+          ],
+          "traits_zh": "2血2防 Lv.10",
+          "traits_en": "2HP+2DEF L10"
         },
         {
           "id": "mulcher",
@@ -466,17 +846,77 @@
         {
           "id": "matoka",
           "role_zh": "稀缺火系顶配首发（全攻+灼烧）",
-          "role_en": "Rare Fire Lead (All-Attack + Burn)"
+          "role_en": "Rare Fire Lead (All-Attack + Burn)",
+          "traits": [
+            {
+              "stat": "dmg",
+              "level": 20
+            },
+            {
+              "stat": "dmg",
+              "level": 20
+            },
+            {
+              "stat": "dmg",
+              "level": 20
+            },
+            {
+              "stat": "dmg",
+              "level": 20
+            }
+          ],
+          "traits_zh": "4攻 Lv.20",
+          "traits_en": "4DMG L20"
         },
         {
           "id": "fipsa",
           "role_zh": "火狐主力（多段充能灼烧）",
-          "role_en": "Fire Fox DPS (Multi-Hit Burn)"
+          "role_en": "Fire Fox DPS (Multi-Hit Burn)",
+          "traits": [
+            {
+              "stat": "dmg",
+              "level": 20
+            },
+            {
+              "stat": "dmg",
+              "level": 20
+            },
+            {
+              "stat": "dmg",
+              "level": 20
+            },
+            {
+              "stat": "dmg",
+              "level": 20
+            }
+          ],
+          "traits_zh": "4攻 Lv.20",
+          "traits_en": "4DMG L20"
         },
         {
           "id": "chaka",
           "role_zh": "满血火系替补（残局保 80% 血线）",
-          "role_en": "Full-HP Fire Reserve (>80% HP)"
+          "role_en": "Full-HP Fire Reserve (>80% HP)",
+          "traits": [
+            {
+              "stat": "dmg",
+              "level": 20
+            },
+            {
+              "stat": "dmg",
+              "level": 20
+            },
+            {
+              "stat": "dmg",
+              "level": 20
+            },
+            {
+              "stat": "dmg",
+              "level": 20
+            }
+          ],
+          "traits_zh": "4攻 Lv.20",
+          "traits_en": "4DMG L20"
         },
         {
           "id": "mulcher",
@@ -550,17 +990,77 @@
         {
           "id": "chomp",
           "role_zh": "Crunch 首跳点晕+潜影点杀",
-          "role_en": "Crunch Stun + Untargetable Burst"
+          "role_en": "Crunch Stun + Untargetable Burst",
+          "traits": [
+            {
+              "stat": "dmg",
+              "level": 5
+            },
+            {
+              "stat": "dmg",
+              "level": 5
+            },
+            {
+              "stat": "dmg",
+              "level": 5
+            },
+            {
+              "stat": "spd",
+              "level": 5
+            }
+          ],
+          "traits_zh": "3攻1速 Lv.5",
+          "traits_en": "3DMG+1SPD L5"
         },
         {
           "id": "zoomba",
           "role_zh": "Zuulu 群奶净化+盲烧压血",
-          "role_en": "Zuulu Cleanse/Heal + Burn"
+          "role_en": "Zuulu Cleanse/Heal + Burn",
+          "traits": [
+            {
+              "stat": "hp",
+              "level": 5
+            },
+            {
+              "stat": "hp",
+              "level": 5
+            },
+            {
+              "stat": "hp",
+              "level": 5
+            },
+            {
+              "stat": "hp",
+              "level": 5
+            }
+          ],
+          "traits_zh": "4血 Lv.5",
+          "traits_en": "4HP L5"
         },
         {
           "id": "drax",
           "role_zh": "Draxotl 嘲讽爆盾保核心",
-          "role_en": "Draxotl Taunt Shield Anchor"
+          "role_en": "Draxotl Taunt Shield Anchor",
+          "traits": [
+            {
+              "stat": "hp",
+              "level": 5
+            },
+            {
+              "stat": "hp",
+              "level": 5
+            },
+            {
+              "stat": "def",
+              "level": 5
+            },
+            {
+              "stat": "def",
+              "level": 5
+            }
+          ],
+          "traits_zh": "2血2防 Lv.5",
+          "traits_en": "2HP+2DEF L5"
         }
       ],
       "gear": [
@@ -624,17 +1124,77 @@
         {
           "id": "inaji",
           "role_zh": "半伤嘲讽反伤+充能核心",
-          "role_en": "Half-DMG Reflect + Surge Core"
+          "role_en": "Half-DMG Reflect + Surge Core",
+          "traits": [
+            {
+              "stat": "hp",
+              "level": 10
+            },
+            {
+              "stat": "hp",
+              "level": 10
+            },
+            {
+              "stat": "dmg",
+              "level": 10
+            },
+            {
+              "stat": "dmg",
+              "level": 10
+            }
+          ],
+          "traits_zh": "2血2攻 Lv.10",
+          "traits_en": "2HP+2DMG L10"
         },
         {
           "id": "chomp",
           "role_zh": "Crunch 点晕控场+潜影斩杀",
-          "role_en": "Crunch Stun + Stealth Burst"
+          "role_en": "Crunch Stun + Stealth Burst",
+          "traits": [
+            {
+              "stat": "dmg",
+              "level": 10
+            },
+            {
+              "stat": "dmg",
+              "level": 10
+            },
+            {
+              "stat": "dmg",
+              "level": 10
+            },
+            {
+              "stat": "spd",
+              "level": 10
+            }
+          ],
+          "traits_zh": "3攻1速 Lv.10",
+          "traits_en": "3DMG+1SPD L10"
         },
         {
           "id": "zoomba",
           "role_zh": "Zuulu 群奶驱散+盲烧补伤",
-          "role_en": "Zuulu Cleanse/Heal + Burn"
+          "role_en": "Zuulu Cleanse/Heal + Burn",
+          "traits": [
+            {
+              "stat": "hp",
+              "level": 10
+            },
+            {
+              "stat": "hp",
+              "level": 10
+            },
+            {
+              "stat": "hp",
+              "level": 10
+            },
+            {
+              "stat": "hp",
+              "level": 10
+            }
+          ],
+          "traits_zh": "4血 Lv.10",
+          "traits_en": "4HP L10"
         }
       ],
       "gear": [
@@ -698,17 +1258,77 @@
         {
           "id": "zoomba",
           "role_zh": "Zuulu 群奶净化+盲烧稳盘",
-          "role_en": "Zuulu Cleanse/Heal + Blind/Burn"
+          "role_en": "Zuulu Cleanse/Heal + Blind/Burn",
+          "traits": [
+            {
+              "stat": "hp",
+              "level": 20
+            },
+            {
+              "stat": "hp",
+              "level": 20
+            },
+            {
+              "stat": "hp",
+              "level": 20
+            },
+            {
+              "stat": "hp",
+              "level": 20
+            }
+          ],
+          "traits_zh": "4血 Lv.20",
+          "traits_en": "4HP L20"
         },
         {
           "id": "yutu",
           "role_zh": "弹射点晕+全队灼烧压血线",
-          "role_en": "Bounce Stun + Team Burn"
+          "role_en": "Bounce Stun + Team Burn",
+          "traits": [
+            {
+              "stat": "dmg",
+              "level": 20
+            },
+            {
+              "stat": "dmg",
+              "level": 20
+            },
+            {
+              "stat": "dmg",
+              "level": 20
+            },
+            {
+              "stat": "spd",
+              "level": 20
+            }
+          ],
+          "traits_zh": "3攻1速 Lv.20",
+          "traits_en": "3DMG+1SPD L20"
         },
         {
           "id": "sacred-inaji",
           "role_zh": "半伤嘲讽反伤+充能爆发核",
-          "role_en": "Reflect Taunt + Surge Carry"
+          "role_en": "Reflect Taunt + Surge Carry",
+          "traits": [
+            {
+              "stat": "hp",
+              "level": 20
+            },
+            {
+              "stat": "hp",
+              "level": 20
+            },
+            {
+              "stat": "dmg",
+              "level": 20
+            },
+            {
+              "stat": "dmg",
+              "level": 20
+            }
+          ],
+          "traits_zh": "2血2攻 Lv.20",
+          "traits_en": "2HP+2DMG L20"
         }
       ],
       "gear": [
@@ -772,17 +1392,77 @@
         {
           "id": "chomp",
           "role_zh": "水·首跳点晕+潜影威胁最高",
-          "role_en": "Water · High-Threat Stun/Burst"
+          "role_en": "Water · High-Threat Stun/Burst",
+          "traits": [
+            {
+              "stat": "dmg",
+              "level": 5
+            },
+            {
+              "stat": "dmg",
+              "level": 5
+            },
+            {
+              "stat": "dmg",
+              "level": 5
+            },
+            {
+              "stat": "spd",
+              "level": 5
+            }
+          ],
+          "traits_zh": "3攻1速 Lv.5",
+          "traits_en": "3DMG+1SPD L5"
         },
         {
           "id": "taka",
           "role_zh": "草·群攻清增益+护盾增攻",
-          "role_en": "Grass · AoE Dispel + Shield ATK"
+          "role_en": "Grass · AoE Dispel + Shield ATK",
+          "traits": [
+            {
+              "stat": "dmg",
+              "level": 5
+            },
+            {
+              "stat": "dmg",
+              "level": 5
+            },
+            {
+              "stat": "dmg",
+              "level": 5
+            },
+            {
+              "stat": "spd",
+              "level": 5
+            }
+          ],
+          "traits_zh": "3攻1速 Lv.5",
+          "traits_en": "3DMG+1SPD L5"
         },
         {
           "id": "hotpot",
           "role_zh": "火·嘲讽叠盾+群伤转盾",
-          "role_en": "Fire · Taunt Shield + AoE Drain"
+          "role_en": "Fire · Taunt Shield + AoE Drain",
+          "traits": [
+            {
+              "stat": "hp",
+              "level": 5
+            },
+            {
+              "stat": "hp",
+              "level": 5
+            },
+            {
+              "stat": "def",
+              "level": 5
+            },
+            {
+              "stat": "def",
+              "level": 5
+            }
+          ],
+          "traits_zh": "2血2防 Lv.5",
+          "traits_en": "2HP+2DEF L5"
         }
       ],
       "gear": [
@@ -846,17 +1526,77 @@
         {
           "id": "fipsa",
           "role_zh": "火狐·多段灼烧+强化眩晕",
-          "role_en": "Fire Fox · Burn + Empowered Stun"
+          "role_en": "Fire Fox · Burn + Empowered Stun",
+          "traits": [
+            {
+              "stat": "dmg",
+              "level": 10
+            },
+            {
+              "stat": "dmg",
+              "level": 10
+            },
+            {
+              "stat": "dmg",
+              "level": 10
+            },
+            {
+              "stat": "spd",
+              "level": 10
+            }
+          ],
+          "traits_zh": "3攻1速 Lv.10",
+          "traits_en": "3DMG+1SPD L10"
         },
         {
           "id": "wapsa",
           "role_zh": "水狐·弹射伤害+强化沉默",
-          "role_en": "Water Fox · Bounce + Silence"
+          "role_en": "Water Fox · Bounce + Silence",
+          "traits": [
+            {
+              "stat": "dmg",
+              "level": 10
+            },
+            {
+              "stat": "dmg",
+              "level": 10
+            },
+            {
+              "stat": "dmg",
+              "level": 10
+            },
+            {
+              "stat": "spd",
+              "level": 10
+            }
+          ],
+          "traits_zh": "3攻1速 Lv.10",
+          "traits_en": "3DMG+1SPD L10"
         },
         {
           "id": "grapsa",
           "role_zh": "草狐·群攻清场+强化破潜",
-          "role_en": "Grass Fox · AoE + Reveal Stealth"
+          "role_en": "Grass Fox · AoE + Reveal Stealth",
+          "traits": [
+            {
+              "stat": "dmg",
+              "level": 10
+            },
+            {
+              "stat": "dmg",
+              "level": 10
+            },
+            {
+              "stat": "dmg",
+              "level": 10
+            },
+            {
+              "stat": "spd",
+              "level": 10
+            }
+          ],
+          "traits_zh": "3攻1速 Lv.10",
+          "traits_en": "3DMG+1SPD L10"
         }
       ],
       "gear": [
@@ -920,17 +1660,77 @@
         {
           "id": "inti",
           "role_zh": "抢速窃益清场（无创世换 Matoka）",
-          "role_en": "Speed Buff-Steal (Alt: Matoka)"
+          "role_en": "Speed Buff-Steal (Alt: Matoka)",
+          "traits": [
+            {
+              "stat": "dmg",
+              "level": 20
+            },
+            {
+              "stat": "dmg",
+              "level": 20
+            },
+            {
+              "stat": "spd",
+              "level": 20
+            },
+            {
+              "stat": "spd",
+              "level": 20
+            }
+          ],
+          "traits_zh": "2攻2速 Lv.20",
+          "traits_en": "2DMG+2SPD L20"
         },
         {
           "id": "yutu",
           "role_zh": "弹射点晕群烧（无创世换 Matoka）",
-          "role_en": "Bounce Stun/Burn (Alt: Matoka)"
+          "role_en": "Bounce Stun/Burn (Alt: Matoka)",
+          "traits": [
+            {
+              "stat": "dmg",
+              "level": 20
+            },
+            {
+              "stat": "dmg",
+              "level": 20
+            },
+            {
+              "stat": "spd",
+              "level": 20
+            },
+            {
+              "stat": "spd",
+              "level": 20
+            }
+          ],
+          "traits_zh": "2攻2速 Lv.20",
+          "traits_en": "2DMG+2SPD L20"
         },
         {
           "id": "karu",
           "role_zh": "50% 吸血群斩（无创世换 Niska）",
-          "role_en": "50% Leech AoE (Alt: Niska)"
+          "role_en": "50% Leech AoE (Alt: Niska)",
+          "traits": [
+            {
+              "stat": "dmg",
+              "level": 20
+            },
+            {
+              "stat": "dmg",
+              "level": 20
+            },
+            {
+              "stat": "dmg",
+              "level": 20
+            },
+            {
+              "stat": "dmg",
+              "level": 20
+            }
+          ],
+          "traits_zh": "4攻 Lv.20",
+          "traits_en": "4DMG L20"
         }
       ],
       "gear": [

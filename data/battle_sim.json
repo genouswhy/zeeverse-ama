@@ -3565,10 +3565,10 @@
       "id": "build_dungeon_entry",
       "format": "3v3",
       "defender_bonus": false,
-      "label_zh": "Build 实测 · 地牢入门 3v3：Lv.50 Drax+Zoomba+Chomp (鸟人+利爪+礼仪盾) vs Lv.56 自动波次",
-      "label_en": "Build · Dungeon Entry 3v3: Lv.50 Drax+Zoomba+Chomp (Bird+Claw+Cerem) vs Lv.56 Auto",
+      "label_zh": "Build 实测 · 地牢入门 3v3：Lv.50 Drax+Zoomba+Chomp (鸟人+L5词条·战术前瞻) vs Lv.56 自动波次",
+      "label_en": "Build · Dungeon Entry 3v3: Lv.50 Drax+Zoomba+Chomp (Bird+L5 Traits · Tactical) vs Lv.56 Auto",
       "sideA": {
-        "ai": "focus",
+        "ai": "tactical",
         "nina_start": "dmg",
         "gear": {
           "mask": "100420026",
@@ -3582,15 +3582,69 @@
         "team": [
           {
             "id": "drax",
-            "level": 50
+            "level": 50,
+            "traits": [
+              {
+                "stat": "hp",
+                "level": 5
+              },
+              {
+                "stat": "hp",
+                "level": 5
+              },
+              {
+                "stat": "def",
+                "level": 5
+              },
+              {
+                "stat": "def",
+                "level": 5
+              }
+            ]
           },
           {
             "id": "zoomba",
-            "level": 50
+            "level": 50,
+            "traits": [
+              {
+                "stat": "hp",
+                "level": 5
+              },
+              {
+                "stat": "hp",
+                "level": 5
+              },
+              {
+                "stat": "hp",
+                "level": 5
+              },
+              {
+                "stat": "hp",
+                "level": 5
+              }
+            ]
           },
           {
             "id": "chomp",
-            "level": 50
+            "level": 50,
+            "traits": [
+              {
+                "stat": "dmg",
+                "level": 5
+              },
+              {
+                "stat": "dmg",
+                "level": 5
+              },
+              {
+                "stat": "dmg",
+                "level": 5
+              },
+              {
+                "stat": "spd",
+                "level": 5
+              }
+            ]
           }
         ]
       },
@@ -3626,10 +3680,10 @@
       "id": "build_dungeon_mid",
       "format": "5v5",
       "defender_bonus": false,
-      "label_zh": "Build 实测 · 暗影进阶 5v5：Lv.76 Drax+Zoomba+Rako+Chomp+Taka (天体+灵魂锤盾) vs Lv.82 暗影波次",
-      "label_en": "Build · Dungeon Mid 5v5: Lv.76 Drax+Zoomba+Rako+Chomp+Taka (Cel+Soul+Mace+Sh) vs Lv.82 Auto",
+      "label_zh": "Build 实测 · 暗影进阶 5v5：Lv.76 Drax+Zoomba+Rako+Chomp+Taka (L10词条·战术前瞻) vs Lv.82 暗影波次",
+      "label_en": "Build · Dungeon Mid 5v5: Lv.76 Drax+Zoomba+Rako+Chomp+Taka (L10 Traits · Tactical) vs Lv.82 Auto",
       "sideA": {
-        "ai": "focus",
+        "ai": "tactical",
         "nina_start": "dmg",
         "gear": {
           "mask": "100220061",
@@ -3643,23 +3697,113 @@
         "team": [
           {
             "id": "drax",
-            "level": 76
+            "level": 76,
+            "traits": [
+              {
+                "stat": "hp",
+                "level": 10
+              },
+              {
+                "stat": "hp",
+                "level": 10
+              },
+              {
+                "stat": "def",
+                "level": 10
+              },
+              {
+                "stat": "def",
+                "level": 10
+              }
+            ]
           },
           {
             "id": "zoomba",
-            "level": 76
+            "level": 76,
+            "traits": [
+              {
+                "stat": "hp",
+                "level": 10
+              },
+              {
+                "stat": "hp",
+                "level": 10
+              },
+              {
+                "stat": "hp",
+                "level": 10
+              },
+              {
+                "stat": "hp",
+                "level": 10
+              }
+            ]
           },
           {
             "id": "rako",
-            "level": 76
+            "level": 76,
+            "traits": [
+              {
+                "stat": "dmg",
+                "level": 10
+              },
+              {
+                "stat": "dmg",
+                "level": 10
+              },
+              {
+                "stat": "dmg",
+                "level": 10
+              },
+              {
+                "stat": "spd",
+                "level": 10
+              }
+            ]
           },
           {
             "id": "chomp",
-            "level": 76
+            "level": 76,
+            "traits": [
+              {
+                "stat": "dmg",
+                "level": 10
+              },
+              {
+                "stat": "dmg",
+                "level": 10
+              },
+              {
+                "stat": "dmg",
+                "level": 10
+              },
+              {
+                "stat": "spd",
+                "level": 10
+              }
+            ]
           },
           {
             "id": "taka",
-            "level": 76
+            "level": 76,
+            "traits": [
+              {
+                "stat": "dmg",
+                "level": 10
+              },
+              {
+                "stat": "dmg",
+                "level": 10
+              },
+              {
+                "stat": "dmg",
+                "level": 10
+              },
+              {
+                "stat": "spd",
+                "level": 10
+              }
+            ]
           }
         ]
       },
@@ -3703,10 +3847,10 @@
       "id": "build_dungeon_endgame",
       "format": "5v5",
       "defender_bonus": false,
-      "label_zh": "Build 实测 · 暗影 30F 高阶：Lv.86 圣浪人+Inti+Yutu+Karu+Zoomba vs Lv.93 精英波次",
-      "label_en": "Build · Umbra 30F Endgame: Lv.86 Sacred Inaji+Inti+Yutu+Karu+Zoomba vs Lv.93 Elites",
+      "label_zh": "Build 实测 · 暗影 30F 高阶：Lv.86 圣浪人+Inti+Yutu+Karu+Zoomba (L20词条·战术前瞻) vs Lv.93 精英波次",
+      "label_en": "Build · Umbra 30F Endgame: Lv.86 Sacred Inaji+Inti+Yutu+Karu+Zoomba (L20 · Tactical) vs Lv.93 Elites",
       "sideA": {
-        "ai": "focus",
+        "ai": "tactical",
         "nina_start": "dmg",
         "gear": {
           "mask": "100220061",
@@ -3720,23 +3864,113 @@
         "team": [
           {
             "id": "sacred-inaji",
-            "level": 86
+            "level": 86,
+            "traits": [
+              {
+                "stat": "hp",
+                "level": 20
+              },
+              {
+                "stat": "hp",
+                "level": 20
+              },
+              {
+                "stat": "dmg",
+                "level": 20
+              },
+              {
+                "stat": "dmg",
+                "level": 20
+              }
+            ]
           },
           {
             "id": "inti",
-            "level": 86
+            "level": 86,
+            "traits": [
+              {
+                "stat": "dmg",
+                "level": 20
+              },
+              {
+                "stat": "dmg",
+                "level": 20
+              },
+              {
+                "stat": "dmg",
+                "level": 20
+              },
+              {
+                "stat": "spd",
+                "level": 20
+              }
+            ]
           },
           {
             "id": "yutu",
-            "level": 86
+            "level": 86,
+            "traits": [
+              {
+                "stat": "dmg",
+                "level": 20
+              },
+              {
+                "stat": "dmg",
+                "level": 20
+              },
+              {
+                "stat": "dmg",
+                "level": 20
+              },
+              {
+                "stat": "spd",
+                "level": 20
+              }
+            ]
           },
           {
             "id": "karu",
-            "level": 86
+            "level": 86,
+            "traits": [
+              {
+                "stat": "dmg",
+                "level": 20
+              },
+              {
+                "stat": "dmg",
+                "level": 20
+              },
+              {
+                "stat": "dmg",
+                "level": 20
+              },
+              {
+                "stat": "dmg",
+                "level": 20
+              }
+            ]
           },
           {
             "id": "zoomba",
-            "level": 86
+            "level": 86,
+            "traits": [
+              {
+                "stat": "hp",
+                "level": 20
+              },
+              {
+                "stat": "hp",
+                "level": 20
+              },
+              {
+                "stat": "hp",
+                "level": 20
+              },
+              {
+                "stat": "hp",
+                "level": 20
+              }
+            ]
           }
         ]
       },
@@ -3780,10 +4014,10 @@
       "id": "build_heist_atk_entry",
       "format": "3v3",
       "defender_bonus": true,
-      "label_zh": "Build 实测 · Heist 进攻入门：Lv.75 Chomp+Zoomba+Drax (鸟人+利爪+礼仪盾) 破 +20% 守军",
-      "label_en": "Build · Heist Attack Entry: Lv.75 Chomp+Zoomba+Drax (Bird) vs +20% Auto Vault",
+      "label_zh": "Build 实测 · Heist 进攻入门：Lv.75 Chomp+Zoomba+Drax (鸟人+L5词条·战术前瞻) 破 +20% 守军",
+      "label_en": "Build · Heist Attack Entry: Lv.75 Chomp+Zoomba+Drax (Bird+L5 · Tactical) vs +20% Auto Vault",
       "sideA": {
-        "ai": "focus",
+        "ai": "tactical",
         "nina_start": "dmg",
         "gear": {
           "mask": "100420026",
@@ -3797,15 +4031,69 @@
         "team": [
           {
             "id": "chomp",
-            "level": 75
+            "level": 75,
+            "traits": [
+              {
+                "stat": "dmg",
+                "level": 5
+              },
+              {
+                "stat": "dmg",
+                "level": 5
+              },
+              {
+                "stat": "dmg",
+                "level": 5
+              },
+              {
+                "stat": "spd",
+                "level": 5
+              }
+            ]
           },
           {
             "id": "zoomba",
-            "level": 75
+            "level": 75,
+            "traits": [
+              {
+                "stat": "hp",
+                "level": 5
+              },
+              {
+                "stat": "hp",
+                "level": 5
+              },
+              {
+                "stat": "hp",
+                "level": 5
+              },
+              {
+                "stat": "hp",
+                "level": 5
+              }
+            ]
           },
           {
             "id": "drax",
-            "level": 75
+            "level": 75,
+            "traits": [
+              {
+                "stat": "hp",
+                "level": 5
+              },
+              {
+                "stat": "hp",
+                "level": 5
+              },
+              {
+                "stat": "def",
+                "level": 5
+              },
+              {
+                "stat": "def",
+                "level": 5
+              }
+            ]
           }
         ]
       },
@@ -3824,15 +4112,69 @@
         "team": [
           {
             "id": "drax",
-            "level": 75
+            "level": 75,
+            "traits": [
+              {
+                "stat": "hp",
+                "level": 5
+              },
+              {
+                "stat": "hp",
+                "level": 5
+              },
+              {
+                "stat": "def",
+                "level": 5
+              },
+              {
+                "stat": "def",
+                "level": 5
+              }
+            ]
           },
           {
             "id": "zoomba",
-            "level": 75
+            "level": 75,
+            "traits": [
+              {
+                "stat": "hp",
+                "level": 5
+              },
+              {
+                "stat": "hp",
+                "level": 5
+              },
+              {
+                "stat": "hp",
+                "level": 5
+              },
+              {
+                "stat": "hp",
+                "level": 5
+              }
+            ]
           },
           {
             "id": "trumpy",
-            "level": 75
+            "level": 75,
+            "traits": [
+              {
+                "stat": "hp",
+                "level": 5
+              },
+              {
+                "stat": "hp",
+                "level": 5
+              },
+              {
+                "stat": "def",
+                "level": 5
+              },
+              {
+                "stat": "def",
+                "level": 5
+              }
+            ]
           }
         ]
       }
@@ -3841,10 +4183,10 @@
       "id": "build_heist_atk_mid",
       "format": "3v3",
       "defender_bonus": true,
-      "label_zh": "Build 实测 · Heist 进攻进阶：Lv.99 Inaji+Chomp+Zoomba (天体+灵魂锤盾) 破三狐守军",
-      "label_en": "Build · Heist Attack Mid: Lv.99 Inaji+Chomp+Zoomba vs Tri-Fox +20% Vault",
+      "label_zh": "Build 实测 · Heist 进攻进阶：Lv.99 Inaji+Chomp+Zoomba (L10词条·战术前瞻) 破三狐守军",
+      "label_en": "Build · Heist Attack Mid: Lv.99 Inaji+Chomp+Zoomba (L10 · Tactical) vs Tri-Fox +20% Vault",
       "sideA": {
-        "ai": "focus",
+        "ai": "tactical",
         "nina_start": "dmg",
         "gear": {
           "mask": "100220061",
@@ -3858,15 +4200,69 @@
         "team": [
           {
             "id": "inaji",
-            "level": 99
+            "level": 99,
+            "traits": [
+              {
+                "stat": "hp",
+                "level": 10
+              },
+              {
+                "stat": "hp",
+                "level": 10
+              },
+              {
+                "stat": "dmg",
+                "level": 10
+              },
+              {
+                "stat": "dmg",
+                "level": 10
+              }
+            ]
           },
           {
             "id": "chomp",
-            "level": 99
+            "level": 99,
+            "traits": [
+              {
+                "stat": "dmg",
+                "level": 10
+              },
+              {
+                "stat": "dmg",
+                "level": 10
+              },
+              {
+                "stat": "dmg",
+                "level": 10
+              },
+              {
+                "stat": "spd",
+                "level": 10
+              }
+            ]
           },
           {
             "id": "zoomba",
-            "level": 99
+            "level": 99,
+            "traits": [
+              {
+                "stat": "hp",
+                "level": 10
+              },
+              {
+                "stat": "hp",
+                "level": 10
+              },
+              {
+                "stat": "hp",
+                "level": 10
+              },
+              {
+                "stat": "hp",
+                "level": 10
+              }
+            ]
           }
         ]
       },
@@ -3885,15 +4281,69 @@
         "team": [
           {
             "id": "fipsa",
-            "level": 99
+            "level": 99,
+            "traits": [
+              {
+                "stat": "dmg",
+                "level": 10
+              },
+              {
+                "stat": "dmg",
+                "level": 10
+              },
+              {
+                "stat": "dmg",
+                "level": 10
+              },
+              {
+                "stat": "spd",
+                "level": 10
+              }
+            ]
           },
           {
             "id": "wapsa",
-            "level": 99
+            "level": 99,
+            "traits": [
+              {
+                "stat": "dmg",
+                "level": 10
+              },
+              {
+                "stat": "dmg",
+                "level": 10
+              },
+              {
+                "stat": "dmg",
+                "level": 10
+              },
+              {
+                "stat": "spd",
+                "level": 10
+              }
+            ]
           },
           {
             "id": "grapsa",
-            "level": 99
+            "level": 99,
+            "traits": [
+              {
+                "stat": "dmg",
+                "level": 10
+              },
+              {
+                "stat": "dmg",
+                "level": 10
+              },
+              {
+                "stat": "dmg",
+                "level": 10
+              },
+              {
+                "stat": "spd",
+                "level": 10
+              }
+            ]
           }
         ]
       }
@@ -3902,10 +4352,10 @@
       "id": "build_heist_atk_endgame",
       "format": "3v3",
       "defender_bonus": true,
-      "label_zh": "Build 实测 · Heist 进攻高阶：Lv.99 Zoomba+Yutu+圣浪人 破双 Matoka+Niska 号角守军",
-      "label_en": "Build · Heist Attack Endgame: Lv.99 Zoomba+Yutu+Sacred Inaji vs 2xMatoka+Niska Vault",
+      "label_zh": "Build 实测 · Heist 进攻高阶：Lv.99 Zoomba+Yutu+圣浪人 (L20词条·战术前瞻) 破双 Matoka+Niska",
+      "label_en": "Build · Heist Attack Endgame: Lv.99 Zoomba+Yutu+Sacred Inaji (L20 · Tactical) vs 2xMatoka+Niska",
       "sideA": {
-        "ai": "focus",
+        "ai": "tactical",
         "nina_start": "dmg",
         "gear": {
           "mask": "100220061",
@@ -3919,15 +4369,69 @@
         "team": [
           {
             "id": "zoomba",
-            "level": 99
+            "level": 99,
+            "traits": [
+              {
+                "stat": "hp",
+                "level": 20
+              },
+              {
+                "stat": "hp",
+                "level": 20
+              },
+              {
+                "stat": "hp",
+                "level": 20
+              },
+              {
+                "stat": "hp",
+                "level": 20
+              }
+            ]
           },
           {
             "id": "yutu",
-            "level": 99
+            "level": 99,
+            "traits": [
+              {
+                "stat": "dmg",
+                "level": 20
+              },
+              {
+                "stat": "dmg",
+                "level": 20
+              },
+              {
+                "stat": "dmg",
+                "level": 20
+              },
+              {
+                "stat": "spd",
+                "level": 20
+              }
+            ]
           },
           {
             "id": "sacred-inaji",
-            "level": 99
+            "level": 99,
+            "traits": [
+              {
+                "stat": "hp",
+                "level": 20
+              },
+              {
+                "stat": "hp",
+                "level": 20
+              },
+              {
+                "stat": "dmg",
+                "level": 20
+              },
+              {
+                "stat": "dmg",
+                "level": 20
+              }
+            ]
           }
         ]
       },
@@ -3946,15 +4450,69 @@
         "team": [
           {
             "id": "matoka",
-            "level": 99
+            "level": 99,
+            "traits": [
+              {
+                "stat": "dmg",
+                "level": 20
+              },
+              {
+                "stat": "dmg",
+                "level": 20
+              },
+              {
+                "stat": "dmg",
+                "level": 20
+              },
+              {
+                "stat": "dmg",
+                "level": 20
+              }
+            ]
           },
           {
             "id": "matoka",
-            "level": 99
+            "level": 99,
+            "traits": [
+              {
+                "stat": "dmg",
+                "level": 20
+              },
+              {
+                "stat": "dmg",
+                "level": 20
+              },
+              {
+                "stat": "dmg",
+                "level": 20
+              },
+              {
+                "stat": "dmg",
+                "level": 20
+              }
+            ]
           },
           {
             "id": "niska",
-            "level": 99
+            "level": 99,
+            "traits": [
+              {
+                "stat": "dmg",
+                "level": 20
+              },
+              {
+                "stat": "dmg",
+                "level": 20
+              },
+              {
+                "stat": "dmg",
+                "level": 20
+              },
+              {
+                "stat": "spd",
+                "level": 20
+              }
+            ]
           }
         ]
       }
@@ -3963,10 +4521,10 @@
       "id": "build_heist_def_entry",
       "format": "3v3",
       "defender_bonus": true,
-      "label_zh": "Build 实测 · Heist 防守入门：B 队自动守军 Chomp+Taka+Hotpot (鸟人+20%) 抗智能攻方",
-      "label_en": "Build · Heist Defense Entry: Team B Auto Chomp+Taka+Hotpot (+20%) vs Smart Raider",
+      "label_zh": "Build 实测 · Heist 防守入门：B 队自动 Chomp+Taka+Hotpot (鸟人+L5词条+20%) 抗战术前瞻攻方",
+      "label_en": "Build · Heist Defense Entry: Team B Auto Chomp+Taka+Hotpot (L5 +20%) vs Tactical Raider",
       "sideA": {
-        "ai": "focus",
+        "ai": "tactical",
         "nina_start": "dmg",
         "gear": {
           "mask": "100420026",
@@ -3980,15 +4538,69 @@
         "team": [
           {
             "id": "chomp",
-            "level": 75
+            "level": 75,
+            "traits": [
+              {
+                "stat": "dmg",
+                "level": 5
+              },
+              {
+                "stat": "dmg",
+                "level": 5
+              },
+              {
+                "stat": "dmg",
+                "level": 5
+              },
+              {
+                "stat": "spd",
+                "level": 5
+              }
+            ]
           },
           {
             "id": "zoomba",
-            "level": 75
+            "level": 75,
+            "traits": [
+              {
+                "stat": "hp",
+                "level": 5
+              },
+              {
+                "stat": "hp",
+                "level": 5
+              },
+              {
+                "stat": "hp",
+                "level": 5
+              },
+              {
+                "stat": "hp",
+                "level": 5
+              }
+            ]
           },
           {
             "id": "drax",
-            "level": 75
+            "level": 75,
+            "traits": [
+              {
+                "stat": "hp",
+                "level": 5
+              },
+              {
+                "stat": "hp",
+                "level": 5
+              },
+              {
+                "stat": "def",
+                "level": 5
+              },
+              {
+                "stat": "def",
+                "level": 5
+              }
+            ]
           }
         ]
       },
@@ -4007,15 +4619,69 @@
         "team": [
           {
             "id": "chomp",
-            "level": 75
+            "level": 75,
+            "traits": [
+              {
+                "stat": "dmg",
+                "level": 5
+              },
+              {
+                "stat": "dmg",
+                "level": 5
+              },
+              {
+                "stat": "dmg",
+                "level": 5
+              },
+              {
+                "stat": "spd",
+                "level": 5
+              }
+            ]
           },
           {
             "id": "taka",
-            "level": 75
+            "level": 75,
+            "traits": [
+              {
+                "stat": "dmg",
+                "level": 5
+              },
+              {
+                "stat": "dmg",
+                "level": 5
+              },
+              {
+                "stat": "dmg",
+                "level": 5
+              },
+              {
+                "stat": "spd",
+                "level": 5
+              }
+            ]
           },
           {
             "id": "hotpot",
-            "level": 75
+            "level": 75,
+            "traits": [
+              {
+                "stat": "hp",
+                "level": 5
+              },
+              {
+                "stat": "hp",
+                "level": 5
+              },
+              {
+                "stat": "def",
+                "level": 5
+              },
+              {
+                "stat": "def",
+                "level": 5
+              }
+            ]
           }
         ]
       }
@@ -4024,10 +4690,10 @@
       "id": "build_heist_def_mid",
       "format": "3v3",
       "defender_bonus": true,
-      "label_zh": "Build 实测 · Heist 防守进阶：B 队自动三狐号角 (+20%) 抗大脚怪破盾攻方",
-      "label_en": "Build · Heist Defense Mid: Team B Auto Tri-Fox Nina (+20%) vs Shield-Break Raider",
+      "label_zh": "Build 实测 · Heist 防守进阶：B 队自动三狐号角 (L10词条+20%) 抗战术前瞻破盾攻方",
+      "label_en": "Build · Heist Defense Mid: Team B Auto Tri-Fox Nina (L10 +20%) vs Tactical Raider",
       "sideA": {
-        "ai": "focus",
+        "ai": "tactical",
         "nina_start": "dmg",
         "gear": {
           "mask": "100220062",
@@ -4041,15 +4707,69 @@
         "team": [
           {
             "id": "chomp",
-            "level": 99
+            "level": 99,
+            "traits": [
+              {
+                "stat": "dmg",
+                "level": 10
+              },
+              {
+                "stat": "dmg",
+                "level": 10
+              },
+              {
+                "stat": "dmg",
+                "level": 10
+              },
+              {
+                "stat": "spd",
+                "level": 10
+              }
+            ]
           },
           {
             "id": "taka",
-            "level": 99
+            "level": 99,
+            "traits": [
+              {
+                "stat": "dmg",
+                "level": 10
+              },
+              {
+                "stat": "dmg",
+                "level": 10
+              },
+              {
+                "stat": "dmg",
+                "level": 10
+              },
+              {
+                "stat": "spd",
+                "level": 10
+              }
+            ]
           },
           {
             "id": "zoomba",
-            "level": 99
+            "level": 99,
+            "traits": [
+              {
+                "stat": "hp",
+                "level": 10
+              },
+              {
+                "stat": "hp",
+                "level": 10
+              },
+              {
+                "stat": "hp",
+                "level": 10
+              },
+              {
+                "stat": "hp",
+                "level": 10
+              }
+            ]
           }
         ]
       },
@@ -4068,15 +4788,69 @@
         "team": [
           {
             "id": "fipsa",
-            "level": 99
+            "level": 99,
+            "traits": [
+              {
+                "stat": "dmg",
+                "level": 10
+              },
+              {
+                "stat": "dmg",
+                "level": 10
+              },
+              {
+                "stat": "dmg",
+                "level": 10
+              },
+              {
+                "stat": "spd",
+                "level": 10
+              }
+            ]
           },
           {
             "id": "wapsa",
-            "level": 99
+            "level": 99,
+            "traits": [
+              {
+                "stat": "dmg",
+                "level": 10
+              },
+              {
+                "stat": "dmg",
+                "level": 10
+              },
+              {
+                "stat": "dmg",
+                "level": 10
+              },
+              {
+                "stat": "spd",
+                "level": 10
+              }
+            ]
           },
           {
             "id": "grapsa",
-            "level": 99
+            "level": 99,
+            "traits": [
+              {
+                "stat": "dmg",
+                "level": 10
+              },
+              {
+                "stat": "dmg",
+                "level": 10
+              },
+              {
+                "stat": "dmg",
+                "level": 10
+              },
+              {
+                "stat": "spd",
+                "level": 10
+              }
+            ]
           }
         ]
       }
@@ -4085,10 +4859,10 @@
       "id": "build_heist_def_endgame",
       "format": "3v3",
       "defender_bonus": true,
-      "label_zh": "Build 实测 · Heist 防守高阶：B 队自动创世三核号角 (+20%) 抗双 Niska+Karu 破阵",
-      "label_en": "Build · Heist Defense Endgame: Team B Auto Inti+Yutu+Karu Nina (+20%) vs 2xNiska+Karu",
+      "label_zh": "Build 实测 · Heist 防守高阶：B 队自动创世三核号角 (L20词条+20%) 抗战术前瞻破阵",
+      "label_en": "Build · Heist Defense Endgame: Team B Auto Inti+Yutu+Karu Nina (L20 +20%) vs Tactical Raider",
       "sideA": {
-        "ai": "focus",
+        "ai": "tactical",
         "nina_start": "dmg",
         "gear": {
           "mask": "100220062",
@@ -4102,15 +4876,69 @@
         "team": [
           {
             "id": "niska",
-            "level": 99
+            "level": 99,
+            "traits": [
+              {
+                "stat": "dmg",
+                "level": 20
+              },
+              {
+                "stat": "dmg",
+                "level": 20
+              },
+              {
+                "stat": "dmg",
+                "level": 20
+              },
+              {
+                "stat": "spd",
+                "level": 20
+              }
+            ]
           },
           {
             "id": "niska",
-            "level": 99
+            "level": 99,
+            "traits": [
+              {
+                "stat": "dmg",
+                "level": 20
+              },
+              {
+                "stat": "dmg",
+                "level": 20
+              },
+              {
+                "stat": "dmg",
+                "level": 20
+              },
+              {
+                "stat": "spd",
+                "level": 20
+              }
+            ]
           },
           {
             "id": "karu",
-            "level": 99
+            "level": 99,
+            "traits": [
+              {
+                "stat": "dmg",
+                "level": 20
+              },
+              {
+                "stat": "dmg",
+                "level": 20
+              },
+              {
+                "stat": "dmg",
+                "level": 20
+              },
+              {
+                "stat": "dmg",
+                "level": 20
+              }
+            ]
           }
         ]
       },
@@ -4129,15 +4957,69 @@
         "team": [
           {
             "id": "inti",
-            "level": 99
+            "level": 99,
+            "traits": [
+              {
+                "stat": "dmg",
+                "level": 20
+              },
+              {
+                "stat": "dmg",
+                "level": 20
+              },
+              {
+                "stat": "spd",
+                "level": 20
+              },
+              {
+                "stat": "spd",
+                "level": 20
+              }
+            ]
           },
           {
             "id": "yutu",
-            "level": 99
+            "level": 99,
+            "traits": [
+              {
+                "stat": "dmg",
+                "level": 20
+              },
+              {
+                "stat": "dmg",
+                "level": 20
+              },
+              {
+                "stat": "spd",
+                "level": 20
+              },
+              {
+                "stat": "spd",
+                "level": 20
+              }
+            ]
           },
           {
             "id": "karu",
-            "level": 99
+            "level": 99,
+            "traits": [
+              {
+                "stat": "dmg",
+                "level": 20
+              },
+              {
+                "stat": "dmg",
+                "level": 20
+              },
+              {
+                "stat": "dmg",
+                "level": 20
+              },
+              {
+                "stat": "dmg",
+                "level": 20
+              }
+            ]
           }
         ]
       }

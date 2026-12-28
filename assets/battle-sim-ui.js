@@ -470,6 +470,7 @@
       ["auto", isZh ? "标准自动模式" : "Standard Auto-Play"],
       ["spell", isZh ? "偏好技能自动" : "Skill-First Auto"],
       ["focus", isZh ? "智能集火自动" : "Smart Focus Auto"],
+      ["tactical", isZh ? "战术前瞻（拟人手操）" : "Tactical Lookahead (Human-Like)"],
     ].map(([v, txt]) => {
       const o = el("option", { value: v, text: txt });
       if (sc.ai === v) o.selected = true;

@@ -1438,11 +1438,13 @@
                   const src = zeeImg(z.id, stage);
                   const displayName = isBoss ? "Mulcher" : (zeeNames[z.id] || z.id);
                   const href = isBoss ? "../guides/mulcher.html" : `../db/zees.html?q=${encodeURIComponent(displayName.split(" ")[0])}`;
+                  const traitLbl = z.traits_zh || z.traits_en ? (isZh ? z.traits_zh : z.traits_en) : "";
                   return el("a", { class: "build-unit", href }, [
                     src ? el("img", { class: "zee-portrait sm", src, alt: displayName, width: "46", height: "46", loading: "lazy" }) : null,
                     el("div", {}, [
                       el("strong", { text: displayName }),
                       el("small", { text: isZh ? z.role_zh : z.role_en }),
+                      traitLbl ? el("span", { class: "build-trait-pill", text: `⚡ ${traitLbl}` }) : null,
                     ]),
                   ]);
                 })),

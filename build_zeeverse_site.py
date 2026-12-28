@@ -386,7 +386,10 @@ def html_page(
     progress = '<div class="reading-progress" aria-hidden="true"></div>' if article else ""
     engine_script = f'\n<script src="{root}battle-sim-engine.js" defer></script>' if (include_engine_js or include_sim_js) else ""
     tools_script = f'\n<script src="{root}tools.js" defer></script>' if include_tools_js else ""
-    sim_script = f'\n<script src="{root}battle-sim-ui.js" defer></script>' if include_sim_js else ""
+    sim_script = (
+        f'\n<script src="{root}battle-sim-ai.js" defer></script>\n<script src="{root}battle-sim-ui.js" defer></script>'
+        if include_sim_js else ""
+    )
     footer = f"""<footer class="site-footer"><div class="wrap">
 <span>{escape(words["footer_note"])} · v{CURRENT_PATCH}</span>
 <span class="footer-links">
@@ -1703,7 +1706,7 @@ def battle_simulator_page(
     <span class="patch-pill">v{CURRENT_PATCH} · 27 Zees · 7-Slot Gear</span>
   </div>
   <h1>{"Zee 阵容、装备面板与自动战斗模拟器" if is_zh else "Zee Lineup, Equipped Panel & Auto-Battle Simulator"}</h1>
-  <p class="intro">{"自由搭配双方 7 槽萨满装备、3v3 或 5v5 出战阵容及每只 Zee 的等级与 4 词条 Power Up（Lv.0–20），实时查看叠加装备后的最终面板；支持自动模式单局与批量多局模拟（最高 1,000 局），任意一局均可回看血量护盾曲线与逐手战斗日志。" if is_zh else "Configure both sides' 7-slot Shaman gear, 3v3 or 5v5 teams, Zee levels, and 4-Trait Power Ups (Lv.0–20) to preview live equipped panels. Run single or batch auto-battle simulations (up to 1,000 matches) and inspect interactive HP curves and turn-by-turn battle logs for every single match."}</p>
+  <p class="intro">{"自由搭配双方 7 槽萨满装备、3v3 或 5v5 出战阵容及每只 Zee 的等级与 4 词条 Power Up（Lv.0–20），实时查看叠加装备后的最终面板；支持标准自动、智能集火与「战术前瞻（拟人手操）」多档 AI 单局与批量多局模拟（最高 1,000 局），任意一局均可回看血量护盾曲线与逐手战斗日志。" if is_zh else "Configure both sides' 7-slot Shaman gear, 3v3 or 5v5 teams, Zee levels, and 4-Trait Power Ups (Lv.0–20) to preview live equipped panels. Run single or batch simulations (up to 1,000 matches) with Standard Auto, Smart Focus, or Human-Like Tactical Lookahead AI, and inspect HP curves and turn-by-turn logs."}</p>
   <div class="alert-banner info" style="margin-top:.85rem;margin-bottom:0">
     {"💡 推演规则口径（v1.21.2）：内置全部 27 种 Zee 的技能与 1.21.0+ 装备/套装机制（灵魂免死 10%、大脚怪 40% 破盾爆、灵魂锤 <50% +60% 攻、宝藏普攻穿防 25%、狐花 10% 技能闪避、审判每轮均血、号角 25% 攻防交替、暗影/帕查/乌瓦齐/乌鲁米/主机/鸟人套等），纯浏览器本地确定性计算，不连接钱包与游戏账号。" if is_zh else "💡 Simulation Model (v1.21.2): Models all 27 Zee kits and live v1.21.0+ gear/set mechanics (Soulkeeper 10% save, Sasquatch 40% shield shatter, Mace +60% execute, Treasure 25% basic pierce, Foxblossom 10% skill dodge, Judicator HP equalize, Nina ±25% stance swap, Umbra/Pacha/Uwatsi/Ullumi/Mainframe/Bird sets). Runs 100% locally in your browser with deterministic seeds."}
   </div>
@@ -1924,7 +1927,7 @@ def builds_hub_page(locale: str, builds_data: dict, zees_data: dict, media_manif
   <div class="hero-top"><p class="kicker">Zeeverse · {"全量模拟器实证 Build 推荐" if is_zh else "Simulator-Verified Team & Gear Builds"}</p>
   <span class="patch-pill">v{CURRENT_PATCH} · {"12 套实证 · 入门→进阶→高阶" if is_zh else "12 Sim-Verified · 3 Tiers"}</span></div>
   <h1>{"常用 Build 推荐：地牢、世界 Boss 与 Heist 攻守" if is_zh else "Recommended Builds: Dungeons, Mulcher & Heist"}</h1>
-  <p class="intro">{"告别拍脑袋配队！4 大战斗场景均经战斗模拟器多局实证，按「入门 → 进阶 → 高阶」分层给出 3 套差异化最优解；所有 3v3 / 5v5 方案均支持一键导入站内模拟器亲自复现与改配。" if is_zh else "Zero guesswork: all 4 combat modes are empirically benchmarked into 3 differentiated tiers (Entry → Mid → Endgame). Every 3v3 & 5v5 Build includes a 1-click button to load and replay directly in the Battle Simulator."}</p>
+  <p class="intro">{"告别拍脑袋配队！4 大战斗场景均经战斗模拟器多局实证，按「入门 → 进阶 → 高阶」分层给出 3 套差异化最优解，并附带每只 Zee 的 4 词条 Power Up 推荐模板；所有 3v3 / 5v5 方案均支持一键携词条与「战术前瞻 AI」导入站内模拟器实测。" if is_zh else "Zero guesswork: all 4 combat modes are empirically benchmarked into 3 differentiated tiers (Entry → Mid → Endgame), complete with per-Zee 4-Trait Power Up templates. Every 3v3 & 5v5 Build loads straight into the Battle Simulator with its traits and Tactical Lookahead AI pre-configured."}</p>
   <div class="builds-method-box">
     <strong>{"🧪 统一实证口径：" if is_zh else "🧪 Simulation Methodology:"}</strong>
     <span>{escape(method.get("enemy_zh" if is_zh else "enemy_en", ""))}</span>
@@ -2514,7 +2517,7 @@ def build(reports, output, embed_origin=None, media_base=None, image_base=None):
     assets = PROJECT / "assets"
     files = {
         name: (assets / name).read_bytes()
-        for name in ("site.css", "site.js", "tools.js", "battle-sim-engine.js", "battle-sim-ui.js")
+        for name in ("site.css", "site.js", "tools.js", "battle-sim-engine.js", "battle-sim-ai.js", "battle-sim-ui.js")
     }
     for path in (assets / "fonts").iterdir():
         if path.is_file():
@@ -2727,6 +2730,7 @@ def build(reports, output, embed_origin=None, media_base=None, image_base=None):
     js_version = sha256(files["site.js"]).hexdigest()[:12]
     tools_version = sha256(files["tools.js"]).hexdigest()[:12]
     sim_eng_version = sha256(files["battle-sim-engine.js"]).hexdigest()[:12]
+    sim_ai_version = sha256(files["battle-sim-ai.js"]).hexdigest()[:12]
     sim_ui_version = sha256(files["battle-sim-ui.js"]).hexdigest()[:12]
     css_version = sha256(files["site.css"]).hexdigest()[:12]
     for filename in files:
@@ -2735,6 +2739,7 @@ def build(reports, output, embed_origin=None, media_base=None, image_base=None):
             content = content.replace('site.js" defer>', f'site.js?v={js_version}" defer>', 1)
             content = content.replace('tools.js" defer>', f'tools.js?v={tools_version}" defer>', 1)
             content = content.replace('battle-sim-engine.js" defer>', f'battle-sim-engine.js?v={sim_eng_version}" defer>', 1)
+            content = content.replace('battle-sim-ai.js" defer>', f'battle-sim-ai.js?v={sim_ai_version}" defer>', 1)
             content = content.replace('battle-sim-ui.js" defer>', f'battle-sim-ui.js?v={sim_ui_version}" defer>', 1)
             content = content.replace('site-search-index.js"', f'{search_index_src}"')
             content = content.replace('transcript-search.js"', f'{transcript_index_src}"')

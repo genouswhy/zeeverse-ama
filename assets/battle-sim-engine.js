@@ -1238,63 +1238,15 @@
     function pickAutoAction(actorIdx, policy) {
       const moves = legalActions(actorIdx);
       if (moves.length === 1) return moves[0];
-      const bySkill = {};
-      const skillList = [];
-      for (let i = 0; i < moves.length; i++) {
-        const sk = moves[i].skill;
-        if (!bySkill[sk]) { bySkill[sk] = []; skillList.push(sk); }
-        bySkill[sk].push(moves[i].target);
+      const aiMod = (typeof globalThis !== "undefined" && globalThis.ZeeBattleAI)
+        || (typeof require === "function" ? require("./battle-sim-ai.js") : null);
+      if (aiMod && typeof aiMod.pickAction === "function") {
+        return aiMod.pickAction({
+          actorIdx, policy, moves, units, skills, turnOrder, round, sideGear, rng,
+          computeRawHit, hasTag, getTag, sumTag, liveSide,
+        });
       }
-
-      if (policy === "spell" && skillList.length > 1) {
-        const nonBasic = skillList.filter((k) => k !== "direct_attack");
-        const chosenSkill = rng.choice(nonBasic);
-        return { skill: chosenSkill, target: rng.choice(bySkill[chosenSkill]) };
-      }
-
-      if (policy === "focus") {
-        const u = units[actorIdx];
-        const allies = liveSide(u.side);
-        const foes = liveSide(1 - u.side);
-        let chosen = skillList.find((k) => k !== "direct_attack") || skillList[0];
-
-        if (bySkill.zoomba_evo_2 && !foes.every((j) => hasTag(units[j], "blind"))) chosen = "zoomba_evo_2";
-        if (bySkill.zoomba_evo_1 && allies.some((j) => units[j].hp < units[j].maxHp * 0.68 || hasTag(units[j], "stun"))) chosen = "zoomba_evo_1";
-        if (bySkill.squill_evo_1 && allies.some((j) => units[j].hp < units[j].maxHp * 0.65)) chosen = "squill_evo_1";
-        const aoePrio = ["yutu_action1", "karu_action1", "niska_action1", "matoka_action1", "inti_action1", "lama_legendary_evo_2", "hotpot_evo_2"];
-        for (let i = 0; i < aoePrio.length; i++) {
-          if (bySkill[aoePrio[i]] && foes.length > 1) { chosen = aoePrio[i]; break; }
-        }
-        const optsTargets = bySkill[chosen];
-        if (optsTargets.length === 1) return { skill: chosen, target: optsTargets[0] };
-        const cfg = skills[chosen];
-        if (cfg.target_team === "same") {
-          let bestT = optsTargets[0];
-          for (let i = 1; i < optsTargets.length; i++) {
-            if (units[optsTargets[i]].hp / units[optsTargets[i]].maxHp < units[bestT].hp / units[bestT].maxHp) bestT = optsTargets[i];
-          }
-          return { skill: chosen, target: bestT };
-        }
-        if (cfg.target_team === "both") {
-          const woundedAlly = allies.find((j) => units[j].hp < units[j].maxHp * 0.55);
-          if (woundedAlly != null && optsTargets.indexOf(woundedAlly) >= 0) return { skill: chosen, target: woundedAlly };
-        }
-        const foeOpts = optsTargets.filter((j) => j >= 0 && units[j].side !== u.side);
-        const pool = foeOpts.length ? foeOpts : optsTargets;
-        let bestTarget = pool[0];
-        let bestScore = Infinity;
-        for (let i = 0; i < pool.length; i++) {
-          const j = pool[i];
-          const tu = units[j];
-          const sc = tu.hp + tu.shield + (hasTag(tu, "protected") ? 9000 : 0) + (hasTag(tu, "reflect") ? 2200 : 0) - (tu.role === "Support" ? 750 : 0);
-          if (sc < bestScore) { bestScore = sc; bestTarget = j; }
-        }
-        return { skill: chosen, target: bestTarget };
-      }
-
-      // Default: In-game Standard Auto-Play (uniform over available skills, then uniform over legal targets)
-      const chosenSkill = rng.choice(skillList);
-      return { skill: chosenSkill, target: rng.choice(bySkill[chosenSkill]) };
+      return rng.choice(moves);
     }
 
     function executeSkill(actorIdx, skillId, targetIdx) {
