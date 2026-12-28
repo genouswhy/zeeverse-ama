@@ -354,10 +354,10 @@
     markConfigChanged();
   }
 
-  presetSelect.addEventListener("change", () => {
-    const pid = presetSelect.value;
+  function applyMatchPreset(pid, shouldRender = true) {
     const p = SIM.match_presets.find((x) => x.id === pid);
-    if (!p) return;
+    if (!p) return false;
+    presetSelect.value = pid;
     state.format = p.format;
     state.defenderBonus = Boolean(p.defender_bonus);
     fmt3Btn.setAttribute("aria-pressed", String(state.format === "3v3"));
@@ -377,7 +377,12 @@
       gear: Object.assign({}, p.sideB.gear),
       team: ensureTeamSize(p.sideB.team, size),
     };
-    markConfigChanged();
+    if (shouldRender) markConfigChanged();
+    return true;
+  }
+
+  presetSelect.addEventListener("change", () => {
+    applyMatchPreset(presetSelect.value, true);
   });
 
   const buildersWrap = el("div", { class: "sim-sides-grid", id: "sim-builders" });
@@ -1488,6 +1493,8 @@
     feed.replaceChildren(...nodes);
   }
 
-  // Initial mount
+  // Initial mount (auto-apply ?preset=<id> deep-link from Builds page when present)
+  const urlPreset = new URLSearchParams(location.search).get("preset");
+  if (urlPreset) applyMatchPreset(urlPreset, false);
   renderBuilders();
 })();

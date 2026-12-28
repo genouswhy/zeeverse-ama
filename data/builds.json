@@ -1,79 +1,89 @@
 {
   "verified_patch": "1.21.2",
   "verified_date": "2026-12-28",
+  "methodology": {
+    "enemy_zh": "敌方采用游戏原生自动攻击（Auto-Play）；Heist 守军启用 +20% 面板加成",
+    "enemy_en": "Opponents run live Auto-Play; Heist defenders receive the +20% stat bonus",
+    "player_zh": "我方采用贴合有思考人工操作的战术前瞻（约 0.06–0.30 秒/手，避开纯随机且非超人长算）",
+    "player_en": "Player side uses human-realistic tactical lookahead (~0.06–0.30s/move, smart focus & skill timing)",
+    "mulcher_zh": "Mulcher 采用强制自动 + 单宠上场 + 零回合切宠，每套配置 300 局蒙特卡洛实测",
+    "mulcher_en": "Mulcher uses forced 1-Zee Auto-Play + zero-turn swapping across 300 simulated battles per config"
+  },
   "modes": [
     {
       "id": "dungeons",
       "zh": "地牢推图 & 练级",
       "en": "Dungeons & Leveling",
-      "desc_zh": "覆盖经典 3v3、主线 The Well / The Ship / The Wicker 与 5v5 暗影推图。",
-      "desc_en": "Classic 3v3, campaign dungeons (The Well / The Ship / The Wicker), and 5v5 Umbra clears."
+      "desc_zh": "覆盖 Lv.50 一阶 3v3 越级推图（含 The Wicker 刷级）、Lv.76 暗影 5v5 全存活与 30F 极速速通。",
+      "desc_en": "Covers Lv.50 Evo1 3v3 progression (incl. The Wicker), Lv.76 5v5 Umbra 100% clears, and 30F speed farming."
     },
     {
       "id": "mulcher",
       "zh": "世界 Boss · Mulcher",
       "en": "World Boss · Mulcher",
-      "desc_zh": "强制自动 + 单宠上场：区分平民零神装轮换与高配竞速 Top Damage。",
-      "desc_en": "Forced auto-play + 1 active Zee: budget zero-turn swap solo vs. competitive Top Damage."
+      "desc_zh": "强制自动 + 单宠上场 + 零回合切宠：实测单件天体面具入门门槛、纯常规池 100% 单杀与火系 Pacha 竞速第一。",
+      "desc_en": "Forced 1-Zee Auto + zero-turn swaps: 1-piece Celestial solo threshold, 100% Standard-Pool clear & Pacha Top-Damage race."
     },
     {
       "id": "heist_attack",
       "zh": "Heist 进攻 (3v3)",
       "en": "Heist Attack (3v3)",
-      "desc_zh": "主动挑对手破阵：优先抢控、清增益、集火破盾与高爆发收割。",
-      "desc_en": "Active 3v3 raids: preview enemy lineup, focus key disruptors, strip shields, and burst down."
+      "desc_zh": "我方人工战术操作 vs 敌方 +20% 自动守军：覆盖平民鸟人控盾、进阶浪人续航与顶配 96% 全能破防。",
+      "desc_en": "Smart human raids vs. +20% Auto vaults: Budget Bird control, Mid Ronin sustain, and 96% Endgame meta breaker."
     },
     {
       "id": "heist_defense",
       "zh": "Heist 防守 (3v3)",
       "en": "Heist Defense (3v3)",
-      "desc_zh": "自动守库反制：对手可见你的防阵，思路以厚盾/反伤/免死/混属性防克制为核心。",
-      "desc_en": "Auto-played vault defense: attackers counter-pick your roster, so prioritize sustain, reflect, shields & mixed elements."
+      "desc_zh": "我方自动守库 (+20%) 抗击智能人类攻方：实证高速全攻/控场 + 号角压制远胜被动乌龟阵与审判均血。",
+      "desc_en": "Auto-played vault (+20%) vs. smart human raiders: fast offense/CC + Nina Wach'a decisively outperforms passive turtle comps."
     }
   ],
   "builds": [
     {
-      "id": "dungeon-f2p-core",
+      "id": "dungeon-entry",
       "mode": "dungeons",
-      "tier": "budget",
-      "tier_zh": "平民推荐",
-      "tier_en": "Budget / F2P",
-      "title_zh": "全能平民推图 & The Wicker 刷级队（3v3 / 5v5 通用）",
-      "title_en": "All-Around Budget Progression & Wicker Grinder (3v3 / 5v5)",
-      "summary_zh": "完全使用常规链下蛋池与免费过渡装，稳过主线 The Ship / The Wicker 满层，同时空出后排位蹭全额经验。",
-      "summary_en": "100% standard-pool Zees and accessible gear to clear The Ship / The Wicker safely while carrying trainees for full XP.",
+      "tier": "entry",
+      "tier_zh": "入门 · 3v3",
+      "tier_en": "Entry · 3v3",
+      "title_zh": "平民鸟人三系 3v3 稳推队（Lv.50 一阶越级）",
+      "title_en": "Budget Bird-Set 3v3 Mixed Triad (Lv.50 Evo1)",
+      "summary_zh": "100% 常规蛋池一阶宠配免费鸟人套 + The Claw + 暗影礼仪盾，无词条即可稳定越级打穿 3v3 关卡。",
+      "summary_en": "100% standard-pool Evo1 triad with Bird Person Set + The Claw + Ceremonial Shield, clearing over-level 3v3 waves with zero traits.",
+      "evidence": {
+        "win_rate_zh": "越级胜率 72.5% (29/40)",
+        "win_rate_en": "72.5% Over-Level WR (29/40)",
+        "metric_zh": "均场 69.9 手 · 2.72/3 存活",
+        "metric_en": "69.9 turns · 2.72/3 alive",
+        "benchmark_zh": "Lv.50 一阶 0 词条 vs Lv.56–57 3v3 自动波次（人工 0.20s/手）",
+        "benchmark_en": "Lv.50 Evo1 0-trait vs Lv.56–57 3v3 Auto waves (Human 0.20s/move)",
+        "sim_preset": "build_dungeon_entry"
+      },
       "zees": [
         {
           "id": "drax",
-          "role_zh": "前排嘲讽盾",
-          "role_en": "Taunt Shield Tank"
+          "stage": "evo1",
+          "role_zh": "草·嘲讽格挡坦",
+          "role_en": "Grass · Taunt Block Tank"
         },
         {
           "id": "zoomba",
-          "role_zh": "核心群奶驱散",
-          "role_en": "AoE Healer / Cleanse"
+          "stage": "evo1",
+          "role_zh": "火·群奶净化核",
+          "role_en": "Fire · AoE Heal/Cleanse"
         },
         {
           "id": "chomp",
-          "role_zh": "水系主C（晕+潜影）",
-          "role_en": "Water DPS (Stun + Burst)"
-        },
-        {
-          "id": "taka",
-          "role_zh": "草系主C（清增益）",
-          "role_en": "Grass DPS (Dispel)"
-        },
-        {
-          "id": "hotpot",
-          "role_zh": "副坦或换任意练级宠",
-          "role_en": "Flex Tank or Trainee Slot"
+          "stage": "evo1",
+          "role_zh": "水·首跳点晕主C",
+          "role_en": "Water · Stun Main DPS"
         }
       ],
       "gear": [
         {
           "id": "100420026",
-          "label_zh": "鸟人面具（混属性+10%伤）",
-          "label_en": "Bird Person Mask (+10% mixed DMG)"
+          "label_zh": "鸟人面具（混色+10%伤）",
+          "label_en": "Bird Person Mask (+10% mixed)"
         },
         {
           "id": "100420027",
@@ -87,63 +97,70 @@
         },
         {
           "id": "100420029",
-          "label_zh": "The Claw（平民过渡武器·+4%血防攻/+4速）",
-          "label_en": "The Claw (Budget Weapon · +4% HP/DEF/DMG & +4 SPD)"
+          "label_zh": "The Claw（+4%血防攻/+4速）",
+          "label_en": "The Claw (+4% HP/DEF/DMG & +4 SPD)"
         },
         {
           "id": "100730005",
-          "label_zh": "Ceremonial Shield（平民副手·HP+150/+5%）",
-          "label_en": "Ceremonial Shield (Budget Off-Hand · +150/+5% HP)"
+          "label_zh": "Ceremonial Shield（HP+150/+5%）",
+          "label_en": "Ceremonial Shield (+150/+5% HP)"
         }
       ],
       "tips_zh": [
-        "经典 3v3 选「Drax（草）+ Zoomba（火）+ Chomp（水）」即可零重色触发鸟人套 +10% 伤害（若换草系 Taka 上场，需替换 Drax 避免重复草系）。",
-        "Taming 等级尚未解锁高阶穿戴装备前，可先用无驯服等级门槛的青铜/铁/钢制 Common 锻造装过渡，随后换鸟人套 + The Claw。",
-        "解锁主线第三章后主力常驻 The Wicker · 14 层（1,120 XP/场），把 1–2 个后排位留给未满级宠白嫖全额经验，切勿放满 99 级宠占位。",
-        "第一只进化优先留给 Zoomba（升 Zuulu 解锁灼烧+致盲）或 Chomp/Taka，不要先升 Chaka。"
+        "草+火+水零重色触发鸟人套 +10% 伤害，越级胜率 72.5%，远超无套装散装对照组的 15%–35%。",
+        "刷 The Wicker 14 层追求速度时，可把 Drax 换草系 Taka（Taka+Zoomba+Chomp 胜率 65.0%、快 12 手至 57.9 手；切勿与 Drax 同队重色）。",
+        "后排空位留给未满级宠白嫖全额经验；首只 15 万 Gold 进化优先留给 Zoomba 或 Chomp。"
       ],
       "tips_en": [
-        "For 3v3 Classic dungeons, run Drax (Grass) + Zoomba (Fire) + Chomp (Water) for zero duplicate elements (Bird Person +10% DMG; swap out Drax if running Grass-type Taka).",
-        "Before meeting Taming gear requirements, use zero-Taming Common Bronze/Iron/Steel crafted pieces, then upgrade into Bird Person Set + The Claw.",
-        "After Main Quest Part 3, farm The Wicker F14 (1,120 XP/run) and seat 1–2 trainees in the back row for full XP—never waste seats on Lv.99 Zees.",
-        "Save your first 150k Gold evolution for Zoomba (Zuulu) or Chomp/Taka rather than Chaka."
+        "Grass+Fire+Water activates Bird Person +10% DMG (72.5% WR vs. 15%–35% for non-set Common gear).",
+        "For faster The Wicker F14 farming, swap Drax for Grass Taka (65.0% WR, 12 turns faster at 57.9t; never pair Drax & Taka together).",
+        "Seat trainees in spare backline slots for full XP; save your first 150k Gold evolution for Zoomba or Chomp."
       ]
     },
     {
-      "id": "dungeon-endgame-umbra",
+      "id": "dungeon-mid",
       "mode": "dungeons",
-      "tier": "endgame",
-      "tier_zh": "高配进阶",
-      "tier_en": "Endgame 5v5",
-      "title_zh": "5v5 Stronghold of Umbra / 无尽试炼高阶续航队",
-      "title_en": "5v5 Stronghold of Umbra & Hollow Trials Sustain Comp",
-      "summary_zh": "面向 5v5 高压长线本与暗影高层 Boss：双辅助稳控净化 + 吸血防秒装保底，显著降低减员率。",
-      "summary_en": "Built for high-floor 5v5 Umbra & Hollow Trials: dual support cleanse/anti-stun plus lifesteal and lethal-save gear.",
+      "tier": "mid",
+      "tier_zh": "进阶 · 5v5",
+      "tier_en": "Mid · 5v5",
+      "title_zh": "暗影 5v5 满员速推队（Rako 潜影群攻 + 灵魂锤盾）",
+      "title_en": "Umbra 5v5 100% Clear Squad (Rako AoE + Soul Mace/Shield)",
+      "summary_zh": "二阶常规主力搭 Rako，穿上天体面具 + 灵魂守望者 2 件 + 灵魂锤盾，跨级挑战暗影 5v5 达成 100% 满员最速通关。",
+      "summary_en": "Evo2 standard core + Rako in Celestial Mask, 2pc Soulkeeper, and Mace/Shield of Souls—100% full-alive over-level Umbra 5v5 clear.",
+      "evidence": {
+        "win_rate_zh": "越级通关率 100% (15/15)",
+        "win_rate_en": "100% Over-Level Clear (15/15)",
+        "metric_zh": "均场 43.4 手（最速）· 5.00/5 满员",
+        "metric_en": "43.4 turns (Fastest) · 5.00/5 alive",
+        "benchmark_zh": "Lv.76 常规+Rako vs Lv.80–82 暗影 5v5 自动精英波次",
+        "benchmark_en": "Lv.76 Standard+Rako vs Lv.80–82 Umbra 5v5 Auto waves",
+        "sim_preset": "build_dungeon_mid"
+      },
       "zees": [
         {
-          "id": "inaji",
-          "role_zh": "嘲讽反伤充能主坦",
-          "role_en": "Taunt Reflect Bruiser"
+          "id": "drax",
+          "role_zh": "Draxotl 嘲讽爆盾主坦",
+          "role_en": "Draxotl Taunt Shield Tank"
         },
         {
           "id": "zoomba",
-          "role_zh": "Zuulu 群奶+灼烧致盲",
-          "role_en": "Zuulu Heal + Burn/Blind"
+          "role_zh": "Zuulu 群奶净化+盲烧",
+          "role_en": "Zuulu Heal/Cleanse + Burn"
         },
         {
-          "id": "gongo",
-          "role_zh": "Tango 驱散+反晕盾",
-          "role_en": "Tango Cleanse + Anti-Stun"
+          "id": "rako",
+          "role_zh": "Rakoru 潜影转全体爆发",
+          "role_en": "Rakoru Stealth AoE Burst"
         },
         {
           "id": "chomp",
-          "role_zh": "Crunch 减防+潜影爆发",
-          "role_en": "Crunch DEF Shred + Burst"
+          "role_zh": "Crunch 点晕+潜影点杀",
+          "role_en": "Crunch Stun + Burst"
         },
         {
           "id": "taka",
           "role_zh": "Tonka 群体清增益输出",
-          "role_en": "Tonka AoE Strip + DPS"
+          "role_en": "Tonka AoE Dispel DPS"
         }
       ],
       "gear": [
@@ -153,70 +170,178 @@
           "label_en": "Celestial Mask (20% Lifesteal)"
         },
         {
-          "id": "100730002",
-          "label_zh": "Umbra 暗影衣（叠吸血）",
-          "label_en": "Umbra Top (Scaling Lifesteal)"
+          "id": "100220086",
+          "label_zh": "Soulkeeper 上衣（+20%护盾）",
+          "label_en": "Soulkeeper Top (+20% Shield)"
         },
         {
-          "id": "100730003",
-          "label_zh": "Umbra 暗影裤",
-          "label_en": "Umbra Bottoms"
+          "id": "100220084",
+          "label_zh": "Soulkeeper 裤子（全队免死）",
+          "label_en": "Soulkeeper Bottoms (Team Save)"
         },
         {
-          "id": "100740004",
-          "label_zh": "Fox Staff（多目标弹射）",
-          "label_en": "Fox Staff (Multi-Target Bounce)"
+          "id": "100220042",
+          "label_zh": "The Mace of Souls（半血+60%）",
+          "label_en": "Mace of Souls (+60% <50% HP)"
         },
         {
-          "id": "100730004",
-          "label_zh": "Judicator's Staff（每轮均血）",
-          "label_en": "Judicator's Staff (HP Equalize)"
+          "id": "100220041",
+          "label_zh": "The Shield of Souls（消闪避）",
+          "label_en": "Shield of Souls (No Dodge)"
         }
       ],
       "tips_zh": [
-        "多目标副本里 Fox Staff（狐狸法杖）可稳定触发普攻弹射，综合收益高于单目标钉头锤。",
-        "高压 Boss 层可把 Umbra 换成 Soulkeeper 套装保一次濒死免死，或给主力换 Anunnaki Mask 防止单次 40% 以上秒杀。",
-        "切记不要把低级 Moku 放进暗影高层——放嘲讽 Pile On 会瞬间被集火秒杀。"
+        "天体面具 + 灵魂 2 件套是暗影 5v5 质变点：同阵若只穿鸟人衣裤+礼仪盾，胜率从 100% 跌至 80.0%（63.3 手）。",
+        "无 Rako 时的纯蛋池平替：Trumpy+Hotpot+Zoomba+Chomp+Taka（48.7 手）或 Drax+Zoomba+Gongo+Chomp+Taka（49.3 手），均 100% 满员过图。",
+        "切勿带低练度 Moku 进暗影高层，嘲讽开局极易被 5 名敌人集火秒杀。"
       ],
       "tips_en": [
-        "In multi-enemy dungeons, Fox Staff gets full bounce value and outshines single-target Mace of Souls.",
-        "Swap to Soulkeeper Set for team-wide lethal save on heavy boss floors, or Anunnaki Mask to cap single-hit HP loss at 40%.",
-        "Avoid bringing low-level Moku to high Umbra floors—Pile On taunt draws lethal focus fire."
+        "Celestial + 2pc Soulkeeper is the Umbra breakthrough: running Bird/Ceremonial on the same squad drops WR from 100% to 80.0% (63.3t).",
+        "Pure Standard-Pool alts (no Rako): Trumpy+Hotpot+Zoomba+Chomp+Taka (48.7t) or Drax+Zoomba+Gongo+Chomp+Taka (49.3t)—both 100% clear.",
+        "Never bring under-leveled Moku into high Umbra floors—opening Taunt draws fatal 5v5 focus fire."
       ]
     },
     {
-      "id": "mulcher-f2p-solo",
-      "mode": "mulcher",
-      "tier": "budget",
-      "tier_zh": "平民单刷",
-      "tier_en": "Budget Solo",
-      "title_zh": "零神装单刷轮换流（Chakari 主 C + Hotpot 硬扛 Flatten）",
-      "title_en": "Zero-Endgame-Gear Solo Rotation (Chakari DPS + Hotpot Flatten Swap)",
-      "summary_zh": "利用世界 Boss「强制自动 + 单宠上场 + 换宠零回合」机制，无人抢伤时用进化 Chaka（Chakari）主攻、Hotpot 专吃第 3 回合 Flatten，无需神装也能稳磨单杀。",
-      "summary_en": "For uncontested solos, lead evolved Chaka (Chakari) for Fire Burn + DR/reflect/leech and zero-turn swap Hotpot in right after the 2nd Fall Season to soak Turn-3 Flatten.",
+      "id": "dungeon-endgame",
+      "mode": "dungeons",
+      "tier": "endgame",
+      "tier_zh": "高阶 · 30F 速刷",
+      "tier_en": "Endgame · 30F Speed",
+      "title_zh": "暗影 30F 极速 28 手压制队（圣浪人 + 创世三核）",
+      "title_en": "Umbra 30F 28-Turn Speed Clear (Sacred Inaji + Genesis Core)",
+      "summary_zh": "以 Sacred Inaji 半伤嘲讽反伤托底，配合 Inti/Yutu/Karu 高速控杀与 Zuulu 续航，比旧暗影狐杖阵提速 2.46 倍。",
+      "summary_en": "Sacred Inaji reflect tanking + Inti/Yutu/Karu burst and Zuulu sustain—2.46× faster than old Umbra/Fox/Judicator comps.",
+      "evidence": {
+        "win_rate_zh": "30F 通关率 100% (15/15)",
+        "win_rate_en": "100% Umbra 30F Clear (15/15)",
+        "metric_zh": "均场 28.3 手（快 2.46×）· 5.00/5 满员",
+        "metric_en": "28.3 turns (2.46× faster) · 5.00/5 alive",
+        "benchmark_zh": "Lv.86 跨级压测 vs Lv.90–95 暗影 30F 自动精英队",
+        "benchmark_en": "Lv.86 stress test vs Lv.90–95 Umbra 30F Auto elites",
+        "sim_preset": "build_dungeon_endgame"
+      },
       "zees": [
         {
-          "id": "chaka",
-          "role_zh": "无竞争单刷主 C（灼烧 + 减伤反伤吸血）",
-          "role_en": "Uncontested Solo Main DPS (Burn + DR/Reflect/Leech)"
+          "id": "sacred-inaji",
+          "role_zh": "半伤嘲讽反伤+充能主坦",
+          "role_en": "Reflect Taunt + Surge Tank"
         },
         {
-          "id": "hotpot",
-          "role_zh": "火系叠盾坦（专吃第 3 回合 Flatten）",
-          "role_en": "Fire Shield Tank (Swap in for Turn-3 Flatten)"
+          "id": "inti",
+          "role_zh": "抢速窃益+群体清增益",
+          "role_en": "Speed Lead + Buff Steal"
         },
         {
-          "id": "drax",
-          "role_zh": "耐扛备胎补位扛重击",
-          "role_en": "Spare Tank Backup Soaker"
+          "id": "yutu",
+          "role_zh": "弹射眩晕+全队灼烧压血",
+          "role_en": "Bounce Stun + Team Burn"
         },
         {
-          "id": "chomp",
-          "role_zh": "常规高输出补位",
-          "role_en": "Backup Standard DPS"
+          "id": "karu",
+          "role_zh": "高额吸血单群收割核",
+          "role_en": "50% Leech Sweeper"
+        },
+        {
+          "id": "zoomba",
+          "role_zh": "Zuulu 群奶净化稳盘",
+          "role_en": "Zuulu Cleanse/Heal Anchor"
         }
       ],
       "gear": [
+        {
+          "id": "100220061",
+          "label_zh": "Celestial Mask（20%吸血）",
+          "label_en": "Celestial Mask (20% Lifesteal)"
+        },
+        {
+          "id": "100220086",
+          "label_zh": "Soulkeeper 上衣（+20%护盾）",
+          "label_en": "Soulkeeper Top (+20% Shield)"
+        },
+        {
+          "id": "100220084",
+          "label_zh": "Soulkeeper 裤子（全队免死）",
+          "label_en": "Soulkeeper Bottoms (Team Save)"
+        },
+        {
+          "id": "100220042",
+          "label_zh": "The Mace of Souls（半血+60%）",
+          "label_en": "Mace of Souls (+60% <50% HP)"
+        },
+        {
+          "id": "100220041",
+          "label_zh": "The Shield of Souls（消闪避）",
+          "label_en": "Shield of Souls (No Dodge)"
+        }
+      ],
+      "tips_zh": [
+        "相比旧推荐「暗影套+狐杖+审判」（69.5 手），本套 28.3 手且 5/5 满员；30F 实测灵魂锤也快于狐杖（38.1 手 vs 42.4 手）。",
+        "无创世三神（Inti/Yutu/Karu）的顶级替补：Matoka+Niska+Shukti+Zoomba+Sacred Inaji（配 Anunnaki 或天体面具，同样 100% 满员、37.1 手）。",
+        "灵魂之盾消除普攻自然闪避，在 30F 高闪避精英战里稳定性远胜审判法杖。"
+      ],
+      "tips_en": [
+        "Cuts clear time 2.46× vs. old Umbra+Fox+Judicator (28.3t vs. 69.5t) at 5/5 survival; Mace also beats Fox Staff in 30F (38.1t vs. 42.4t).",
+        "Non-Genesis endgame alt: Matoka+Niska+Shukti+Zoomba+Sacred Inaji (with Anunnaki or Celestial Mask) clears 100% full-alive in 37.1t.",
+        "Shield of Souls removes natural dodge on Umbra 30F elites and avoids Judicator HP-equalize drag."
+      ]
+    },
+    {
+      "id": "mulcher-entry",
+      "mode": "mulcher",
+      "tier": "entry",
+      "tier_zh": "入门 · 单刷门槛",
+      "tier_en": "Entry · Solo Threshold",
+      "title_zh": "单件天体面具单刷轮换流（Chakari 主 C + Hotpot 吃重击）",
+      "title_en": "1-Piece Celestial Solo Rotation (Chakari DPS + Hotpot Swap)",
+      "summary_zh": "常规火蛋池配合零回合切宠，戴上首件核心传奇 Celestial Mask 即可跨越单人一波单杀 Mulcher 的续航门槛。",
+      "summary_en": "Standard Fire pool + Turn-3 zero-turn Hotpot swap: equipping a single Celestial Mask unlocks reliable 1-shot solo clears.",
+      "evidence": {
+        "win_rate_zh": "单人一波单杀率 61.3% (184/300)",
+        "win_rate_en": "61.3% 1-Shot Solo Clear (184/300)",
+        "metric_zh": "均伤 1,641/轮 · 72.9 轮清场",
+        "metric_en": "1,641 DMG/rnd · 72.9 rounds",
+        "benchmark_zh": "Lv.99 常规 5 宠（2×Chakari+2×Hotpot+Drax）+ 零回合切宠 · 300 局",
+        "benchmark_en": "Lv.99 Standard 5-Zee (2×Chakari+2×Hotpot+Drax) + T3 swap · 300 runs",
+        "sim_preset": ""
+      },
+      "zees": [
+        {
+          "id": "chaka",
+          "role_zh": "2× Chakari 无竞争单刷主 C（灼烧+反伤吸血）",
+          "role_en": "2× Chakari Solo Main DPS (Burn + Leech)"
+        },
+        {
+          "id": "hotpot",
+          "role_zh": "2× Maocai 叠盾（第 3 轮切入硬吃 Flatten）",
+          "role_en": "2× Maocai (Zero-Turn Swap for T3 Flatten)"
+        },
+        {
+          "id": "drax",
+          "role_zh": "Draxotl 备胎扛伤兜底",
+          "role_en": "Draxotl Spare Tank Soaker"
+        },
+        {
+          "id": "mulcher",
+          "role_zh": "目标·Lv.70 草系 120k HP",
+          "role_en": "Target · Lv.70 Grass 120k HP"
+        }
+      ],
+      "gear": [
+        {
+          "id": "100220061",
+          "label_zh": "Celestial Mask（单件质变·20%吸血）",
+          "label_en": "Celestial Mask (Key 1st Piece · 20% Leech)"
+        },
+        {
+          "id": "100420029",
+          "label_zh": "The Claw（平民过渡武器）",
+          "label_en": "The Claw (Budget Weapon)"
+        },
+        {
+          "id": "100730005",
+          "label_zh": "Ceremonial Shield（平民副手盾）",
+          "label_en": "Ceremonial Shield (Budget Shield)"
+        },
         {
           "id": "101710018",
           "label_zh": "Potion of Fortuity (+12%暴击)",
@@ -226,44 +351,117 @@
           "id": "101710017",
           "label_zh": "Potion of Guarding (+12%防御)",
           "label_en": "Potion of Guarding (+12% DEF)"
-        },
-        {
-          "id": "100420029",
-          "label_zh": "The Claw（平民过渡武器·+4%血防攻）",
-          "label_en": "The Claw (Budget Weapon · +4% HP/DEF/DMG)"
-        },
-        {
-          "id": "100730005",
-          "label_zh": "Ceremonial Shield（平民副手·HP+150/+5%）",
-          "label_en": "Ceremonial Shield (Budget Off-Hand · +150/+5% HP)"
-        },
-        {
-          "id": "100220061",
-          "label_zh": "进阶首选单件 Celestial Mask",
-          "label_en": "Best 1st Upgrade: Celestial Mask"
         }
       ],
       "tips_zh": [
-        "盯着 Mulcher 出招次数：连续 2 次 Fall Season 后，立刻零回合切 Hotpot（或耐扛替补）上去硬吃第 3 回合 Flatten，下回合再切回 Chakari 继续输出。",
-        "无竞争单刷时，进化 Chaka（Chakari）是常规火宠最舒服的主力（Lv.51 基础 DMG 330 / CRIT 20% + 灼烧，Burn-e-rang 减伤反伤吸血大幅提高容错）；仅在多人抢第一拼速度时才把 Chaka 放后排防空转。",
-        "Zoomba / Zuulu 适合 5v5 地牢但单挑 Mulcher 效率低（1 宠自动会浪费回合放奶/盾）；战前优先喝便宜的 Fortuity + Guarding，跳过昂贵的 Potion of Power，纯单刷不用喝速度药（Swiftness）。"
+        "300 局实测：完全零吸血时常规 5 宠无法单波击穿 12 万血（0% 一波清），但零回合切 Hotpot 吃第 3 轮 Flatten 可把输出暴涨 +45%（1,007→1,463 伤/轮）。",
+        "补上单件 Celestial Mask（20% 吸血）即迎来质变，一波单杀率跃升至 61.3%；未凑齐前建议配合世界频道组队蹭满奖励。",
+        "常规单刷 Chakari 稳压 Zoomba（群奶浪费自动回合）；战前喝便宜的 Fortuity + Guarding，纯单刷无需速度药。"
       ],
       "tips_en": [
-        "Count attacks: right after the 2nd Fall Season, zero-turn swap Hotpot (or a spare tank) in to eat Turn-3 Flatten, then swap Chakari right back in next turn.",
-        "When soloing uncontested, evolved Chaka (Chakari) is the comfiest standard Fire lead (Lv.51 330 DMG / 20% CRIT + Burn + Burn-e-rang DR/reflect/leech); only move Chaka to the backline in contested multiplayer races.",
-        "Avoid Zoomba/Zuulu for 1-Zee auto Mulcher DPS (support casts waste turns); drink affordable Fortuity + Guarding before engaging, skip pricey Potion of Power, and skip Swiftness when soloing."
+        "300-run proof: zero-leech Standard teams cannot 1-shot 120k HP (0%), though Turn-3 Hotpot swapping boosts DPS +45% (1,007→1,463/rnd).",
+        "Adding a single Celestial Mask unlocks 61.3% 1-shot solo clears; before owning one, join public spawns for full drops.",
+        "Chakari beats Zoomba in solo auto DPS (heals waste turns); drink cheap Fortuity + Guarding and skip Swiftness when soloing."
       ]
     },
     {
-      "id": "mulcher-endgame-race",
+      "id": "mulcher-mid",
+      "mode": "mulcher",
+      "tier": "mid",
+      "tier_zh": "进阶 · 100% 单杀",
+      "tier_en": "Mid · 100% Solo",
+      "title_zh": "零稀缺宠 100% 一波稳刷流（天体面具 + 灵魂锤盾）",
+      "title_en": "Zero-Rare 100% Guaranteed Solo (Celestial + Soul Mace/Shield)",
+      "summary_zh": "全员常规蛋池火宠，只需把武器升级为灵魂锤（搭灵魂盾/衣裤），零回合切 Hotpot 即可达成 300/300 零翻车一波单杀。",
+      "summary_en": "Pure standard-pool Fire roster upgraded with Mace of Souls (+ Soulkeeper & Shield of Souls): 300/300 flawless 1-shot solos.",
+      "evidence": {
+        "win_rate_zh": "单人一波单杀率 100.0% (300/300)",
+        "win_rate_en": "100.0% 1-Shot Solo (300/300)",
+        "metric_zh": "均伤 2,248/轮 · 54.3 轮 · 4.55/5 存活",
+        "metric_en": "2,248 DMG/rnd · 54.3 rnds · 4.55/5 alive",
+        "benchmark_zh": "Lv.99 纯常规 5 宠 + 第 3 轮零回合切 Hotpot · 300 局",
+        "benchmark_en": "Lv.99 Standard 5-Zee + Turn-3 Hotpot swap · 300 runs",
+        "sim_preset": ""
+      },
+      "zees": [
+        {
+          "id": "chaka",
+          "role_zh": "2× Chakari 常规火系主力轮换",
+          "role_en": "2× Chakari Standard Fire Leads"
+        },
+        {
+          "id": "hotpot",
+          "role_zh": "2× Maocai 第 3 轮零回合吃 Flatten",
+          "role_en": "2× Maocai Turn-3 Flatten Soakers"
+        },
+        {
+          "id": "drax",
+          "role_zh": "Draxotl 兜底抗重击",
+          "role_en": "Draxotl Backup Tank"
+        },
+        {
+          "id": "mulcher",
+          "role_zh": "目标·Lv.70 草系 120k HP",
+          "role_en": "Target · Lv.70 Grass 120k HP"
+        }
+      ],
+      "gear": [
+        {
+          "id": "100220061",
+          "label_zh": "Celestial Mask（20%吸血）",
+          "label_en": "Celestial Mask (20% Lifesteal)"
+        },
+        {
+          "id": "100220086",
+          "label_zh": "Soulkeeper 上衣（+20%护盾）",
+          "label_en": "Soulkeeper Top (+20% Shield)"
+        },
+        {
+          "id": "100220084",
+          "label_zh": "Soulkeeper 裤子（全队免死）",
+          "label_en": "Soulkeeper Bottoms (Team Save)"
+        },
+        {
+          "id": "100220042",
+          "label_zh": "The Mace of Souls（半血+60%）",
+          "label_en": "Mace of Souls (+60% <50% HP)"
+        },
+        {
+          "id": "100220041",
+          "label_zh": "The Shield of Souls（消闪避）",
+          "label_en": "Shield of Souls (No Dodge)"
+        }
+      ],
+      "tips_zh": [
+        "主手升级成 The Mace of Souls 即刻锁死 100% 胜率：即便副手仍用平民 Ceremonial Shield 也已达成 100.0%（64.0 轮，1,906 伤/轮）。",
+        "补齐灵魂衣裤 + 灵魂之盾后提速近 10 轮至 54.3 轮，战终平均存活 4.55/5 只极其安逸。",
+        "紧盯连续 2 次 Fall Season 后零回合切 Hotpot 吃 Flatten，次轮立刻切回 Chakari 吃满半血 +60% 斩杀增伤。"
+      ],
+      "tips_en": [
+        "Upgrading to Mace of Souls locks in 100% clear rate even with budget Ceremonial Shield (64.0 rnds, 1,906 DMG/rnd).",
+        "Completing Soulkeeper + Shield of Souls trims ~10 rounds (54.3 rnds) with 4.55/5 surviving on average.",
+        "Zero-turn swap Hotpot in right after 2× Fall Season to soak Flatten, then immediately return Chakari to capitalize on Mace +60%."
+      ]
+    },
+    {
+      "id": "mulcher-endgame",
       "mode": "mulcher",
       "tier": "endgame",
-      "tier_zh": "竞速冲榜",
-      "tier_en": "Top-Damage Race",
-      "title_zh": "火系 Pacha 80% 血线竞速流（多人抢 Top Damage）",
-      "title_en": "Fire Pacha >80% HP Top-Damage Race Loadout",
-      "summary_zh": "专为多人同场竞速第一打造：全攻击向火宠首发 + 零回合切满血替补保 Pacha +40% 增伤 + 灵魂锤盾最优数学期望。",
-      "summary_en": "Maximizes single-target DPS against Mulcher: all-offensive Fire leads, zero-turn full-HP swaps for Pacha +40%, and Mace + Shield of Souls.",
+      "tier_zh": "高阶 · 竞速第一",
+      "tier_en": "Endgame · Top Damage",
+      "title_zh": "火系 Pacha 80% 血线竞速流（37.5 轮抢 Top Damage）",
+      "title_en": "Fire Pacha >80% HP Speed Race (37.5-Round Top Damage)",
+      "summary_zh": "多人抢第一天花板配装：Matoka/Fipsa 全攻首发 + 零回合切满血保 Pacha +40% 增伤 + 灵魂锤盾最优数学期望。",
+      "summary_en": "Peak multiplayer race setup: all-offense Fire leads, zero-turn swaps for Pacha +40% DMG, and optimal Mace + Shield of Souls.",
+      "evidence": {
+        "win_rate_zh": "单杀率 100.0% · 竞速最快",
+        "win_rate_en": "100.0% Clear · Peak DPS",
+        "metric_zh": "均伤 3,268/轮 · 37.5 轮 · 4.90/5 存活",
+        "metric_en": "3,268 DMG/rnd · 37.5 rnds · 4.90/5 alive",
+        "benchmark_zh": "Lv.99 高阶火队 + >80% 血线零回合切宠 · 300 局武器对比",
+        "benchmark_en": "Lv.99 Endgame Fire + >80% HP swap · 300-run gear benchmark",
+        "sim_preset": ""
+      },
       "zees": [
         {
           "id": "matoka",
@@ -272,18 +470,18 @@
         },
         {
           "id": "fipsa",
-          "role_zh": "限量火狐主力（多段充能灼烧）",
+          "role_zh": "火狐主力（多段充能灼烧）",
           "role_en": "Fire Fox DPS (Multi-Hit Burn)"
         },
         {
           "id": "chaka",
-          "role_zh": "满血火系替补（残局保血线）",
-          "role_en": "Full-HP Fire Reserve"
+          "role_zh": "满血火系替补（残局保 80% 血线）",
+          "role_en": "Full-HP Fire Reserve (>80% HP)"
         },
         {
           "id": "mulcher",
-          "role_zh": "目标：Lv.70 草系 120k HP",
-          "role_en": "Target: Lv.70 Grass 120k HP"
+          "role_zh": "目标·Lv.70 草系 120k HP",
+          "role_en": "Target · Lv.70 Grass 120k HP"
         }
       ],
       "gear": [
@@ -314,31 +512,40 @@
         },
         {
           "id": "101710020",
-          "label_zh": "多人贴身竞速可选 Swiftness",
+          "label_zh": "Potion of Swiftness（多人抢尾刀）",
           "label_en": "Swiftness (Close Last-Hit Race)"
         }
       ],
       "tips_zh": [
-        "单目标 Mulcher 战中，The Mace of Souls 稳定领先 Fox Staff 约 +9%–11%；The Shield of Souls 消除 11.5%–15% 普攻自然闪避，稳压 Nina Wach'a 约 +3%–8%。",
-        "一旦吃 Flatten 跌破 80% HP，当回合立刻切入满血火系替补保住 Pacha +40% 增伤。",
-        "仅在多人同场、伤害极贴近时提前喝 Potion of Swiftness，靠高速在残血最后一回合抢先出手补刀反超。"
+        "300 局同阵容对照：灵魂锤（37.5 轮 / 3,268 伤）稳压狐杖（43.0 轮 / 2,827 伤）；灵魂盾稳压号角 Nina（38.4 轮 / 3,194 伤）。",
+        "血线被 Flatten 打下 80% 立刻零回合切满血火系替补，全程维持 Pacha 2 件套 +40% 增伤。",
+        "仅多人贴身竞速时喝 Potion of Swiftness，靠速度线抢先出手拿下最后一轮残血补刀。"
       ],
       "tips_en": [
-        "Against single-target Mulcher, Mace of Souls beats Fox Staff by ~9–11%, and Shield of Souls beats Nina Wach'a by ~3–8% by removing natural dodge.",
-        "If Flatten drops your active Zee below 80% HP, swap to a full-HP Fire reserve immediately to keep Pacha's +40% DMG active.",
-        "Drink Potion of Swiftness only in close multiplayer races to act first on the final low-HP killing round."
+        "300-run gear duel: Mace (37.5 rnds, 3,268/rnd) beats Fox Staff (43.0 rnds, 2,827/rnd); Shield beats Nina (38.4 rnds, 3,194/rnd).",
+        "Immediately zero-turn swap to a full-HP Fire reserve whenever Flatten dips below 80% HP to preserve Pacha +40%.",
+        "Drink Potion of Swiftness only in tight multiplayer races to strike first on the final low-HP round."
       ]
     },
     {
-      "id": "heist-atk-f2p",
+      "id": "heist-atk-entry",
       "mode": "heist_attack",
-      "tier": "budget",
-      "tier_zh": "平民进攻",
-      "tier_en": "Budget Attack",
-      "title_zh": "平民 3v3 三系混搭控杀进攻队",
-      "title_en": "Budget 3v3 Mixed-Element Control & Burst Raid",
-      "summary_zh": "标准蛋池三系不重色触发鸟人套 +10% 增伤，兼顾先手点晕、群疗解控与清增益点杀，稳吃大部分常规防阵。",
-      "summary_en": "Standard-pool triad triggering Bird Person +10% DMG, combining stun control, cleanse/heal, and buff-strip burst.",
+      "tier": "entry",
+      "tier_zh": "入门 · 胜率 77.5%",
+      "tier_en": "Entry · 77.5% WR",
+      "title_zh": "平民鸟人三系控盾破防队（Chomp + Zoomba + Drax）",
+      "title_en": "Budget Bird-Set Control & Sustain Raid (Chomp + Zoomba + Drax)",
+      "summary_zh": "常规三系零重色触发鸟人套 +10% 增伤，用 Drax 嘲讽护盾保住 Chomp 控杀节奏，实测比无坦队高 +17.5% 胜率。",
+      "summary_en": "Standard Bird-Set triad using Drax's taunt shield to keep Chomp alive for stun-burst—beating tankless Taka triads by +17.5%.",
+      "evidence": {
+        "win_rate_zh": "进攻胜率 77.5% (31/40)",
+        "win_rate_en": "77.5% Raid WR (31/40)",
+        "metric_zh": "均场 57.8 手 · 2.42/3 存活（超旧版 +17.5%）",
+        "metric_en": "57.8 turns · 2.42/3 alive (+17.5% vs old)",
+        "benchmark_zh": "Lv.75 常规池人工策略（0.20s/手）vs 4 套 +20% 自动守军",
+        "benchmark_en": "Lv.75 Standard Human (0.20s/move) vs 4× +20% Auto vaults",
+        "sim_preset": "build_heist_atk_entry"
+      },
       "zees": [
         {
           "id": "chomp",
@@ -347,226 +554,421 @@
         },
         {
           "id": "zoomba",
-          "role_zh": "Zuulu 先奶后净化+爆炸盾",
-          "role_en": "Zuulu Cleanse/Heal + Shield"
+          "role_zh": "Zuulu 群奶净化+盲烧压血",
+          "role_en": "Zuulu Cleanse/Heal + Burn"
         },
         {
-          "id": "taka",
-          "role_zh": "Tonka 清敌方增益+护盾增伤",
-          "role_en": "Tonka Buff Strip + Shield DMG"
+          "id": "drax",
+          "role_zh": "Draxotl 嘲讽爆盾保核心",
+          "role_en": "Draxotl Taunt Shield Anchor"
         }
       ],
       "gear": [
         {
           "id": "100420026",
-          "label_zh": "Bird Person 面具（混属性+10%）",
+          "label_zh": "鸟人面具（混属性+10%）",
           "label_en": "Bird Person Mask (+10% mixed)"
         },
         {
           "id": "100420027",
-          "label_zh": "Bird Person 上衣",
+          "label_zh": "鸟人上衣",
           "label_en": "Bird Person Top"
         },
         {
           "id": "100420028",
-          "label_zh": "Bird Person 裤子",
+          "label_zh": "鸟人裤子",
           "label_en": "Bird Person Bottoms"
         },
         {
           "id": "100420029",
           "label_zh": "The Claw（+4%血防攻/+4速）",
           "label_en": "The Claw (+4% HP/DEF/DMG & +4 SPD)"
+        },
+        {
+          "id": "100730005",
+          "label_zh": "Ceremonial Shield（HP+150/+5%）",
+          "label_en": "Ceremonial Shield (+150/+5% HP)"
         }
       ],
       "tips_zh": [
-        "开打前看清对手防阵：优先用 Chomp 一技能首跳晕住对方即将群奶或嘲讽的关键单位，再集火秒核心。",
-        "面对双盾或反伤防阵时，用 Taka 群体清增益破状态，再让 Chomp 潜入水下躲过敌方反打爆发。",
-        "Zoomba 一技能先治疗后净化——对方有治疗转伤害（Squillani）时注意别盲目交大奶。"
+        "实测结果：面对 +20% 守军面板，带 Drax 稳血线的胜率（77.5%）大幅领先旧推荐 Chomp+Zoomba+Taka（60.0%）。",
+        "若偏爱速战爆发，可选「Chomp + Gongo + Chaka」（胜率 62.5%，均场快 14 手至 43.5 手）。",
+        "开局优先用 Chomp 首跳点晕对方治疗或嘲讽位；遇 Squill 治疗转伤时注意控制 Zoomba 群奶时机。"
       ],
       "tips_en": [
-        "Inspect the defender before locking in: open with Chomp's bounce stun on the enemy healer or taunter to break their turn order.",
-        "Use Taka to strip enemy shields/buffs while Chomp burrows untargetable to dodge counter-burst.",
-        "Remember Zoomba heals before cleansing—watch out for Squillani's heal-to-damage debuff."
+        "Benchmarks prove Drax's protection (77.5% WR) comfortably beats the older Chomp+Zoomba+Taka raid (60.0%) against +20% vaults.",
+        "Prefer faster raids? Chomp+Gongo+Chaka runs 14 turns quicker (43.5t) at 62.5% WR.",
+        "Open with Chomp's bounce stun on enemy healers/taunters, and hold Zoomba's heal when facing Squill's heal-to-damage debuff."
+      ]
+    },
+    {
+      "id": "heist-atk-mid",
+      "mode": "heist_attack",
+      "tier": "mid",
+      "tier_zh": "进阶 · 胜率 87.5%",
+      "tier_en": "Mid · 87.5% WR",
+      "title_zh": "浪人反伤续航破阵队（Inaji + Chomp + Zoomba）",
+      "title_en": "Ronin Sustain Breaker (Inaji + Chomp + Zoomba)",
+      "summary_zh": "无需创世神宠：Inaji 半伤反弹配合天体吸血与灵魂免死，在 Lv.99 +20% 守军火力下打出 87.5% 胜率与近满员存活。",
+      "summary_en": "No Genesis NFTs needed: Inaji reflect tanking + Celestial/Soulkeeper sustain hits 87.5% WR with 2.94/3 surviving vs. Lv.99 vaults.",
+      "evidence": {
+        "win_rate_zh": "进攻胜率 87.5% (35/40)",
+        "win_rate_en": "87.5% Raid WR (35/40)",
+        "metric_zh": "均场 54.4 手 · 2.94/3 近满员",
+        "metric_en": "54.4 turns · 2.94/3 alive",
+        "benchmark_zh": "Lv.99 进阶队人工策略 vs 4 套 Lv.99 +20% 自动守军",
+        "benchmark_en": "Lv.99 Mid Human vs 4× Lv.99 +20% Auto vaults",
+        "sim_preset": "build_heist_atk_mid"
+      },
+      "zees": [
+        {
+          "id": "inaji",
+          "role_zh": "半伤嘲讽反伤+充能核心",
+          "role_en": "Half-DMG Reflect + Surge Core"
+        },
+        {
+          "id": "chomp",
+          "role_zh": "Crunch 点晕控场+潜影斩杀",
+          "role_en": "Crunch Stun + Stealth Burst"
+        },
+        {
+          "id": "zoomba",
+          "role_zh": "Zuulu 群奶驱散+盲烧补伤",
+          "role_en": "Zuulu Cleanse/Heal + Burn"
+        }
+      ],
+      "gear": [
+        {
+          "id": "100220061",
+          "label_zh": "Celestial Mask（20%吸血）",
+          "label_en": "Celestial Mask (20% Lifesteal)"
+        },
+        {
+          "id": "100220086",
+          "label_zh": "Soulkeeper 上衣（+20%护盾）",
+          "label_en": "Soulkeeper Top (+20% Shield)"
+        },
+        {
+          "id": "100220084",
+          "label_zh": "Soulkeeper 裤子（全队免死）",
+          "label_en": "Soulkeeper Bottoms (Team Save)"
+        },
+        {
+          "id": "100220042",
+          "label_zh": "The Mace of Souls（半血+60%）",
+          "label_en": "Mace of Souls (+60% <50% HP)"
+        },
+        {
+          "id": "100220041",
+          "label_zh": "The Shield of Souls（消闪避）",
+          "label_en": "Shield of Souls (No Dodge)"
+        }
+      ],
+      "tips_zh": [
+        "获胜局平均存活 2.94/3 只几乎零减员，反伤+吸血+全队免死极其克制快攻号角守军。",
+        "无 Inaji 的纯蛋池速攻替代：Chomp+Taka+Zoomba 配大脚怪面具+狐杖+号角（胜率 75.0%，均场仅 38.4 手专炸厚盾队）。",
+        "遇敌方奶/盾位用 Chomp 点晕锁死，进半血后灵魂锤 +60% 配灵魂盾必中一击收割。"
+      ],
+      "tips_en": [
+        "Near-flawless 2.94/3 average survival in wins—reflect + leech + lethal save shuts down burst Nina vaults.",
+        "Pure Standard-Pool fast alt (no Inaji): Chomp+Taka+Zoomba with Sasquatch+Fox Staff+Nina (75.0% WR, blazing 38.4t shield-break).",
+        "Lock enemy healers with Chomp's stun, then finish cleanly with Mace +60% and Shield of Souls' no-dodge hits."
       ]
     },
     {
       "id": "heist-atk-endgame",
       "mode": "heist_attack",
       "tier": "endgame",
-      "tier_zh": "高配破阵",
-      "tier_en": "Endgame Breaker",
-      "title_zh": "高配 3v3 高速窃益 / 弹射速攻破防队",
-      "title_en": "High-Speed Buff-Steal & Bounce Burst Offense",
-      "summary_zh": "抢占 3v3 先手速度线，靠窃取/清除增益与多目标弹射在 2–3 回合内拆穿铁桶防阵。",
-      "summary_en": "Wins the 3v3 speed race with buff steals, AoE shadow burst, and multi-target bounce weapons to crack heavy vaults in 2–3 turns.",
+      "tier_zh": "高阶 · 胜率 96.0%",
+      "tier_en": "Endgame · 96.0% WR",
+      "title_zh": "顶配 3v3 全能破防王（Zoomba + Yutu + Sacred Inaji）",
+      "title_en": "Endgame Meta Vault Breaker (Zoomba + Yutu + Sacred Inaji)",
+      "summary_zh": "面对 5 套主流高阶 +20% 自动守军斩获 96.0% 胜率（48/50），较旧推荐高出 +72%，32 手内稳吃双浪人与双 Matoka。",
+      "summary_en": "Dominates 5 meta Lv.99 +20% vaults at 96.0% WR (48/50, +72% over old burst build) in just 32.3 turns with 2.81/3 alive.",
+      "evidence": {
+        "win_rate_zh": "进攻胜率 96.0% (48/50)",
+        "win_rate_en": "96.0% Meta Raid WR (48/50)",
+        "metric_zh": "均场 32.3 手 · 2.81/3 存活（超旧版 +72%）",
+        "metric_en": "32.3 turns · 2.81/3 alive (+72% vs old)",
+        "benchmark_zh": "Lv.99 顶配人工策略 vs 5 套主流高阶 +20% 自动守军",
+        "benchmark_en": "Lv.99 Endgame Human vs 5× Meta +20% Auto vaults",
+        "sim_preset": "build_heist_atk_endgame"
+      },
       "zees": [
         {
-          "id": "inti",
-          "role_zh": "T0 抢速窃取增益核心",
-          "role_en": "T0 Speed Lead + Buff Steal"
+          "id": "zoomba",
+          "role_zh": "Zuulu 群奶净化+盲烧稳盘",
+          "role_en": "Zuulu Cleanse/Heal + Blind/Burn"
         },
         {
           "id": "yutu",
-          "role_zh": "T0 弹射眩晕+全队持续伤",
-          "role_en": "T0 Bounce Stun + Team DoT"
+          "role_zh": "弹射点晕+全队灼烧压血线",
+          "role_en": "Bounce Stun + Team Burn"
         },
         {
-          "id": "rako",
-          "role_zh": "Rakoru 潜影转全体爆发（或 Karu/Fipsa）",
-          "role_en": "Rakoru Shadow AoE (or Karu/Fipsa)"
+          "id": "sacred-inaji",
+          "role_zh": "半伤嘲讽反伤+充能爆发核",
+          "role_en": "Reflect Taunt + Surge Carry"
         }
       ],
       "gear": [
         {
-          "id": "100740004",
-          "label_zh": "Fox Staff（3v3 弹射神器）",
-          "label_en": "Fox Staff (3v3 Multi-Bounce)"
+          "id": "100220061",
+          "label_zh": "Celestial Mask（20%吸血）",
+          "label_en": "Celestial Mask (20% Lifesteal)"
         },
         {
-          "id": "100620000",
-          "label_zh": "Nina Wach'a（短回合+25%攻）",
-          "label_en": "Nina Wach'a (Short-Burst +25%)"
+          "id": "100220086",
+          "label_zh": "Soulkeeper 上衣（+20%护盾）",
+          "label_en": "Soulkeeper Top (+20% Shield)"
         },
         {
-          "id": "100220040",
-          "label_zh": "Staff of Treasure（无视25%防）",
-          "label_en": "Staff of Treasure (25% DEF Ignore)"
+          "id": "100220084",
+          "label_zh": "Soulkeeper 裤子（全队免死）",
+          "label_en": "Soulkeeper Bottoms (Team Save)"
         },
         {
-          "id": "100220062",
-          "label_zh": "Sasquatch Mask（破盾炸40%攻）",
-          "label_en": "Sasquatch Mask (40% Shield-Break)"
+          "id": "100220042",
+          "label_zh": "The Mace of Souls（半血+60%）",
+          "label_en": "Mace of Souls (+60% <50% HP)"
+        },
+        {
+          "id": "100220041",
+          "label_zh": "The Shield of Souls（消闪避）",
+          "label_en": "Shield of Souls (No Dodge)"
         }
       ],
       "tips_zh": [
-        "Heist 3v3 属于短回合爆发对抗，Fox Staff 弹射与 Nina Wach'a 首回合 +25% 增伤价值远高于长线 PvE。",
-        "遇到高防厚盾乌龟防阵时，主手换 The Staff of Treasure（普攻无视 25% 防御）或面具换 Sasquatch Mask 破盾反炸。",
-        "遇到高危单体反杀队时，给脆皮核心换 Anunnaki Mask 防止被一发带走。"
+        "实证反差：旧推荐 Inti+Yutu+Rako（大脚怪+狐杖+号角）面对 5 套主流高阶防阵仅 24.0%（12/50）；本套直接提升 +72% 至 96.0%。",
+        "追求极限回合速度可换「Inti + Yutu + Sacred Inaji」（胜率 76.0%，均场仅 26.7 手）。",
+        "Zuulu 净化配合灵魂免死与天体吸血，能硬吃守军 +20% 首轮爆发后由 Yutu+Sacred Inaji 反推清场。"
       ],
       "tips_en": [
-        "Short 3v3 Heist fights maximize Fox Staff bounce hits and Nina Wach'a's Turn-1 +25% burst.",
-        "Tech in Staff of Treasure (ignores 25% DEF) or Sasquatch Mask (40% ATK shield-break blast) against shield-stacking vaults.",
-        "Equip Anunnaki Mask on squishy carries against heavy burst defenses to cap single-hit HP loss at 40%."
+        "Massive upgrade: old Inti+Yutu+Rako (Sasq+Fox+Nina) scored just 24.0% (12/50) vs. the same 5 meta vaults; this lineup hits 96.0%.",
+        "For pure speed clearing, Inti+Yutu+Sacred Inaji finishes in 26.7 turns at 76.0% WR.",
+        "Zuulu cleanse + Soulkeeper lethal save + Celestial leech absorbs +20% defender bursts before Yutu & Sacred Inaji sweep."
       ]
     },
     {
-      "id": "heist-def-f2p",
+      "id": "heist-def-entry",
       "mode": "heist_defense",
-      "tier": "budget",
-      "tier_zh": "平民守库",
-      "tier_en": "Budget Defense",
-      "title_zh": "平民 3v3 厚盾反伤拖节奏防阵",
-      "title_en": "Budget 3v3 Taunt-Shield & Reflect Vault Defense",
-      "summary_zh": "自动防守最怕被攻方一把纯克制秒掉：用三系混搭 + 嘲讽护盾反爆 + 群奶净化拖长战局，让攻方翻车或亏血。",
-      "summary_en": "Mixed elements prevent hard counter-sweeps while taunt shields, reflect spikes, and AoE cleanse punish reckless attackers.",
+      "tier": "entry",
+      "tier_zh": "入门 · 守率 75.0%",
+      "tier_en": "Entry · 75.0% Def WR",
+      "title_zh": "平民三系快攻压制守库阵（Chomp + Taka + Hotpot）",
+      "title_en": "Budget Fast-Pressure Mixed Defense (Chomp + Taka + Hotpot)",
+      "summary_zh": "Heist 防守 3v3 阵容配装核心反转：自动守军不能靠纯坦拖延，水草火三系全员能打能控，靠 +20% 面板直压攻方斩杀线。",
+      "summary_en": "Auto-defense inversion: instead of passive tanks, a mixed Water/Grass/Fire pressure triad turns the +20% vault bonus into 75.0% defense WR.",
+      "evidence": {
+        "win_rate_zh": "自动守库胜率 75.0% (30/40)",
+        "win_rate_en": "75.0% Auto Defense WR (30/40)",
+        "metric_zh": "均场 39.5 手 · 2.50/3 存活（超旧版 +30%）",
+        "metric_en": "39.5 turns · 2.50/3 alive (+30% vs old)",
+        "benchmark_zh": "Lv.75 自动守军 (+20%) vs 4 套手动策略进攻队（0.20s/手）",
+        "benchmark_en": "Lv.75 Auto Vault (+20%) vs 4× Human raiders (0.20s/move)",
+        "sim_preset": "build_heist_def_entry"
+      },
       "zees": [
         {
-          "id": "drax",
-          "role_zh": "Draxotl 嘲讽护盾+引爆群伤",
-          "role_en": "Draxotl Taunt Shield + Explode"
+          "id": "chomp",
+          "role_zh": "水·首跳点晕+潜影威胁最高",
+          "role_en": "Water · High-Threat Stun/Burst"
         },
         {
-          "id": "zoomba",
-          "role_zh": "Zuulu 群疗净化+三回合爆炸盾",
-          "role_en": "Zuulu Team Heal + Shield"
+          "id": "taka",
+          "role_zh": "草·群攻清增益+护盾增攻",
+          "role_en": "Grass · AoE Dispel + Shield ATK"
         },
         {
-          "id": "trumpy",
-          "role_zh": "Gajara 反伤尖刺（或 Chomp）",
-          "role_en": "Gajara Reflect Spikes (or Chomp)"
+          "id": "hotpot",
+          "role_zh": "火·嘲讽叠盾+群伤转盾",
+          "role_en": "Fire · Taunt Shield + AoE Drain"
         }
       ],
       "gear": [
         {
           "id": "100420026",
-          "label_zh": "Bird Person 面具（混属性防纯克）",
-          "label_en": "Bird Person Mask (Mixed Safety)"
+          "label_zh": "鸟人面具（混属性+10%）",
+          "label_en": "Bird Person Mask (+10% mixed)"
         },
         {
-          "id": "100220085",
-          "label_zh": "进阶单件 Soulkeeper 面具（治疗+20%）",
-          "label_en": "Upgrade: Soulkeeper Mask (+20% Heal)"
+          "id": "100420027",
+          "label_zh": "鸟人上衣",
+          "label_en": "Bird Person Top"
+        },
+        {
+          "id": "100420028",
+          "label_zh": "鸟人裤子",
+          "label_en": "Bird Person Bottoms"
+        },
+        {
+          "id": "100420029",
+          "label_zh": "The Claw（+4%血防攻/+4速）",
+          "label_en": "The Claw (+4% HP/DEF/DMG & +4 SPD)"
+        },
+        {
+          "id": "100730005",
+          "label_zh": "Ceremonial Shield（HP+150/+5%）",
+          "label_en": "Ceremonial Shield (+150/+5% HP)"
+        }
+      ],
+      "tips_zh": [
+        "模拟实证：旧版纯坦拖延阵（Drax+Zoomba+Trumpy）面对会集火的人类攻方守率仅 45.0%；换成全攻控三系直接飙至 75.0%（+30%）。",
+        "水+草+火不重色同时享受鸟人套 +10% 伤害与守军 +20% 面板，自动 AI 随机选目标也能每手打出血线压力。",
+        "守库切忌全放无直伤被动辅助，避免给攻方免费集火逐个点名的窗口。"
+      ],
+      "tips_en": [
+        "Empirical jump: old passive Drax+Zoomba+Trumpy held only 45.0% vs. smart human raiders; this pressure triad leaps to 75.0% (+30%).",
+        "Water+Grass+Fire activates Bird +10% on top of the +20% defender buff—every random Auto cast punishes the attacker.",
+        "Avoid stacking passive low-damage supports on defense, which lets manual raiders focus-fire one unit at a time."
+      ]
+    },
+    {
+      "id": "heist-def-mid",
+      "mode": "heist_defense",
+      "tier": "mid",
+      "tier_zh": "进阶 · 守率 62.5%",
+      "tier_en": "Mid · 62.5% Def WR",
+      "title_zh": "三狐高速控烧号角守库阵（Fipsa + Wapsa + Grapsa）",
+      "title_en": "Tri-Fox Fast CC & Burn Nina Defense (Fipsa + Wapsa + Grapsa)",
+      "summary_zh": "三系狐狸 1 回合短 CD 多段充能几乎零废手，配合号角 Nina +25% 增伤与灵魂锤，在 28 手内强压人类攻方。",
+      "summary_en": "Elemental Foxes fire 1-CD multi-hits with zero wasted Auto turns; paired with Nina Wach'a + Mace, they hold 62.5% vs. smart raiders.",
+      "evidence": {
+        "win_rate_zh": "自动守库胜率 62.5% (25/40)",
+        "win_rate_en": "62.5% Auto Defense WR (25/40)",
+        "metric_zh": "均场 28.7 手 · 2.60/3 存活（超乌龟阵 +42.5%）",
+        "metric_en": "28.7 turns · 2.60/3 alive (+42.5% vs turtle)",
+        "benchmark_zh": "Lv.99 自动守军 (+20%) vs 4 套 Lv.99 手动策略攻方",
+        "benchmark_en": "Lv.99 Auto Vault (+20%) vs 4× Lv.99 Human raiders",
+        "sim_preset": "build_heist_def_mid"
+      },
+      "zees": [
+        {
+          "id": "fipsa",
+          "role_zh": "火狐·多段灼烧+强化眩晕",
+          "role_en": "Fire Fox · Burn + Empowered Stun"
+        },
+        {
+          "id": "wapsa",
+          "role_zh": "水狐·弹射伤害+强化沉默",
+          "role_en": "Water Fox · Bounce + Silence"
+        },
+        {
+          "id": "grapsa",
+          "role_zh": "草狐·群攻清场+强化破潜",
+          "role_en": "Grass Fox · AoE + Reveal Stealth"
+        }
+      ],
+      "gear": [
+        {
+          "id": "100220061",
+          "label_zh": "Celestial Mask（20%吸血）",
+          "label_en": "Celestial Mask (20% Lifesteal)"
         },
         {
           "id": "100220086",
-          "label_zh": "Soulkeeper 上衣（护盾+20%）",
+          "label_zh": "Soulkeeper 上衣（+20%护盾）",
           "label_en": "Soulkeeper Top (+20% Shield)"
         },
         {
           "id": "100220084",
-          "label_zh": "Soulkeeper 裤子（全队濒死免死）",
-          "label_en": "Soulkeeper Bottom (Team Lethal Save)"
+          "label_zh": "Soulkeeper 裤子（全队免死）",
+          "label_en": "Soulkeeper Bottoms (Team Save)"
+        },
+        {
+          "id": "100220042",
+          "label_zh": "The Mace of Souls（半血+60%）",
+          "label_en": "Mace of Souls (+60% <50% HP)"
+        },
+        {
+          "id": "100620000",
+          "label_zh": "Nina Wach'a（号角·短回合+25%）",
+          "label_en": "Nina Wach'a (Short-Burst ±25%)"
         }
       ],
       "tips_zh": [
-        "防守是电脑自动托管且攻方可见阵容，切忌放三只同属性脆皮（容易被攻方一键克制平推）。",
-        "护盾与反伤在自动模式下收益最稳定——即便 AI 选目标不完美，嘲讽+爆炸盾+反伤也能逼攻方吃满伤害。",
-        "资源充裕后优先凑 Soulkeeper 套装，治疗溢出转盾 + 濒死免死 10% 经常打乱攻方斩杀线。"
+        "同场对照：Lv.99 Drax+Zoomba+Trumpy 乌龟防阵面对智能攻方仅守住 20.0%（8/40），三狐号角高达 62.5%！",
+        "若未收集三狐，纯蛋池最佳替补为「Chomp + Taka + Zoomba」（同配装守率 40.0%）或「双 Chomp + Taka」（32.5%）。",
+        "副手必选号角 Nina Wach'a：短回合 +25% 攻防交替能把守军 +20% 属性红利放大到极致。"
       ],
       "tips_en": [
-        "Defenses are AI-controlled and visible to raiders—never stack 3 fragile same-element Zees that invite an easy counter-pick.",
-        "Taunt shields and reflect spikes perform reliably under AI control even without manual targeting.",
-        "Upgrading into Soulkeeper Set adds overheal shields plus a team-wide 10% HP lethal save that breaks burst math."
+        "Head-to-head proof: Lv.99 Drax+Zoomba+Trumpy held only 20.0% (8/40) vs. the same smart raiders, while Tri-Fox Nina hit 62.5%.",
+        "No Foxes? Best pure Standard-Pool fallback with the same gear is Chomp+Taka+Zoomba (40.0% WR) or 2×Chomp+Taka (32.5%).",
+        "Nina Wach'a is BiS off-hand for defense, amplifying the +20% defender stat edge during opening burst rounds."
       ]
     },
     {
       "id": "heist-def-endgame",
       "mode": "heist_defense",
       "tier": "endgame",
-      "tier_zh": "高配铁桶",
-      "tier_en": "Endgame Fortress",
-      "title_zh": "高配 3v3 均血闪避反杀铁桶阵",
-      "title_en": "Endgame HP-Equalize, Dodge & Reflect Fortress",
-      "summary_zh": "结合 Inaji 半伤反弹叠层、Gongo 防晕反制盾与 Judicator 均血 + Foxblossom 闪避，最大化干扰攻方集火节奏。",
-      "summary_en": "Combines Inaji's reflect scaling, Gongo's stun-counter shield, Judicator HP equalization, and Foxblossom dodge to wreck focus-fire raids.",
+      "tier_zh": "高阶 · 守率 56.0%",
+      "tier_en": "Endgame · 56.0% Def WR",
+      "title_zh": "顶配高速群攻号角防阵（Inti + Yutu + Karu / 双 Matoka + Niska）",
+      "title_en": "Endgame Speed-Burst Nina Defense (Inti+Yutu+Karu / 2×Matoka+Niska)",
+      "summary_zh": "高速全攻 + 窃益弹晕吸血配合灵魂锤与号角 Nina，硬抗 5 套顶配手动攻方达 56.0% 守率；双 Matoka+Niska 同样达 54.0%。",
+      "summary_en": "High-speed AoE/CC offense + Mace + Nina holds 56.0% even against 5 elite human raiders (non-Genesis 2×Matoka+Niska holds 54.0%).",
+      "evidence": {
+        "win_rate_zh": "抗顶配攻方守率 56.0% (28/50)",
+        "win_rate_en": "56.0% vs Endgame Raiders (28/50)",
+        "metric_zh": "均场 26.1 手 · 双 Matoka+Niska 54.0%（全池 80.1%）",
+        "metric_en": "26.1t · 2×Matoka+Niska 54.0% (80.1% full pool)",
+        "benchmark_zh": "Lv.99 自动守军 (+20%) vs 5 套顶配手动攻方（22 万局交叉验证）",
+        "benchmark_en": "Lv.99 Auto Vault (+20%) vs 5× Meta Human raiders (226k-match verified)",
+        "sim_preset": "build_heist_def_endgame"
+      },
       "zees": [
         {
-          "id": "sacred-inaji",
-          "role_zh": "半伤嘲讽反伤+叠层群盾爆发（或 Inaji）",
-          "role_en": "Half-DMG Reflect + Surge Burst"
+          "id": "inti",
+          "role_zh": "抢速窃益清场（无创世换 Matoka）",
+          "role_en": "Speed Buff-Steal (Alt: Matoka)"
         },
         {
-          "id": "gongo",
-          "role_zh": "Tango 驱散+反制眩晕护盾",
-          "role_en": "Tango Cleanse + Anti-Stun Shield"
+          "id": "yutu",
+          "role_zh": "弹射点晕群烧（无创世换 Matoka）",
+          "role_en": "Bounce Stun/Burn (Alt: Matoka)"
         },
         {
-          "id": "squill",
-          "role_zh": "Squillani 真假泡泡盾+治疗转伤",
-          "role_en": "Squillani Decoy Shield + Anti-Heal"
+          "id": "karu",
+          "role_zh": "50% 吸血群斩（无创世换 Niska）",
+          "role_en": "50% Leech AoE (Alt: Niska)"
         }
       ],
       "gear": [
         {
-          "id": "100220063",
-          "label_zh": "Anunnaki Mask（单次承伤封顶40%）",
-          "label_en": "Anunnaki Mask (40% Hit Cap)"
+          "id": "100220061",
+          "label_zh": "Celestial Mask（20%吸血）",
+          "label_en": "Celestial Mask (20% Lifesteal)"
         },
         {
-          "id": "100740002",
-          "label_zh": "Foxblossom 上衣（10%闪避技能）",
-          "label_en": "Foxblossom Top (10% Skill Dodge)"
+          "id": "100220086",
+          "label_zh": "Soulkeeper 上衣（+20%护盾）",
+          "label_en": "Soulkeeper Top (+20% Shield)"
         },
         {
-          "id": "100740003",
-          "label_zh": "Foxblossom 裤子",
-          "label_en": "Foxblossom Bottoms"
+          "id": "100220084",
+          "label_zh": "Soulkeeper 裤子（全队免死）",
+          "label_en": "Soulkeeper Bottoms (Team Save)"
         },
         {
-          "id": "100730004",
-          "label_zh": "Judicator's Staff（每轮全队均血）",
-          "label_en": "Judicator's Staff (Team HP Equalize)"
+          "id": "100220042",
+          "label_zh": "The Mace of Souls（半血+60%）",
+          "label_en": "Mace of Souls (+60% <50% HP)"
+        },
+        {
+          "id": "100620000",
+          "label_zh": "Nina Wach'a（实测最优守库副手）",
+          "label_en": "Nina Wach'a (BiS Defense Off-Hand)"
         }
       ],
       "tips_zh": [
-        "Judicator's Staff 每回合初平分全队血线，能有效瓦解攻方单点集火秒脆皮的策略；配合 Anunnaki Mask 极难被一波秒杀。",
-        "v1.21.0 重做后的 Foxblossom 提供 10% 技能闪避，在防守局中经常让攻方关键控制/斩杀落空。",
-        "对 Heist 离线防守机制感兴趣？还可查看站内社区机制提案《Heist · 让面具守住金库》。"
+        "关键避坑：旧推荐「Sacred Inaji+Gongo+Squill + 狐花+审判法杖」抗顶配手动攻方 0.0%（0/50）惨败——审判均血会把满血队友拉下半血，白送攻方灵魂锤 +60% 斩杀。",
+        "无创世三神首选「双 Matoka + Niska」同配装：抗顶配攻方 54.0%（25.0 手），22 万+ 局大样本全池对阵守率高达 80.1%！",
+        "守库副手实证排序：号角 Nina Wach'a > 灵魂之盾 > 审判法杖。"
       ],
       "tips_en": [
-        "Judicator's Staff equalizes team HP every round start, neutralizing single-target focus-fire; Anunnaki Mask prevents one-shots.",
-        "Post-1.21.0 Foxblossom's 10% ability dodge adds huge disruption against scripted burst rotations.",
-        "Interested in community ideas for Heist offline defense? Check out our interactive Heist Vault Altar proposal."
+        "Avoid trap: old Sacred Inaji+Gongo+Squill + Foxblossom+Judicator scored 0.0% (0/50)—Judicator pulls healthy allies under 50% HP right into enemy Mace +60% range.",
+        "Best non-Genesis vault: 2×Matoka+Niska with the same gear holds 54.0% vs. elite raiders (25.0t) and 80.1% across a 226k-match pool.",
+        "Verified off-hand ranking for Auto defense: Nina Wach'a > Shield of Souls > Judicator's Staff."
       ]
     }
   ]

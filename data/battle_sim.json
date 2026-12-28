@@ -3560,6 +3560,587 @@
           }
         ]
       }
+    },
+    {
+      "id": "build_dungeon_entry",
+      "format": "3v3",
+      "defender_bonus": false,
+      "label_zh": "Build 实测 · 地牢入门 3v3：Lv.50 Drax+Zoomba+Chomp (鸟人+利爪+礼仪盾) vs Lv.56 自动波次",
+      "label_en": "Build · Dungeon Entry 3v3: Lv.50 Drax+Zoomba+Chomp (Bird+Claw+Cerem) vs Lv.56 Auto",
+      "sideA": {
+        "ai": "focus",
+        "nina_start": "dmg",
+        "gear": {
+          "mask": "100420026",
+          "shirt": "100420027",
+          "pants": "100420028",
+          "weapon": "100420029",
+          "offhand": "100730005",
+          "ring": "",
+          "necklace": ""
+        },
+        "team": [
+          {
+            "id": "drax",
+            "level": 50
+          },
+          {
+            "id": "zoomba",
+            "level": 50
+          },
+          {
+            "id": "chomp",
+            "level": 50
+          }
+        ]
+      },
+      "sideB": {
+        "ai": "auto",
+        "nina_start": "dmg",
+        "gear": {
+          "mask": "",
+          "shirt": "",
+          "pants": "",
+          "weapon": "",
+          "offhand": "",
+          "ring": "",
+          "necklace": ""
+        },
+        "team": [
+          {
+            "id": "hotpot",
+            "level": 56
+          },
+          {
+            "id": "taka",
+            "level": 56
+          },
+          {
+            "id": "squill",
+            "level": 56
+          }
+        ]
+      }
+    },
+    {
+      "id": "build_dungeon_mid",
+      "format": "5v5",
+      "defender_bonus": false,
+      "label_zh": "Build 实测 · 暗影进阶 5v5：Lv.76 Drax+Zoomba+Rako+Chomp+Taka (天体+灵魂锤盾) vs Lv.82 暗影波次",
+      "label_en": "Build · Dungeon Mid 5v5: Lv.76 Drax+Zoomba+Rako+Chomp+Taka (Cel+Soul+Mace+Sh) vs Lv.82 Auto",
+      "sideA": {
+        "ai": "focus",
+        "nina_start": "dmg",
+        "gear": {
+          "mask": "100220061",
+          "shirt": "100220086",
+          "pants": "100220084",
+          "weapon": "100220042",
+          "offhand": "100220041",
+          "ring": "103010009",
+          "necklace": "103010010"
+        },
+        "team": [
+          {
+            "id": "drax",
+            "level": 76
+          },
+          {
+            "id": "zoomba",
+            "level": 76
+          },
+          {
+            "id": "rako",
+            "level": 76
+          },
+          {
+            "id": "chomp",
+            "level": 76
+          },
+          {
+            "id": "taka",
+            "level": 76
+          }
+        ]
+      },
+      "sideB": {
+        "ai": "auto",
+        "nina_start": "dmg",
+        "gear": {
+          "mask": "",
+          "shirt": "",
+          "pants": "",
+          "weapon": "",
+          "offhand": "",
+          "ring": "",
+          "necklace": ""
+        },
+        "team": [
+          {
+            "id": "drax",
+            "level": 82
+          },
+          {
+            "id": "squill",
+            "level": 82
+          },
+          {
+            "id": "chomp",
+            "level": 82
+          },
+          {
+            "id": "taka",
+            "level": 82
+          },
+          {
+            "id": "hotpot",
+            "level": 82
+          }
+        ]
+      }
+    },
+    {
+      "id": "build_dungeon_endgame",
+      "format": "5v5",
+      "defender_bonus": false,
+      "label_zh": "Build 实测 · 暗影 30F 高阶：Lv.86 圣浪人+Inti+Yutu+Karu+Zoomba vs Lv.93 精英波次",
+      "label_en": "Build · Umbra 30F Endgame: Lv.86 Sacred Inaji+Inti+Yutu+Karu+Zoomba vs Lv.93 Elites",
+      "sideA": {
+        "ai": "focus",
+        "nina_start": "dmg",
+        "gear": {
+          "mask": "100220061",
+          "shirt": "100220086",
+          "pants": "100220084",
+          "weapon": "100220042",
+          "offhand": "100220041",
+          "ring": "103010009",
+          "necklace": "103010010"
+        },
+        "team": [
+          {
+            "id": "sacred-inaji",
+            "level": 86
+          },
+          {
+            "id": "inti",
+            "level": 86
+          },
+          {
+            "id": "yutu",
+            "level": 86
+          },
+          {
+            "id": "karu",
+            "level": 86
+          },
+          {
+            "id": "zoomba",
+            "level": 86
+          }
+        ]
+      },
+      "sideB": {
+        "ai": "auto",
+        "nina_start": "dmg",
+        "gear": {
+          "mask": "",
+          "shirt": "",
+          "pants": "",
+          "weapon": "",
+          "offhand": "",
+          "ring": "",
+          "necklace": ""
+        },
+        "team": [
+          {
+            "id": "sacred-inaji",
+            "level": 93
+          },
+          {
+            "id": "squill",
+            "level": 93
+          },
+          {
+            "id": "gongo",
+            "level": 93
+          },
+          {
+            "id": "matoka",
+            "level": 93
+          },
+          {
+            "id": "niska",
+            "level": 93
+          }
+        ]
+      }
+    },
+    {
+      "id": "build_heist_atk_entry",
+      "format": "3v3",
+      "defender_bonus": true,
+      "label_zh": "Build 实测 · Heist 进攻入门：Lv.75 Chomp+Zoomba+Drax (鸟人+利爪+礼仪盾) 破 +20% 守军",
+      "label_en": "Build · Heist Attack Entry: Lv.75 Chomp+Zoomba+Drax (Bird) vs +20% Auto Vault",
+      "sideA": {
+        "ai": "focus",
+        "nina_start": "dmg",
+        "gear": {
+          "mask": "100420026",
+          "shirt": "100420027",
+          "pants": "100420028",
+          "weapon": "100420029",
+          "offhand": "100730005",
+          "ring": "",
+          "necklace": ""
+        },
+        "team": [
+          {
+            "id": "chomp",
+            "level": 75
+          },
+          {
+            "id": "zoomba",
+            "level": 75
+          },
+          {
+            "id": "drax",
+            "level": 75
+          }
+        ]
+      },
+      "sideB": {
+        "ai": "auto",
+        "nina_start": "dmg",
+        "gear": {
+          "mask": "100420026",
+          "shirt": "100420027",
+          "pants": "100420028",
+          "weapon": "100420029",
+          "offhand": "100730005",
+          "ring": "",
+          "necklace": ""
+        },
+        "team": [
+          {
+            "id": "drax",
+            "level": 75
+          },
+          {
+            "id": "zoomba",
+            "level": 75
+          },
+          {
+            "id": "trumpy",
+            "level": 75
+          }
+        ]
+      }
+    },
+    {
+      "id": "build_heist_atk_mid",
+      "format": "3v3",
+      "defender_bonus": true,
+      "label_zh": "Build 实测 · Heist 进攻进阶：Lv.99 Inaji+Chomp+Zoomba (天体+灵魂锤盾) 破三狐守军",
+      "label_en": "Build · Heist Attack Mid: Lv.99 Inaji+Chomp+Zoomba vs Tri-Fox +20% Vault",
+      "sideA": {
+        "ai": "focus",
+        "nina_start": "dmg",
+        "gear": {
+          "mask": "100220061",
+          "shirt": "100220086",
+          "pants": "100220084",
+          "weapon": "100220042",
+          "offhand": "100220041",
+          "ring": "103010009",
+          "necklace": "103010010"
+        },
+        "team": [
+          {
+            "id": "inaji",
+            "level": 99
+          },
+          {
+            "id": "chomp",
+            "level": 99
+          },
+          {
+            "id": "zoomba",
+            "level": 99
+          }
+        ]
+      },
+      "sideB": {
+        "ai": "auto",
+        "nina_start": "dmg",
+        "gear": {
+          "mask": "100220061",
+          "shirt": "100220086",
+          "pants": "100220084",
+          "weapon": "100220042",
+          "offhand": "100620000",
+          "ring": "103010009",
+          "necklace": "103010010"
+        },
+        "team": [
+          {
+            "id": "fipsa",
+            "level": 99
+          },
+          {
+            "id": "wapsa",
+            "level": 99
+          },
+          {
+            "id": "grapsa",
+            "level": 99
+          }
+        ]
+      }
+    },
+    {
+      "id": "build_heist_atk_endgame",
+      "format": "3v3",
+      "defender_bonus": true,
+      "label_zh": "Build 实测 · Heist 进攻高阶：Lv.99 Zoomba+Yutu+圣浪人 破双 Matoka+Niska 号角守军",
+      "label_en": "Build · Heist Attack Endgame: Lv.99 Zoomba+Yutu+Sacred Inaji vs 2xMatoka+Niska Vault",
+      "sideA": {
+        "ai": "focus",
+        "nina_start": "dmg",
+        "gear": {
+          "mask": "100220061",
+          "shirt": "100220086",
+          "pants": "100220084",
+          "weapon": "100220042",
+          "offhand": "100220041",
+          "ring": "103010009",
+          "necklace": "103010010"
+        },
+        "team": [
+          {
+            "id": "zoomba",
+            "level": 99
+          },
+          {
+            "id": "yutu",
+            "level": 99
+          },
+          {
+            "id": "sacred-inaji",
+            "level": 99
+          }
+        ]
+      },
+      "sideB": {
+        "ai": "auto",
+        "nina_start": "dmg",
+        "gear": {
+          "mask": "100220061",
+          "shirt": "100220086",
+          "pants": "100220084",
+          "weapon": "100220042",
+          "offhand": "100620000",
+          "ring": "103010009",
+          "necklace": "103010010"
+        },
+        "team": [
+          {
+            "id": "matoka",
+            "level": 99
+          },
+          {
+            "id": "matoka",
+            "level": 99
+          },
+          {
+            "id": "niska",
+            "level": 99
+          }
+        ]
+      }
+    },
+    {
+      "id": "build_heist_def_entry",
+      "format": "3v3",
+      "defender_bonus": true,
+      "label_zh": "Build 实测 · Heist 防守入门：B 队自动守军 Chomp+Taka+Hotpot (鸟人+20%) 抗智能攻方",
+      "label_en": "Build · Heist Defense Entry: Team B Auto Chomp+Taka+Hotpot (+20%) vs Smart Raider",
+      "sideA": {
+        "ai": "focus",
+        "nina_start": "dmg",
+        "gear": {
+          "mask": "100420026",
+          "shirt": "100420027",
+          "pants": "100420028",
+          "weapon": "100420029",
+          "offhand": "100730005",
+          "ring": "",
+          "necklace": ""
+        },
+        "team": [
+          {
+            "id": "chomp",
+            "level": 75
+          },
+          {
+            "id": "zoomba",
+            "level": 75
+          },
+          {
+            "id": "drax",
+            "level": 75
+          }
+        ]
+      },
+      "sideB": {
+        "ai": "auto",
+        "nina_start": "dmg",
+        "gear": {
+          "mask": "100420026",
+          "shirt": "100420027",
+          "pants": "100420028",
+          "weapon": "100420029",
+          "offhand": "100730005",
+          "ring": "",
+          "necklace": ""
+        },
+        "team": [
+          {
+            "id": "chomp",
+            "level": 75
+          },
+          {
+            "id": "taka",
+            "level": 75
+          },
+          {
+            "id": "hotpot",
+            "level": 75
+          }
+        ]
+      }
+    },
+    {
+      "id": "build_heist_def_mid",
+      "format": "3v3",
+      "defender_bonus": true,
+      "label_zh": "Build 实测 · Heist 防守进阶：B 队自动三狐号角 (+20%) 抗大脚怪破盾攻方",
+      "label_en": "Build · Heist Defense Mid: Team B Auto Tri-Fox Nina (+20%) vs Shield-Break Raider",
+      "sideA": {
+        "ai": "focus",
+        "nina_start": "dmg",
+        "gear": {
+          "mask": "100220062",
+          "shirt": "100220086",
+          "pants": "100220084",
+          "weapon": "100740004",
+          "offhand": "100620000",
+          "ring": "103010009",
+          "necklace": "103010010"
+        },
+        "team": [
+          {
+            "id": "chomp",
+            "level": 99
+          },
+          {
+            "id": "taka",
+            "level": 99
+          },
+          {
+            "id": "zoomba",
+            "level": 99
+          }
+        ]
+      },
+      "sideB": {
+        "ai": "auto",
+        "nina_start": "dmg",
+        "gear": {
+          "mask": "100220061",
+          "shirt": "100220086",
+          "pants": "100220084",
+          "weapon": "100220042",
+          "offhand": "100620000",
+          "ring": "103010009",
+          "necklace": "103010010"
+        },
+        "team": [
+          {
+            "id": "fipsa",
+            "level": 99
+          },
+          {
+            "id": "wapsa",
+            "level": 99
+          },
+          {
+            "id": "grapsa",
+            "level": 99
+          }
+        ]
+      }
+    },
+    {
+      "id": "build_heist_def_endgame",
+      "format": "3v3",
+      "defender_bonus": true,
+      "label_zh": "Build 实测 · Heist 防守高阶：B 队自动创世三核号角 (+20%) 抗双 Niska+Karu 破阵",
+      "label_en": "Build · Heist Defense Endgame: Team B Auto Inti+Yutu+Karu Nina (+20%) vs 2xNiska+Karu",
+      "sideA": {
+        "ai": "focus",
+        "nina_start": "dmg",
+        "gear": {
+          "mask": "100220062",
+          "shirt": "100220086",
+          "pants": "100220084",
+          "weapon": "100220042",
+          "offhand": "100620000",
+          "ring": "103010009",
+          "necklace": "103010010"
+        },
+        "team": [
+          {
+            "id": "niska",
+            "level": 99
+          },
+          {
+            "id": "niska",
+            "level": 99
+          },
+          {
+            "id": "karu",
+            "level": 99
+          }
+        ]
+      },
+      "sideB": {
+        "ai": "auto",
+        "nina_start": "dmg",
+        "gear": {
+          "mask": "100220061",
+          "shirt": "100220086",
+          "pants": "100220084",
+          "weapon": "100220042",
+          "offhand": "100620000",
+          "ring": "103010009",
+          "necklace": "103010010"
+        },
+        "team": [
+          {
+            "id": "inti",
+            "level": 99
+          },
+          {
+            "id": "yutu",
+            "level": 99
+          },
+          {
+            "id": "karu",
+            "level": 99
+          }
+        ]
+      }
     }
   ]
 }

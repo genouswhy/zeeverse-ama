@@ -1396,24 +1396,45 @@
       if (modeDesc) modeDesc.textContent = isZh ? modeObj.desc_zh : modeObj.desc_en;
 
       const list = DATA.builds.filter((b) => b.mode === activeMode);
+      const tierBadgeCls = { entry: "badge-official", budget: "badge-official", mid: "badge-verified", endgame: "badge-warn" };
       buildGrid.replaceChildren(
         ...list.map((b) => {
-          const isBudget = b.tier === "budget";
+          const tier = b.tier || "entry";
           const tips = isZh ? b.tips_zh : b.tips_en;
-          return el("article", { class: `build-card ${isBudget ? "budget" : "endgame"}` }, [
+          const ev = b.evidence || null;
+          const simPreset = ev && ev.sim_preset ? ev.sim_preset : "";
+          const ctaHref = simPreset
+            ? `../tools/battle-simulator.html?preset=${encodeURIComponent(simPreset)}`
+            : (b.mode === "mulcher" ? "../guides/mulcher.html" : "");
+          const ctaText = simPreset
+            ? (isZh ? "🎮 一键导入模拟器实测 →" : "🎮 Load in Battle Simulator →")
+            : (isZh ? "🌿 查看 Mulcher 完整机制与掉落 →" : "🌿 Read Full Mulcher Guide →");
+          return el("article", { class: `build-card ${tier}` }, [
             el("div", { class: "build-head" }, [
               el("div", {}, [
-                el("span", { class: `badge ${isBudget ? "badge-official" : "badge-warn"}`, text: isZh ? b.tier_zh : b.tier_en }),
+                el("span", { class: `badge ${tierBadgeCls[tier] || "badge-official"}`, text: isZh ? b.tier_zh : b.tier_en }),
                 el("h3", { text: isZh ? b.title_zh : b.title_en }),
               ]),
+              ctaHref
+                ? el("a", { class: "build-sim-cta", href: ctaHref, text: ctaText })
+                : null,
             ]),
+            ev
+              ? el("div", { class: "build-evidence-strip" }, [
+                  el("div", { class: "build-ev-metrics" }, [
+                    el("span", { class: "build-ev-wr", text: isZh ? ev.win_rate_zh : ev.win_rate_en }),
+                    el("span", { class: "build-ev-stat", text: isZh ? ev.metric_zh : ev.metric_en }),
+                  ]),
+                  el("span", { class: "build-ev-bench", text: isZh ? `实证基准：${ev.benchmark_zh}` : `Benchmark: ${ev.benchmark_en}` }),
+                ])
+              : null,
             el("p", { style: "margin:0;color:var(--muted);font-size:.92rem", text: isZh ? b.summary_zh : b.summary_en }),
             el("div", { class: "build-columns" }, [
               el("div", { class: "build-subbox" }, [
                 el("h4", { text: isZh ? "推荐出战 Zee" : "Recommended Zees" }),
                 el("div", { class: "build-roster" }, b.zees.map((z) => {
                   const isBoss = z.id === "mulcher";
-                  const stage = isBudget ? "evo1" : "evo2";
+                  const stage = z.stage || ((tier === "entry" && b.mode === "dungeons") ? "evo1" : "evo2");
                   const src = zeeImg(z.id, stage);
                   const displayName = isBoss ? "Mulcher" : (zeeNames[z.id] || z.id);
                   const href = isBoss ? "../guides/mulcher.html" : `../db/zees.html?q=${encodeURIComponent(displayName.split(" ")[0])}`;

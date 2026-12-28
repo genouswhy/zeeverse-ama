@@ -963,8 +963,8 @@ def portal_home_page(locale: str, guides: list[dict], latest_ama: tuple, ama_cou
          f"收录全部 {zees_count} 种 Zee 实机原画、双宠对比，内置 7 属性克制盘与鸟人套检测。" if is_zh else f"All {zees_count} Zees with real EVO1/EVO2 art, compare tray, 7-element wheel & Bird Set checker.",
          f"{zees_count} Zees · 7 Elements", f"{root}{loc}db/zees.html"),
         ("⚔️", "常用 Build 推荐" if is_zh else "Recommended Builds",
-         "地牢推图、世界 Boss Mulcher 与 Heist 进攻/防守的平民与高配组队配装。" if is_zh else "Budget & Endgame squads + gear for Dungeons, Mulcher, and Heist Attack/Defense.",
-         "4 Modes · Budget & Pro", f"{root}{loc}builds/index.html"),
+         "全部 12 套模拟器实证阵容（入门→进阶→高阶），覆盖地牢、Mulcher 与 Heist 攻守，支持一键导入模拟器实测。" if is_zh else "12 simulator-verified Builds (Entry → Mid → Endgame) for Dungeons, Mulcher & Heist, with 1-click Simulator import.",
+         "4 场景 · 12 套实证" if is_zh else "4 Modes · 12 Sim-Verified", f"{root}{loc}builds/index.html"),
         ("📜", "任务攻略专区" if is_zh else "Quests Hub",
          "主线三段战役与 10 条经典支线筛选速查，每条直链 關關图文与 Jayden 视频。" if is_zh else "Main Campaign Parts 1–3 & 10 filterable quests with GuanGuan & Jayden direct links.",
          "Campaign + 10 Quests", f"{root}{loc}quests/index.html"),
@@ -1918,12 +1918,19 @@ def builds_hub_page(locale: str, builds_data: dict, zees_data: dict, media_manif
         for i, m in enumerate(builds_data["modes"])
     )
     heist_href = root + ("heist/index.html" if is_zh else "heist/en.html")
+    method = builds_data.get("methodology") or {}
     return f"""<main class="wrap tool-page" id="main">
 <section class="hero">
-  <div class="hero-top"><p class="kicker">Zeeverse · {"常用组队与配装推荐" if is_zh else "Recommended Team & Gear Builds"}</p>
-  <span class="patch-pill">v{CURRENT_PATCH} · {"平民 + 高配" if is_zh else "Budget & Endgame"}</span></div>
+  <div class="hero-top"><p class="kicker">Zeeverse · {"全量模拟器实证 Build 推荐" if is_zh else "Simulator-Verified Team & Gear Builds"}</p>
+  <span class="patch-pill">v{CURRENT_PATCH} · {"12 套实证 · 入门→进阶→高阶" if is_zh else "12 Sim-Verified · 3 Tiers"}</span></div>
   <h1>{"常用 Build 推荐：地牢、世界 Boss 与 Heist 攻守" if is_zh else "Recommended Builds: Dungeons, Mulcher & Heist"}</h1>
-  <p class="intro">{"按玩法场景一键切换，所有场景均先给出零神装平民方案、再提供高配进阶参考；点击任意宠物或装备图标可直接跳转图鉴与词条详情。" if is_zh else "Switch by game mode—every mode leads with accessible Budget/F2P setups before Endgame loadouts. Click any Zee portrait or gear icon to jump to its full DB entry."}</p>
+  <p class="intro">{"告别拍脑袋配队！4 大战斗场景均经战斗模拟器多局实证，按「入门 → 进阶 → 高阶」分层给出 3 套差异化最优解；所有 3v3 / 5v5 方案均支持一键导入站内模拟器亲自复现与改配。" if is_zh else "Zero guesswork: all 4 combat modes are empirically benchmarked into 3 differentiated tiers (Entry → Mid → Endgame). Every 3v3 & 5v5 Build includes a 1-click button to load and replay directly in the Battle Simulator."}</p>
+  <div class="builds-method-box">
+    <strong>{"🧪 统一实证口径：" if is_zh else "🧪 Simulation Methodology:"}</strong>
+    <span>{escape(method.get("enemy_zh" if is_zh else "enemy_en", ""))}</span>
+    <span>· {escape(method.get("player_zh" if is_zh else "player_en", ""))}</span>
+    <span>· {escape(method.get("mulcher_zh" if is_zh else "mulcher_en", ""))}</span>
+  </div>
 </section>
 
 <div id="builds-app">
@@ -1933,22 +1940,23 @@ def builds_hub_page(locale: str, builds_data: dict, zees_data: dict, media_manif
 </div>
 
 <section class="portal-section">
-  <h2>{"组队与配装通用底层逻辑（平民抄作业前必看）" if is_zh else "Universal Team & Gear Progression Rules"}</h2>
+  <h2>{"组队与配装通用底层逻辑（模拟器实证总结）" if is_zh else "Universal Team & Gear Rules (Simulator-Verified)"}</h2>
   <div class="builds-rules-grid">
     <article class="builds-rule-card">
-      <h3>{"1. 平民装备平滑升级阶梯" if is_zh else "1. Budget Gear Upgrade Ladder"}</h3>
-      <p>{"前期先穿零 Taming 门槛的青铜/铁/钢 Common 锻造装 → 中期换 Bird Person 鸟人套（三系不重色 +10% 伤）配 The Claw 与暗影礼仪盾 Ceremonial Shield（HP +150/+5%）→ 单件首选 Celestial Mask（20% 吸血）→ 后期按场景转 Pacha/Umbra/Soulkeeper 与灵魂锤盾/狐狸法杖。" if is_zh else "Start with zero-Taming Common Bronze/Iron/Steel crafted pieces → upgrade to Bird Person Set (+10% mixed-element DMG) with The Claw & Ceremonial Shield (+150/+5% HP) → grab Celestial Mask (20% Lifesteal) as your best first Legendary → finish with mode-specific Pacha/Umbra/Soulkeeper & Mace/Shield/Fox Staff."}</p>
+      <h3>{"1. 平民到高阶装备质变阶梯" if is_zh else "1. Verified Gear Upgrade Ladder"}</h3>
+      <p>{"前期先穿鸟人套（三系不重色 +10% 伤）+ The Claw + 暗影礼仪盾 Ceremonial Shield（HP +150/+5%）→ 单件首选 Celestial Mask（20% 吸血，解锁 Mulcher 单刷门槛）→ 补齐 Soulkeeper 2 件套（全队免死）与 The Mace of Souls（半血 +60% 斩杀），最后按场景选灵魂之盾（PvE/进攻）或号角 Nina（守库）。" if is_zh else "Start with Bird Person Set (+10% mixed DMG) + The Claw + Ceremonial Shield (+150/+5% HP) → grab Celestial Mask first (20% Lifesteal, unlocks Mulcher solos) → add 2pc Soulkeeper (team save) + Mace of Souls (+60% <50% HP) → finish with Shield of Souls (PvE/Offense) or Nina Wach'a (Vault Defense)."}</p>
     </article>
     <article class="builds-rule-card">
       <h3>{"2. Taming 加成与法术自动施放" if is_zh else "2. Taming PvE Bonus & Spell Auto-Cast"}</h3>
       <p>{"升级 Taming 可在所有 PvE 玩法（地牢/暗影/无尽/打野）提供最高 +10% 全队 HP/DMG/DEF（Heist 与 PvP 不生效）；刷本前可在 Spell Book 拖入常用萨满法术到 Auto-Cast 槽位，挂自动时同步补伤害并练萨满等级。" if is_zh else "Leveling Taming grants up to +10% free HP/DMG/DEF across Dungeons, Umbra, Hollow Trials & Wild battles (excluded in Heist/PvP). Drag spells into Spell Book Auto-Cast slots for extra damage and passive Shamanism XP while farming."}</p>
     </article>
     <article class="builds-rule-card">
-      <h3>{"3. 托管 AI 机制差异（Boss vs Heist）" if is_zh else "3. Auto-Play Quirks (Boss vs. Heist)"}</h3>
-      <p>{"世界 Boss Mulcher 强制自动且单宠上场，切忌首发满血空放 Buff 的 Chaka 或群奶 Zoomba，善用零回合切肉盾扛第 3 回合 Flatten；Heist 防守同样由电脑托管且攻方可见阵容，优先混属性 + 厚盾/反伤/均血/免死打乱攻方斩杀线。" if is_zh else "Mulcher forces 1-Zee Auto-Play—avoid leading with Chaka (wastes buff turn) or Zoomba, and use zero-turn tank swaps for Turn-3 Flatten. Heist Defense is also AI-controlled and visible to attackers, so prioritize mixed elements, taunt shields, reflect, HP equalization, and lethal saves."}</p>
+      <h3>{"3. 自动托管核心规律（Boss vs 守库）" if is_zh else "3. Auto-Play Laws (Boss vs. Vault Defense)"}</h3>
+      <p>{"世界 Boss Mulcher 强制 1 宠自动，盯准 2 次 Fall Season 后零回合切 Hotpot 吃 Flatten 可提升 +45% 输出；Heist 自动守库（+20%）则要反其道而行——被动乌龟阵与审判均血极易被手动集火打穿（0%–45%），高攻速全员控杀配号角 Nina 守率高出 30%–56%！" if is_zh else "Mulcher forces 1-Zee Auto—zero-turn swapping Hotpot in for Turn-3 Flatten boosts DPS +45%. In Heist Auto Defense (+20%), passive tank stacks & Judicator HP-equalize collapse to manual focus fire (0%–45%); fast all-offense/CC triads with Nina Wach'a win 30%–56% more defenses!"}</p>
     </article>
   </div>
   <div class="spotlight-links" style="margin-top:1.1rem">
+    <a class="btn-link primary" href="{root}{loc}tools/battle-simulator.html">🎮 {"打开 3v3 / 5v5 战斗模拟器自由改配" if is_zh else "Open 3v3 / 5v5 Battle Simulator"}</a>
     <a class="btn-link" href="{root}{loc}db/zees.html#matchups">🔄 {"打开 7 属性克制盘 & 鸟人套检测" if is_zh else "Open Element Wheel & Bird Set Checker"}</a>
     <a class="btn-link" href="{root}{loc}guides/mulcher.html">🌿 {"查看 Mulcher 完整掉落与机制" if is_zh else "Read Full Mulcher Guide"}</a>
     <a class="btn-link" href="{heist_href}">🏛️ {"查看社区提案：Heist 让面具守住金库" if is_zh else "Explore Heist Vault Altar Proposal"}</a>

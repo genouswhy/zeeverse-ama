@@ -1087,10 +1087,69 @@ tbody tr:last-child td { border-bottom: 0; }
   flex-direction: column;
   gap: .85rem;
 }
-.build-card.budget { border-left: 4px solid var(--accent); }
+.build-card.entry, .build-card.budget { border-left: 4px solid var(--accent); }
+.build-card.mid { border-left: 4px solid #2b7de9; }
 .build-card.endgame { border-left: 4px solid #d49b1a; }
 .build-head { display: flex; justify-content: space-between; align-items: flex-start; gap: .75rem; flex-wrap: wrap; }
 .build-head h3 { margin: .15rem 0 0; font-size: 1.14rem; font-weight: 900; }
+.build-sim-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  padding: .42rem .78rem;
+  border-radius: 999px;
+  border: 1px solid var(--green);
+  background: var(--green);
+  color: #fff;
+  font-size: .82rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: transform .12s ease, opacity .12s ease;
+}
+.build-sim-cta:hover { opacity: .92; transform: translateY(-1px); color: #fff; }
+.build-evidence-strip {
+  display: flex;
+  flex-direction: column;
+  gap: .32rem;
+  padding: .62rem .82rem;
+  border-radius: 10px;
+  background: var(--soft);
+  border: 1px solid var(--line-soft);
+}
+.build-ev-metrics { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .75rem; }
+.build-ev-wr {
+  font-weight: 800;
+  font-size: .88rem;
+  color: var(--green);
+  font-family: var(--mono);
+}
+.build-ev-stat {
+  font-size: .84rem;
+  font-weight: 700;
+  color: var(--ink);
+  font-family: var(--mono);
+}
+.build-ev-bench {
+  font-size: .78rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+.builds-method-box {
+  margin-top: .9rem;
+  padding: .75rem .95rem;
+  border-radius: 11px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-size: .85rem;
+  line-height: 1.55;
+  color: var(--body);
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem .45rem;
+}
+.builds-method-box strong { color: var(--green); }
 .build-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
 .build-subbox { padding: .85rem .95rem; border-radius: 10px; background: var(--soft); border: 1px solid var(--line-soft); }
 .build-subbox h4 { margin: 0 0 .55rem; font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: var(--green); }
