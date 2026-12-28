@@ -95,7 +95,6 @@ COPY = {
         "nav_treasure": "Treasure Maps",
         "nav_ama": "AMA",
         "nav_links": "Links",
-        "nav_heist": "Heist",
         "menu_label": "Toggle navigation menu",
         "quick_search": "Search entire site",
         "quick_search_placeholder": "Search Zees, items, quests, builds, guides, links, or AMAs…",
@@ -118,7 +117,7 @@ COPY = {
         "guides_heading": "Beginner Onboarding & Deep-Dive Guides",
         "all_guides": "Open Start Here Hub →",
         "credits_heading": "Community Guide Credits & Original Sources",
-        "spotlight_heading": "Primary-Source AMA & Community Proposal",
+        "spotlight_heading": "Primary-Source AMA & Verified Simulator",
         "stats": ("Reports", "Coverage", "Languages"),
         "issue": "Issue {number}",
         "sections": "{count} sections",
@@ -172,7 +171,6 @@ COPY = {
         "nav_treasure": "藏宝图点位",
         "nav_ama": "AMA 档案",
         "nav_links": "链接与致谢",
-        "nav_heist": "金库提案",
         "menu_label": "展开或收起导航菜单",
         "quick_search": "全站快捷搜索",
         "quick_search_placeholder": "搜宠物、物品、任务、Build、攻略、链接或 AMA…",
@@ -195,7 +193,7 @@ COPY = {
         "guides_heading": "新手入门与专题攻略",
         "all_guides": "进入新手入门专区 →",
         "credits_heading": "特别致谢：社区原创攻略作者",
-        "spotlight_heading": "最新 AMA 原声与社区专题",
+        "spotlight_heading": "最新 AMA 原声与实证模拟器",
         "stats": ("报告期数", "时间跨度", "语言版本"),
         "issue": "第 {number} 期",
         "sections": "{count} 节",
@@ -232,6 +230,34 @@ COPY = {
 }
 
 
+GAME_ICONS: dict[str, str] = {
+    "guides": "media/items/135000001.webp",          # Spiritual Totem
+    "quests": "media/items/135110012.webp",          # Ceremonial Shield Recipe (Scroll)
+    "mulcher": "media/zees/mulcher.webp",            # World Boss Mulcher
+    "economy": "media/items/133800006.webp",         # Sun Idol (Gold Relic)
+    "zees": "media/items/101110000.webp",            # Fiery Genesis Egg
+    "items": "media/items/100220041.webp",           # The Shield of Souls
+    "treasure": "media/treasure/spot-01-clue.webp",  # Native Parchment Treasure Map
+    "builds": "media/items/100220042.webp",          # The Mace of Souls
+    "sim": "media/items/100220061.webp",             # Celestial Mask
+    "xp": "media/items/101020001.webp",              # Energy Potion
+    "ama": "media/items/100620000.webp",             # Nina Wach'a Horn
+    "links": "media/items/135200008.webp",           # Tablet of Ritual Site Teleport
+    "getting-started": "media/items/135000001.webp",
+    "world-map": "media/items/135200008.webp",
+    "leveling": "media/items/101020001.webp",
+    "evolution": "media/items/101110000.webp",
+}
+
+
+def game_icon_img(root: str, key: str, cls: str = "game-icon") -> str:
+    rel = GAME_ICONS.get(key)
+    if not rel:
+        return ""
+    sz = "42" if "lg" in cls else ("18" if "xs" in cls else ("24" if "sm" in cls else "28"))
+    return f'<img class="{cls}" src="{root}{rel}" alt="" width="{sz}" height="{sz}" loading="lazy">'
+
+
 def root_prefix_for(rel_path: str) -> str:
     return "../" * rel_path.count("/")
 
@@ -266,10 +292,10 @@ def html_page(
             "label": words["nav_group_guides"],
             "keys": {"guides", "quests", "mulcher", "economy"},
             "items": [
-                ("guides", "🧭", words["nav_guides"], "3 步开荒、世界地图与升级进化" if is_zh else "Starter roadmap, map & evolution", root + loc + "guides/index.html"),
-                ("quests", "📜", words["nav_quests"], "主线三章 + 10 条独立图文" if is_zh else "Campaign + 10 standalone quests", root + loc + "quests/index.html"),
-                ("mulcher", "🌿", words["nav_mulcher"], "平民单刷、30m 刷新与 100% 掉落" if is_zh else "Solo tactics, 30m respawn & drops", root + loc + "guides/mulcher.html"),
-                ("economy", "💰", words["nav_economy"], "$VEE / Gold / Spirit 互转速查" if is_zh else "$VEE / Gold / Spirit pathfinder", root + loc + "economy/index.html"),
+                ("guides", words["nav_guides"], "3 步开荒、世界地图与升级进化" if is_zh else "Starter roadmap, map & evolution", root + loc + "guides/index.html"),
+                ("quests", words["nav_quests"], "主线三章 + 10 条独立图文" if is_zh else "Campaign + 10 standalone quests", root + loc + "quests/index.html"),
+                ("mulcher", words["nav_mulcher"], "平民单刷、30m 刷新与 100% 掉落" if is_zh else "Solo tactics, 30m respawn & drops", root + loc + "guides/mulcher.html"),
+                ("economy", words["nav_economy"], "$VEE / Gold / Spirit 互转速查" if is_zh else "$VEE / Gold / Spirit pathfinder", root + loc + "economy/index.html"),
             ],
         },
         {
@@ -278,24 +304,24 @@ def html_page(
             "label": words["nav_group_db"],
             "keys": {"zees", "items", "treasure"},
             "items": [
-                ("zees", "🐉", words["nav_zees"], "27 宠面板、随从被动与 7 属性克制" if is_zh else "27 Zees, follower perks & wheel", root + loc + "db/zees.html"),
-                ("items", "🛡️", words["nav_items"], "9 套实盘套装与 408 物品原画" if is_zh else "9 gear sets & 408 official items", root + loc + "db/items.html"),
-                ("treasure", "🗺️", words["nav_treasure"], "9 处 v1.21+ 实拍线索与挖宝站位" if is_zh else "9 verified parchment clue spots", root + loc + "tools/treasure-maps.html"),
+                ("zees", words["nav_zees"], "27 宠面板、随从被动与 7 属性克制" if is_zh else "27 Zees, follower perks & wheel", root + loc + "db/zees.html"),
+                ("items", words["nav_items"], "9 套实盘套装与 408 物品原画" if is_zh else "9 gear sets & 408 official items", root + loc + "db/items.html"),
+                ("treasure", words["nav_treasure"], "9 处 v1.21+ 实拍线索与挖宝站位" if is_zh else "9 verified parchment clue spots", root + loc + "tools/treasure-maps.html"),
             ],
         },
-        {"kind": "link", "key": "builds", "icon": "⚔️", "label": words["nav_builds"], "href": root + loc + "builds/index.html"},
+        {"kind": "link", "key": "builds", "label": words["nav_builds"], "href": root + loc + "builds/index.html"},
         {
             "kind": "group",
             "id": "group-tools",
             "label": words["nav_group_tools"],
             "keys": {"sim", "xp"},
             "items": [
-                ("sim", "🎮", words["nav_sim"], "3v3/5v5 装备面板、批量推演与日志" if is_zh else "3v3/5v5 gear panels & batch replay", root + loc + "tools/battle-simulator.html"),
-                ("xp", "⚡", words["nav_xp"], "Lv.1–99 经验、场次与回体测算" if is_zh else "Lv.1–99 runs & energy calculator", root + loc + "tools/xp-calculator.html"),
+                ("sim", words["nav_sim"], "3v3/5v5 装备面板、批量推演与日志" if is_zh else "3v3/5v5 gear panels & batch replay", root + loc + "tools/battle-simulator.html"),
+                ("xp", words["nav_xp"], "Lv.1–99 经验、场次与回体测算" if is_zh else "Lv.1–99 runs & energy calculator", root + loc + "tools/xp-calculator.html"),
             ],
         },
-        {"kind": "link", "key": "ama", "icon": "🎙️", "label": words["nav_ama"], "href": root + loc + "ama/index.html"},
-        {"kind": "link", "key": "links", "icon": "🔗", "label": words["nav_links"], "href": root + loc + "links/index.html"},
+        {"kind": "link", "key": "ama", "label": words["nav_ama"], "href": root + loc + "ama/index.html"},
+        {"kind": "link", "key": "links", "label": words["nav_links"], "href": root + loc + "links/index.html"},
     ]
 
     nav_parts = []
@@ -306,23 +332,24 @@ def html_page(
             nav_parts.append(f'<a class="nav-link" href="{entry["href"]}"{cur}>{escape(entry["label"])}</a>')
             drawer_parts.append(
                 f'<a class="drawer-direct" href="{entry["href"]}"{cur}>'
-                f'<span aria-hidden="true">{entry["icon"]}</span><span>{escape(entry["label"])}</span></a>'
+                f'<span aria-hidden="true">{game_icon_img(root, entry["key"], "game-icon sm")}</span>'
+                f'<span>{escape(entry["label"])}</span></a>'
             )
         else:
             group_active = active_nav in entry["keys"]
             active_cls = " is-active" if group_active else ""
             menu_links = []
             drawer_sub = []
-            for key, icon, label, sub, href in entry["items"]:
+            for key, label, sub, href in entry["items"]:
                 cur = ' aria-current="page"' if key == active_nav else ""
                 menu_links.append(
                     f'<a class="nav-menu-item" href="{href}"{cur}>'
-                    f'<span class="nav-menu-icon" aria-hidden="true">{icon}</span>'
+                    f'<span class="nav-menu-icon" aria-hidden="true">{game_icon_img(root, key, "game-icon")}</span>'
                     f'<span class="nav-menu-text"><strong>{escape(label)}</strong><small>{escape(sub)}</small></span></a>'
                 )
                 drawer_sub.append(
                     f'<a class="drawer-item" href="{href}"{cur}>'
-                    f'<span aria-hidden="true">{icon}</span>'
+                    f'<span aria-hidden="true">{game_icon_img(root, key, "game-icon sm")}</span>'
                     f'<span><strong>{escape(label)}</strong><small>{escape(sub)}</small></span></a>'
                 )
             nav_parts.append(
@@ -544,8 +571,6 @@ def resolve_guide_links(tokens, locale: str, rel_path: str):
                 child.attrSet("href", f"{root}{loc}builds/index.html{frag}")
             elif base == "economy:":
                 child.attrSet("href", f"{root}{loc}economy/index.html{frag}")
-            elif base == "heist:":
-                child.attrSet("href", f"{root}{'heist/index.html' if locale == 'zh' else 'heist/en.html'}{frag}")
 
 
 def parse_front_matter(text: str) -> tuple[dict[str, str], str]:
@@ -869,8 +894,9 @@ def guides_hub_page(locale: str, guides: list[dict], rel_path: str) -> str:
     ordered_guides = [g for g in guides if g["slug"] != "economy"]
     cards = []
     for g in ordered_guides:
+        g_icon = game_icon_img(root, g["slug"], "game-icon xs") or escape(g["icon"])
         cards.append(f"""<a class="guide-card" href="{g["slug"]}.html">
-<div class="guide-card-top"><span class="guide-cat">{escape(g["icon"])} {escape(g["category"])}</span>
+<div class="guide-card-top"><span class="guide-cat">{g_icon}<span>{escape(g["category"])}</span></span>
 <span class="badge badge-mono">v{escape(g["meta"].get("verified_patch", CURRENT_PATCH))}</span></div>
 <h3>{escape(g["title"])}</h3>
 <p>{escape(g["summary"])}</p>
@@ -879,19 +905,19 @@ def guides_hub_page(locale: str, guides: list[dict], rel_path: str) -> str:
 </a>""")
     # Direct cross-links to the new standalone dedicated hubs right inside Start Here
     cross_cards = [
-        ("📜", "独立专区" if is_zh else "Dedicated Hub", "任务攻略（主线 + 10 支线）" if is_zh else "Quests Hub (Campaign + 10 Quests)",
+        ("quests", "独立专区" if is_zh else "Dedicated Hub", "任务攻略（主线 + 10 支线）" if is_zh else "Quests Hub (Campaign + 10 Quests)",
          "按阶段筛选主线三章与 10 条经典任务，直达 關關图文与 Jayden 视频章节。" if is_zh else "Filter Main Campaign Parts 1–3 and all 10 classic quests with direct GuanGuan & Jayden links.",
          f"{root}{loc}quests/index.html"),
-        ("⚔️", "独立专区" if is_zh else "Dedicated Hub", "常用 Build 推荐（地牢 / Boss / Heist）" if is_zh else "Recommended Builds (PvE / Boss / Heist)",
-         "直接抄作业：地牢推图、Mulcher 平民单刷与 Heist 进攻/防守双版本阵容配装。" if is_zh else "Ready-to-use Budget & Endgame teams and gear for Dungeons, Mulcher, and Heist Attack/Defense.",
+        ("builds", "独立专区" if is_zh else "Dedicated Hub", "常用 Build 推荐（地牢 / Boss / Heist）" if is_zh else "Recommended Builds (PvE / Boss / Heist)",
+         "全部 12 套模拟器实证阵容（入门→进阶→高阶），附 4 词条加点与一键导入模拟器。" if is_zh else "12 simulator-verified Builds (Entry → Mid → Endgame) with 4-trait templates & 1-click Simulator import.",
          f"{root}{loc}builds/index.html"),
-        ("💰", "独立专区" if is_zh else "Dedicated Hub", "代币与经济（$VEE / Gold / Spirit）" if is_zh else "Token Economy ($VEE / Gold / Spirit)",
+        ("economy", "独立专区" if is_zh else "Dedicated Hub", "代币与经济（$VEE / Gold / Spirit）" if is_zh else "Token Economy ($VEE / Gold / Spirit)",
          "参考官网结构单列：互转速查器、1:1 矩阵、GEX/Marketplace 与生活技能变现。" if is_zh else "Standalone Tokenomics hub: interactive conversion pathfinder, GEX/Marketplace & life-skill earning.",
          f"{root}{loc}economy/index.html"),
     ]
-    for icon, cat, ctitle, cdesc, chref in cross_cards:
+    for icon_key, cat, ctitle, cdesc, chref in cross_cards:
         cards.append(f"""<a class="guide-card" href="{chref}">
-<div class="guide-card-top"><span class="guide-cat">{icon} {escape(cat)}</span>
+<div class="guide-card-top"><span class="guide-cat">{game_icon_img(root, icon_key, "game-icon xs")}<span>{escape(cat)}</span></span>
 <span class="badge badge-official">{"直达" if is_zh else "Hub"}</span></div>
 <h3>{escape(ctitle)}</h3>
 <p>{escape(cdesc)}</p>
@@ -963,46 +989,47 @@ def portal_home_page(locale: str, guides: list[dict], latest_ama: tuple, ama_cou
 
     patch_lis = "".join(f"<li>{escape(item)}</li>" for item in words["patch_items"])
     tools = [
-        ("🐉", "Zee 全图鉴 & 属性克制" if is_zh else "Zeedex & Element Wheel",
+        ("zees", "Zee 全图鉴 & 属性克制" if is_zh else "Zeedex & Element Wheel",
          f"收录全部 {zees_count} 种 Zee 实机原画、双宠对比，内置 7 属性克制盘与鸟人套检测。" if is_zh else f"All {zees_count} Zees with real EVO1/EVO2 art, compare tray, 7-element wheel & Bird Set checker.",
          f"{zees_count} Zees · 7 Elements", f"{root}{loc}db/zees.html"),
-        ("⚔️", "常用 Build 推荐" if is_zh else "Recommended Builds",
+        ("builds", "常用 Build 推荐" if is_zh else "Recommended Builds",
          "全部 12 套模拟器实证阵容（入门→进阶→高阶），覆盖地牢、Mulcher 与 Heist 攻守，支持一键导入模拟器实测。" if is_zh else "12 simulator-verified Builds (Entry → Mid → Endgame) for Dungeons, Mulcher & Heist, with 1-click Simulator import.",
          "4 场景 · 12 套实证" if is_zh else "4 Modes · 12 Sim-Verified", f"{root}{loc}builds/index.html"),
-        ("📜", "任务攻略专区" if is_zh else "Quests Hub",
+        ("quests", "任务攻略专区" if is_zh else "Quests Hub",
          "主线三段战役与 10 条经典支线筛选速查，每条直链 關關图文与 Jayden 视频。" if is_zh else "Main Campaign Parts 1–3 & 10 filterable quests with GuanGuan & Jayden direct links.",
          "Campaign + 10 Quests", f"{root}{loc}quests/index.html"),
-        ("💰", "代币与经济专区" if is_zh else "Token Economy",
+        ("economy", "代币与经济专区" if is_zh else "Token Economy",
          "$VEE / Gold / Spirit / $FOREST 体系、交互互转速查器与生活技能变现。" if is_zh else "$VEE / Gold / Spirit / $FOREST overview, live conversion pathfinder & life-skill income.",
          "1:1 Matrix · Pathfinder", f"{root}{loc}economy/index.html"),
-        ("🛡️", f"装备与 {items_count} 物品原画库" if is_zh else f"Gear & {items_count} Items Art DB",
+        ("items", f"装备与 {items_count} 物品原画库" if is_zh else f"Gear & {items_count} Items Art DB",
          f"9 套实盘套装、1.21 核心武器与全部 {items_count} 官方物品均配实机原画图标。" if is_zh else f"9 official sets, v1.21 weapons & all {items_count} official items with real artwork.",
          f"9 Sets · {items_count} Art Icons", f"{root}{loc}db/items.html"),
-        ("⚡", "升级与体力计算器" if is_zh else "XP & Energy Calculator",
+        ("xp", "升级与体力计算器" if is_zh else "XP & Energy Calculator",
          "支持 Lv.1–99 自由测算，自动识别 Lv.50→51 进化节点并提示升级溢出清空。" if is_zh else "Lv.1–99 XP, runs & regen days with automatic Lv.50→51 Evolution step handling.",
          "Lv.1–99 · Evo Aware", f"{root}{loc}tools/xp-calculator.html"),
-        ("🎮", "3v3 / 5v5 战斗模拟器" if is_zh else "3v3 / 5v5 Battle Simulator",
-         "自选双方 7 槽装备、4 词条加点与 3v3/5v5 阵容，实时看叠加面板、自动批量推演与逐手战报。" if is_zh else "Pick 7-slot gear, 4-trait power-ups & 3v3/5v5 rosters with live panels, batch runs & turn-by-turn logs.",
+        ("sim", "3v3 / 5v5 战斗模拟器" if is_zh else "3v3 / 5v5 Battle Simulator",
+         "自选双方 7 槽装备、4 词条加点与 3v3/5v5 阵容，实时看叠加面板、多档 AI 批量推演与逐手战报。" if is_zh else "Pick 7-slot gear, 4-trait power-ups & 3v3/5v5 rosters with live panels, multi-AI batch runs & turn-by-turn logs.",
          "3v3 / 5v5 · Batch & Replay", f"{root}{loc}tools/battle-simulator.html"),
-        ("🗺️", "藏宝图挖宝点位" if is_zh else "Treasure Map Dig Spots",
+        ("treasure", "藏宝图挖宝点位" if is_zh else "Treasure Map Dig Spots",
          "9 处 v1.21+ 实拍点位：按羊皮纸线索一眼速查，配大地图标点、3D 站位图与点击放大查看。" if is_zh else "9 verified v1.21+ dig spots: match your parchment clue visually with world map pins, 3D spots & zoom.",
          "9 Verified · Visual Matcher", f"{root}{loc}tools/treasure-maps.html"),
-        ("🧭", "新手入门导览" if is_zh else "New Player Start Here",
+        ("guides", "新手入门导览" if is_zh else "New Player Start Here",
          "3 步新手路线、账号钱包边界、10 大高频避坑与全站专题索引。" if is_zh else "3-step starter roadmap, wallet boundaries, 10 costly traps & cross-site index.",
          "Start Here · 10 Traps", f"{root}{loc}guides/index.html"),
     ]
     tool_cards = "".join(
-        f'<a class="tool-card" href="{href}"><span class="tool-icon" aria-hidden="true">{icon}</span>'
+        f'<a class="tool-card" href="{href}"><span class="tool-icon" aria-hidden="true">{game_icon_img(root, icon_key, "game-icon lg")}</span>'
         f'<h3>{escape(title)}</h3><p>{escape(desc)}</p><span class="tool-tag">{escape(tag)} →</span></a>'
-        for icon, title, desc, tag, href in tools
+        for icon_key, title, desc, tag, href in tools
     )
 
     guide_cards = []
     for g in guides:
         if g["slug"] == "economy":
             continue
+        g_icon = game_icon_img(root, g["slug"], "game-icon xs") or escape(g["icon"])
         guide_cards.append(f"""<a class="guide-card" href="{root}{loc}guides/{g["slug"]}.html">
-<div class="guide-card-top"><span class="guide-cat">{escape(g["icon"])} {escape(g["category"])}</span>
+<div class="guide-card-top"><span class="guide-cat">{g_icon}<span>{escape(g["category"])}</span></span>
 <span class="badge badge-mono">v{escape(g["meta"].get("verified_patch", CURRENT_PATCH))}</span></div>
 <h3>{escape(g["title"])}</h3>
 <p>{escape(g["summary"])}</p>
@@ -1010,15 +1037,16 @@ def portal_home_page(locale: str, guides: list[dict], latest_ama: tuple, ama_cou
 <span>{words["minutes"].format(count=g["minutes"])}</span></div>
 </a>""")
 
-    heist_href = root + ("heist/index.html" if is_zh else "heist/en.html")
     ama_latest_href = root + loc + f"{day}.html"
     ama_all_href = root + loc + "ama/index.html"
     ama_badge = f"最新第 {ama_count} 期 · {day}" if is_zh else f"Latest Issue #{ama_count} · {day}"
-    heist_title = "Heist · 让面具守住金库" if is_zh else "Heist · The Vault Altar"
-    heist_desc = (
-        "互动式社区玩法提案：本地试配 6 张新版 Genesis Mask、22 件图鉴献祭道具与 4×4 轮换防守指令。"
+    sim_spot_href = f"{root}{loc}tools/battle-simulator.html"
+    builds_spot_href = f"{root}{loc}builds/index.html"
+    sim_spot_title = "12 套实证 Build & 3v3/5v5 战斗模拟器" if is_zh else "12 Sim-Verified Builds & Battle Simulator"
+    sim_spot_desc = (
+        "地牢、Mulcher 与 Heist 攻守 4 大场景均经模拟器多局实证，附每宠 4 词条 Power Up 推荐与一键导入实测。"
         if is_zh else
-        "Interactive community proposal: test 6 Genesis Masks, 22 altar offerings, and 4×4 rotating offline defense orders right in your browser."
+        "All 4 combat modes benchmarked into Entry → Mid → Endgame tiers with 4-trait templates and 1-click Battle Simulator replay."
     )
 
     credits_section = (
@@ -1105,11 +1133,12 @@ def portal_home_page(locale: str, guides: list[dict], latest_ama: tuple, ama_cou
       </div>
     </article>
     <article class="spotlight-card">
-      <span class="badge badge-verified" style="align-self:flex-start">{"社区互动提案" if is_zh else "Interactive Proposal"}</span>
-      <h3>{escape(heist_title)}</h3>
-      <p>{escape(heist_desc)}</p>
+      <span class="badge badge-verified" style="align-self:flex-start">{"全量实证 · 互动工具" if is_zh else "Sim-Verified · Interactive"}</span>
+      <h3>{escape(sim_spot_title)}</h3>
+      <p>{escape(sim_spot_desc)}</p>
       <div class="spotlight-links">
-        <a class="btn-link primary" href="{heist_href}">{"进入金库试配" if is_zh else "Open Vault Altar"} →</a>
+        <a class="btn-link primary" href="{builds_spot_href}">{"查看 12 套实证 Build" if is_zh else "Browse 12 Verified Builds"} →</a>
+        <a class="btn-link" href="{sim_spot_href}">{"打开战斗模拟器" if is_zh else "Open Battle Simulator"}</a>
       </div>
     </article>
   </div>
@@ -1440,7 +1469,6 @@ def links_page(locale: str, rel_path: str) -> str:
     is_zh = locale == "zh"
     root = root_prefix_for(rel_path)
     loc = locale_prefix_for(locale)
-    heist_href = root + ("heist/index.html" if is_zh else "heist/en.html")
 
     official_cards = [
         ("🌐", "Zeeverse 官网主页" if is_zh else "Official Website", "Official",
@@ -1568,7 +1596,6 @@ def links_page(locale: str, rel_path: str) -> str:
     <div class="spotlight-links">
       <a class="btn-link primary" href="https://x.com/genouswhy" target="_blank" rel="noopener">{"𝕏 访问站长推特 @genouswhy ↗" if is_zh else "𝕏 Follow @genouswhy on X ↗"}</a>
       <a class="btn-link" href="https://github.com/genouswhy/zeeverse-ama" target="_blank" rel="noopener">{"GitHub 仓库 ↗" if is_zh else "GitHub Repo ↗"}</a>
-      <a class="btn-link" href="{heist_href}">{"站内提案：Heist 金库祭坛 →" if is_zh else "Proposal: Heist Vault Altar →"}</a>
     </div>
   </article>
 </section>
@@ -1922,7 +1949,6 @@ def builds_hub_page(locale: str, builds_data: dict, zees_data: dict, media_manif
         f'<button type="button" role="tab" data-bmode="{escape(m["id"])}" aria-selected="{"true" if i == 0 else "false"}">{escape(m["zh"] if is_zh else m["en"])}</button>'
         for i, m in enumerate(builds_data["modes"])
     )
-    heist_href = root + ("heist/index.html" if is_zh else "heist/en.html")
     method = builds_data.get("methodology") or {}
     return f"""<main class="wrap tool-page" id="main">
 <section class="hero">
@@ -1962,9 +1988,8 @@ def builds_hub_page(locale: str, builds_data: dict, zees_data: dict, media_manif
   </div>
   <div class="spotlight-links" style="margin-top:1.1rem">
     <a class="btn-link primary" href="{root}{loc}tools/battle-simulator.html">🎮 {"打开 3v3 / 5v5 战斗模拟器自由改配" if is_zh else "Open 3v3 / 5v5 Battle Simulator"}</a>
-    <a class="btn-link" href="{root}{loc}db/zees.html#matchups">🔄 {"打开 7 属性克制盘 & 鸟人套检测" if is_zh else "Open Element Wheel & Bird Set Checker"}</a>
-    <a class="btn-link" href="{root}{loc}guides/mulcher.html">🌿 {"查看 Mulcher 完整掉落与机制" if is_zh else "Read Full Mulcher Guide"}</a>
-    <a class="btn-link" href="{heist_href}">🏛️ {"查看社区提案：Heist 让面具守住金库" if is_zh else "Explore Heist Vault Altar Proposal"}</a>
+    <a class="btn-link" href="{root}{loc}db/zees.html#matchups">{"打开 7 属性克制盘 & 鸟人套检测" if is_zh else "Open Element Wheel & Bird Set Checker"}</a>
+    <a class="btn-link" href="{root}{loc}guides/mulcher.html">{"查看 Mulcher 完整掉落与机制" if is_zh else "Read Full Mulcher Guide"}</a>
   </div>
 </section>
 <script id="page-data" type="application/json">{payload}</script>
@@ -2223,16 +2248,12 @@ def archive_page(locale, entries, report_text, transcript_index_src, rel_path):
         groups.append(f'<section class="month"><h2>{label} <span class="month-count">{len(rows)}</span></h2>'
                       f'<ul class="entries">{"".join(rows)}</ul></section>')
     search_index = json.dumps(report_text, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
-    feature = (root + "heist/index.html", "社区提案", "Heist · 让面具守住金库") if locale == "zh" else (
-        root + "heist/en.html", "Community proposal", "Heist · The Vault Altar"
-    )
     contents = f"""<main class="wrap archive" id="main">
 <section class="hero">
   <p class="kicker">Zeeverse · Community Call</p>
   <h1>{words["archive_title"]}</h1>
   <p class="intro">{words["intro"]}</p>
   <dl class="archive-stats">{stats}</dl>
-  <a class="feature-link" href="{feature[0]}"><span>{feature[1]}</span>{feature[2]} <b aria-hidden="true">→</b></a>
 </section>
 <div class="filter" id="filter" data-transcript-index="{root}{transcript_index_src}" hidden>
   <label class="search-field">
@@ -2727,14 +2748,6 @@ def build(reports, output, embed_origin=None, media_base=None, image_base=None):
             active_nav="economy", include_tools_js=True,
         )
 
-    # Preserve standalone Heist interactive proposal unchanged
-    feature = PROJECT / "heist"
-    for name in ("index.html", "en.html", "vault.css", "vault.js"):
-        files[f"heist/{name}"] = (feature / name).read_text(encoding="utf-8")
-    for path in sorted((feature / "art").iterdir()):
-        if path.suffix in {".avif", ".webp"}:
-            files[f"heist/art/{path.name}"] = path.read_bytes()
-
     if embed_origin:
         files["surf-bridge.js"] = (PROJECT / "surf-bridge.js").read_text(encoding="utf-8")
 
@@ -2751,7 +2764,7 @@ def build(reports, output, embed_origin=None, media_base=None, image_base=None):
     )
     css_version = sha256(files["site.css"]).hexdigest()[:12]
     for filename in files:
-        if filename.endswith(".html") and not filename.startswith("heist/"):
+        if filename.endswith(".html"):
             content = files[filename].replace('site.css">', f'site.css?v={css_version}">', 1)
             content = content.replace('site.js" defer>', f'site.js?v={js_version}" defer>', 1)
             content = content.replace('tools.js" defer>', f'tools.js?v={tools_version}" defer>', 1)

@@ -70,5 +70,3 @@ Version `1.21.0` rebuilt Zeme completely by hand; pre-1.21.0 landmark maps are o
   - Players report returning to their death spot to recover drops (exact timer unconfirmed)—avoid carrying unnecessary unbound valuables.
 - **Are there regional or beginner servers?**
   - No regional shards; all players share one world system ([2026-12-17 AMA (12:25)](transcript:2026-12-17#t-745)).
-- **Curious about community design ideas for Heist offline defense?**
-  - Explore our interactive proposal right on this site: [Heist · The Vault Altar](heist:).
