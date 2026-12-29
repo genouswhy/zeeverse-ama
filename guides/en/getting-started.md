@@ -44,7 +44,7 @@ summary: Everything a new Shaman needs: wallet setup, Energy regen, accessible s
 
 1. **Day 1 (First 30 Minutes)**:
    - Finish [Rocky Landing](quests:rocky-landing) → immediately pick up both zero-requirement town quests: [Crooked, But Standing](quests:crooked-but-standing) (free Axe, Hammer, Bronze Fishing Pole, Bait + 500 Spirit) and [Root of the Problem](quests:root-of-the-problem) (plant `Sunflare`, grab free quest `Empty Vial` & `Stray Teeth` from **Kleg** next to Hatchery, earn 1,250 Spirit).
-   - Fill your 5-Zee Sanctuary squad, stash cooked fish in Travel Bag for mid-fight heals, and start [Main Campaign Part 1](quests:main-campaign#part-1).
+   - Fill your available Sanctuary team slots (3 slots early on; slots 4–5 require a Soul Shard — to reorder your team or swap the top green **`Follower`** anywhere on the map without returning to a Sanctuary, tap the bottom-right pink **Zoomba icon** and drag rows using the 6-dot handle; tapping a Zee only inspects stats), stash cooked fish in Travel Bag for mid-fight heals, and start [Main Campaign Part 1](quests:main-campaign#part-1).
 2. **Days 2–4 (Unlock Core Mechanics & Fast Travel)**:
    - Spend natural Energy (24/day) pushing [Main Campaign Part 2 (The Well)](quests:main-campaign#part-2) while reaching `Woodcutting Lv.10` to finish [Mask of Roots](quests:mask-of-roots) (100% guaranteed `Empty Soul` from any wild Zee!).
    - Level your standard-pool core (**Zoomba / Chomp / Taka / Drax**), clicking Level Up immediately at each threshold; wear zero-Taming Common Bronze/Iron/Steel gear or work toward **Bird Person Set**.

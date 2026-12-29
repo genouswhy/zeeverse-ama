@@ -46,7 +46,7 @@ summary: 从注册绑钱包、能量恢复到平民起手阵容、10 大避坑�
 
 1. **Day 1（落地 30 分钟内）**：
    - 通关 [Rocky Landing](quests:rocky-landing) 跳崖出村 → 顺手一起接完主城两个零门槛任务 [Crooked, But Standing](quests:crooked-but-standing)（免费拿斧/锤/鱼竿/鱼饵 + 500 Spirit）和 [Root of the Problem](quests:root-of-the-problem)（领 `Sunflare` 种地并找孵化场旁 **Kleg** 免费拿任务版空瓶与 `Stray Teeth`，赚 1,250 Spirit）。
-   - 去庇护所编满出战位、把烤鱼放进 Travel Bag 战斗回血，开始推进 [主线战役 Part 1](quests:main-campaign#part-1)。
+   - 去庇护所编满当前可用出战位（新手前期 3 格，第 4–5 格需 Soul Shard 解锁；平时想调队序或切换第 1 格绿色 **`Follower`** 随从无需回庇护所，任意位置点右下角粉红色 **Zoomba 图标**打开 `TEAM` 面板按 6 点手柄上下拖拽即可，单击只看属性与升级）、把烤鱼放进 Travel Bag 战斗回血，开始推进 [主线战役 Part 1](quests:main-campaign#part-1)。
 2. **Days 2–4（解锁核心机制与交通网）**：
    - 顺着自然回体（24 点/天）推进 [主线 Part 2（The Well）](quests:main-campaign#part-2)，同步将伐木练到 Lv.10 完成 [Mask of Roots](quests:mask-of-roots)（戴面具打任意野生 Zee 必掉 `Empty Soul`！）。
    - 用常规蛋池把 **Zoomba / Chomp / Taka / Drax** 拉起来，每级达线立刻点升级；穿无 Taming 门槛的青铜/铁/钢 Common 装或逐步凑一套 **Bird Person（鸟人套）**。

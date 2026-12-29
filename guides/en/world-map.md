@@ -66,7 +66,7 @@ Version `1.21.0` rebuilt Zeme completely by hand; pre-1.21.0 landmark maps are o
   - No, legacy Land staking has ended. Tribe Lands, headquarters buildings, and Tribe Warfare are in active design for 2027—hear [2026-12-17 AMA (28:00)](transcript:2026-12-17#t-1680).
 - **Why did Treasure Maps stop dropping?**
   - Since `v1.20.0`, you can hold at most **1 Treasure Map** at a time (dig it immediately so new ones can drop; Treasure Chests have no cap). Some dig landmarks shifted in v1.21.0—step around nearby rocks to test digging.
-- **If Mulcher kills me in the open world, can I recover dropped loot?**
-  - Players report returning to their death spot to recover drops (exact timer unconfirmed)—avoid carrying unnecessary unbound valuables.
+- **If Mulcher or a wild Zee kills me in the open world, can I recover dropped loot?**
+  - Yes—verified in live `v1.21.2` gameplay: dying opens `SHAMAN'S GRAVE` (55s auto-respawn or click `RESPAWN`), leaving a golden beam with a **~12-minute `Time Remaining` timer**, and your full `MAP` marks **`Shaman remains`** directly so you can run back and retrieve drops (still avoid carrying unnecessary valuables).
 - **Are there regional or beginner servers?**
   - No regional shards; all players share one world system ([2026-12-17 AMA (12:25)](transcript:2026-12-17#t-745)).
