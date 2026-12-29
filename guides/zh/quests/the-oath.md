@@ -56,8 +56,8 @@ summary: 完整合并所有 4 大阶段：从设 Chaka 跟随追 3 次烟雾、�
 ### 第三阶段：一次搞定 3 位 NPC 的跑腿请求
 提交 `Spirit Totem` 后，需要分别帮 3 位城镇 NPC 完成请求（提前备好材料几分钟就能跑完）：
 1. **铁匠（`Blacksmith`）**：交付 **10 个水桶（`Bucket` ×10）**；
-2. **农田附近 NPC（音译 `Grash`）**：交付 **`Moonbloom` ×1**（农业 Lv.10 种植收获或 GEX 购买）与 **`Strange Cake` ×1**（经典/主线副本、Mulcher 11.20% 掉落或 GEX 购买）；
-3. **主城排行榜旁 NPC（音译 `Olson`）**：前往主城 WAKATLAN 排行榜（Leaderboards）旁边找到该 NPC 对话完成请求。
+2. **农田附近 NPC（`Grash`）**：交付 **`Moonbloom` ×1**（农业 Lv.10 种植收获或 GEX 购买）与 **`Strange Cake` ×1**（经典/主线副本、Mulcher 11.20% 掉落或 GEX 购买）；
+3. **主城排行榜旁 NPC（`Olson`）**：前往主城 WAKATLAN 排行榜（Leaderboards）旁边找到该 NPC 对话完成请求。
 
 3 项全部完成后，回去向 **`Inaji`** 复命。
 

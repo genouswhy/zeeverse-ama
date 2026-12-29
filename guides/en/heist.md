@@ -58,11 +58,11 @@ Heist is an **asymmetric 3v3 battle** (attacker can play manually; defender alwa
 2. **Offense vs. Defense Build Principles (Simulator-Verified)**:
    - **Heist Offense (Manual Control)**: Focus on **focus-fire burst, CC disruption, and elemental counters**. Pair **`The Mace of Souls`** (`+60% DMG` below 50% HP) with **`The Shield of Souls`** (eliminates natural basic-attack dodge + solid stats)—see [Recommended Builds · Heist Attack](builds:#heist_attack).
    - **Heist Defense (Auto AI + 20% Boost)**: Avoid passive turtle/tank stacks or `Judicator's Staff` HP equalization—manual attackers easily focus them down. Multi-run simulations show **fast, high-offense CC triads paired with `Nina Wach'a`** maximize the `+20%` stat boost under Auto AI and win far more defenses—see [Recommended Builds · Heist Defense](builds:#heist_defense).
-   - **Test before deploying**: Open the [3v3 / 5v5 Battle Simulator](tool:battle-simulator), toggle **`Heist Defense (+20%)`**, and test your squad against Tactical Lookahead AI before committing gear or Trait upgrades.
+   - **Test before deploying**: Open the [3v3 / 5v5 Battle Simulator](tool:battle-simulator), toggle **`Heist Defense (+20%)`**, and test your squad against Smart Manual AI before committing gear or Trait upgrades.
 
 ## 5. Cashing Out `$HRT` & Fixing Token Errors
 
-- **Trading `$HRT` on GEX**: Collected and raided **`$HRT`** trades directly on the in-game **Game Exchange (GEX)** for **`Gold`** (1:1 withdrawable as `$VEE`—see [Token Economy Pathfinder](economy:#currency-helper)). The official `$HRT` Buyback bot also went live on Dec 4, 2026 (injecting **1.5M Gold** into the pool over the month).
+- **Trading `$HRT` on GEX**: Collected and raided **`$HRT`** trades directly on the in-game **Game Exchange (GEX)** for **`Gold`** (1:1 withdrawable as `$VEE`—see [Token Economy Pathfinder](economy:#currency-helper)). The official `$HRT` Buyback pool also went live on Dec 4, 2026 (injecting **1.5M Gold** into the pool over the month).
 - **Fixing `not enough heist tokens, 1 required` when you already have tokens**:
   - **Legacy tokens don't work**: Pre-relaunch legacy Heist Tokens are rejected by the off-chain Heist system. Earn fresh `Heist Tokens` in dungeons or buy new ones on GEX.
   - **Wallet loading fix (`v1.21.2`)**: Update `1.21.2` fixed wallet Heist Tokens failing to load and incorrect `$HRT` icons—make sure your client is up to date and tokens are deposited into the game if held on-chain.

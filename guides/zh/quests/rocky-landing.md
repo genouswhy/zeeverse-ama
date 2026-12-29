@@ -68,4 +68,4 @@ summary: 手把手带你完成 Rocky Landing 全部 4 步操作（选初始宠�
 
 ## 参考来源与致谢
 
-本页为本站独立编写的完整图文步骤，任务节点对照核验自 [關關 Notion · Rocky Landing](https://guanguangjo.notion.site/Rocky-Landing-20a4ff28b1e280a1827ef542ae99868f) 与游戏实盘新手引导（外部链接仅作补充参考，不依赖外部页面即可全程通关）。
+本页为本站独立编写的完整图文步骤，任务节点对照核验自 [關關 Notion · Rocky Landing](https://guanguangjo.notion.site/Rocky-Landing-20a4ff28b1e280a1827ef542ae99868f) 与游戏内新手引导（外部链接仅作补充参考，不依赖外部页面即可全程通关）。

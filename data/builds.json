@@ -2,41 +2,41 @@
   "verified_patch": "1.21.2",
   "verified_date": "2026-12-29",
   "methodology": {
-    "enemy_zh": "敌方采用游戏原生自动攻击（Auto-Play）；Heist 守军启用 +20% 面板加成；装备按 OpenSea 真实流通度与游戏内可自制门槛严格分层（入门/进阶均零稀缺创世传奇）",
-    "enemy_en": "Opponents run live Auto-Play; Heist defenders get +20% stats; tiers follow real OpenSea liquidity & craftability (zero scarce Legendaries in Entry & Mid)",
-    "player_zh": "我方采用贴合有思考人工操作的战术前瞻（约 0.06–0.30 秒/手，避开纯随机且非超人长算）",
-    "player_en": "Player side uses human-realistic tactical lookahead (~0.06–0.30s/move, smart focus & skill timing)",
-    "mulcher_zh": "Mulcher 采用强制自动 + 单宠上场 + 零回合切宠，每套配置 300 局蒙特卡洛实测",
-    "mulcher_en": "Mulcher uses forced 1-Zee Auto-Play + zero-turn swapping across 300 simulated battles per config"
+    "enemy_zh": "敌方为游戏内自动战斗（Heist 守军享 +20% 面板加成）；入门与进阶档零稀缺创世传奇",
+    "enemy_en": "Opponents run Auto-Play (Heist defenders get +20% stats); Entry & Mid use zero scarce Legendaries",
+    "player_zh": "每套 3v3 / 5v5 方案均同步对比「手操（有经验玩家思路：集火、控场与奶盾时机）」与「自动」两种模式（各 400–500 场同种子模拟）",
+    "player_en": "Every 3v3 / 5v5 build compares Manual (experienced player focus & skill timing) vs Auto side-by-side (400–500 matched runs each)",
+    "mulcher_zh": "Mulcher 为强制自动（无法手选技能），按单宠上场与零回合切宠规则每套模拟 300 场",
+    "mulcher_en": "Mulcher forces 1-Zee Auto (no manual skill picks), simulated 300 runs per build with zero-turn swaps"
   },
   "modes": [
     {
       "id": "dungeons",
       "zh": "地牢推图 & 练级",
       "en": "Dungeons & Leveling",
-      "desc_zh": "按真实装备门槛分层：Lv.50 鸟人平民 3v3 越级、Lv.76 零传奇暗影自制 5v5 全存活与 30F 稀缺传奇极速速通。",
-      "desc_en": "Tiered by real gear cost: Lv.50 Budget Bird 3v3, Lv.76 Zero-Legendary craftable Umbra 5v5 100% clear, and 30F scarce-Legendary speed farm."
+      "desc_zh": "对比「手操 vs 自动」胜率与回合数：Lv.50 鸟人平民 3v3、Lv.76 零传奇暗影 5v5 与 Lv.86 高阶顶配速推。",
+      "desc_en": "Manual vs Auto win rates & turns: Lv.50 Budget Bird 3v3, Lv.76 Zero-Legendary Umbra 5v5 & Lv.86 Endgame speed clear."
     },
     {
       "id": "mulcher",
       "zh": "世界 Boss · Mulcher",
       "en": "World Boss · Mulcher",
-      "desc_zh": "强制自动 + 单宠上场 + 零回合切宠：零传奇平民 2 波单杀、零传奇暗影自制吸血套 88% 一波单杀与高阶创世传奇 Pacha 竞速第一。",
-      "desc_en": "Forced 1-Zee Auto + zero-turn swaps: Zero-Legendary budget 2-wave solo, craftable Umbra 88% 1-shot solo & scarce-Legendary Pacha Top-Damage race."
+      "desc_zh": "强制自动（无法手选技能），靠零回合切宠：零传奇平民 2 波单杀、暗影自制吸血套 88% 一波单杀与高阶 Pacha 竞速。",
+      "desc_en": "Forced 1-Zee Auto (zero-turn swaps only): Zero-Legendary 2-wave solo, craftable Umbra 88% 1-shot & scarce Pacha speed race."
     },
     {
       "id": "heist_attack",
       "zh": "Heist 进攻 (3v3)",
       "en": "Heist Attack (3v3)",
-      "desc_zh": "我方人工战术操作 vs 敌方 +20% 自动守军：鸟人平民控盾、零传奇暗影自制 80% 破阵与顶配传奇 96% 全能破防。",
-      "desc_en": "Smart human raids vs. +20% Auto vaults: Budget Bird control, Zero-Legendary craftable Umbra 80% breaker & Endgame 96% Legendary meta."
+      "desc_zh": "对比手操 vs 自动破 +20% 自动守军——挂自动进攻胜率暴跌 54%–58%，强烈建议手操集火！",
+      "desc_en": "Manual vs Auto into +20% Auto vaults—auto-playing raids drops win rate by 54%–58%, so play manually!"
     },
     {
       "id": "heist_defense",
       "zh": "Heist 防守 (3v3)",
       "en": "Heist Defense (3v3)",
-      "desc_zh": "我方自动守库 (+20%) 抗击智能人类攻方：鸟人平民快攻、零传奇暗影浪人 72.5% 守库与顶配传奇号角压制。",
-      "desc_en": "Auto-played vault (+20%) vs. smart human raiders: Budget Bird pressure, Zero-Legendary Umbra Ronin 72.5% defense & Endgame Legendary Nina."
+      "desc_zh": "守库在游戏内固定为自动托管 (+20%)，这里列出分别面对「手操攻方」与「自动攻方」的守库胜率。",
+      "desc_en": "Vault defense is always Auto (+20%) in-game; stats show hold rates vs Manual raiders and vs Auto raiders."
     }
   ],
   "builds": [
@@ -48,15 +48,35 @@
       "tier_en": "Entry · 3v3",
       "title_zh": "平民鸟人三系 3v3 稳推队（Lv.50 一阶越级）",
       "title_en": "Budget Bird-Set 3v3 Mixed Triad (Lv.50 Evo1)",
-      "summary_zh": "100% 常规蛋池一阶宠配免费鸟人套 + The Claw + 暗影礼仪盾，无词条即可稳定越级打穿 3v3 关卡。",
-      "summary_en": "100% standard-pool Evo1 triad with Bird Person Set + The Claw + Ceremonial Shield, clearing over-level 3v3 waves with zero traits.",
+      "summary_zh": "100% 常规蛋池一阶宠配免费鸟人套 + The Claw + 暗影礼仪盾，越级手操极稳（自动挂机胜率会大幅下滑）。",
+      "summary_en": "100% standard-pool Evo1 triad with Bird Person Set + The Claw + Ceremonial Shield—very reliable played manually, much weaker on Auto.",
       "evidence": {
-        "win_rate_zh": "越级胜率 72.5% (29/40)",
-        "win_rate_en": "72.5% Over-Level WR (29/40)",
-        "metric_zh": "均场 69.9 手 · 2.72/3 存活",
-        "metric_en": "69.9 turns · 2.72/3 alive",
-        "benchmark_zh": "Lv.50 一阶 0 词条 vs Lv.56–57 3v3 自动波次（人工 0.20s/手）",
-        "benchmark_en": "Lv.50 Evo1 0-trait vs Lv.56–57 3v3 Auto waves (Human 0.20s/move)",
+        "win_rate_zh": "手操 95.8% · 自动 54.3%",
+        "win_rate_en": "Manual 95.8% · Auto 54.3%",
+        "metric_zh": "手操 53.6 手 · 自动 62.2 手",
+        "metric_en": "Manual 53.6t · Auto 62.2t",
+        "modes": [
+          {
+            "kind": "manual",
+            "label_zh": "手操",
+            "label_en": "Manual",
+            "value_zh": "95.8% (383/400)",
+            "value_en": "95.8% (383/400)",
+            "detail_zh": "53.6 手 · 2.89/3 存活",
+            "detail_en": "53.6t · 2.89/3 alive"
+          },
+          {
+            "kind": "auto",
+            "label_zh": "自动",
+            "label_en": "Auto",
+            "value_zh": "54.3% (217/400)",
+            "value_en": "54.3% (217/400)",
+            "detail_zh": "62.2 手 · 2.65/3 存活",
+            "detail_en": "62.2t · 2.65/3 alive"
+          }
+        ],
+        "benchmark_zh": "Lv.50 一阶 + Lv.5 词条 vs 4 组 Lv.56–57 3v3 关卡（各模拟 100 场）",
+        "benchmark_en": "Lv.50 Evo1 + Lv.5 Traits vs 4× Lv.56–57 3v3 waves (100 runs each)",
         "sim_preset": "build_dungeon_entry"
       },
       "zees": [
@@ -167,14 +187,14 @@
         }
       ],
       "tips_zh": [
-        "草+火+水零重色触发鸟人套 +10% 伤害，越级胜率 72.5%，远超无套装散装对照组的 15%–35%。",
-        "刷 The Wicker 14 层追求速度时，可把 Drax 换草系 Taka（Taka+Zoomba+Chomp 胜率 65.0%、快 12 手至 57.9 手；切勿与 Drax 同队重色）。",
-        "后排空位留给未满级宠白嫖全额经验；首只 15 万 Gold 进化优先留给 Zoomba 或 Chomp。"
+        "草+火+水不重色触发鸟人套 +10% 增伤：手操 95.8% / 自动 54.3%，远超无套装 $2 蓝装对照组（手操 35.3% / 自动 0.8%）；纯裸装自动更是 0.0%。",
+        "没有词条也能越级：完全 0 词条时手操仍有 92.5%（57.8 手），但自动会跌到 37.8%——建议优先按下方推荐点到 Lv.5 词条。",
+        "想刷 The Wicker 14 层提速，可把 Drax 换草系 Taka（手操 95.5% / 40.8 手，自动 66.5% / 47.9 手；切勿与 Drax 同队重色）；首只 15 万 Gold 进化优先留给 Zoomba 或 Chomp。"
       ],
       "tips_en": [
-        "Grass+Fire+Water activates Bird Person +10% DMG (72.5% WR vs. 15%–35% for non-set Common gear).",
-        "For faster The Wicker F14 farming, swap Drax for Grass Taka (65.0% WR, 12 turns faster at 57.9t; never pair Drax & Taka together).",
-        "Seat trainees in spare backline slots for full XP; save your first 150k Gold evolution for Zoomba or Chomp."
+        "Grass+Fire+Water activates Bird Person +10% DMG (Manual 95.8% / Auto 54.3%), crushing non-set $2 Rare gear (Manual 35.3% / Auto 0.8%) and naked gear (Auto 0.0%).",
+        "Zero-trait viable too: even with 0 traits, manual play clears 92.5% (57.8t), though Auto drops to 37.8%—leveling the Lv.5 traits below adds big comfort.",
+        "For faster The Wicker F14 farming, swap Drax for Grass Taka (Manual 95.5% in 40.8t / Auto 66.5% in 47.9t; never pair Drax & Taka together). Save your first 150k Gold evo for Zoomba or Chomp."
       ]
     },
     {
@@ -185,15 +205,35 @@
       "tier_en": "Mid · Zero-Leg 5v5",
       "title_zh": "零传奇暗影自制 5v5 满员推图队（Simulacrum Umbra + 利爪礼仪盾）",
       "title_en": "Zero-Legendary Craftable Umbra 5v5 Squad (100% Clear)",
-      "summary_zh": "完全无需昂贵传奇装：穿 5v5 暗影副本掉落图纸自制的 Simulacrum Umbra 3 件套 + 礼仪盾 + 利爪，跨 6–8 级打 Lv.82–84 暗影精英同样 100% 满员通关。",
-      "summary_en": "Zero scarce Legendaries needed: craftable 5v5 Umbra 3pc + Ceremonial Shield + The Claw clears over-level Lv.82–84 Umbra waves 100% full-alive.",
+      "summary_zh": "完全无需昂贵传奇装：穿 5v5 暗影副本掉落图纸自制的 Simulacrum Umbra 3 件套 + 礼仪盾 + 利爪，手操与自动都能跨 6–8 级 100% 稳通。",
+      "summary_en": "Zero scarce Legendaries needed: craftable 5v5 Umbra 3pc + Ceremonial Shield + The Claw clears over-level Lv.82–84 Umbra waves 100% on both Manual and Auto.",
       "evidence": {
-        "win_rate_zh": "越级通关率 100% (30/30)",
-        "win_rate_en": "100% Over-Level Clear (30/30)",
-        "metric_zh": "均场 60.9 手 · 5.00/5 满员（狐花套快至 46.0 手）",
-        "metric_en": "60.9 turns · 5.00/5 alive (Foxblossom: 46.0t)",
-        "benchmark_zh": "Lv.76 零传奇史诗装 vs Lv.82–84 暗影 5v5 自动精英波次（30 局）",
-        "benchmark_en": "Lv.76 Zero-Legendary Epic gear vs Lv.82–84 Umbra 5v5 Auto elites (30 runs)",
+        "win_rate_zh": "手操 100.0% · 自动 100.0%",
+        "win_rate_en": "Manual 100.0% · Auto 100.0%",
+        "metric_zh": "手操 61.0 手 · 自动 74.0 手",
+        "metric_en": "Manual 61.0t · Auto 74.0t",
+        "modes": [
+          {
+            "kind": "manual",
+            "label_zh": "手操",
+            "label_en": "Manual",
+            "value_zh": "100.0% (400/400)",
+            "value_en": "100.0% (400/400)",
+            "detail_zh": "61.0 手 · 5.00/5 满员",
+            "detail_en": "61.0t · 5.00/5 alive"
+          },
+          {
+            "kind": "auto",
+            "label_zh": "自动",
+            "label_en": "Auto",
+            "value_zh": "100.0% (400/400)",
+            "value_en": "100.0% (400/400)",
+            "detail_zh": "74.0 手 · 4.92/5 存活",
+            "detail_en": "74.0t · 4.92/5 alive"
+          }
+        ],
+        "benchmark_zh": "Lv.76 零传奇暗影套 vs 4 组 Lv.82–84 暗影 5v5 精英波次（各模拟 100 场）",
+        "benchmark_en": "Lv.76 Zero-Legendary Umbra vs 4× Lv.82–84 Umbra 5v5 elite waves (100 runs each)",
         "sim_preset": "build_dungeon_mid"
       },
       "zees": [
@@ -361,13 +401,13 @@
         }
       ],
       "tips_zh": [
-        "经济友好实证：暗影 3 件套与礼仪盾均由 5v5 暗影副本掉落图纸自制（无需高价创世传奇）；若改穿狐花 3 件套（Epic）可提速至 46.0 手、连 $13 平民鸟人套也能 100%（30/30，49.8 手）满员稳通。",
-        "纯蛋池无 Rako 同样零压力：Trumpy+Hotpot+Zoomba+Chomp+Taka 配暗影 3 件套 100% 满员（65.9 手），换狐花套快至 49.7 手。",
+        "挂机也超稳，手操快 13 手：暗影 3 件套与礼仪盾均由 5v5 暗影本图纸自制；若改穿狐花 3 件套可提速至手操 44.0 手（100%）/ 自动 55.5 手（99.8%）；平民鸟人套也能手操 47.7 手 / 自动 58.8 手（双 100%）。",
+        "纯蛋池无 Rako 同样零压力：Trumpy+Hotpot+Zoomba+Chomp+Taka 配暗影 3 件套手操 100%（66.4 手）/ 自动 99.0%（85.4 手）。",
         "切勿带低练度 Moku 进暗影高层，嘲讽开局极易被 5 名敌人集火秒杀。"
       ],
       "tips_en": [
-        "Real-budget proof: Umbra 3pc & Ceremonial Shield are craftable from 5v5 Umbra drops (zero Legendaries). Swapping to Epic Foxblossom speeds clears to 46.0t, and even ~$13 Bird Person clears 100% (30/30, 49.8t).",
-        "Pure Standard-Pool alt (no Rako): Trumpy+Hotpot+Zoomba+Chomp+Taka also clears 100% full-alive (65.9t in Umbra, 49.7t in Foxblossom).",
+        "AFK-friendly and 13 turns faster manually: Umbra 3pc & Ceremonial Shield are craftable from 5v5 Umbra drops. Foxblossom speeds clears to Manual 44.0t (100%) / Auto 55.5t (99.8%); Bird Person clears both modes 100% (47.7t / 58.8t).",
+        "Pure Standard-Pool alt (no Rako): Trumpy+Hotpot+Zoomba+Chomp+Taka clears Manual 100% (66.4t) / Auto 99.0% (85.4t).",
         "Never bring under-leveled Moku into high Umbra floors—opening Taunt draws fatal 5v5 focus fire."
       ]
     },
@@ -375,19 +415,39 @@
       "id": "dungeon-endgame",
       "mode": "dungeons",
       "tier": "endgame",
-      "tier_zh": "高阶 · 稀缺传奇 30F",
-      "tier_en": "Endgame · Scarce Leg 30F",
-      "title_zh": "暗影 30F 极速 28 手压制队（圣浪人 + 创世三核 · 稀缺传奇顶配）",
-      "title_en": "Umbra 30F 28-Turn Speed Clear (Sacred Inaji + Genesis · Scarce Legendaries)",
-      "summary_zh": "顶配竞速上限参考（全套创世传奇，单件全服仅 22–26 件、OpenSea 长期缺货）：Sacred Inaji 反伤托底配 Inti/Yutu/Karu 爆发，28.3 手极速速刷 30F。",
-      "summary_en": "Endgame ceiling reference (ultra-scarce Genesis Legendaries, ~22–26 supply each, rarely listed): Sacred Inaji + Inti/Yutu/Karu speed-clears 30F in 28.3 turns.",
+      "tier_zh": "高阶 · 稀缺传奇 5v5",
+      "tier_en": "Endgame · Scarce Leg 5v5",
+      "title_zh": "暗影高阶极速压制队（圣浪人 + 创世三核 · 稀缺传奇顶配）",
+      "title_en": "Endgame Speed-Clear Squad (Sacred Inaji + Genesis · Scarce Legendaries)",
+      "summary_zh": "顶配竞速上限参考（全套创世传奇，单件全服仅 22–26 件、OpenSea 长期缺货）：单波精英手操仅 10.1 手秒推（自动 17.1 手）。",
+      "summary_en": "Endgame ceiling reference (ultra-scarce Genesis Legendaries, ~22–26 supply each, rarely listed): clears single-wave Lv.92–95 elites in 10.1t Manual / 17.1t Auto.",
       "evidence": {
-        "win_rate_zh": "30F 通关率 100% (15/15)",
-        "win_rate_en": "100% Umbra 30F Clear (15/15)",
-        "metric_zh": "均场 28.3 手（快 2.46×）· 5.00/5 满员",
-        "metric_en": "28.3 turns (2.46× faster) · 5.00/5 alive",
-        "benchmark_zh": "Lv.86 稀缺传奇顶配跨级压测 vs Lv.90–95 暗影 30F 自动精英队",
-        "benchmark_en": "Lv.86 Scarce-Legendary stress test vs Lv.90–95 Umbra 30F Auto elites",
+        "win_rate_zh": "手操 100.0% · 自动 100.0%",
+        "win_rate_en": "Manual 100.0% · Auto 100.0%",
+        "metric_zh": "手操 10.1 手 · 自动 17.1 手",
+        "metric_en": "Manual 10.1t · Auto 17.1t",
+        "modes": [
+          {
+            "kind": "manual",
+            "label_zh": "手操",
+            "label_en": "Manual",
+            "value_zh": "100.0% (400/400)",
+            "value_en": "100.0% (400/400)",
+            "detail_zh": "10.1 手 · 5.00/5 满员",
+            "detail_en": "10.1t · 5.00/5 alive"
+          },
+          {
+            "kind": "auto",
+            "label_zh": "自动",
+            "label_en": "Auto",
+            "value_zh": "100.0% (400/400)",
+            "value_en": "100.0% (400/400)",
+            "detail_zh": "17.1 手 · 5.00/5 满员",
+            "detail_en": "17.1t · 5.00/5 alive"
+          }
+        ],
+        "benchmark_zh": "Lv.86 顶配跨级挑战 4 组 Lv.92–95 5v5 单波精英（各模拟 100 场）",
+        "benchmark_en": "Lv.86 endgame team vs 4× Lv.92–95 5v5 single-wave elites (100 runs each)",
         "sim_preset": "build_dungeon_endgame"
       },
       "zees": [
@@ -545,14 +605,14 @@
         }
       ],
       "tips_zh": [
-        "门槛提示：本套 5 件创世传奇全服总量均仅约 22–26 件、OpenSea 长期无现货（历史成交单件数百美元起），仅面向已有存量神装的老玩家；未凑齐请直接用上方零传奇暗影/狐花史诗套稳刷。",
-        "相比旧推荐「暗影套+狐杖+审判」（69.5 手），本套 28.3 手且 5/5 满员；30F 实测灵魂锤也快于狐杖（38.1 手 vs 42.4 手）。",
-        "无创世三神（Inti/Yutu/Karu）的顶配替补：Matoka+Niska+Shukti+Zoomba+Sacred Inaji（同样 100% 满员、37.1 手）。"
+        "门槛提示：本套 5 件创世传奇全服总量均仅约 22–26 件、OpenSea 长期无现货（历史成交单件数百美元起），未凑齐请直接用上方零传奇暗影/狐花史诗套稳刷。",
+        "速度差距体感：手操与自动都能 100% 满员过图，但手操清波只需 10.1 手，比挂自动（17.1 手）快了约 1.7 倍。",
+        "无创世三神（Inti/Yutu/Karu）的顶配替补：Matoka+Niska+Shukti+Zoomba+Sacred Inaji（同样双模式 100% 满员，手操 11.6 手 / 自动 19.4 手）。"
       ],
       "tips_en": [
         "Scarcity note: Each Genesis Legendary here has ~22–26 total supply and is frequently unlisted on OpenSea (hundreds of USD+ last sales). Use the Zero-Legendary Mid Epic build above until you own them.",
-        "Cuts clear time 2.46× vs. old Umbra+Fox+Judicator (28.3t vs. 69.5t) at 5/5 survival; Mace also beats Fox Staff in 30F (38.1t vs. 42.4t).",
-        "Non-Genesis endgame alt: Matoka+Niska+Shukti+Zoomba+Sacred Inaji clears 100% full-alive in 37.1t."
+        "Manual vs Auto feel: both clear 100% full-alive, but manual clears in 10.1t vs 17.1t on Auto (~1.7× faster).",
+        "Non-Genesis endgame alt: Matoka+Niska+Shukti+Zoomba+Sacred Inaji clears both modes 100% full-alive (Manual 11.6t / Auto 19.4t)."
       ]
     },
     {
@@ -563,15 +623,37 @@
       "tier_en": "Entry · Zero-Legendary",
       "title_zh": "零传奇平民火蛋池轮换流（Chakari 主 C + Hotpot 吃重击）",
       "title_en": "Zero-Legendary Budget Fire Rotation (Chakari + Hotpot)",
-      "summary_zh": "真正零传奇、全常规火蛋池：穿 OpenSea 仅 ~$2 蓝装三件（Hexopus + Coconut + Loincloth）配利爪与自制礼仪盾，靠第 3 轮零回合切 Hotpot 单波打掉 62.4% 总血，无竞争 2 波稳杀。",
+      "summary_zh": "真正零传奇、全常规火蛋池：穿 OpenSea 仅 ~$2 蓝装三件（Hexopus + Coconut + Loincloth）配利爪与自制礼仪盾，靠第 3 回合零回合切 Hotpot 单波打掉 62.4% 总血，无竞争 2 波稳杀。",
       "summary_en": "Truly zero-Legendary standard Fire squad: ~$2 Rare Weekly Harvest 3pc (Hexopus + Coconut + Loincloth) + The Claw + craftable Ceremonial Shield deals 62.4% of Mulcher's HP in 1 wave for easy 2-wave solos.",
       "evidence": {
         "win_rate_zh": "单波均伤 74,831 (62.4% 总血)",
         "win_rate_en": "74,831 Avg DMG/Wave (62.4% HP)",
         "metric_zh": "1,540 伤/轮 · 48.5 轮 · 2 波稳杀",
         "metric_en": "1,540 DMG/rnd · 48.5 rnds · 2-Wave Solo",
-        "benchmark_zh": "Lv.99 纯常规 5 宠（2×Chakari+2×Hotpot+Drax）零传奇 + 零回合切宠 · 300 局",
-        "benchmark_en": "Lv.99 Standard 5-Zee (2×Chakari+2×Hotpot+Drax) Zero-Leg + T3 swap · 300 runs",
+        "modes": [
+          {
+            "kind": "forced",
+            "label_zh": "强制自动 · 切宠",
+            "label_en": "Forced Auto · Swap",
+            "value_zh": "单波 62.4% 血量 (74,831)",
+            "value_en": "62.4% HP/Wave (74,831)",
+            "detail_zh": "1,540/轮 · 2 波稳杀",
+            "detail_en": "1,540/rnd · 2-Wave Solo"
+          },
+          {
+            "kind": "auto",
+            "label_zh": "纯挂机 · 不切宠",
+            "label_en": "Auto · No Swap",
+            "value_zh": "1,113 伤/轮",
+            "value_en": "1,113 DMG/rnd",
+            "detail_zh": "切宠提升 +38.4%",
+            "detail_en": "+38.4% boost from swapping"
+          }
+        ],
+        "mode_note_zh": "注：世界 Boss 在游戏内强制自动（无法手选技能），唯一主动操作是零回合切宠。",
+        "mode_note_en": "Note: World Boss forces Auto-Play (no manual skill picks); zero-turn swapping is your only active move.",
+        "benchmark_zh": "Lv.99 纯常规 5 宠（2×Chakari+2×Hotpot+Drax）零传奇 · 模拟 300 场",
+        "benchmark_en": "Lv.99 Standard 5-Zee (2×Chakari+2×Hotpot+Drax) Zero-Leg · 300 runs",
         "sim_preset": ""
       },
       "zees": [
@@ -602,8 +684,8 @@
         },
         {
           "id": "hotpot",
-          "role_zh": "2× Maocai 叠盾（第 3 轮切入硬吃 Flatten）",
-          "role_en": "2× Maocai (Zero-Turn Swap for T3 Flatten)",
+          "role_zh": "2× Maocai 叠盾（第 3 回合切入硬吃 Flatten）",
+          "role_en": "2× Maocai (Zero-Turn Swap for Turn-3 Flatten)",
           "traits": [
             {
               "stat": "hp",
@@ -694,7 +776,7 @@
         }
       ],
       "tips_zh": [
-        "300 局实测真相：零吸血平民装无法单波打穿 12 万血，但第 2 次 Fall Season 后零回合切 Hotpot 吃 Flatten 可把输出暴涨 +38.4%（1,113→1,540 伤/轮），单波打掉 74,831 血（62.4%）；哪怕不带主副手仅穿 $2 蓝装也有 62,446/波，完全裸装也有 58,114/波。",
+        "300 场模拟真相：零吸血平民装无法单波打穿 12 万血，但第 2 次 Fall Season 后零回合切 Hotpot 吃 Flatten 可把输出暴涨 +38.4%（1,113→1,540 伤/轮），单波打掉 74,831 血（62.4%）；哪怕不带主副手仅穿 $2 蓝装也有 62,446/波，完全裸装也有 58,114/波。",
         "零传奇单杀实操：无竞争时打完第一波直接回东边 WILDS 据点 Sanctuary 免费回血再进场收尾（此前伤害保留），2 波稳拿掉落箱；多人刷新时也可进场吃经验。切勿盲目追全服仅 23 件的传奇 Celestial Mask，想一波单杀请直接肝下方暗影自制吸血套。",
         "注意多火阵容不要指望触发鸟人套 +10%（火属性重复无法激活套装特效）；常规单刷 Chakari 稳压 Zoomba，战前喝便宜的 Fortuity + Guarding，纯单刷无需速度药。"
       ],
@@ -719,8 +801,21 @@
         "win_rate_en": "88.0% 1-Shot Solo (264/300)",
         "metric_zh": "均伤 1,811/轮 · 65.9 轮 · 2.17/5 存活",
         "metric_en": "1,811 DMG/rnd · 65.9 rnds · 2.17/5 alive",
-        "benchmark_zh": "Lv.99 纯常规火宠（3×Chakari+2×Hotpot）+ 暗影 3 件套 + 零回合切宠 · 300 局",
-        "benchmark_en": "Lv.99 Standard Fire (3×Chakari+2×Hotpot) + Craftable Umbra 3pc + T3 swap · 300 runs",
+        "modes": [
+          {
+            "kind": "forced",
+            "label_zh": "强制自动 · 切宠",
+            "label_en": "Forced Auto · Swap",
+            "value_zh": "88.0% 一波单杀 (264/300)",
+            "value_en": "88.0% 1-Shot (264/300)",
+            "detail_zh": "1,811/轮 · 65.9 轮 · 2.17/5 存活",
+            "detail_en": "1,811/rnd · 65.9 rnds · 2.17/5 alive"
+          }
+        ],
+        "mode_note_zh": "注：世界 Boss 强制自动（无手操选技能），需盯第 3 回合切 Hotpot 硬吃 Flatten。",
+        "mode_note_en": "Note: World Boss forces Auto-Play (no manual skill picks); swap Hotpot in to soak Turn-3 Flatten.",
+        "benchmark_zh": "Lv.99 纯常规火宠（3×Chakari+2×Hotpot）+ 暗影 3 件套 · 模拟 300 场",
+        "benchmark_en": "Lv.99 Standard Fire (3×Chakari+2×Hotpot) + Craftable Umbra 3pc · 300 runs",
         "sim_preset": ""
       },
       "zees": [
@@ -751,7 +846,7 @@
         },
         {
           "id": "hotpot",
-          "role_zh": "2× Maocai 第 3 轮零回合硬吃 Flatten",
+          "role_zh": "2× Maocai 第 3 回合零回合硬吃 Flatten",
           "role_en": "2× Maocai Turn-3 Flatten Soakers",
           "traits": [
             {
@@ -846,14 +941,27 @@
       "tier_en": "Endgame · Scarce Leg Race",
       "title_zh": "火系 Pacha 80% 血线竞速流（38 轮抢 Top Damage · 稀缺顶配）",
       "title_en": "Fire Pacha >80% HP Speed Race (38-Rnd Top Damage · Scarce Ceiling)",
-      "summary_zh": "多人抢第一天花板参考（极稀缺创世传奇/帕查套，单件全服仅 20–28 件、长期缺货）：Matoka/Fipsa 全攻首发 + 保 80% 血线 Pacha + 灵魂锤盾最优期望。",
+      "summary_zh": "多人抢第一天花板参考（极稀缺创世传奇/帕查套，单件全服仅 20–28 件、长期缺货）：Matoka/Fipsa 全攻首发 + 保 80% 血线 Pacha + 灵魂锤盾打满最高伤害。",
       "summary_en": "Multiplayer Top-Damage ceiling (ultra-scarce 20–28 supply Genesis Legendaries & Pacha pieces): all-offense Fire leads + >80% HP Pacha swaps + Mace & Shield of Souls.",
       "evidence": {
         "win_rate_zh": "单杀率 100.0% · 竞速最快",
         "win_rate_en": "100.0% Clear · Peak DPS",
         "metric_zh": "均伤 3,240/轮 · 38.0 轮 · 5.00/5 存活",
         "metric_en": "3,240 DMG/rnd · 38.0 rnds · 5.00/5 alive",
-        "benchmark_zh": "Lv.99 稀缺传奇火队 + >80% 血线零回合切宠 · 300 局实测",
+        "modes": [
+          {
+            "kind": "forced",
+            "label_zh": "强制自动 · 切宠",
+            "label_en": "Forced Auto · Swap",
+            "value_zh": "100.0% 一波单杀",
+            "value_en": "100.0% 1-Shot Solo",
+            "detail_zh": "3,240/轮 · 38.0 轮 · 5.00/5 存活",
+            "detail_en": "3,240/rnd · 38.0 rnds · 5.00/5 alive"
+          }
+        ],
+        "mode_note_zh": "注：世界 Boss 强制自动（无手操选技能），需在跌破 80% 血时切满血火宠保 Pacha +40% 增伤。",
+        "mode_note_en": "Note: World Boss forces Auto-Play (no manual skill picks); swap to a full-HP Fire reserve below 80% HP to keep Pacha +40%.",
+        "benchmark_zh": "Lv.99 稀缺传奇火队 + 跌破 80% 血线零回合切宠 · 模拟 300 场",
         "benchmark_en": "Lv.99 Scarce-Legendary Fire + >80% HP swap · 300 runs",
         "sim_preset": ""
       },
@@ -973,7 +1081,7 @@
       ],
       "tips_zh": [
         "稀缺度提醒：Celestial（全服 23 件）、灵魂锤/盾（22/25 件）及 Pacha 衣裤（28/20 件，虽标史诗但挂单价高达 ~$310/件）均属极稀缺创世资产，普通单刷玩家请直接走上方暗影自制套。",
-        "300 局同阵容对照：灵魂锤（38.0 轮 / 3,240 伤）稳压狐杖（43.0 轮 / 2,827 伤）；灵魂盾稳压号角 Nina（38.4 轮 / 3,194 伤）。",
+        "300 场同阵容对照：灵魂锤（38.0 轮 / 3,240 伤）稳压狐杖（43.0 轮 / 2,827 伤）；灵魂盾稳压号角 Nina（38.4 轮 / 3,194 伤）。",
         "血线被 Flatten 打下 80% 立刻零回合切满血火系替补保 Pacha +40%；仅多人贴身竞速时喝 Potion of Swiftness 抢最后一轮先手。"
       ],
       "tips_en": [
@@ -986,19 +1094,39 @@
       "id": "heist-atk-entry",
       "mode": "heist_attack",
       "tier": "entry",
-      "tier_zh": "入门 · 胜率 77.5%",
-      "tier_en": "Entry · 77.5% WR",
+      "tier_zh": "入门 · 手操 63.0%",
+      "tier_en": "Entry · 63.0% Manual",
       "title_zh": "平民鸟人三系控盾破防队（Chomp + Zoomba + Drax）",
       "title_en": "Budget Bird-Set Control & Sustain Raid (Chomp + Zoomba + Drax)",
-      "summary_zh": "常规三系零重色触发鸟人套 +10% 增伤，用 Drax 嘲讽护盾保住 Chomp 控杀节奏，实测比无坦队高 +17.5% 胜率。",
-      "summary_en": "Standard Bird-Set triad using Drax's taunt shield to keep Chomp alive for stun-burst—beating tankless Taka triads by +17.5%.",
+      "summary_zh": "常规三系零重色触发鸟人套 +10% 增伤，用 Drax 嘲讽护盾保住 Chomp 控杀节奏；手操 63.0% vs 自动 5.8%，进攻千万别挂自动！",
+      "summary_en": "Standard Bird-Set triad using Drax's taunt shield to keep Chomp alive for stun-burst: 63.0% Manual vs just 5.8% on Auto—always play raids manually!",
       "evidence": {
-        "win_rate_zh": "进攻胜率 77.5% (31/40)",
-        "win_rate_en": "77.5% Raid WR (31/40)",
-        "metric_zh": "均场 57.8 手 · 2.42/3 存活（超旧版 +17.5%）",
-        "metric_en": "57.8 turns · 2.42/3 alive (+17.5% vs old)",
-        "benchmark_zh": "Lv.75 常规池人工策略（0.20s/手）vs 4 套 +20% 自动守军",
-        "benchmark_en": "Lv.75 Standard Human (0.20s/move) vs 4× +20% Auto vaults",
+        "win_rate_zh": "手操 63.0% · 自动 5.8%",
+        "win_rate_en": "Manual 63.0% · Auto 5.8%",
+        "metric_zh": "手操 67.6 手 · 自动 55.1 手",
+        "metric_en": "Manual 67.6t · Auto 55.1t",
+        "modes": [
+          {
+            "kind": "manual",
+            "label_zh": "手操",
+            "label_en": "Manual",
+            "value_zh": "63.0% (252/400)",
+            "value_en": "63.0% (252/400)",
+            "detail_zh": "67.6 手 · 2.57/3 存活",
+            "detail_en": "67.6t · 2.57/3 alive"
+          },
+          {
+            "kind": "auto",
+            "label_zh": "自动",
+            "label_en": "Auto",
+            "value_zh": "5.8% (23/400)",
+            "value_en": "5.8% (23/400)",
+            "detail_zh": "55.1 手 · 2.17/3 存活",
+            "detail_en": "55.1t · 2.17/3 alive"
+          }
+        ],
+        "benchmark_zh": "Lv.75 常规池 vs 4 套 +20% 自动守军（各模拟 100 场）",
+        "benchmark_en": "Lv.75 Standard triad vs 4× +20% Auto vaults (100 runs each)",
         "sim_preset": "build_heist_atk_entry"
       },
       "zees": [
@@ -1106,13 +1234,13 @@
         }
       ],
       "tips_zh": [
-        "实测结果：面对 +20% 守军面板，带 Drax 稳血线的胜率（77.5%）大幅领先旧推荐 Chomp+Zoomba+Taka（60.0%）。",
-        "若偏爱速战爆发，可选「Chomp + Gongo + Chaka」（胜率 62.5%，均场快 14 手至 43.5 手）。",
+        "手操和自动是天壤之别：面对 +20% 守军面板，手操胜率 63.0%，挂自动只有 5.8%（差了 57.2%！），打 Heist 务必手动点杀控场。",
+        "提速变体：把 Drax 换草系 Taka（Chomp+Zoomba+Taka）手操 62.3% 且快 14 手至 53.6 手（自动 8.8%）；纯爆发「Chomp+Gongo+Chaka」手操 51.2%（自动 5.0%）。",
         "开局优先用 Chomp 首跳点晕对方治疗或嘲讽位；遇 Squill 治疗转伤时注意控制 Zoomba 群奶时机。"
       ],
       "tips_en": [
-        "Benchmarks prove Drax's protection (77.5% WR) comfortably beats the older Chomp+Zoomba+Taka raid (60.0%) against +20% vaults.",
-        "Prefer faster raids? Chomp+Gongo+Chaka runs 14 turns quicker (43.5t) at 62.5% WR.",
+        "Manual vs Auto is night and day: against +20% vaults, manual hits 63.0% vs only 5.8% on Auto (+57.2% gap!). Never auto-play Heist attacks.",
+        "Faster alternatives: swapping Drax for Taka hits 62.3% Manual 14 turns quicker at 53.6t (Auto 8.8%); burst Chomp+Gongo+Chaka hits 51.2% Manual (Auto 5.0%).",
         "Open with Chomp's bounce stun on enemy healers/taunters, and hold Zoomba's heal when facing Squill's heal-to-damage debuff."
       ]
     },
@@ -1120,19 +1248,39 @@
       "id": "heist-atk-mid",
       "mode": "heist_attack",
       "tier": "mid",
-      "tier_zh": "进阶 · 零传奇 80.0%",
-      "tier_en": "Mid · Zero-Leg 80.0%",
+      "tier_zh": "进阶 · 零传奇 65.8%",
+      "tier_en": "Mid · Zero-Leg 65.8%",
       "title_zh": "零传奇暗影续航破阵队（Drax + Chomp + Zoomba / 浪人变体）",
       "title_en": "Zero-Legendary Umbra Sustain Raid (Drax + Chomp + Zoomba / Inaji)",
-      "summary_zh": "零稀缺传奇、纯常规蛋池即可组建：5v5 暗影副本自制的 Simulacrum Umbra 3 件套 + 利爪礼仪盾赋予厚血与失血吸血，稳吃中阶 +20% 守军高达 80.0% 胜率。",
-      "summary_en": "Zero scarce Legendaries & pure Standard Pool: craftable Umbra 3pc + The Claw + Ceremonial Shield hits 80.0% WR vs. Lv.99 Mid +20% vaults.",
+      "summary_zh": "零稀缺传奇、纯常规蛋池即可组建：5v5 暗影自制 3 件套赋予厚血与失血吸血，手操 65.8%（浪人/Taka 变体达 72.5%–75.5%）；自动仅 8.3%。",
+      "summary_en": "Zero scarce Legendaries & pure Standard Pool: craftable Umbra 3pc reaches 65.8% Manual (72.5%–75.5% with Inaji/Taka) vs only 8.3% on Auto.",
       "evidence": {
-        "win_rate_zh": "进攻胜率 80.0% (32/40)",
-        "win_rate_en": "80.0% Raid WR (32/40)",
-        "metric_zh": "均场 80.7 手 · 2.78/3 存活（Inaji 变体 77.5% · 69.9 手）",
-        "metric_en": "80.7 turns · 2.78/3 alive (Inaji alt: 77.5% · 69.9t)",
-        "benchmark_zh": "Lv.99 零传奇史诗队人工策略 vs 4 套 Lv.99 史诗 +20% 自动守军",
-        "benchmark_en": "Lv.99 Zero-Legendary Mid Human vs 4× Lv.99 Epic +20% Auto vaults",
+        "win_rate_zh": "手操 65.8% · 自动 8.3%",
+        "win_rate_en": "Manual 65.8% · Auto 8.3%",
+        "metric_zh": "手操 81.0 手 · 自动 69.9 手",
+        "metric_en": "Manual 81.0t · Auto 69.9t",
+        "modes": [
+          {
+            "kind": "manual",
+            "label_zh": "手操",
+            "label_en": "Manual",
+            "value_zh": "65.8% (263/400)",
+            "value_en": "65.8% (263/400)",
+            "detail_zh": "81.0 手 · 2.73/3 存活",
+            "detail_en": "81.0t · 2.73/3 alive"
+          },
+          {
+            "kind": "auto",
+            "label_zh": "自动",
+            "label_en": "Auto",
+            "value_zh": "8.3% (33/400)",
+            "value_en": "8.3% (33/400)",
+            "detail_zh": "69.9 手 · 2.58/3 存活",
+            "detail_en": "69.9t · 2.58/3 alive"
+          }
+        ],
+        "benchmark_zh": "Lv.99 零传奇暗影套 vs 4 套 Lv.99 史诗 +20% 自动守军（各模拟 100 场）",
+        "benchmark_en": "Lv.99 Zero-Legendary Umbra vs 4× Lv.99 Epic +20% Auto vaults (100 runs each)",
         "sim_preset": "build_heist_atk_mid"
       },
       "zees": [
@@ -1250,13 +1398,13 @@
         }
       ],
       "tips_zh": [
-        "实测碾压：同样零传奇史诗档位，暗影 3 件套的厚血与失血吸血胜率高达 80.0%，大幅领先同阵穿鸟人套（57.5%）与狐花套（47.5%）。",
-        "已有浪人 Inaji 的提速变体：用 Inaji 替换 Drax 胜率 77.5%（31/40），提速近 11 手至 69.9 手且 2.81/3 近满员；偏快攻也可选纯蛋池「Chomp+Taka+Zoomba」（75.0%，65.4 手）。",
+        "套装对比：暗影 3 件套（手操 65.8% / 自动 8.3%）优于同阵穿狐花套（手操 61.0% / 自动 5.0%）和鸟人套（手操 52.3% / 自动 6.3%）。",
+        "更高胜率/提速变体：已有浪人 Inaji 可替换 Drax 提至手操 75.5%（70.4 手，自动 17.8%）；纯蛋池也可把 Drax 换 Taka 达手操 72.5%（62.4 手，自动 12.5%）。",
         "开局用 Chomp 首跳点晕对方治疗或核心输出，残血自动触发暗影吸血稳步翻盘。"
       ],
       "tips_en": [
-        "Verified Epic winner: Umbra 3pc's massive HP + missing-HP leech hits 80.0% WR, easily beating Bird Person (57.5%) and Foxblossom (47.5%) on the same squad.",
-        "Faster variants: swapping Drax for Inaji hits 77.5% (31/40) 11 turns faster at 69.9t with 2.81/3 alive; standard Chomp+Taka+Zoomba hits 75.0% in 65.4t.",
+        "Set comparison: Umbra 3pc (Manual 65.8% / Auto 8.3%) beats Foxblossom (61.0% / 5.0%) and Bird Person (52.3% / 6.3%) on the same squad.",
+        "Stronger/faster variants: swapping Drax for Inaji hits 75.5% Manual (70.4t, Auto 17.8%); pure Standard-Pool Chomp+Taka+Zoomba hits 72.5% Manual (62.4t, Auto 12.5%).",
         "Open with Chomp's bounce stun on enemy healers or carries and let Umbra lifesteal stabilize mid-fight."
       ]
     },
@@ -1264,19 +1412,39 @@
       "id": "heist-atk-endgame",
       "mode": "heist_attack",
       "tier": "endgame",
-      "tier_zh": "高阶 · 稀缺传奇 96.0%",
-      "tier_en": "Endgame · Scarce Leg 96%",
+      "tier_zh": "高阶 · 稀缺传奇 85.4%",
+      "tier_en": "Endgame · Scarce Leg 85.4%",
       "title_zh": "顶配 3v3 全能破防王（Zoomba + Yutu + Sacred Inaji · 稀缺传奇）",
       "title_en": "Endgame Meta Vault Breaker (Zoomba + Yutu + Sacred Inaji · Scarce Leg)",
-      "summary_zh": "面对 5 套主流高阶 +20% 顶配传奇守军斩获 96.0% 胜率（48/50），较旧推荐高出 +72%（仅限已拥有稀缺创世传奇的老玩家参考）。",
-      "summary_en": "Dominates 5 meta Lv.99 +20% Legendary vaults at 96.0% WR (48/50, +72% over old burst)—endgame reference for ultra-scarce Genesis Legendary owners.",
+      "summary_zh": "面对 5 套主流高阶 +20% 顶配守军，手操高达 85.4%（自动仅 31.0%），哪怕神装满配挂自动也只赢 3 成！",
+      "summary_en": "Breaks 5 meta Lv.99 +20% Legendary vaults at 85.4% Manual vs just 31.0% on Auto—even endgame gear needs manual focus fire.",
       "evidence": {
-        "win_rate_zh": "进攻胜率 96.0% (48/50)",
-        "win_rate_en": "96.0% Meta Raid WR (48/50)",
-        "metric_zh": "均场 32.3 手 · 2.81/3 存活（超旧版 +72%）",
-        "metric_en": "32.3 turns · 2.81/3 alive (+72% vs old)",
-        "benchmark_zh": "Lv.99 稀缺传奇顶配人工策略 vs 5 套主流高阶 +20% 自动守军",
-        "benchmark_en": "Lv.99 Scarce-Legendary Human vs 5× Meta +20% Auto vaults",
+        "win_rate_zh": "手操 85.4% · 自动 31.0%",
+        "win_rate_en": "Manual 85.4% · Auto 31.0%",
+        "metric_zh": "手操 27.5 手 · 自动 26.7 手",
+        "metric_en": "Manual 27.5t · Auto 26.7t",
+        "modes": [
+          {
+            "kind": "manual",
+            "label_zh": "手操",
+            "label_en": "Manual",
+            "value_zh": "85.4% (427/500)",
+            "value_en": "85.4% (427/500)",
+            "detail_zh": "27.5 手 · 2.84/3 存活",
+            "detail_en": "27.5t · 2.84/3 alive"
+          },
+          {
+            "kind": "auto",
+            "label_zh": "自动",
+            "label_en": "Auto",
+            "value_zh": "31.0% (155/500)",
+            "value_en": "31.0% (155/500)",
+            "detail_zh": "26.7 手 · 2.49/3 存活",
+            "detail_en": "26.7t · 2.49/3 alive"
+          }
+        ],
+        "benchmark_zh": "Lv.99 顶配进攻队 vs 5 套主流高阶 +20% 自动守军（各模拟 100 场）",
+        "benchmark_en": "Lv.99 Scarce-Legendary raiders vs 5× Meta +20% Auto vaults (100 runs each)",
         "sim_preset": "build_heist_atk_endgame"
       },
       "zees": [
@@ -1385,32 +1553,54 @@
       ],
       "tips_zh": [
         "稀缺度提醒：本套 5 件创世传奇全服仅约 22–26 件且 OpenSea 长期缺货；日常打普通/中阶金库请优先使用上方零传奇暗影自制续航队。",
-        "实证反差：旧推荐 Inti+Yutu+Rako（大脚怪+狐杖+号角）面对 5 套主流高阶防阵仅 24.0%（12/50）；本套直接提升 +72% 至 96.0%。",
-        "追求极限回合速度可换「Inti + Yutu + Sacred Inaji」（胜率 76.0%，均场仅 26.7 手）。"
+        "对比旧版：旧推荐 Inti+Yutu+Rako（配号角）同池仅手操 36.6% / 自动 14.4%；本套手操高出 +48.8% 至 85.4%。",
+        "追求更短回合可选「Inti + Yutu + Sacred Inaji」（手操 61.2% · 22.9 手 / 自动 25.6%）。"
       ],
       "tips_en": [
         "Scarcity note: All 5 Genesis Legendaries here have ~22–26 total supply and are rarely listed; use the Zero-Legendary Umbra Mid build above for everyday raids.",
-        "Massive upgrade: old Inti+Yutu+Rako (Sasq+Fox+Nina) scored just 24.0% (12/50) vs. the same 5 meta vaults; this lineup hits 96.0%.",
-        "For pure speed clearing, Inti+Yutu+Sacred Inaji finishes in 26.7 turns at 76.0% WR."
+        "Big upgrade: old Inti+Yutu+Rako (with Nina) scored only 36.6% Manual / 14.4% Auto vs. the same 5 meta vaults; this lineup reaches 85.4% Manual.",
+        "For faster clears, Inti+Yutu+Sacred Inaji finishes in 22.9t at 61.2% Manual / 25.6% Auto."
       ]
     },
     {
       "id": "heist-def-entry",
       "mode": "heist_defense",
       "tier": "entry",
-      "tier_zh": "入门 · 守率 75.0%",
-      "tier_en": "Entry · 75.0% Def WR",
+      "tier_zh": "入门 · 抗手操 61.3%",
+      "tier_en": "Entry · 61.3% vs Manual",
       "title_zh": "平民三系快攻压制守库阵（Chomp + Taka + Hotpot）",
       "title_en": "Budget Fast-Pressure Mixed Defense (Chomp + Taka + Hotpot)",
-      "summary_zh": "Heist 防守 3v3 阵容配装核心反转：自动守军不能靠纯坦拖延，水草火三系全员能打能控，靠 +20% 面板直压攻方斩杀线。",
-      "summary_en": "Auto-defense inversion: instead of passive tanks, a mixed Water/Grass/Fire pressure triad turns the +20% vault bonus into 75.0% defense WR.",
+      "summary_zh": "守库固定为自动 AI (+20%)，不能靠纯坦拖延：水草火全攻控阵面对手操攻方守住 61.3%，面对自动挂机党更是高达 99.5%！",
+      "summary_en": "Vault defense is always Auto (+20%): this mixed pressure triad holds 61.3% vs Manual raiders and 99.5% vs Auto raiders.",
       "evidence": {
-        "win_rate_zh": "自动守库胜率 75.0% (30/40)",
-        "win_rate_en": "75.0% Auto Defense WR (30/40)",
-        "metric_zh": "均场 39.5 手 · 2.50/3 存活（超旧版 +30%）",
-        "metric_en": "39.5 turns · 2.50/3 alive (+30% vs old)",
-        "benchmark_zh": "Lv.75 自动守军 (+20%) vs 4 套手动策略进攻队（0.20s/手）",
-        "benchmark_en": "Lv.75 Auto Vault (+20%) vs 4× Human raiders (0.20s/move)",
+        "win_rate_zh": "抗手操 61.3% · 抗自动 99.5%",
+        "win_rate_en": "vs Manual 61.3% · vs Auto 99.5%",
+        "metric_zh": "抗手操 54.8 手 · 抗自动 40.2 手",
+        "metric_en": "vs Manual 54.8t · vs Auto 40.2t",
+        "modes": [
+          {
+            "kind": "manual",
+            "label_zh": "抗手操攻方",
+            "label_en": "vs Manual Raider",
+            "value_zh": "61.3% (245/400)",
+            "value_en": "61.3% (245/400)",
+            "detail_zh": "54.8 手 · 2.36/3 存活",
+            "detail_en": "54.8t · 2.36/3 alive"
+          },
+          {
+            "kind": "auto",
+            "label_zh": "抗自动攻方",
+            "label_en": "vs Auto Raider",
+            "value_zh": "99.5% (398/400)",
+            "value_en": "99.5% (398/400)",
+            "detail_zh": "40.2 手 · 2.88/3 存活",
+            "detail_en": "40.2t · 2.88/3 alive"
+          }
+        ],
+        "mode_note_zh": "注：游戏内金库防守固定为自动托管（无法手操守库），上述为分别遭遇手操/自动来犯时的守率。",
+        "mode_note_en": "Note: Your vault always defends on Auto-Play in-game; numbers compare incoming Manual vs Auto attackers.",
+        "benchmark_zh": "Lv.75 自动守军 (+20%) vs 4 套 Lv.75 进攻队（各模拟 100 场）",
+        "benchmark_en": "Lv.75 Auto Vault (+20%) vs 4× Lv.75 raiders (100 runs each)",
         "sim_preset": "build_heist_def_entry"
       },
       "zees": [
@@ -1518,12 +1708,12 @@
         }
       ],
       "tips_zh": [
-        "模拟实证：旧版纯坦拖延阵（Drax+Zoomba+Trumpy）面对会集火的人类攻方守率仅 45.0%；换成全攻控三系直接飙至 75.0%（+30%）。",
+        "守库阵对比：旧版纯坦拖延阵（Drax+Zoomba+Trumpy）面对手操攻方仅守住 22.5%（抗自动 88.8%）；换成全攻控三系飙升至 61.3%（+38.8%）且几乎稳吃自动攻方（99.5%）。",
         "水+草+火不重色同时享受鸟人套 +10% 伤害与守军 +20% 面板，自动 AI 随机选目标也能每手打出血线压力。",
         "守库切忌全放无直伤被动辅助，避免给攻方免费集火逐个点名的窗口。"
       ],
       "tips_en": [
-        "Empirical jump: old passive Drax+Zoomba+Trumpy held only 45.0% vs. smart human raiders; this pressure triad leaps to 75.0% (+30%).",
+        "Defense jump: passive Drax+Zoomba+Trumpy held only 22.5% vs Manual raiders (88.8% vs Auto); this pressure triad leaps to 61.3% vs Manual (+38.8%) and 99.5% vs Auto.",
         "Water+Grass+Fire activates Bird +10% on top of the +20% defender buff—every random Auto cast punishes the attacker.",
         "Avoid stacking passive low-damage supports on defense, which lets manual raiders focus-fire one unit at a time."
       ]
@@ -1532,19 +1722,41 @@
       "id": "heist-def-mid",
       "mode": "heist_defense",
       "tier": "mid",
-      "tier_zh": "进阶 · 零传奇 72.5%",
-      "tier_en": "Mid · Zero-Leg 72.5%",
+      "tier_zh": "进阶 · 零传奇 72.0%",
+      "tier_en": "Mid · Zero-Leg 72.0%",
       "title_zh": "零传奇暗影浪人反伤守库阵（Inaji + Chomp + Taka）",
       "title_en": "Zero-Legendary Umbra Ronin Defense (Inaji + Chomp + Taka)",
-      "summary_zh": "无需全套昂贵创世传奇：Inaji 半伤反伤嘲讽配 Chomp 点晕与 Taka 群清，穿 5v5 暗影自制 3 件套 + 利爪礼仪盾，抗击中阶智能人类攻方高达 72.5% 守率。",
-      "summary_en": "Zero scarce Legendaries: Inaji reflect taunt + Chomp stun + Taka dispel in craftable Umbra 3pc + The Claw + Ceremonial Shield holds 72.5% vs. smart Mid raiders.",
+      "summary_zh": "无需创世传奇：Inaji 半伤反伤嘲讽配 Chomp 点晕与 Taka 群清，穿暗影自制 3 件套抗手操攻方高达 72.0%、抗自动攻方 99.0%！",
+      "summary_en": "Zero scarce Legendaries: Inaji reflect taunt + Chomp stun + Taka dispel in craftable Umbra 3pc holds 72.0% vs Manual raiders and 99.0% vs Auto raiders.",
       "evidence": {
-        "win_rate_zh": "自动守库胜率 72.5% (29/40)",
-        "win_rate_en": "72.5% Auto Defense WR (29/40)",
-        "metric_zh": "均场 60.4 手 · 2.24/3 存活（超乌龟阵 +50%）",
-        "metric_en": "60.4 turns · 2.24/3 alive (+50% vs turtle)",
-        "benchmark_zh": "Lv.99 零传奇史诗自动守军 (+20%) vs 4 套 Lv.99 史诗手动策略攻方",
-        "benchmark_en": "Lv.99 Zero-Legendary Auto Vault (+20%) vs 4× Lv.99 Epic Human raiders",
+        "win_rate_zh": "抗手操 72.0% · 抗自动 99.0%",
+        "win_rate_en": "vs Manual 72.0% · vs Auto 99.0%",
+        "metric_zh": "抗手操 57.6 手 · 抗自动 44.1 手",
+        "metric_en": "vs Manual 57.6t · vs Auto 44.1t",
+        "modes": [
+          {
+            "kind": "manual",
+            "label_zh": "抗手操攻方",
+            "label_en": "vs Manual Raider",
+            "value_zh": "72.0% (288/400)",
+            "value_en": "72.0% (288/400)",
+            "detail_zh": "57.6 手 · 2.22/3 存活",
+            "detail_en": "57.6t · 2.22/3 alive"
+          },
+          {
+            "kind": "auto",
+            "label_zh": "抗自动攻方",
+            "label_en": "vs Auto Raider",
+            "value_zh": "99.0% (396/400)",
+            "value_en": "99.0% (396/400)",
+            "detail_zh": "44.1 手 · 2.90/3 存活",
+            "detail_en": "44.1t · 2.90/3 alive"
+          }
+        ],
+        "mode_note_zh": "注：游戏内金库防守固定为自动托管（无法手操守库），上述为分别遭遇手操/自动来犯时的守率。",
+        "mode_note_en": "Note: Your vault always defends on Auto-Play in-game; numbers compare incoming Manual vs Auto attackers.",
+        "benchmark_zh": "Lv.99 零传奇暗影自动守军 (+20%) vs 4 套 Lv.99 史诗攻方（各模拟 100 场）",
+        "benchmark_en": "Lv.99 Zero-Legendary Umbra Auto Vault (+20%) vs 4× Lv.99 Epic raiders (100 runs each)",
         "sim_preset": "build_heist_def_mid"
       },
       "zees": [
@@ -1662,13 +1874,13 @@
         }
       ],
       "tips_zh": [
-        "同场实测反差：同样零传奇史诗档位，传统乌龟防阵（Drax+Zoomba+Trumpy）面对智能攻方仅守住 22.5%（9/40）；本套暗影反伤攻控阵高达 72.5%（29/40），穿主机套 Mainframe 也有 65.0%（45.0 手更快）。",
-        "零浪人纯蛋池最佳替补：「Chomp + Taka + Hotpot」穿平民鸟人套/主机套/暗影套均可守住 52.5%–62.5%；三狐在缺少号角 Nina 与灵魂锤时身板偏脆（零传奇档位约 45%–47.5%），更适合留到高阶号角体系。",
+        "同场对比：传统乌龟防阵（Drax+Zoomba+Trumpy）面对手操攻方仅守住 30.5%（抗自动 85.8%）；本套暗影反伤攻控阵高达 72.0% / 99.0%，换主机套 Mainframe 也有 69.3%（42.4 手更快）/ 97.3%。",
+        "零浪人纯蛋池替补：「Chomp + Taka + Hotpot」穿暗影套也能抗手操 51.5% / 抗自动 98.0%；三狐缺少号角 Nina 与灵魂锤时身板偏脆，更适合留到高阶体系。",
         "暗影 3 件套与礼仪盾均在 5v5 暗影副本自产自造，与 Heist 进攻/地牢/Mulcher 进阶通用一套装备，性价比极高。"
       ],
       "tips_en": [
-        "Head-to-head proof: in Zero-Legendary Epic tiers, passive Drax+Zoomba+Trumpy held only 22.5% (9/40) vs. smart raiders, while Umbra Ronin hit 72.5% (29/40; Mainframe variant holds 65.0% in 45.0t).",
-        "Pure Standard-Pool alt (no Inaji): Chomp+Taka+Hotpot holds 52.5%–62.5% across Bird/Mainframe/Umbra. Tri-Fox is squishier without Nina/Mace (~45%–47.5% without Legendaries) and shines later with Nina.",
+        "Head-to-head: passive Drax+Zoomba+Trumpy held only 30.5% vs Manual raiders (85.8% vs Auto), while Umbra Ronin hits 72.0% / 99.0% (Mainframe variant: 69.3% in 42.4t / 97.3%).",
+        "Pure Standard-Pool alt (no Inaji): Chomp+Taka+Hotpot in Umbra holds 51.5% vs Manual / 98.0% vs Auto. Tri-Fox is squishier without Nina/Mace and shines later.",
         "Umbra 3pc + Ceremonial Shield are farmable in 5v5 Umbra and share the exact same loadout across Dungeons, Mulcher, and Heist Attack Mid."
       ]
     },
@@ -1676,19 +1888,41 @@
       "id": "heist-def-endgame",
       "mode": "heist_defense",
       "tier": "endgame",
-      "tier_zh": "高阶 · 稀缺传奇 56.0%",
-      "tier_en": "Endgame · Scarce Leg 56%",
+      "tier_zh": "高阶 · 稀缺传奇 59.8%",
+      "tier_en": "Endgame · Scarce Leg 59.8%",
       "title_zh": "顶配高速群攻号角防阵（Inti + Yutu + Karu / 双 Matoka + Niska · 稀缺传奇）",
       "title_en": "Endgame Speed-Burst Nina Defense (Inti+Yutu+Karu / 2×Matoka+Niska · Scarce Leg)",
-      "summary_zh": "顶配稀缺传奇守库天花板参考（单件创世传奇全服仅 22–26 件、长期缺货）：高速全攻配灵魂锤 + 号角 Nina，硬抗 5 套顶配手动攻方达 56.0% 守率。",
-      "summary_en": "Endgame vault ceiling (ultra-scarce 22–26 supply Genesis Legendaries + Nina Wach'a): fast AoE/CC offense holds 56.0% even against 5 elite human raiders.",
+      "summary_zh": "顶配稀缺传奇守库上限参考（除 Nina 外单件仅 22–26 件）：高速全攻配号角 Nina，抗顶配手操攻方 59.8%、抗顶配自动攻方 90.4%。",
+      "summary_en": "Endgame vault ceiling (ultra-scarce Genesis Legendaries + Nina Wach'a): fast AoE/CC offense holds 59.8% vs elite Manual raiders and 90.4% vs elite Auto raiders.",
       "evidence": {
-        "win_rate_zh": "抗顶配攻方守率 56.0% (28/50)",
-        "win_rate_en": "56.0% vs Endgame Raiders (28/50)",
-        "metric_zh": "均场 26.1 手 · 双 Matoka+Niska 54.0%（全池 80.1%）",
-        "metric_en": "26.1t · 2×Matoka+Niska 54.0% (80.1% full pool)",
-        "benchmark_zh": "Lv.99 稀缺传奇自动守军 (+20%) vs 5 套顶配手动攻方（22 万局交叉验证）",
-        "benchmark_en": "Lv.99 Scarce-Legendary Auto Vault (+20%) vs 5× Meta Human raiders (226k-match verified)",
+        "win_rate_zh": "抗手操 59.8% · 抗自动 90.4%",
+        "win_rate_en": "vs Manual 59.8% · vs Auto 90.4%",
+        "metric_zh": "抗手操 20.9 手 · 抗自动 19.4 手",
+        "metric_en": "vs Manual 20.9t · vs Auto 19.4t",
+        "modes": [
+          {
+            "kind": "manual",
+            "label_zh": "抗手操攻方",
+            "label_en": "vs Manual Raider",
+            "value_zh": "59.8% (299/500)",
+            "value_en": "59.8% (299/500)",
+            "detail_zh": "20.9 手 · 2.47/3 存活",
+            "detail_en": "20.9t · 2.47/3 alive"
+          },
+          {
+            "kind": "auto",
+            "label_zh": "抗自动攻方",
+            "label_en": "vs Auto Raider",
+            "value_zh": "90.4% (452/500)",
+            "value_en": "90.4% (452/500)",
+            "detail_zh": "19.4 手 · 2.84/3 存活",
+            "detail_en": "19.4t · 2.84/3 alive"
+          }
+        ],
+        "mode_note_zh": "注：游戏内金库防守固定为自动托管（无法手操守库），上述为分别遭遇 5 套顶配手操/自动攻方时的守率。",
+        "mode_note_en": "Note: Your vault always defends on Auto-Play in-game; numbers compare 5 elite Manual vs Auto attackers.",
+        "benchmark_zh": "Lv.99 顶配自动守军 (+20%) vs 5 套顶配攻方（各模拟 100 场）",
+        "benchmark_en": "Lv.99 Scarce-Legendary Auto Vault (+20%) vs 5× Meta raiders (100 runs each)",
         "sim_preset": "build_heist_def_endgame"
       },
       "zees": [
@@ -1792,18 +2026,18 @@
         {
           "id": "100620000",
           "label_zh": "Nina Wach'a（号角 · 最优守库副手，约 $105）",
-          "label_en": "Nina Wach'a (BiS Defense Off-Hand, ~$105)"
+          "label_en": "Nina Wach'a (Best Defense Off-Hand, ~$105)"
         }
       ],
       "tips_zh": [
         "稀缺度提醒：除号角 Nina Wach'a（全服 106 件、OpenSea 有现货约 $105）外，其余 4 件创世传奇均仅 22–26 件且长期无挂单；中阶玩家请优先使用上方零传奇暗影浪人守库阵。",
-        "关键避坑：旧推荐「Sacred Inaji+Gongo+Squill + 狐花+审判法杖」抗顶配手动攻方 0.0%（0/50）惨败——审判均血会把满血队友拉下半血，白送攻方灵魂锤 +60% 斩杀。",
-        "无创世三神首选「双 Matoka + Niska」同配装：抗顶配攻方 54.0%（25.0 手），22 万+ 局大样本全池对阵守率高达 80.1%！"
+        "关键避坑：切忌用审判法杖（均血会把满血队友拉下半血，白送攻方灵魂锤 +60% 斩杀），高速强攻才是守库核心。",
+        "无创世三神首选「双 Matoka + Niska」同配装：同样抗顶配手操 59.8%（19.1 手更快）/ 抗自动 89.4%（17.3 手），日常面对各档混合进攻队同样极具压制力。"
       ],
       "tips_en": [
         "Scarcity note: Aside from Nina Wach'a (106 supply, ~$105 listed), the other 4 Genesis Legendaries have ~22–26 supply and are rarely listed; use the Zero-Legendary Umbra Ronin vault above until endgame.",
-        "Avoid trap: old Sacred Inaji+Gongo+Squill + Foxblossom+Judicator scored 0.0% (0/50)—Judicator pulls healthy allies under 50% HP right into enemy Mace +60% range.",
-        "Best non-Genesis vault: 2×Matoka+Niska with the same gear holds 54.0% vs. elite raiders (25.0t) and 80.1% across a 226k-match pool."
+        "Avoid Judicator's Staff on defense: HP equalization pulls healthy allies below 50% HP right into enemy Mace +60% execute range.",
+        "Best non-Genesis vault: 2×Matoka+Niska with the same gear also holds 59.8% vs elite Manual raiders (faster at 19.1t) and 89.4% vs Auto (17.3t)."
       ]
     }
   ]

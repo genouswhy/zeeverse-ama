@@ -53,9 +53,9 @@ Many returning or new players follow older 2024–2025 guides straight into **Du
 | Stage 2 | `LVL 1–6` / 3 waves | 800 | **`Totem Piece ×1` (#2)** + 1 relic icon | `+187` | Shows `Type Strength` chart; Sirel mentions **Aka** on turn-in |
 | Stage 3 | `LVL 2–5` / 3 waves | 70 | 2 relic icons (**no piece**) | `+198` | Popup directs you to keep clearing for the next piece |
 | Stage 4 | `LVL 2–5` / 3 waves | 670 | **Green Egg ×1 (hatches Grass `Drax` Lv.1)** + 1 relic icon | `+505` | Completes 3-Zee starter squad (Chomp / Zoomba / Drax) |
-| Stage 5 | `LVL 1–2` / 3 waves | 680 | **`Totem Piece ×1` (#3 / final)** + 1 relic icon | `+873` | Horned Grass boss (**`1,200 HP`**, unnamed on HUD) |
+| Stage 5 | `LVL 1–2` / 3 waves | 680 | **`Totem Piece ×1` (#3 / final)** + 1 relic icon | `+873` | Horned Grass boss (**`1,200 HP`**) |
 
-> Note: Stage 3–5 level ranges (`LVL 2–5` / `LVL 1–2`) are recorded verbatim from the live `v1.21.2` UI card; unhovered relic icons are left unnamed until verified.
+> Note: Stage 3–5 level ranges (`LVL 2–5` / `LVL 1–2`) match the in-game `v1.21.2` dungeon card; specific relic icon names will be added once verified.
 
 ---
 

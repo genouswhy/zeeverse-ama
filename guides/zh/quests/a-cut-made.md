@@ -8,7 +8,7 @@ status_label: 核心解锁
 order: 8
 verified_patch: 1.21.2
 verified_date: 2026-12-27
-req: 草药/萨满 Lv.25、采矿/生火 Lv.30、已解锁永恒沉眠地牢、1 只愿意献祭的链下 Zee（后续高阶内容需按实盘通行证要求）
+req: 草药/萨满 Lv.25、采矿/生火 Lv.30、已解锁永恒沉眠地牢、1 只愿意献祭的链下 Zee（后续高阶内容需按当前版本通行证要求）
 npcs: Waka、Kurei（遗迹旁山屋）、Tuno（仓库后建筑）、Kagu（锯木任务）
 regions: WAKATLAN → RUINS 熔炉废墟 → 蜿蜒山屋 → WILDS Sawmill 锯木厂 → 煤点 → Umbra 祭坛与大门
 reward_summary: 3,000 Herbalism/Shamanism XP、3,500 Mining XP、5,000 Firemaking XP、Totem Flask（卖 25k Spirit）、解锁 5v5 Stronghold of Umbra

@@ -32,8 +32,8 @@
       "effect_en": "Water Tribe Zees gain +40% DMG while above 80% HP (> 80%). v1.21.0 reworked piece stats to +30% DEF (removed ATK penalty) and -10 SPD per piece.",
       "effect_zh": "水系 Zee 在 HP > 80% 时 +40% 伤害。1.21.0 改为每件 +30% DEF（移除减攻惩罚），每件 -10 SPD。",
       "text_lag": true,
-      "note_en": "Older item metadata still displays legacy +10% DEF / -5% ATK stats.",
-      "note_zh": "旧版元数据页面仍可能显示改版前的 +10% DEF / -5% ATK，请以 1.21.0 实盘为准。",
+      "note_en": "Some older in-game tooltips still display legacy +10% DEF / -5% ATK stats.",
+      "note_zh": "游戏内部分旧说明仍可能显示改版前的 +10% DEF / -5% ATK，请以 1.21.0 实际效果为准。",
       "id": "set-uwatsi-set"
     },
     {
@@ -63,8 +63,8 @@
       ],
       "pieces": "Mask (+20% Heal + 50% overheal shield) / Top (+20% Shield) / Bottoms",
       "pieces_zh": "面具（治疗+20%且溢出50%转盾）/ 上衣（护盾+20%）/ 裤子",
-      "effect_en": "v1.21.0 update: Team-wide once-per-battle lethal save restores 10% max HP (down from 50%) after stun. Bottoms no longer resets cooldowns.",
-      "effect_zh": "1.21.0 更新：全队共享一次濒死免死，眩晕后回复 10% 最大 HP（原 50%）；裤子已不再重置技能冷却。",
+      "effect_en": "v1.21.0 update: Team-wide once-per-battle lethal save restores 10% max HP (down from 50%) after stun and no longer resets cooldowns (Soulkeeper's Bottom retains its separate 8% per-round cooldown reset).",
+      "effect_zh": "1.21.0 更新：全队共享一次濒死免死，眩晕后回复 10% 最大 HP（原 50%），且免死不再重置技能冷却（裤子单件仍保留每轮 8% 概率重置冷却）。",
       "text_lag": true,
       "note_en": "Client summary omits the exact 10% value and legacy tooltips still mention cooldown reset.",
       "note_zh": "客户端旧文案仍可能残留冷却重置或未标明 10% 恢复比例。",
@@ -84,7 +84,7 @@
       "effect_zh": "1.21.0 重做：己方 Zee 有 10% 概率闪避敌方技能（取代旧版闪避 20% 减冷却）。",
       "text_lag": true,
       "note_en": "In-game Chinese/English tooltip text still lagged behind the 1.21.0 rework.",
-      "note_zh": "游戏内部分文案仍显示旧版“闪避减 1 回合冷却”，实盘已按 1.21.0 生效。",
+      "note_zh": "游戏内部分文案仍显示旧版“闪避减 1 回合冷却”，当前版本已按 1.21.0 生效。",
       "id": "set-foxblossom-set"
     },
     {

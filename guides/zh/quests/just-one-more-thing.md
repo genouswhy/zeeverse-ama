@@ -10,7 +10,7 @@ verified_patch: 1.21.2
 verified_date: 2026-12-27
 req: 当前不可接取（历史上曾需通关经典 60 层与青苔 60 层 + 链下打火石 Flint ×1）
 npcs: Mysterious Stranger、Nightshade、HotFlame、BigLetterG（均属已暂停历史节点）
-regions: 已暂停（当前 1.21.2 实盘无有效入口）
+regions: 已暂停（当前 1.21.2 版本无有效入口）
 reward_summary: 官方已暂停（原奖励 3,000 Taming XP + Drinking Horn）
 reward_items:
 guanguan_url: https://guanguangjo.notion.site/Just-One-More-Thing-2504ff28b1e280c0862ee0b0b24d0cd8
@@ -25,7 +25,7 @@ summary: 明确提示新玩家不要被 2025 年旧视频误导跑图，同时�
 > **`Just One More Thing: The quest is disabled. Your progress is kept.`**
 
 这意味着：
-- **新玩家请直接跳过本任务**——不要照着 2025 年的旧图文攻略或旧 YouTube 视频去大世界满地图找 `Mysterious Stranger`、`Nightshade` 或 `HotFlame`，目前实盘无法正常接取推进；
+- **新玩家请直接跳过本任务**——不要照着 2025 年的旧图文攻略或旧 YouTube 视频去大世界满地图找 `Mysterious Stranger`、`Nightshade` 或 `HotFlame`，目前游戏内无法正常接取推进；
 - **已经做到一半的老玩家无需担心**：官方明确声明**已有进度全部保留**，只需静待后续版本公告重新开放即可。
 
 ---

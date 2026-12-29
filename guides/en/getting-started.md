@@ -22,8 +22,8 @@ summary: Everything a new Shaman needs: wallet setup, Energy regen, accessible s
 
 - **Energy Regen**: Restores **1 Energy per hour**, up to a natural cap of **10**. Drinking an `Energy Potion` grants +1 Energy for Classic Dungeons, campaign dungeons (`The Well`, `The Ship`, `The Wicker`), and 5v5 Umbra runs. Natural regen (24/day) is plenty for early progression—save your `Gold` instead of buying pricey Energy Potions or `Potion of Power` early on.
 - **Tier Reality Check for New Players**:
-  - Tiers (`T0 / T1 / T2`) in the [Interactive Zeedex](db:zees) measure stat ceilings and scarcity—**not** what a new player can farm in dungeons.
-  - `Matoka`, `Niska`, and `Shukti` (T1) come from early 0.1 ETH eggs with very small circulating supply; `Fipsa` and the other 5 Fox evolutions (T2) come from the limited **666-supply** `Mr. Block` chest. Never stall progression waiting for them without a secondary-market budget.
+  - The [Interactive Zeedex](db:zees) groups Zees by acquisition (`Standard Egg Pool` / `Main Quest` / `Event` / `Genesis / Rare NFT`)—high-rarity NFT Zees are **not** something new players can grind in dungeons.
+  - `Matoka`, `Niska`, and `Shukti` come from early 0.1 ETH eggs with very small circulating supply; `Fipsa` and the other 5 Fox evolutions come from the limited **666-supply** `Mr. Block` chest. Never stall progression waiting for them without a secondary-market budget.
   - **Best Accessible Standard-Pool Picks**: Prioritize **Zoomba** (the #1 5v5 dungeon AoE healer & cleanser; note it underperforms in 1-Zee auto World Boss fights—see [Mulcher Guide](guide:mulcher)), **Chomp** (Water DPS with stun bounce + untargetable burst), **Taka** (Grass AoE dispeller + shield-sustained +50% DMG), and **Drax** (forgiving taunt-shield tank). **Evolve Zoomba before Chaka**—Chaka is mainly for quests and early transition.
 - **Budget Starter Gear Path**: Start with free quest, dungeon, and forged basic gear (Bronze/Iron/Steel & common/rare pieces) → transition into **Bird Person Set** (+10% team DMG with no duplicate elements); see full F2P & endgame team/gear setups in [Recommended Builds](builds:).
 

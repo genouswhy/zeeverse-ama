@@ -250,7 +250,7 @@
           onChange(next);
         });
         slotsRow.append(el("div", { class: "trait-slot-item" }, [
-          el("span", { class: "trait-slot-idx", text: `T${i + 1}` }),
+          el("span", { class: "trait-slot-idx", text: isZh ? `词条${i + 1}` : `#${i + 1}` }),
           sel,
           lvInp,
         ]));
@@ -998,7 +998,7 @@
           [isZh ? "净需总经验" : "Total XP", "—", isZh ? "等待有效整数等级" : "Waiting for valid integer levels"],
           [isZh ? "总场次 / 消耗能量" : "Runs / Energy Needed", "—", ""],
           [isZh ? "预计战斗耗时" : "Est. Combat Time", "—", ""],
-          [isZh ? "升级溢出清空" : "Min Overflow Loss", "—", ""],
+          [isZh ? "升级溢出清空" : "Min Wasted XP", "—", ""],
         ]);
         tableBody.replaceChildren();
         return;
@@ -1017,7 +1017,7 @@
           [isZh ? `净需总经验 (Lv.${s}→${t})` : `Total XP (Lv.${s}→${t})`, "0", isZh ? "当前等级已高于目标" : "Current level exceeds target"],
           [isZh ? "总场次 / 消耗能量" : "Runs / Energy Needed", "0", ""],
           [isZh ? "预计战斗耗时" : "Est. Combat Time", "0 min", ""],
-          [isZh ? "升级溢出清空" : "Min Overflow Loss", "0", ""],
+          [isZh ? "升级溢出清空" : "Min Wasted XP", "0", ""],
         ]);
         tableBody.replaceChildren();
         return;
@@ -1036,7 +1036,7 @@
           [isZh ? `净需总经验 (Lv.${s}→${t})` : `Total XP (Lv.${s}→${t})`, "0", isZh ? `单场实得 ${fmtNum(xpPerRun)} XP / 宠` : `${fmtNum(xpPerRun)} XP / Zee / run`],
           [isZh ? "总场次 / 消耗能量" : "Runs / Energy Needed", "0", isZh ? "已达目标等级" : "Target already reached"],
           [isZh ? "预计战斗耗时" : "Est. Combat Time", "0 min", isZh ? `约 ${dungeon.sec} 秒/场` : `~${dungeon.sec}s/run`],
-          [isZh ? "升级溢出清空" : "Min Overflow Loss", "0", ""],
+          [isZh ? "升级溢出清空" : "Min Wasted XP", "0", ""],
         ]);
         tableBody.replaceChildren();
         return;
@@ -1108,7 +1108,7 @@
           isZh ? `按约 ${dungeon.sec} 秒/场估算` : `Estimated at ~${dungeon.sec}s per clear`,
         ],
         [
-          isZh ? "升级溢出清空（逐级即升）" : "Min Overflow Loss",
+          isZh ? "升级溢出清空（逐级即升）" : "Min Wasted XP",
           fmtNum(totalWasted),
           isZh ? "达线立刻升级，囤积经验会浪费更多！" : "Upgrade right away—hoarding XP wastes far more!",
         ],
@@ -1407,7 +1407,7 @@
             ? `../tools/battle-simulator.html?preset=${encodeURIComponent(simPreset)}`
             : (b.mode === "mulcher" ? "../guides/mulcher.html" : "");
           const ctaText = simPreset
-            ? (isZh ? "🎮 一键导入模拟器实测 →" : "🎮 Load in Battle Simulator →")
+            ? (isZh ? "🎮 一键导入模拟器试试 →" : "🎮 Try in Battle Simulator →")
             : (isZh ? "🌿 查看 Mulcher 完整机制与掉落 →" : "🌿 Read Full Mulcher Guide →");
           return el("article", { class: `build-card ${tier}` }, [
             el("div", { class: "build-head" }, [
@@ -1421,11 +1421,24 @@
             ]),
             ev
               ? el("div", { class: "build-evidence-strip" }, [
-                  el("div", { class: "build-ev-metrics" }, [
-                    el("span", { class: "build-ev-wr", text: isZh ? ev.win_rate_zh : ev.win_rate_en }),
-                    el("span", { class: "build-ev-stat", text: isZh ? ev.metric_zh : ev.metric_en }),
-                  ]),
-                  el("span", { class: "build-ev-bench", text: isZh ? `实证基准：${ev.benchmark_zh}` : `Benchmark: ${ev.benchmark_en}` }),
+                  Array.isArray(ev.modes) && ev.modes.length
+                    ? el("div", { class: "build-ev-modes" }, ev.modes.map((m) =>
+                        el("div", { class: `build-ev-chip ${m.kind || "auto"}` }, [
+                          el("span", { class: "build-ev-chip-tag", text: isZh ? m.label_zh : m.label_en }),
+                          el("span", { class: "build-ev-chip-val", text: isZh ? m.value_zh : m.value_en }),
+                          (isZh ? m.detail_zh : m.detail_en)
+                            ? el("span", { class: "build-ev-chip-sub", text: isZh ? m.detail_zh : m.detail_en })
+                            : null,
+                        ])
+                      ))
+                    : el("div", { class: "build-ev-metrics" }, [
+                        el("span", { class: "build-ev-wr", text: isZh ? ev.win_rate_zh : ev.win_rate_en }),
+                        el("span", { class: "build-ev-stat", text: isZh ? ev.metric_zh : ev.metric_en }),
+                      ]),
+                  (isZh ? ev.mode_note_zh : ev.mode_note_en)
+                    ? el("span", { class: "build-ev-note", text: isZh ? ev.mode_note_zh : ev.mode_note_en })
+                    : null,
+                  el("span", { class: "build-ev-bench", text: isZh ? `测试条件：${ev.benchmark_zh}` : `Test setup: ${ev.benchmark_en}` }),
                 ])
               : null,
             el("p", { style: "margin:0;color:var(--muted);font-size:.92rem", text: isZh ? b.summary_zh : b.summary_en }),

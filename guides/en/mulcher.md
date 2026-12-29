@@ -79,8 +79,8 @@ You do **not** need top-tier legendary gear to solo Mulcher. Understanding the *
   - Against single-target Mulcher, `Blossoming Wand of Huli Jing` (`Fox Staff`) has no second target to bounce onto;
   - The v1.21.0 **`The Mace of Souls`** (`+60% DMG` below 50% boss HP, boosting Burn too) speeds up solo kills by **~+16.7%** and beats Fox Staff by **~+9%–11%** in equal-stat 1v1 races. Save Fox Staff for multi-target dungeons and PvP.
 - **Off-Hand Choice (`The Shield of Souls` vs. `Nina Wach'a`)**:
-  - Mulcher naturally dodges ~11.5%–15% of basic attacks, which make up nearly half of total damage. Under `Pacha (+40%) + Mace (+60%)`, `Nina Wach'a`'s alternating `+25% ATK` (avg `+12.5%`, 0 base stats) suffers heavy additive dilution;
-  - The v1.21.0 **`The Shield of Souls`** (`+100 HP / +5% HP / +16 DMG / +5% DMG` + eliminates natural dodge) outperforms Nina by **~+3%–8%** expected DPS while helping hold the Pacha 80% HP threshold.
+  - Mulcher naturally dodges ~11.5%–15% of basic attacks, which make up nearly half of total damage. Under `Pacha (+40%) + Mace (+60%)`, `Nina Wach'a`'s alternating `+25% ATK` (avg `+12.5%`, 0 base stats) gives a smaller boost stacked alongside other % buffs;
+  - The v1.21.0 **`The Shield of Souls`** (`+100 HP / +5% HP / +16 DMG / +5% DMG` + eliminates natural dodge) outperforms Nina by **~+3%–8%** avg DPS while helping hold the Pacha 80% HP threshold.
 
 ## 5. Other Dungeon Boss Mechanics
 

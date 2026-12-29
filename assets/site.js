@@ -412,7 +412,7 @@ function attachGlobalSearch(inputEl, panelEl, containerEl, onNavigate = null) {
             amaHits.push({
               title: `${day} · ${labels.transcript}${p.seconds != null ? " " + formatClock(p.seconds) : ""}`,
               sub: makeSnippet(p.text, idx, terms[0].length),
-              badge: "Audio",
+              badge: isZh ? "原声" : "Audio",
               href: `${prefix}transcripts/${day}.html#${p.anchor}`,
             });
             break;

@@ -184,7 +184,7 @@ COPY = {
         "portal_intro": "新手入门导览、独立任务攻略与常用 Build 推荐、带实机原画的 Zee 全图鉴（含属性克制）与 {items_count} 物品装备库、独立代币与经济专区、升级计算器及全部 {ama_count} 期双语 AMA 原声。",
         "global_placeholder": "全站搜索：宠物 / {items_count} 物品 / 任务 / Build / 攻略 / {ama_count} 期 AMA…",
         "global_label": "搜索全站攻略、图鉴、物品与 AMA 转录",
-        "patch_label": f"当前实盘 v{CURRENT_PATCH} 要点",
+        "patch_label": f"当前版本 v{CURRENT_PATCH} 要点",
         "patch_items": (
             "Mulcher 30 分钟刷新 · 日上限 100 次",
             "木匠额外付金币秒做",
@@ -195,7 +195,7 @@ COPY = {
         "guides_heading": "新手入门与专题攻略",
         "all_guides": "进入新手入门专区 →",
         "credits_heading": "特别致谢：社区原创攻略作者",
-        "spotlight_heading": "最新 AMA 原声与实证模拟器",
+        "spotlight_heading": "最新 AMA 原声与配队模拟器",
         "stats": ("报告期数", "时间跨度", "语言版本"),
         "issue": "第 {number} 期",
         "sections": "{count} 节",
@@ -309,7 +309,7 @@ def html_page(
             "keys": {"zees", "items", "treasure"},
             "items": [
                 ("zees", words["nav_zees"], "27 宠面板、随从被动与 7 属性克制" if is_zh else "27 Zees, follower perks & wheel", root + loc + "db/zees.html"),
-                ("items", words["nav_items"], "9 套实盘套装与 408 物品原画" if is_zh else "9 gear sets & 408 official items", root + loc + "db/items.html"),
+                ("items", words["nav_items"], "9 套套装效果与 408 物品原画" if is_zh else "9 gear sets & 408 official items", root + loc + "db/items.html"),
                 ("treasure", words["nav_treasure"], "9 处 v1.21+ 实拍线索与挖宝站位" if is_zh else "9 verified parchment clue spots", root + loc + "tools/treasure-maps.html"),
             ],
         },
@@ -742,7 +742,7 @@ GUIDE_SOURCE_CREDITS = {
     "getting-started": {
         "zh": {
             "title": "🙏 原始内容致谢与直达链接（關關 GuanGuan · @jaydenyapTV）",
-            "desc": "本页新手账号/钱包流程与全部 10 条经典任务攻略核心参考自社区作者 關關（GuanGuan）Notion 攻略与 Jayden（@jaydenyapTV）YouTube 实机视频教程，并结合 v1.21.2 实盘更新校对重写；如需完整图文截图或实机走位演示，欢迎直接访问两位作者原站：",
+            "desc": "本页新手账号/钱包流程与全部 10 条经典任务攻略核心参考自社区作者 關關（GuanGuan）Notion 攻略与 Jayden（@jaydenyapTV）YouTube 实机视频教程，并结合 v1.21.2 最新更新校对重写；如需完整图文截图或实机走位演示，欢迎直接访问两位作者原站：",
             "links": [
                 ("關關 Notion 攻略主页 ↗", "https://guanguangjo.notion.site/Zeeverse-94424c0cd9c24a6d9c23f0afba1bb48b"),
                 ("Jayden (@jaydenyapTV) 频道 ↗", "https://www.youtube.com/@jaydenyapTV"),
@@ -766,7 +766,7 @@ GUIDE_SOURCE_CREDITS = {
     "economy": {
         "zh": {
             "title": "🙏 原始内容致谢与直达链接（關關 GuanGuan · @jaydenyapTV）",
-            "desc": "本页交易体系、萨满法术表及钓鱼/烹饪/农业/草药学实操流程核心参考自 關關 Notion 攻略与 Jayden 生活技能视频（注：部分早期视频中的旧版熟鱼/锁仓规则已按 v1.21.2 实盘更新）：",
+            "desc": "本页交易体系、萨满法术表及钓鱼/烹饪/农业/草药学实操流程核心参考自 關關 Notion 攻略与 Jayden 生活技能视频（注：部分早期视频中的旧版熟鱼/锁仓规则已按 v1.21.2 最新版本更新）：",
             "links": [
                 ("關關 Notion 攻略主页 ↗", "https://guanguangjo.notion.site/Zeeverse-94424c0cd9c24a6d9c23f0afba1bb48b"),
                 ("Jayden 生活技能完整视频 ↗", "https://www.youtube.com/watch?v=nYlwO0WLAzM"),
@@ -788,7 +788,7 @@ GUIDE_SOURCE_CREDITS = {
     "evolution": {
         "zh": {
             "title": "🙏 社区来源致谢（關關 GuanGuan）",
-            "desc": "本页官网 Deposit / Mint 资产链上下流转与新手养成规划参考自 關關（GuanGuan）Notion 攻略，并结合官方进化指南与最新 AMA 口径核验：",
+            "desc": "本页官网 Deposit / Mint 资产链上下流转与新手养成规划参考自 關關（GuanGuan）Notion 攻略，并结合官方进化指南与最新 AMA 说明核验：",
             "links": [
                 ("關關 Notion 攻略主页 ↗", "https://guanguangjo.notion.site/Zeeverse-94424c0cd9c24a6d9c23f0afba1bb48b"),
                 ("Zeeverse 官方文档 ↗", "https://gamedocs.zeeverse.com/gameplay/zee"),
@@ -913,7 +913,7 @@ def guides_hub_page(locale: str, guides: list[dict], rel_path: str) -> str:
          "按阶段筛选主线三章与 10 条经典任务，直达 關關图文与 Jayden 视频章节。" if is_zh else "Filter Main Campaign Parts 1–3 and all 10 classic quests with direct GuanGuan & Jayden links.",
          f"{root}{loc}quests/index.html"),
         ("builds", "独立专区" if is_zh else "Dedicated Hub", "常用 Build 推荐（地牢 / Boss / Heist）" if is_zh else "Recommended Builds (PvE / Boss / Heist)",
-         "全部 12 套模拟器实证阵容（入门→进阶→高阶），附 4 词条加点与一键导入模拟器。" if is_zh else "12 simulator-verified Builds (Entry → Mid → Endgame) with 4-trait templates & 1-click Simulator import.",
+         "12 套推荐阵容（入门→进阶→高阶），附手操/自动双胜率、4 词条加点与一键导入模拟器。" if is_zh else "12 tested Builds (Entry → Mid → Endgame) with Manual vs Auto win rates, 4-trait templates & 1-click Simulator import.",
          f"{root}{loc}builds/index.html"),
         ("economy", "独立专区" if is_zh else "Dedicated Hub", "代币与经济（$VEE / Gold / Spirit）" if is_zh else "Token Economy ($VEE / Gold / Spirit)",
          "参考官网结构单列：互转速查器、1:1 矩阵、GEX/Marketplace 与生活技能变现。" if is_zh else "Standalone Tokenomics hub: interactive conversion pathfinder, GEX/Marketplace & life-skill earning.",
@@ -955,7 +955,7 @@ def guides_hub_page(locale: str, guides: list[dict], rel_path: str) -> str:
     hub_credit = (
         '<aside class="credit-banner" style="margin-top:1.25rem">'
         '<p class="credit-banner-title">🙏 特别致谢原创社区作者</p>'
-        '<p>本站新手入坑、全任务攻略、生活技能与早期经济资料大量取材并致谢 <strong>關關（GuanGuan）</strong> 的 Notion 图文攻略与 <strong>Jayden（@jaydenyapTV）</strong> 的 YouTube 视频教程，已结合 v1.21.2 最新实盘更新校对补充。各相关攻略页顶部均附有直达原站/原视频链接。</p>'
+        '<p>本站新手入坑、全任务攻略、生活技能与早期经济资料大量取材并致谢 <strong>關關（GuanGuan）</strong> 的 Notion 图文攻略与 <strong>Jayden（@jaydenyapTV）</strong> 的 YouTube 视频教程，已结合 v1.21.2 最新更新校对补充。各相关攻略页顶部均附有直达原站/原视频链接。</p>'
         '<div class="credit-banner-links">'
         '<a class="credit-chip" href="https://guanguangjo.notion.site/Zeeverse-94424c0cd9c24a6d9c23f0afba1bb48b" target="_blank" rel="noopener">關關的 Zeeverse Notion 攻略 ↗</a>'
         '<a class="credit-chip" href="https://www.youtube.com/@jaydenyapTV" target="_blank" rel="noopener">Jayden (@jaydenyapTV) YouTube 频道 ↗</a>'
@@ -997,8 +997,8 @@ def portal_home_page(locale: str, guides: list[dict], latest_ama: tuple, ama_cou
          f"收录全部 {zees_count} 种 Zee 实机原画、双宠对比，内置 7 属性克制盘与鸟人套检测。" if is_zh else f"All {zees_count} Zees with real EVO1/EVO2 art, compare tray, 7-element wheel & Bird Set checker.",
          f"{zees_count} Zees · 7 Elements", f"{root}{loc}db/zees.html"),
         ("builds", "常用 Build 推荐" if is_zh else "Recommended Builds",
-         "全部 12 套模拟器实证阵容（入门→进阶→高阶），覆盖地牢、Mulcher 与 Heist 攻守，支持一键导入模拟器实测。" if is_zh else "12 simulator-verified Builds (Entry → Mid → Endgame) for Dungeons, Mulcher & Heist, with 1-click Simulator import.",
-         "4 场景 · 12 套实证" if is_zh else "4 Modes · 12 Sim-Verified", f"{root}{loc}builds/index.html"),
+         "12 套推荐阵容（入门→进阶→高阶），覆盖地牢、Mulcher 与 Heist 攻守，附手操/自动双胜率并支持一键导入模拟器。" if is_zh else "12 tested Builds (Entry → Mid → Endgame) for Dungeons, Mulcher & Heist with Manual vs Auto win rates and 1-click Simulator import.",
+         "4 场景 · 12 套推荐" if is_zh else "4 Modes · 12 Tested Builds", f"{root}{loc}builds/index.html"),
         ("quests", "任务攻略专区" if is_zh else "Quests Hub",
          "主线三段战役与 10 条经典支线筛选速查，每条直链 關關图文与 Jayden 视频。" if is_zh else "Main Campaign Parts 1–3 & 10 filterable quests with GuanGuan & Jayden direct links.",
          "Campaign + 10 Quests", f"{root}{loc}quests/index.html"),
@@ -1006,7 +1006,7 @@ def portal_home_page(locale: str, guides: list[dict], latest_ama: tuple, ama_cou
          "$VEE / Gold / Spirit / $FOREST 体系、交互互转速查器与生活技能变现。" if is_zh else "$VEE / Gold / Spirit / $FOREST overview, live conversion pathfinder & life-skill income.",
          "1:1 Matrix · Pathfinder", f"{root}{loc}economy/index.html"),
         ("items", f"装备与 {items_count} 物品原画库" if is_zh else f"Gear & {items_count} Items Art DB",
-         f"9 套实盘套装、1.21 核心武器与全部 {items_count} 官方物品均配实机原画图标。" if is_zh else f"9 official sets, v1.21 weapons & all {items_count} official items with real artwork.",
+         f"9 套套装效果、1.21 核心武器与全部 {items_count} 官方物品均配实机原画图标。" if is_zh else f"9 official sets, v1.21 weapons & all {items_count} official items with real artwork.",
          f"9 Sets · {items_count} Art Icons", f"{root}{loc}db/items.html"),
         ("xp", "升级与体力计算器" if is_zh else "XP & Energy Calculator",
          "支持 Lv.1–99 自由测算，自动识别 Lv.50→51 进化节点并提示升级溢出清空。" if is_zh else "Lv.1–99 XP, runs & regen days with automatic Lv.50→51 Evolution step handling.",
@@ -1046,9 +1046,9 @@ def portal_home_page(locale: str, guides: list[dict], latest_ama: tuple, ama_cou
     ama_badge = f"最新第 {ama_count} 期 · {day}" if is_zh else f"Latest Issue #{ama_count} · {day}"
     sim_spot_href = f"{root}{loc}tools/battle-simulator.html"
     builds_spot_href = f"{root}{loc}builds/index.html"
-    sim_spot_title = "12 套实证 Build & 3v3/5v5 战斗模拟器" if is_zh else "12 Sim-Verified Builds & Battle Simulator"
+    sim_spot_title = "12 套推荐 Build & 3v3/5v5 战斗模拟器" if is_zh else "12 Tested Builds & Battle Simulator"
     sim_spot_desc = (
-        "地牢、Mulcher 与 Heist 攻守 4 大场景均经模拟器多局实证，附每宠 4 词条 Power Up 推荐与一键导入实测。"
+        "地牢、Mulcher 与 Heist 攻守 4 大场景均提供手操与自动双模式胜率对比，附每宠 4 词条加点与一键导入模拟器试玩。"
         if is_zh else
         "All 4 combat modes benchmarked into Entry → Mid → Endgame tiers with 4-trait templates and 1-click Battle Simulator replay."
     )
@@ -1137,11 +1137,11 @@ def portal_home_page(locale: str, guides: list[dict], latest_ama: tuple, ama_cou
       </div>
     </article>
     <article class="spotlight-card">
-      <span class="badge badge-verified" style="align-self:flex-start">{"全量实证 · 互动工具" if is_zh else "Sim-Verified · Interactive"}</span>
+      <span class="badge badge-verified" style="align-self:flex-start">{"模拟测试 · 互动工具" if is_zh else "Tested · Interactive"}</span>
       <h3>{escape(sim_spot_title)}</h3>
       <p>{escape(sim_spot_desc)}</p>
       <div class="spotlight-links">
-        <a class="btn-link primary" href="{builds_spot_href}">{"查看 12 套实证 Build" if is_zh else "Browse 12 Verified Builds"} →</a>
+        <a class="btn-link primary" href="{builds_spot_href}">{"查看 12 套推荐 Build" if is_zh else "Browse 12 Tested Builds"} →</a>
         <a class="btn-link" href="{sim_spot_href}">{"打开战斗模拟器" if is_zh else "Open Battle Simulator"}</a>
       </div>
     </article>
@@ -1348,7 +1348,7 @@ def items_db_page(locale: str, items_data: dict, gear_data: dict, media_manifest
   <div class="hero-top"><p class="kicker">Zeeverse · {"装备与全量物品库" if is_zh else "Gear Sets & Official Items DB"}</p>
   <span class="patch-pill">v{CURRENT_PATCH} · {n_items} Items</span></div>
   <h1>{f"9 大套装、1.21 核心装备与 {n_items} 官方物品速查" if is_zh else f"9 Official Sets, v1.21 Gear & {n_items} Official Items"}</h1>
-  <p class="intro">{f"集合 1.21.0 装备平衡实盘口径（标出游戏内滞后文案）、萨满收藏家等级加成，以及 {n_items} 件官方目录物品精确检索。" if is_zh else f"Live v1.21.0+ set & weapon rules (flagging lagged client text), Shaman Collector Rank bonus, and searchable catalog of all {n_items} official items."}</p>
+  <p class="intro">{f"集合 1.21.0 装备平衡实际效果（标出游戏内滞后文案）、萨满收藏家等级加成，以及 {n_items} 件官方目录物品精确检索。" if is_zh else f"Live v1.21.0+ set & weapon rules (flagging lagged client text), Shaman Collector Rank bonus, and searchable catalog of all {n_items} official items."}</p>
 </section>
 
 <div id="items-app">
@@ -1361,7 +1361,7 @@ def items_db_page(locale: str, items_data: dict, gear_data: dict, media_manifest
     <div class="alert-banner info" style="margin-top:0">
       {"💡 平民配装与 Taming 门槛提示：Common 青铜/铁/钢装、戒指、项链与生活工具均无驯服等级（Taming）门槛；高阶装备需对应 Taming 等级（15–70 级），且升级 Taming 在 PvE 副本可为全队免费提供最高 +10% HP/DMG/DEF 加成！平民中期优先看 Bird Person 鸟人套 + The Claw + Ceremonial Shield（暗影礼仪盾）。" if is_zh else "💡 Budget Gear & Taming Rules: Common Bronze/Iron/Steel gear, rings, necklaces & tools have ZERO Taming requirement. Higher-tier gear requires Taming Lv.15–70, and leveling Taming grants up to +10% free HP/DMG/DEF across all PvE modes! Mid-game value picks: Bird Person Set + The Claw + Ceremonial Shield."}
     </div>
-    <h2>{"9 套官方套装实盘效果（标出滞后文案）" if is_zh else "9 Official Equipment Sets (Live-Verified)"}</h2>
+    <h2>{"9 套官方套装当前效果（标出滞后文案）" if is_zh else "9 Official Equipment Sets (v1.21.0+)"}</h2>
     <div id="sets-grid" class="gear-grid" style="margin-top:.8rem"></div>
     <h2 style="margin-top:2.2rem">{"1.21.0 核心武器、盾牌与特殊面具速查" if is_zh else "Key Weapons, Off-Hands & Masks (v1.21.0 Updated)"}</h2>
     <div id="key-gear-grid" class="gear-grid" style="margin-top:.8rem"></div>
@@ -1372,7 +1372,7 @@ def items_db_page(locale: str, items_data: dict, gear_data: dict, media_manifest
 
   <section id="panel-catalog" class="portal-section" hidden>
     <div class="alert-banner info" style="margin-top:0">
-      {"ℹ️ 说明：本目录文本同步自官方元数据，部分经过 v1.21.0 平衡重做的装备（如 Soulkeeper、Foxblossom、Uwatsi、灵魂钉头锤/盾等）请以「9 套套装与核心装备」页的实盘核验口径为准。" if is_zh else "ℹ️ Note: Descriptions below sync from official item metadata. For gear rebalanced in v1.21.0 (Soulkeeper, Foxblossom, Uwatsi, Mace/Shield of Souls, etc.), refer to the live-verified 'Sets & Key Gear' tab."}
+      {"ℹ️ 说明：本目录文本同步自官方物品说明，部分经过 v1.21.0 平衡重做的装备（如 Soulkeeper、Foxblossom、Uwatsi、灵魂钉头锤/盾等）请以「9 套套装与核心装备」页的实际效果为准。" if is_zh else "ℹ️ Note: Descriptions below sync from official item tooltips. For gear rebalanced in v1.21.0 (Soulkeeper, Foxblossom, Uwatsi, Mace/Shield of Souls, etc.), refer to the live-verified 'Sets & Key Gear' tab."}
     </div>
     <div class="controls-panel">
       <div class="filter-row">
@@ -1434,7 +1434,7 @@ def xp_calculator_page(locale: str, xp_data: dict) -> str:
     <div class="field"><label for="xp-dungeon">{"刷经验地牢" if is_zh else "Farming Dungeon"}</label><select id="xp-dungeon">{dung_opts}</select></div>
     <label class="check-field"><input id="xp-llama" type="checkbox"><span>{"佩戴 Curve Llama Mask (+50% 战斗 XP · 限量可选)" if is_zh else "Equip Curve Llama Mask (+50% XP · optional NFT)"}</span></label>
     <div class="field">
-      <label for="xp-rank"><span>{"萨满收藏家加成（0% 为纯平民基线）" if is_zh else "Shaman Collector Bonus (0% = F2P baseline)"}</span><strong id="xp-rank-val">+0%</strong></label>
+      <label for="xp-rank"><span>{"萨满收藏家加成（0% 为无收藏加成）" if is_zh else "Shaman Collector Bonus (0% = No Bonus)"}</span><strong id="xp-rank-val">+0%</strong></label>
       <input id="xp-rank" type="range" min="0" max="100" step="5" value="0">
     </div>
     <div class="alert-banner" style="margin-bottom:0">
@@ -1479,7 +1479,7 @@ def links_page(locale: str, rel_path: str) -> str:
          "官方门户、游戏介绍、世界观与活动入口。" if is_zh else "Main official Zeeverse portal, lore, events, and ecosystem links.",
          "https://zee-verse.com/", "zee-verse.com"),
         ("🎮", "网页版直接游玩" if is_zh else "Play in Browser", "Web Client",
-         "官方 WebGL 客户端入口，无需下载即可直连大世界。" if is_zh else "Official browser client—jump straight into Zeme with no download.",
+         "官方网页版客户端，无需下载即可直连大世界。" if is_zh else "Official browser client—jump straight into Zeme with no download.",
          "https://play.zeeverse.com/", "play.zeeverse.com"),
         ("📘", "官方游戏文档 & 图鉴" if is_zh else "Official Game Docs", "Game Docs",
          "官方 Zeedex 基础面板、技能说明、机制与开发路线图。" if is_zh else "Official Zeedex base stats, gameplay mechanics, and live roadmap.",
@@ -1589,14 +1589,14 @@ def links_page(locale: str, rel_path: str) -> str:
 <section class="portal-section">
   <div class="section-head">
     <h2>{"三、本站维护者（站长主页）" if is_zh else "3. Site Maintainer"}</h2>
-    <span style="color:var(--muted);font-size:.84rem">{"攻略纠错、实盘数据核对与新工具建议欢迎随时交流" if is_zh else "Feedback, patch corrections, and new tool ideas are always welcome"}</span>
+    <span style="color:var(--muted);font-size:.84rem">{"攻略纠错、数据核对与新工具建议欢迎随时交流" if is_zh else "Feedback, patch corrections, and new tool ideas are always welcome"}</span>
   </div>
   <article class="maintainer-card">
     <div class="credit-card-top">
       <h3>{"@genouswhy · Zeeverse 玩家攻略百科 & AMA 档案站长" if is_zh else "@genouswhy · Zeeverse Guide Hub & AMA Archive Maintainer"}</h3>
       <span class="badge badge-mono">Maintainer</span>
     </div>
-    <p>{"持续整理双语社区 AMA 原声转录、v1.21+ 实盘机制核验、Zee 全图鉴与 3v3/5v5 战斗模拟器、以及藏宝图点位整理。欢迎在 X / Twitter 上交流攻略心得、反馈页面问题或提交新的藏宝图与实测线索！" if is_zh else "Maintaining the bilingual AMA audio archive, v1.21+ gameplay guides, Zeedex & 3v3/5v5 Battle Simulator, and Treasure Map tracker. Reach out on X / Twitter for strategy chats, bug reports, or new dig spot tips!"}</p>
+    <p>{"持续整理双语社区 AMA 原声转录、v1.21+ 游戏机制核验、Zee 全图鉴与 3v3/5v5 战斗模拟器、以及藏宝图点位整理。欢迎在 X / Twitter 上交流攻略心得、反馈页面问题或提交新的藏宝图与实测线索！" if is_zh else "Maintaining the bilingual AMA audio archive, v1.21+ gameplay guides, Zeedex & 3v3/5v5 Battle Simulator, and Treasure Map tracker. Reach out on X / Twitter for strategy chats, bug reports, or new dig spot tips!"}</p>
     <div class="spotlight-links">
       <a class="btn-link primary" href="https://x.com/genouswhy" target="_blank" rel="noopener">{"𝕏 访问站长推特 @genouswhy ↗" if is_zh else "𝕏 Follow @genouswhy on X ↗"}</a>
       <a class="btn-link" href="https://github.com/genouswhy/zeeverse-ama" target="_blank" rel="noopener">{"GitHub 仓库 ↗" if is_zh else "GitHub Repo ↗"}</a>
@@ -1739,9 +1739,9 @@ def battle_simulator_page(
     <span class="patch-pill">v{CURRENT_PATCH} · 27 Zees · 7-Slot Gear</span>
   </div>
   <h1>{"Zee 阵容、装备面板与自动战斗模拟器" if is_zh else "Zee Lineup, Equipped Panel & Auto-Battle Simulator"}</h1>
-  <p class="intro">{"自由搭配双方 7 槽萨满装备、3v3 或 5v5 出战阵容及每只 Zee 的等级与 4 词条 Power Up（Lv.0–20），实时查看叠加装备后的最终面板；支持标准自动、智能集火与「战术前瞻（拟人手操）」多档 AI 单局与批量多局模拟（最高 1,000 局），任意一局均可回看血量护盾曲线与逐手战斗日志。" if is_zh else "Configure both sides' 7-slot Shaman gear, 3v3 or 5v5 teams, Zee levels, and 4-Trait Power Ups (Lv.0–20) to preview live equipped panels. Run single or batch simulations (up to 1,000 matches) with Standard Auto, Smart Focus, or Human-Like Tactical Lookahead AI, and inspect HP curves and turn-by-turn logs."}</p>
+  <p class="intro">{"自由搭配双方 7 槽萨满装备、3v3 或 5v5 出战阵容及每只 Zee 的等级与 4 词条 Power Up（词条等级 0–20），实时查看叠加装备后的最终面板；支持从普通自动到聪明手操等多档电脑对手单局与批量模拟（最高 1,000 局），任意一局均可回看血量护盾曲线与逐手战斗日志。" if is_zh else "Configure both sides' 7-slot Shaman gear, 3v3 or 5v5 teams, Zee levels, and 4-Trait Power Ups (Trait Lv.0–20) to preview live equipped panels. Run single or batch simulations (up to 1,000 matches) against Auto-Play through Smart Manual or Master AI opponents, and inspect HP curves and turn-by-turn logs."}</p>
   <div class="alert-banner info" style="margin-top:.85rem;margin-bottom:0">
-    {"💡 推演规则口径（v1.21.2）：内置全部 27 种 Zee 的技能与 1.21.0+ 装备/套装机制（灵魂免死 10%、大脚怪 40% 破盾爆、灵魂锤 <50% +60% 攻、宝藏普攻穿防 25%、狐花 10% 技能闪避、审判每轮均血、号角 25% 攻防交替、暗影/帕查/乌瓦齐/乌鲁米/主机/鸟人套等），纯浏览器本地确定性计算，不连接钱包与游戏账号。" if is_zh else "💡 Simulation Model (v1.21.2): Models all 27 Zee kits and live v1.21.0+ gear/set mechanics (Soulkeeper 10% save, Sasquatch 40% shield shatter, Mace +60% execute, Treasure 25% basic pierce, Foxblossom 10% skill dodge, Judicator HP equalize, Nina ±25% stance swap, Umbra/Pacha/Uwatsi/Ullumi/Mainframe/Bird sets). Runs 100% locally in your browser with deterministic seeds."}
+    {"💡 模拟规则说明（v1.21.2）：内置全部 27 种 Zee 的技能与 1.21.0+ 装备/套装机制（灵魂免死 10%、大脚怪 40% 破盾爆、灵魂锤 <50% +60% 攻、宝藏普攻穿防 25%、狐花 10% 技能闪避、审判每轮均血、号角 25% 攻防交替、暗影/帕查/乌瓦齐/乌鲁米/主机/鸟人套等）；所有计算都在你的浏览器里完成，无需登录或连接钱包。" if is_zh else "💡 Battle Rules (v1.21.2): Models all 27 Zee kits and live v1.21.0+ gear/set mechanics (Soulkeeper 10% save, Sasquatch 40% shield shatter, Mace +60% execute, Treasure 25% basic pierce, Foxblossom 10% skill dodge, Judicator HP equalize, Nina ±25% stance swap, Umbra/Pacha/Uwatsi/Ullumi/Mainframe/Bird sets). Runs 100% locally in your browser—no login or wallet needed."}
   </div>
 </section>
 
@@ -1956,12 +1956,12 @@ def builds_hub_page(locale: str, builds_data: dict, zees_data: dict, media_manif
     method = builds_data.get("methodology") or {}
     return f"""<main class="wrap tool-page" id="main">
 <section class="hero">
-  <div class="hero-top"><p class="kicker">Zeeverse · {"全量模拟器实证 Build 推荐" if is_zh else "Simulator-Verified Team & Gear Builds"}</p>
-  <span class="patch-pill">v{CURRENT_PATCH} · {"12 套实证 · 入门→进阶→高阶" if is_zh else "12 Sim-Verified · 3 Tiers"}</span></div>
+  <div class="hero-top"><p class="kicker">Zeeverse · {"热门 Build 推荐" if is_zh else "Recommended Team & Gear Builds"}</p>
+  <span class="patch-pill">v{CURRENT_PATCH} · {"12 套推荐 · 手操 / 自动双胜率" if is_zh else "12 Builds · Manual vs Auto WR"}</span></div>
   <h1>{"常用 Build 推荐：地牢、世界 Boss 与 Heist 攻守" if is_zh else "Recommended Builds: Dungeons, Mulcher & Heist"}</h1>
-  <p class="intro">{"告别拍脑袋配队！4 大战斗场景均经战斗模拟器多局实证，按「入门 → 进阶 → 高阶」分层给出 3 套差异化最优解，并附带每只 Zee 的 4 词条 Power Up 推荐模板；所有 3v3 / 5v5 方案均支持一键携词条与「战术前瞻 AI」导入站内模拟器实测。" if is_zh else "Zero guesswork: all 4 combat modes are empirically benchmarked into 3 differentiated tiers (Entry → Mid → Endgame), complete with per-Zee 4-Trait Power Up templates. Every 3v3 & 5v5 Build loads straight into the Battle Simulator with its traits and Tactical Lookahead AI pre-configured."}</p>
+  <p class="intro">{"告别拍脑袋配队！4 大战斗场景按「入门 → 进阶 → 高阶」给出 3 套差异化推荐，全部列出「手操 vs 自动」两种模式下的真实胜率对比（方便感受手操差距），并附每只 Zee 的 4 词条加点模板；所有 3v3 / 5v5 方案均支持一键导入站内模拟器试玩。" if is_zh else "Zero guesswork: all 4 combat modes feature 3 tiered builds (Entry → Mid → Endgame) with side-by-side Manual vs Auto win rates so you can feel the difference right away, plus per-Zee 4-Trait templates and 1-click Battle Simulator import."}</p>
   <div class="builds-method-box">
-    <strong>{"🧪 统一实证口径：" if is_zh else "🧪 Simulation Methodology:"}</strong>
+    <strong>{"🧪 测试规则说明：" if is_zh else "🧪 How We Tested:"}</strong>
     <span>{escape(method.get("enemy_zh" if is_zh else "enemy_en", ""))}</span>
     <span>· {escape(method.get("player_zh" if is_zh else "player_en", ""))}</span>
     <span>· {escape(method.get("mulcher_zh" if is_zh else "mulcher_en", ""))}</span>
@@ -1975,19 +1975,19 @@ def builds_hub_page(locale: str, builds_data: dict, zees_data: dict, media_manif
 </div>
 
 <section class="portal-section">
-  <h2>{"组队与配装通用底层逻辑（模拟器实证总结）" if is_zh else "Universal Team & Gear Rules (Simulator-Verified)"}</h2>
+  <h2>{"组队与配装通用规律（模拟测试总结）" if is_zh else "Universal Team & Gear Rules (Test Takeaways)"}</h2>
   <div class="builds-rules-grid">
     <article class="builds-rule-card">
       <h3>{"1. 平民到高阶装备质变阶梯" if is_zh else "1. Verified Gear Upgrade Ladder"}</h3>
-      <p>{"前期先穿鸟人套（三系不重色 +10% 伤）+ The Claw + 暗影礼仪盾 Ceremonial Shield（HP +150/+5%）→ 单件首选 Celestial Mask（20% 吸血，解锁 Mulcher 单刷门槛）→ 补齐 Soulkeeper 2 件套（全队免死）与 The Mace of Souls（半血 +60% 斩杀），最后按场景选灵魂之盾（PvE/进攻）或号角 Nina（守库）。" if is_zh else "Start with Bird Person Set (+10% mixed DMG) + The Claw + Ceremonial Shield (+150/+5% HP) → grab Celestial Mask first (20% Lifesteal, unlocks Mulcher solos) → add 2pc Soulkeeper (team save) + Mace of Souls (+60% <50% HP) → finish with Shield of Souls (PvE/Offense) or Nina Wach'a (Vault Defense)."}</p>
+      <p>{"前期先穿鸟人套（三系不重色 +10% 伤）+ The Claw + 暗影礼仪盾 Ceremonial Shield（HP +150/+5%）→ 进阶先肝暗影自制 3 件套（可刷图纸，失血递增吸血）→ 有预算再换稀缺传奇 Celestial Mask（20% 吸血）→ 补齐 Soulkeeper 2 件套（全队免死）与 The Mace of Souls（半血 +60% 斩杀），最后按场景选灵魂之盾（PvE/进攻）或号角 Nina（守库）。" if is_zh else "Start with Bird Person Set (+10% mixed DMG) + The Claw + Ceremonial Shield (+150/+5% HP) → farm craftable Umbra 3pc (missing-HP leech) → upgrade later to ultra-scarce Celestial Mask (20% Lifesteal) → add 2pc Soulkeeper (team save) + Mace of Souls (+60% <50% HP) → finish with Shield of Souls (PvE/Offense) or Nina Wach'a (Vault Defense)."}</p>
     </article>
     <article class="builds-rule-card">
       <h3>{"2. Taming 加成与法术自动施放" if is_zh else "2. Taming PvE Bonus & Spell Auto-Cast"}</h3>
       <p>{"升级 Taming 可在所有 PvE 玩法（地牢/暗影/无尽/打野）提供最高 +10% 全队 HP/DMG/DEF（Heist 与 PvP 不生效）；刷本前可在 Spell Book 拖入常用萨满法术到 Auto-Cast 槽位，挂自动时同步补伤害并练萨满等级。" if is_zh else "Leveling Taming grants up to +10% free HP/DMG/DEF across Dungeons, Umbra, Hollow Trials & Wild battles (excluded in Heist/PvP). Drag spells into Spell Book Auto-Cast slots for extra damage and passive Shamanism XP while farming."}</p>
     </article>
     <article class="builds-rule-card">
-      <h3>{"3. 自动托管核心规律（Boss vs 守库）" if is_zh else "3. Auto-Play Laws (Boss vs. Vault Defense)"}</h3>
-      <p>{"世界 Boss Mulcher 强制 1 宠自动，盯准 2 次 Fall Season 后零回合切 Hotpot 吃 Flatten 可提升 +45% 输出；Heist 自动守库（+20%）则要反其道而行——被动乌龟阵与审判均血极易被手动集火打穿（0%–45%），高攻速全员控杀配号角 Nina 守率高出 30%–56%！" if is_zh else "Mulcher forces 1-Zee Auto—zero-turn swapping Hotpot in for Turn-3 Flatten boosts DPS +45%. In Heist Auto Defense (+20%), passive tank stacks & Judicator HP-equalize collapse to manual focus fire (0%–45%); fast all-offense/CC triads with Nina Wach'a win 30%–56% more defenses!"}</p>
+      <h3>{"3. 手操 vs 自动差距有多大？" if is_zh else "3. How Big Is the Manual vs Auto Gap?"}</h3>
+      <p>{"越级打 3v3 副本和 Heist 进攻时，手操集火控杀比挂自动高出 40%–58% 胜率（挂自动进攻几乎白送门票）；世界 Boss Mulcher 强制 1 宠自动，靠第 3 回合切 Hotpot 硬吃 Flatten 提伤 +38.4%；Heist 自动守库（+20%）则要靠全员攻控压制，遇到挂机进攻党守率高达 90%–99%！" if is_zh else "In over-level 3v3 dungeons and Heist attacks, manual play beats Auto by 40%–58% WR! Mulcher forces 1-Zee Auto (swapping Hotpot in for Turn-3 Flatten boosts DPS +38.4%), and Heist vaults (+20% Auto) win 90%–99% vs Auto raiders—just avoid passive turtle comps against smart manual attackers."}</p>
     </article>
   </div>
   <div class="spotlight-links" style="margin-top:1.1rem">

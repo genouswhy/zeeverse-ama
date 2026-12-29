@@ -8,7 +8,7 @@ status_label: 1.21.2 重做
 order: 5
 verified_patch: 1.21.2
 verified_date: 2026-12-27
-req: 完成 Mask of Roots + 伐木 Woodcutting Lv.20（旧攻略曾标 Lv.30，以实盘大树提示为准）
+req: 完成 Mask of Roots + 伐木 Woodcutting Lv.20（旧攻略曾标 Lv.30，以游戏内大树提示为准）
 npcs: Tima（戴面具可见）、Oru、Ashurak（Well of Mirages / Well of Mire）
 regions: 山崖通道（铜矿附近）→ Well of the Plains → Well of Mirages（MEADOW 北）→ Well of Mire（PEAK 东）
 reward_summary: 解锁 Soulcrafting 制魂与 Shamanism 萨满技能、Essence of Earth/Fire/Water、50× Soul of Ruin 及大量技能 XP
@@ -29,7 +29,7 @@ summary: 完整同步 1.21.2 最新重做规则：从戴 Mask of Roots 见 Tima�
 ## 出发前准备清单
 
 - **前置任务**：必须先完成 [Mask of Roots](quests:mask-of-roots) 并随身携带 **`Mask of Roots`**。
-- **技能等级**：官方 `gamedocs` 与砍树实录均为 **`Woodcutting（伐木）Lv.20`**（早年部分图文攻略曾写 Lv.30，若遇更新变动请以树干实际交互提示为准）；建议主力 Zee 达到 **Lv.25–30+** 应对灵泉守卫战。
+- **技能等级**：官方游戏文档与实测要求均为 **`Woodcutting（伐木）Lv.20`**（早年部分图文攻略曾写 Lv.30，若遇更新变动请以树干实际交互提示为准）；建议主力 Zee 达到 **Lv.25–30+** 应对灵泉守卫战。
 - **随身道具**：
   - **`Mask of Roots`**（必须佩戴才能看见任务 NPC **Tima**，同时方便顺手刷 `Empty Soul`）；
   - 斧头（`Axe`）；
@@ -47,7 +47,7 @@ summary: 完整同步 1.21.2 最新重做规则：从戴 Mask of Roots 见 Tima�
 3. 使用斧头（`Woodcutting Lv.20`）砍倒大树，树干倒下后会直接架起一座通往高处的独木桥，跨过缺口与高处 NPC 及 **`Oru`** 对话推进剧情。
 
 ### 第二阶段：获取 Empty Soul 并在灵泉（Well）学会 Soulcrafting 制魂
-1. 若背包里 `Empty Soul` 数量不足：直接**戴着 `Mask of Roots`** 在大世界击败任意等级的野生 Zee，每次胜利必得 **1 个 `Empty Soul`**（1.21.2 实盘福利），凑足 3–6 个以上最稳妥。
+1. 若背包里 `Empty Soul` 数量不足：直接**戴着 `Mask of Roots`** 在大世界击败任意等级的野生 Zee，每次胜利必得 **1 个 `Empty Soul`**（1.21.2 当前版本福利），凑足 3–6 个以上最稳妥。
 2. 跟随指引获得初始精华 **`Essence of Earth`**（以及相关任务 `Soul of Ruin`），打开大地图用 Legend 搜索 **`Well of the Plains`**（位于东部 `WILDS` 最东端，1.21.0 新地图三座灵泉分布于 `MEADOW` 北、`PEAK` 东、`WILDS` 东，善用地图搜索框定位最准）。
 3. 在灵泉交互界面将 `Empty Soul` 与元素精华合成为对应的元素灵魂（如 `Soul of Earth`），正式解锁 **Soulcrafting（制魂）** 技能。
 4. 回到 **`Tima`** 处学习 **Shamanism（萨满教）** 基础法术，并确认法术书（Spell Book）里已有对应破盾法术，同时背包带足 **黑色 `Soul of Ruin` + 对应元素灵魂球**。

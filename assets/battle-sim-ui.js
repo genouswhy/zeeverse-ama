@@ -133,15 +133,15 @@
     auto: isZh ? "标准自动模式" : "Standard Auto-Play",
     spell: isZh ? "偏好技能自动" : "Skill-First Auto",
     focus: isZh ? "智能集火自动" : "Smart Focus Auto",
-    tactical: isZh ? "战术前瞻（拟人手操）" : "Tactical Lookahead (Human-Like)",
-    expectimax: isZh ? "深度推演（多步博弈树 · 高分支有界采样）" : "Deep Search (Bounded Expectimax)",
+    tactical: isZh ? "聪明手操（模拟老玩家）" : "Smart Manual (Experienced Player)",
+    expectimax: isZh ? "极限思考（多回合深算 · 较慢）" : "Master AI (Deep Thinking · Slower)",
   };
   const AI_SHORT = {
     auto: isZh ? "标准自动" : "Standard Auto",
     spell: isZh ? "偏好技能" : "Skill-First",
     focus: isZh ? "智能集火" : "Smart Focus",
-    tactical: isZh ? "战术前瞻" : "Tactical",
-    expectimax: isZh ? "深度推演（有界 Expectimax）" : "Deep Search (Bounded Expectimax)",
+    tactical: isZh ? "聪明手操" : "Smart Manual",
+    expectimax: isZh ? "极限思考" : "Master AI",
   };
   const isExpectimaxCfg = (cfg) => Boolean(cfg && ((cfg.sideA && cfg.sideA.ai === "expectimax") || (cfg.sideB && cfg.sideB.ai === "expectimax")));
   const canUseWorker = () => typeof Worker !== "undefined" && location.protocol !== "file:";
@@ -364,11 +364,15 @@
         batchInput,
       ]),
       el("div", { class: "sim-group" }, [
-        el("span", { class: "filter-label", text: "Seed" }),
+        el("span", {
+          class: "filter-label",
+          text: isZh ? "对局编号" : "Match Code",
+          title: isZh ? "相同编号可复现完全一致的战斗结果" : "Same code replays the exact same battle",
+        }),
         seedInput,
         el("button", {
           type: "button", class: "mini-lv-btn", text: "🎲",
-          title: isZh ? "随机新种子" : "Randomize Seed",
+          title: isZh ? "随机生成新编号" : "Randomize Match Code",
           onclick: () => {
             state.seed = Math.floor(Math.random() * 900000) + 10000;
             seedInput.value = String(state.seed);
@@ -396,11 +400,11 @@
       if (expOn) {
         hint.textContent = canUseWorker()
           ? (isZh
-              ? "🧠 已启用「深度推演（有界 Expectimax）」：通过后台 Web Worker 多线程计算不卡界面，批量上限 100 局，支持随时取消或重启。"
-              : "🧠 Deep Search (Bounded Expectimax) active: runs off-thread in Web Workers (up to 100 matches/batch, cancellable anytime).")
+              ? "🧠 已开启「极限思考」：将在后台计算，不卡页面（单批最多 100 局，可随时取消）。"
+              : "🧠 Master AI enabled: calculates in the background so the page stays smooth (up to 100 matches/batch, cancel anytime).")
           : (isZh
-              ? "⚠️ 本地 file:// 协议无法启动 Web Worker，为防止页面卡死，「深度推演」仅支持在 HTTP/HTTPS 站点运行；其余 4 档 AI 可正常使用。"
-              : "⚠️ Web Workers are blocked on local file:// URLs. To prevent freezing the UI, Deep Search requires HTTP/HTTPS; the other 4 AI modes still work locally.");
+              ? "⚠️ 直接双击本地文件打开时，浏览器不允许后台多核计算。「极限思考」请在线上攻略站使用；其他 4 档模式可正常本地运行。"
+              : "⚠️ Opening this page directly from your disk blocks background calculation. Use the online site for Master AI; the other 4 modes work offline.");
       }
     }
     for (const chip of toolbar.querySelectorAll(".sim-count-chip")) {
@@ -550,7 +554,7 @@
         onChange(next);
       });
       slotsGrid.append(el("div", { class: "trait-slot-item" }, [
-        el("span", { class: "trait-slot-idx", text: `T${i + 1}` }),
+        el("span", { class: "trait-slot-idx", text: isZh ? `词条${i + 1}` : `#${i + 1}` }),
         sel,
         lvSel,
       ]));
@@ -755,7 +759,7 @@
         condNotes.push(isZh ? `灵魂锤目标<50%血面板攻: ${fmt(panel.final.executeDmg)}` : `Mace <50% target ATK: ${fmt(panel.final.executeDmg)}`);
       }
       if (panel.base.estimated) {
-        condNotes.push(isZh ? `Rako 攻防速待官方补全，模拟采用估算基线` : `Rako ATK/DEF/SPD estimated pending official table`);
+        condNotes.push(isZh ? `Rako 攻防速暂未公布，此处为参考估算值` : `Rako ATK/DEF/SPD not yet published — using estimated values`);
       }
 
       const breakdownText = [
@@ -823,7 +827,7 @@
           },
         }, [
           el("summary", {}, [
-            el("span", { text: isZh ? `📊 面板公式 & 技能 (${activeKit.length})` : `📊 Stat Formula & Kit (${activeKit.length})` }),
+            el("span", { text: isZh ? `📊 属性计算明细 & 技能 (${activeKit.length})` : `📊 Stat Breakdown & Skills (${activeKit.length})` }),
           ]),
           el("div", { class: "sim-breakdown-box" }, [
             el("ul", { class: "sim-formula-list" }, breakdownText.map((line) => el("li", { text: line }))),
@@ -874,12 +878,12 @@
         el("strong", {
           id: "sim-progress-label",
           text: p.error
-            ? (isZh ? `❌ 后台推演失败：${p.error}` : `❌ Worker error: ${p.error}`)
+            ? (isZh ? `❌ 后台计算失败：${p.error}` : `❌ Calculation failed: ${p.error}`)
             : p.cancelled
-              ? (isZh ? `⏹ 已取消深度推演（已完成 ${p.done} / ${p.total} 局）` : `⏹ Deep Search cancelled (${p.done} / ${p.total} matches completed)`)
+              ? (isZh ? `⏹ 已取消计算（已完成 ${p.done} / ${p.total} 局）` : `⏹ Calculation cancelled (${p.done} / ${p.total} matches completed)`)
               : (isZh
-                  ? `🧠 深度推演后台计算中（${p.workers} 线程）：${p.done} / ${p.total} 局 (${pct}%) · 已用 ${sec}s`
-                  : `🧠 Deep Search running (${p.workers} workers): ${p.done} / ${p.total} (${pct}%) · ${sec}s`),
+                  ? `🧠 极限思考后台计算中：${p.done} / ${p.total} 局 (${pct}%) · 已用 ${sec}s`
+                  : `🧠 Master AI calculating: ${p.done} / ${p.total} (${pct}%) · ${sec}s`),
         }),
         (!p.cancelled && !p.error)
           ? el("button", {
@@ -928,8 +932,8 @@
         class: "alert-banner",
         id: "sim-file-origin-notice",
         text: isZh
-          ? "⚠️ 检测到当前通过本地 file:// 打开页面，浏览器限制无法创建 Web Worker。为防止主线程卡死，「深度推演（有界 Expectimax）」请在本地 HTTP 服务或线上攻略站下使用；其余 4 档 AI（含战术前瞻）可直接在本地运行。"
-          : "⚠️ Local file:// origin blocks Web Workers in browsers. To avoid freezing the page, please use Deep Search (Bounded Expectimax) over HTTP/HTTPS; the other 4 AI modes work locally.",
+          ? "⚠️ 直接双击本地文件打开时，浏览器不允许后台多核计算。为避免页面卡住，「极限思考」请在线上攻略站使用；其他 4 档模式（含聪明手操）可直接本地运行。"
+          : "⚠️ Opening this page directly from your disk blocks background calculation. Please use the online site for Master AI; the other 4 modes work offline.",
       }));
       resultsWrap.scrollIntoView({ behavior: "smooth", block: "start" });
       return;
@@ -1051,6 +1055,9 @@
     const bPct = Math.round(batch.winRateB * 1000) / 10;
     const dPct = Math.round(batch.drawRate * 1000) / 10;
 
+    const timeNote = elapsedMs >= 1000
+      ? (isZh ? ` · 用时 ${(elapsedMs / 1000).toFixed(1)}s` : ` · ${(elapsedMs / 1000).toFixed(1)}s`)
+      : "";
     const aiModeTag = `A: ${AI_SHORT[cfg.sideA.ai] || cfg.sideA.ai} vs B: ${AI_SHORT[cfg.sideB.ai] || cfg.sideB.ai}`;
     const header = el("div", { class: "sim-sec-head" }, [
       el("div", {}, [
@@ -1058,8 +1065,8 @@
         el("p", {
           class: "sim-side-sub",
           text: isZh
-            ? `${cfg.format} · ${aiModeTag} · ${cfg.defenderBonus ? "Heist 攻防 (B 队 +20%)" : "公平 PvP"} · ${cfg.speedTie === "sideA" ? "同速 A 队先手" : cfg.speedTie === "sideB" ? "同速 B 队先手" : "同速随机先手"} · 起始种子 ${batch.baseSeed} · 耗时 ${elapsedMs.toFixed(1)} ms`
-            : `${cfg.format} · ${aiModeTag} · ${cfg.defenderBonus ? "Heist (Team B +20%)" : "Symmetric PvP"} · ${cfg.speedTie === "sideA" ? "Speed Tie: Team A" : cfg.speedTie === "sideB" ? "Speed Tie: Team B" : "Speed Tie: Random"} · Seed ${batch.baseSeed} · ${elapsedMs.toFixed(1)} ms`,
+            ? `${cfg.format} · ${aiModeTag} · ${cfg.defenderBonus ? "Heist 攻防 (B 队 +20%)" : "公平 PvP"} · ${cfg.speedTie === "sideA" ? "同速 A 队先手" : cfg.speedTie === "sideB" ? "同速 B 队先手" : "同速随机先手"} · 对局编号 ${batch.baseSeed}${timeNote}`
+            : `${cfg.format} · ${aiModeTag} · ${cfg.defenderBonus ? "Heist (Team B +20%)" : "Symmetric PvP"} · ${cfg.speedTie === "sideA" ? "Speed Tie: Team A" : cfg.speedTie === "sideB" ? "Speed Tie: Team B" : "Speed Tie: Random"} · Code ${batch.baseSeed}${timeNote}`,
         }),
       ]),
     ]);
@@ -1082,12 +1089,12 @@
       el("div", { class: "kpi-card" }, [
         el("div", { class: "kpi-label", text: isZh ? "A 队胜率" : "Team A Win Rate" }),
         el("div", { class: "kpi-val side-a-ink", text: `${aPct}%` }),
-        el("div", { class: "kpi-sub", text: isSingle ? (batch.winsA ? (isZh ? "本局获胜" : "Winner") : (isZh ? "本局落败" : "Defeated")) : `95% CI: ${fmtPct(batch.ciA[0], 1)}–${fmtPct(batch.ciA[1], 1)}` }),
+        el("div", { class: "kpi-sub", text: isSingle ? (batch.winsA ? (isZh ? "本局获胜" : "Winner") : (isZh ? "本局落败" : "Defeated")) : (isZh ? `波动范围约 ${fmtPct(batch.ciA[0], 1)}–${fmtPct(batch.ciA[1], 1)}` : `Est. range: ${fmtPct(batch.ciA[0], 1)}–${fmtPct(batch.ciA[1], 1)}`) }),
       ]),
       el("div", { class: "kpi-card" }, [
         el("div", { class: "kpi-label", text: isZh ? "B 队胜率" : "Team B Win Rate" }),
         el("div", { class: "kpi-val side-b-ink", text: `${bPct}%` }),
-        el("div", { class: "kpi-sub", text: isSingle ? (batch.winsB ? (isZh ? "本局获胜" : "Winner") : (isZh ? "本局落败" : "Defeated")) : `95% CI: ${fmtPct(batch.ciB[0], 1)}–${fmtPct(batch.ciB[1], 1)}` }),
+        el("div", { class: "kpi-sub", text: isSingle ? (batch.winsB ? (isZh ? "本局获胜" : "Winner") : (isZh ? "本局落败" : "Defeated")) : (isZh ? `波动范围约 ${fmtPct(batch.ciB[0], 1)}–${fmtPct(batch.ciB[1], 1)}` : `Est. range: ${fmtPct(batch.ciB[0], 1)}–${fmtPct(batch.ciB[1], 1)}`) }),
       ]),
       el("div", { class: "kpi-card" }, [
         el("div", { class: "kpi-label", text: isZh ? "平均回合 / 手数" : "Avg Rounds / Turns" }),
@@ -1108,7 +1115,7 @@
 
     // Per-Zee Telemetry Table
     const unitTable = el("details", { class: "sim-panel-details", open: true }, [
-      el("summary", { text: isZh ? "📈 全员场均战斗贡献（伤害 / 承伤 / 治疗 / 护盾 / 击杀 / 存活率）" : "📈 Per-Zee Average Combat Telemetry (DMG / Taken / Heal / Shield / Kills / Survival)" }),
+      el("summary", { text: isZh ? "📈 全员场均战斗贡献（伤害 / 承伤 / 治疗 / 护盾 / 击杀 / 存活率）" : "📈 Per-Zee Average Stats (DMG / Taken / Heal / Shield / Kills / Survival)" }),
       el("div", { class: "table-scroll", style: "margin-top:.6rem" }, [
         el("table", { class: "sim-table" }, [
           el("thead", {}, el("tr", {}, [
@@ -1274,8 +1281,8 @@
         id: "sim-replay-loading",
         class: "alert-banner info",
         text: isZh
-          ? `⏳ 正在后台 Web Worker 生成第 #${matchSummary.index} 局（Seed ${matchSummary.seed}）完整逐手战报，页面保持流畅可操作…`
-          : `⏳ Generating Match #${matchSummary.index} (Seed ${matchSummary.seed}) turn-by-turn replay in a background Web Worker…`,
+          ? `⏳ 正在后台生成第 #${matchSummary.index} 局（编号 ${matchSummary.seed}）完整逐手战报，页面保持流畅可操作…`
+          : `⏳ Generating Match #${matchSummary.index} (Code ${matchSummary.seed}) turn-by-turn replay in the background…`,
       }));
 
       const worker = new Worker(getWorkerUrl());
@@ -1317,7 +1324,7 @@
         terminateReplayWorker();
         replayWrap.replaceChildren(el("div", {
           class: "alert-banner",
-          text: isZh ? `❌ 战报回放 Worker 异常：${err && err.message ? err.message : "load failed"}` : `❌ Replay worker error`,
+          text: isZh ? `❌ 战报回放生成失败，请重试` : `❌ Replay failed, please try again`,
         }));
       };
       worker.postMessage({ type: "init", zees: DATA.zees, sim: SIM, elements: ELEMENTS });

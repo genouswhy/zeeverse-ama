@@ -15,7 +15,7 @@ summary: 一图看懂三大货币单双向互转规则、The Hoarder/GEX/Marketp
 
 ## 一、三大货币身份与精确互转矩阵
 
-1.9.0 更名后，老攻略常把 `Coins` / `Gold` / `$VEE` 混为一谈，请一律以最新权威口径为准：
+1.9.0 更名后，老攻略常把 `Coins` / `Gold` / `$VEE` 混为一谈，请一律以最新规则为准：
 
 - **`Spirit`（原 `Coins`）**：游戏内纯链下养成资源，用于升级 Zee、强化词条、孵蛋、开宝箱等日常消耗。
 - **`Gold`（原链下 `$VEE`）**：游戏客户端内显示的链下交易余额，用于在 **GEX** 与 **Marketplace** 买卖材料、装备与 Zee。
@@ -64,7 +64,7 @@ summary: 一图看懂三大货币单双向互转规则、The Hoarder/GEX/Marketp
 ### 3. 草药学与炼药（Herbalism）
 - 将 `Empty Vial`（GEX 购买或击败高阶野生 Lapsa/Fipsa 掉落）**拖到任意水域装水**得 `Vial of Water` → 与作物合成 `Potion Mix` → 加入副材料（常规产自副本 Boss 层、Mulcher 或 GEX）。
 - **1.21.2 新增 3 种采集经验药水**：分别提升 **Fishing / Woodcutting / Mining XP `+30%`**，持续 **30 分钟**，消耗采集掉落的稀有 Spirit 材料制作，**三种加成可同时生效**。
-- **常用实盘核验配方**：
+- **常用已核验配方**：
   - `Cure Sickness Potion`（Lv.1 / 20 XP）：`Sunflare Potion Mix` + `Stray Teeth`
   - `Unfinished Pink Dye`（Lv.1）：`Sunflare Potion Mix` + `Glooper`（任务需再烤制）
   - `Potion of Guarding`（Lv.4）：`Sunflare Potion Mix` + `Frozen Scales`
@@ -72,7 +72,7 @@ summary: 一图看懂三大货币单双向互转规则、The Hoarder/GEX/Marketp
   - `Potion of Swiftness`（Lv.20）：`Crimsoncap Potion Mix` + `Tickly Feather`
   - `Potion of Truth`（Lv.25 任务）：`Vial of Water` + 主城 `Tuno` 发放的紫色任务材料
   - `Potion of Power`（Lv.36）：`Tentaflora Potion Mix` + 对应副材料
-  - *口径与性价比提示*：旧版官方文档仍写老倍率（如 100%/30%），当前游戏内标准增益药水（Guarding / Fortuity / Swiftness / Power）以官方物品目录的 **12%** 为准。日常打怪或单刷世界 Boss 时，**`Potion of Power` 成本偏贵**，平民优先消耗性价比更高的 **`Potion of Fortuity`（暴击）** 与 **`Potion of Guarding`（防御）** 即可。
+  - *效果与性价比提示*：旧版官方文档仍写老倍率（如 100%/30%），当前游戏内标准增益药水（Guarding / Fortuity / Swiftness / Power）以官方物品目录的 **12%** 为准。日常打怪或单刷世界 Boss 时，**`Potion of Power` 成本偏贵**，平民优先消耗性价比更高的 **`Potion of Fortuity`（暴击）** 与 **`Potion of Guarding`（防御）** 即可。
 
 ### 4. 木匠重做（1.21.2）与萨满法术全表（Lv.1–35）
 - **木匠秒做（Woodworker Rework，1.21.2）**：支付额外金币即可瞬间将原木制作成木杆（rods）、木板（planks）与树干（trunks），零动画零等待直接进背包。
