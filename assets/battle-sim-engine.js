@@ -738,7 +738,7 @@
     const actorIdx = board.actor;
     const u = board.units[actorIdx];
     if (checkWinnerState(ctx, board) !== null) return [];
-    if (hasTag(u, "stun")) return [{ skill: "pass", target: actorIdx }];
+    if (hasTag(u, "stun") || hasTag(u, "leaf_hide")) return [{ skill: "pass", target: actorIdx }];
     const side = ctx.unitsMeta[actorIdx].side;
     const friends = liveSideState(ctx, board, side);
     const foes = liveSideState(ctx, board, 1 - side);
@@ -1169,12 +1169,12 @@
     }
 
     const calc = computeRawHitState(ctx, board, attackerIdx, targetIdx, power, o.basic);
-    const isCrit = o.basic && rt.rng.chance(aMeta.crt);
+    const isCrit = (o.basic || Boolean(o.canCrit)) && rt.rng.chance(aMeta.crt);
     if (isCrit && rt.stats) rt.stats[attackerIdx].crits += 1;
     let raw = calc.normal * (isCrit ? 2 : 1);
 
     const dmgRed = t.tags.damage_reduce;
-    if (dmgRed) raw *= (1 - dmgRed[1]);
+    if (dmgRed) raw = Math.ceil(raw * Math.max(0, 1 - dmgRed[1]) - 1e-9);
 
     const thorns = t.tags.thorns;
     const afterReflect = Math.round(resolveReflectState(ctx, board, attackerIdx, targetIdx, raw, false, rt));
@@ -1234,7 +1234,7 @@
       if (u.tags[entry] !== prior || turns < 0 || u.hp <= 0) continue;
       const kind = tagKind(entry);
       const timing = (kind === "hot" || kind === "burn") ? "round"
-        : (kind === "box" || kind === "bomb" || kind === "leaf_hide") ? "begin"
+        : (kind === "box" || kind === "bomb") ? "begin"
         : "end";
       if (timing !== phase) continue;
 
@@ -1293,15 +1293,6 @@
               }
             }
           }
-        }
-        if (kind === "leaf_hide") {
-          delete u.tags[entry];
-          const foes = liveSideState(ctx, board, 1 - uMeta.side);
-          if (rt.events) rt.events.push({ type: "leaf_ambush", source: uIdx, count: foes.length });
-          for (let f = 0; f < foes.length; f++) {
-            settleHitState(ctx, board, uIdx, foes[f], val || 75, { aimed: false, basic: false }, rt);
-          }
-          continue;
         }
         delete u.tags[entry];
         if (kind === "stun") releaseProtectionState(ctx, board, uIdx, rt);
@@ -1648,6 +1639,24 @@
       const cdVal = (ctx.skills[move.skill] && ctx.skills[move.skill].cd) || 0;
       if (cdVal > 0 && !(ctx.skills[move.skill].data && ctx.skills[move.skill].data.absorb)) {
         u.cd[move.skill] = cdVal;
+      }
+    } else if (preTags.leaf_hide && !preTags.stun) {
+      // Fall Back (LeafPile): auto-rises on Moku's next turn, hitting all enemies
+      // with fixed 70 power (can Crit 2x!) and completely replacing Moku's normal action.
+      delete u.tags.leaf_hide;
+      const foes = liveSideState(ctx, board, 1 - ctx.unitsMeta[actingIdx].side);
+      const risePower = preTags.leaf_hide[1] || 70;
+      if (rt.events) rt.events.push({ type: "leaf_ambush", source: actingIdx, count: foes.length });
+      rt.inSkillCast = true;
+      try {
+        for (let f = 0; f < foes.length; f++) {
+          if (u.hp <= 0) break;
+          if (board.units[foes[f]].hp > 0) {
+            settleHitState(ctx, board, actingIdx, foes[f], risePower, { aimed: false, basic: false, canCrit: true }, rt);
+          }
+        }
+      } finally {
+        rt.inSkillCast = false;
       }
     } else if (rt.events) {
       rt.events.push({ type: "stun_skip", actor: actingIdx });

@@ -548,7 +548,7 @@
           kind === 'spell_leech' || kind === 'reflect' || kind === 'stealth' ||
           kind === 'block' || kind === 'protected' || kind === 'splash' ||
           kind === 'thorns' || kind === 'bomb' || kind === 'bomb_all' ||
-          kind === 'leaf_hide') {
+          kind === 'leaf_hide' || kind === 'damage_reduce') {
         pressure += rate;
       } else if (kind === 'burn' || kind === 'weaken' || kind === 'wound' || kind === 'curse') {
         pressure -= rate * (kind === 'curse' ? 2 : 1);
@@ -582,6 +582,9 @@
         Object.prototype.hasOwnProperty.call(tags, 'block') ||
         Object.prototype.hasOwnProperty.call(tags, 'leaf_hide')) {
       hp += 0.20;
+    }
+    if (Object.prototype.hasOwnProperty.call(tags, 'damage_reduce')) {
+      hp += 0.10;
     }
     if (Object.prototype.hasOwnProperty.call(tags, 'stealth')) {
       hp += 0.10;
@@ -945,6 +948,12 @@
     const maxHp = adapter.maximum[actor];
     const burn = typeof adapter.burnTickDamage === 'function' ? adapter.burnTickDamage(board, actor) : 0.0;
     const netHp = u.hp + u.shield - burn;
+    const hasImmuneTaunt = taunts.some((t) => {
+      const data = (adapter.cfg[t[0]] && adapter.cfg[t[0]].data) || {};
+      return Object.prototype.hasOwnProperty.call(data, 'rise') ||
+             Object.prototype.hasOwnProperty.call(data, 'leafHide');
+    });
+    if (hasImmuneTaunt && netHp > 0) return false;
     if (netHp <= 0.22 * maxHp) return true;
     const hasSave = Object.prototype.hasOwnProperty.call(u.tags, 'kill_shield') ||
                     Object.prototype.hasOwnProperty.call(u.tags, 'protected');
@@ -963,12 +972,18 @@
     for (let t = 0; t < taunts.length; t++) {
       const skill = taunts[t][0];
       const data = (adapter.cfg[skill] && adapter.cfg[skill].data) || {};
+      if (Object.prototype.hasOwnProperty.call(data, 'rise') ||
+          Object.prototype.hasOwnProperty.call(data, 'leafHide')) {
+        return false;
+      }
       const reflect = (data.reflect && data.reflect.value != null) ? Number(data.reflect.value) : 0.0;
+      const drObj = data.damageReduction || data.damageReduce;
+      const dmgRed = (drObj && drObj.value != null) ? Number(drObj.value) : 0.0;
       const shieldGain = ((data.shield && data.shield.value != null) ? Number(data.shield.value) : 0.0) * maxHp;
       let hitSum = 0.0;
       const startIdx = (skill === 'drax_evo_1' && enemyHits.length > 0) ? 1 : 0;
       for (let h = startIdx; h < enemyHits.length; h++) hitSum += enemyHits[h];
-      const directThreat = hitSum * Math.max(0.0, 1.0 - reflect);
+      const directThreat = hitSum * Math.max(0.0, 1.0 - reflect) * Math.max(0.0, 1.0 - dmgRed);
       const margin = (netHp + shieldGain) - directThreat;
       if (margin > bestMargin) bestMargin = margin;
     }
@@ -1278,6 +1293,7 @@
     leech: { trigger: 'action', follow: false },
     burst_shield: { trigger: 'action', follow: false },
     leaf_hide: { trigger: 'action', follow: false },
+    damage_reduce: { trigger: 'action', follow: false },
     stun: { trigger: 'duration', follow: false },
     blind: { trigger: 'duration', follow: false },
     silence: { trigger: 'duration', follow: false },

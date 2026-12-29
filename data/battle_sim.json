@@ -2705,7 +2705,8 @@
         },
         "leafHide": {
           "turns": 1,
-          "aoePower": 75
+          "aoePower": 70,
+          "canCrit": true
         }
       }
     }

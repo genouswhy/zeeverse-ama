@@ -380,23 +380,36 @@ const SearchCore = require(path.join(ROOT, "assets", "battle-sim-search.js"));
   const afterNiskaHit = adapterA.advance(advAfterLeaf, ["direct_attack", 0], Engine.createRng(99));
   assert.strictEqual(afterNiskaHit.units[0].hp, hpBeforeHit, "leaf_hide must negate enemy attack");
 
-  // Advance round back to Moku's BeginTurn -> leaf_hide expires and triggers power=75 AoE leaf_ambush on all foes!
+  // Advance round back to Moku's turn -> Moku still holds leaf_hide and its only legal move is forced rise ("pass", 0)
   const bPreAmbush = simAfterLeaf.fork();
-  bPreAmbush.actor = 5; // last actor in queue -> wraps to round 2 and Moku (idx 0) BeginTurn!
+  bPreAmbush.actor = 5; // last actor in queue -> wraps to round 2 and Moku (idx 0)
   bPreAmbush.units[5].tags.stun = [1, 1];
   const rEvts = [];
-  const afterAmbush = bPreAmbush.fork();
-  Engine.stepTurn(ctx, afterAmbush, { skill: "pass", target: 5 }, Engine.createRng(55), null, [], rEvts);
-  const advAmbush = adapterA.advance(bPreAmbush, ["pass", 5], Engine.createRng(55));
-  assert(SearchCore.boardEqual(afterAmbush, advAmbush), "BeginTurn leaf_ambush + gearRounds must match 1:1");
-  assert(rEvts.some((e) => e.type === "leaf_ambush"), "BeginTurn expiry must trigger leaf_ambush");
+  const afterWrap = bPreAmbush.fork();
+  Engine.stepTurn(ctx, afterWrap, { skill: "pass", target: 5 }, Engine.createRng(55), null, [], rEvts);
+  const advWrap = adapterA.advance(bPreAmbush, ["pass", 5], Engine.createRng(55));
+  assert(SearchCore.boardEqual(afterWrap, advWrap), "Round wrap to Moku leaf_hide + gearRounds must match 1:1");
+  assert.strictEqual(afterWrap.actor, 0, "Round wrap must land on Moku (idx 0)");
+  assert.strictEqual(afterWrap.units[0].gear_rounds, 1, "gear_rounds must increment on round start");
+  assert(afterWrap.units[0].tags.leaf_hide, "leaf_hide must remain active until Moku's own turn resolves");
+  assert.deepStrictEqual(adapterA.candidates(afterWrap), [["pass", 0]], "leaf_hide must replace Moku's normal action with forced rise");
+
+  // Resolve Moku's rise turn -> fires power=70 AoE leaf_ambush (can crit!), clears leaf_hide & taunt, ticks CD 3->2, advances turn!
+  const riseEvts = [];
+  const afterAmbush = afterWrap.fork();
+  Engine.stepTurn(ctx, afterAmbush, { skill: "pass", target: 0 }, Engine.createRng(55), null, riseEvts, []);
+  const advAmbush = adapterA.advance(afterWrap, ["pass", 0], Engine.createRng(55));
+  assert(SearchCore.boardEqual(afterAmbush, advAmbush), "Moku leaf_hide rise stepTurn vs adapter.advance must match 1:1");
+  assert(riseEvts.some((e) => e.type === "leaf_ambush"), "Moku rise turn must trigger leaf_ambush");
   assert(!afterAmbush.units[0].tags.leaf_hide, "leaf_hide must clear after leaf_ambush");
-  assert.strictEqual(afterAmbush.units[0].gear_rounds, 1, "gear_rounds must increment on round start");
+  assert(!afterAmbush.units[0].tags.taunt, "taunt must clear at end of Moku rise turn");
+  assert.strictEqual(afterAmbush.units[0].cd.moku_evo_2, 2, "moku_evo_2 CD must tick 3 -> 2 on rise turn");
+  assert.strictEqual(afterAmbush.actor, 3, "Rise turn must replace Moku's action and advance to next actor (idx 3)");
   assert(
-    afterAmbush.units[3].hp < bPreAmbush.units[3].hp ||
-    afterAmbush.units[4].hp < bPreAmbush.units[4].hp ||
-    afterAmbush.units[5].hp < bPreAmbush.units[5].hp,
-    "leaf_ambush power=75 AoE must damage opposing units"
+    afterAmbush.units[3].hp < afterWrap.units[3].hp ||
+    afterAmbush.units[4].hp < afterWrap.units[4].hp ||
+    afterAmbush.units[5].hp < afterWrap.units[5].hp,
+    "leaf_ambush power=70 AoE must damage opposing units"
   );
 
   // Verify moku_evo_1 (damage_reduce), gongo_evo_1 (+50% ATK), niska_action0 (DEF debuff), and lama copy parity
@@ -795,6 +808,68 @@ const SearchCore = require(path.join(ROOT, "assets", "battle-sim-search.js"));
     assert(/battle-sim-ui\.js\?v=[0-9a-f]{12}/.test(simHtml), "Built HTML missing versioned battle-sim-ui.js");
     assert(/battle-sim-worker\.js\?v=[0-9a-f]{12}&search=[0-9a-f]{12}&engine=[0-9a-f]{12}&ai=[0-9a-f]{12}/.test(simHtml), "Built HTML missing versioned worker + dependency hashes");
   }
+}
+
+// 14. Gate 9: Moku (Molko) Fall Back (LeafPile) & Pile On verified mechanics
+{
+  assert.strictEqual(simData.skills.moku_evo_2.cd, 3, "moku_evo_2 CD must be 3");
+  assert.strictEqual(simData.skills.moku_evo_2.data.leafHide.aoePower, 70, "moku_evo_2 rise power must be 70");
+  assert.strictEqual(simData.skills.moku_evo_2.data.leafHide.canCrit, true, "moku_evo_2 rise must allow crits");
+
+  const nakedGear = presetsById.naked.slots;
+  const mokuCfg = {
+    format: "3v3",
+    defenderBonus: false,
+    sideA: { ai: "auto", ninaStart: "dmg", gear: nakedGear, team: [
+      { id: "moku", level: 51, traits: [{ stat: "crt", level: 20 }, { stat: "crt", level: 20 }] },
+    ] },
+    sideB: { ai: "auto", ninaStart: "dmg", gear: nakedGear, team: [
+      { id: "taka", level: 51, traits: [] },
+      { id: "gongo", level: 51, traits: [] },
+      { id: "drax", level: 51, traits: [] },
+    ] },
+  };
+  let leafAmbushTurns = 0;
+  let leafAmbushHits = 0;
+  let leafAmbushCrits = 0;
+  let leafHideBlocked = 0;
+  for (let seed = 9001; seed < 9061; seed++) {
+    const rep = Engine.simulateMatch(mokuCfg, zeesData, simData, elementsData, { seed, recordLog: true });
+    for (let s = 1; s < rep.log.length; s++) {
+      const entry = rep.log[s];
+      const before = rep.log[s - 1].snapshot;
+      const mokuBefore = before[0];
+      const hasLeafHideBefore = (mokuBefore.tags || []).some((t) => t.kind === "leaf_hide");
+      if (entry.actor === 0 && hasLeafHideBefore) {
+        // Rise turn MUST replace Moku's normal action (skill === "pass", fires leaf_ambush, never casts another skill)
+        assert.strictEqual(entry.skill, "pass", `Moku rise turn must replace normal action (seed ${seed} step ${s}, got ${entry.skill})`);
+        const ambushEv = (entry.events || []).find((e) => e.type === "leaf_ambush");
+        assert(ambushEv, `Moku rise turn missing leaf_ambush event (seed ${seed} step ${s})`);
+        leafAmbushTurns += 1;
+        for (const e of entry.events || []) {
+          if (e.type === "hit" && e.attacker === 0) {
+            leafAmbushHits += 1;
+            if (e.crit) leafAmbushCrits += 1;
+          }
+        }
+      }
+      if (entry.actor !== 0 && hasLeafHideBefore) {
+        // While hidden in LeafPile, Moku must take 0 damage from enemy attacks
+        for (const e of entry.events || []) {
+          if (e.type === "avoided" && e.target === 0 && e.reason === "protected") {
+            leafHideBlocked += 1;
+          }
+          if (e.type === "hit" && e.target === 0) {
+            assert.fail(`Moku took hit while in leaf_hide (seed ${seed} step ${s})`);
+          }
+        }
+      }
+    }
+  }
+  assert(leafAmbushTurns >= 10, `Expected >=10 Moku rise turns, got ${leafAmbushTurns}`);
+  assert(leafAmbushCrits >= 3, `Expected Moku Fall Back rise AoE to crit (got ${leafAmbushCrits}/${leafAmbushHits})`);
+  assert(leafHideBlocked >= 10, `Expected >=10 blocked hits during leaf_hide, got ${leafHideBlocked}`);
+  console.log(`  Gate 9 Moku Fall Back verified: ${leafAmbushTurns} rises (all replaced normal turn), ${leafAmbushCrits}/${leafAmbushHits} crits, ${leafHideBlocked} blocked hits`);
 }
 
 console.log(`ALL BATTLE SIMULATOR REGRESSION TESTS PASSED!`);
