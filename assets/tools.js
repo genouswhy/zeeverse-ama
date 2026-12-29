@@ -609,7 +609,7 @@
                 const info = PERK_BY_KEY[pk];
                 return info ? [pk, info.zh, info.en, info.desc_zh] : [pk];
               });
-          const hay = [z.name, z.evo2, z.element, ELEM_ZH[z.element] || "", z.role, ROLE_ZH[z.role] || "", z.note_en, z.note_zh, ...perkTokens, ...(z.abilities || [])].join(" ").toLowerCase();
+          const hay = [z.name, z.evo2, z.element, ELEM_ZH[z.element] || "", z.role, ROLE_ZH[z.role] || "", z.note_en, z.note_zh, ...perkTokens, ...(z.abilities || []), ...(z.abilities_zh || [])].join(" ").toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -750,11 +750,14 @@
                 ])
               : null,
             el("p", { class: "zee-note", text: isZh ? z.note_zh : z.note_en }),
-            z.abilities?.length
-              ? el("details", {}, [
-                  el("summary", { style: "cursor:pointer;font-size:.85rem;font-weight:700;color:var(--green)", text: isZh ? `展开技能原文 (${z.abilities.length})` : `Abilities (${z.abilities.length})` }),
-                  el("ul", { class: "zee-abilities" }, z.abilities.map((ab) => el("li", { text: ab }))),
-                ])
+            ((isZh && z.abilities_zh?.length) ? z.abilities_zh : (z.abilities || [])).length
+              ? (() => {
+                  const abList = (isZh && z.abilities_zh?.length) ? z.abilities_zh : (z.abilities || []);
+                  return el("details", {}, [
+                    el("summary", { style: "cursor:pointer;font-size:.85rem;font-weight:700;color:var(--green)", text: isZh ? `展开技能详情 (${abList.length})` : `Abilities (${abList.length})` }),
+                    el("ul", { class: "zee-abilities" }, abList.map((ab) => el("li", { text: ab }))),
+                  ]);
+                })()
               : null,
             el("div", { class: "zee-foot" }, [
               el("span", { text: isZh ? `${ELEM_ZH[z.element] || z.element} · ${ROLE_ZH[z.role] || z.role}` : `${z.element} · ${z.role}` }),

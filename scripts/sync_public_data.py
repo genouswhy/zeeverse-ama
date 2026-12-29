@@ -287,6 +287,129 @@ ZEE_FOLLOWER_PERKS: dict[str, dict] = {
     "shukti": {"mode": "mount", "evo1": [], "evo2": []},
 }
 
+_FOX_MULTI_ATTACK_ZH = (
+    "多重灵弹（Multi-attack）— 发射灵弹，最多可连续命中 3 次。进化效果：每次命中叠加 1 层充能，"
+    "叠满 3 层时进化技能获得「强化（Empowered）」状态。技能威力：60 · 命中次数概率：1 次 15%、2 次 70%、3 次 15%。"
+)
+
+_LLAMA_ABILITIES_ZH = [
+    "幻形复制（Shapeshifter）— 变身为选定的敌方 Zee 并持续 1 回合，复制其技能与形态。技能威力：复制目标。",
+    "三箱戏法（Monty's Box）— 藏入三个神秘箱子之一，迫使对手竞猜：猜中则自身受伤；猜错则反击伤害对手并缩短「幻形复制」冷却时间。技能威力：74。",
+]
+
+_INAJI_ABILITIES_ZH = [
+    "超凡嘲讽（Transcendence）— 嘲讽全体敌人，使自身受到的伤害减半并将另一半反弹给攻击者，每次受击叠加 1 层能量涌动（Power Surge）。被动：每次受到治疗时同样获得 1 层能量涌动。",
+    "天界回响（Empyrean Echo，CD 2）— 化作天界怒光在敌阵间瞬移打击，基础命中 1 名敌人且每层能量涌动额外多打击 1 个目标；每次命中为自身提供相当于所造成伤害 50% 的护盾。施放后消耗全部能量涌动层数。",
+]
+
+# Full Chinese translations for every Zee's abilities (1:1 aligned with English abilities order and Battle Simulator names).
+ZEE_ABILITIES_ZH: dict[str, list[str]] = {
+    "chomp": [
+        "跃鱼弹晕（Fishy Business）— 向目标发射可弹射的水弹造成伤害并眩晕首个命中目标，随后继续向其他敌人弹射（仅首目标被眩晕）。总弹射次数 = 敌方存活数 - 1。技能威力：95。",
+        "潜影利齿（Tricky Tooth · Crunch）— 潜入水下 1 回合（无法被选为目标），并使自身伤害提高 50%，持续 1 回合。",
+        "巨口啃咬（Chompion's Bite）— 强力撕咬单体目标造成伤害，并附加减益使其防御力降低 50%，持续 1 回合。",
+    ],
+    "gongo": [
+        "复苏棘刺（Rejuvenating Spines）— 为一名友方 Zee 施加 2 回合持续治疗（HoT），并使其攻击力提高 50%，持续 1 回合。技能威力：0.094。",
+        "荆棘风暴（Thorny Storm）— 对全体敌人造成伤害并尝试清除其增益效果；同时治疗全体队友并尝试清除其减益效果。",
+        "荆棘反晕盾（Groove Vibe · Tango）— 为一名友方目标施加护盾；任何攻击并伤害该护盾的敌人将被眩晕 1 回合。技能威力：0.11。",
+    ],
+    "taka": [
+        "毁灭之种（Seeds of Destruction）— 对敌方全体造成伤害，并尝试清除敌方增益效果。",
+        "坏脾气连击（Baaad Mood）— 连续攻击目标 2 次造成伤害，每次成功命中使目标下次攻击伤害降低 25%。",
+        "磐岩护盾（Rock Whisperer · Tonka）— 强化自身获得 +50% 伤害提升并生成吸收伤害的护盾；增伤效果持续至护盾被击破或增益被驱散。",
+    ],
+    "zoomba": [
+        "蜂群疗愈（Bee Positive!）— 为全队回复相当于自身最大生命值 10.7% 的血量，并尝试清除队友身上的减益效果。技能威力：0.107。",
+        "甜蜜蜂盾（Bee Sweet!）— 为全队施加吸收伤害的护盾并提供 1 回合防御力提升；若 3 回合内护盾未被击破，则发生爆炸将剩余护盾值转化为全体伤害打向敌方。",
+        "蜂蜜盲烧（Bee Gone! · Zuulu）— 向敌方目标投掷蜂蜜使其致盲 3 回合；致盲期间目标每回合初受到灼烧伤害，且普攻与攻击技能有 30% 概率未命中。技能威力：123。",
+    ],
+    "drax": [
+        "自然格挡（Nature's Calling）— 生成气泡格挡盾并嘲讽敌人；气泡被击破后立刻再生成相当于自身最大生命值 10% 的护盾。技能威力：0.1。",
+        "硬蛇爆盾（Tough Snake · Draxotl）— 生成相当于自身最大生命值 40% 的护盾吸收来袭伤害；2 回合后护盾引爆，将剩余护盾值均摊造成伤害给敌方全体。",
+    ],
+    "trumpy": [
+        "反噬嘲讽（Reverse Harm）— 嘲讽敌人强制集火自身，并获得 1 回合反伤效果：将所受伤害的 40% 反弹给攻击者，自身仅承受 60% 伤害。",
+        "蓄伤反击（Trunk Smooch · Gajara）— 将所有累计反弹的伤害储存下来，可选择释放对单个敌人造成伤害，或治疗一名友方 Zee。技能威力：0.3。",
+        "荆棘掩护（Take Cover）— 为全体友方 Zee 施加反伤尖刺增益；攻击带刺友军的敌人会受到 50% 伤害反弹，并附加持续 2 回合的每回合初持续伤害（DoT）。",
+    ],
+    "squill": [
+        "唤雨伪盾（Rainmaker）— 为选定队友生成真气泡盾，同时为其他队友生成假气泡盾；敌方必须攻击真气泡盾才能打破全部护盾。若敌方误击假气泡盾，会对敌方全体造成范围伤害并降低攻击者 1 回合伤害。",
+        "弹跳泡泡（Bouncing Bubble）— 为一名友方 Zee 施加气泡盾，抵挡一次攻击并回复相当于 Squill 最大生命值 10% 的血量。技能威力：0.1。",
+        "剧毒诅咒（So Toxic! · Squillani）— 打击敌方单体造成伤害并施加 2 回合诅咒，期间目标受到的所有治疗都会转化为伤害。技能威力：115。",
+    ],
+    "hotpot": [
+        "铁锅护嘲（Pot-ector）— 嘲讽敌人集火自身并生成护盾吸收伤害，护盾量为自身最大生命值的 26.5%。技能威力：0.265。",
+        "沸锅转盾（Hot Plot · Maocai）— 对敌方全体造成伤害，并为自身生成相当于所造成总伤害一半（50%）的护盾。技能威力：50。",
+        "终极一锅（The Final Pot）— 凝聚能量发动强力单体一击，将自身当前护盾值转化为对单个敌人的伤害，并回复所造成伤害的 50% 生命值。",
+    ],
+    "chaka": [
+        "烈焰吐息（Flaming Breath）— 撕咬目标造成即时伤害并点燃目标，使其在接下来的 2 回合内每回合初持续受到灼烧伤害。技能威力：105。",
+        "凌空火雨（Fly-Bye）— 跃向空中向敌方全体喷吐火焰造成伤害，并显形所有处于隐身（Stealth）状态的敌人。",
+        "焰棘反噬（Burn-e-rang · Chakari）— 召唤烈焰尖刺，使自身受到的伤害降低 30% 并反弹 30% 所受伤害；同时强化下一次攻击，赋予 +50% 伤害与 +50% 吸血（Bloodthirst）。",
+    ],
+    "moku": [
+        "落叶嘲讽（Pile On，CD 2）— 嘲讽敌方 1 回合，且自身受到来自普攻与技能的所有伤害降低 40%。",
+        "落叶伏击（Fall Back · Molko，CD 3）— 化作落叶堆并嘲讽敌方，在自身下回合前免疫一切伤害与驱散；下回合自动起身对敌方全体造成固定 70 威力伤害（全游戏唯一可触发 2.0× 暴击的攻击技能，可正常触发吸血），并代替本回合常规行动。",
+    ],
+    "rako": [
+        "咒影致盲（Hex Shot）— 单体暗影打击并使目标陷入致盲（Blind）状态。",
+        "潜影群袭（Fade Out · Rakoru）— 潜入暗影之中，使下一次攻击技能变为命中敌方全体。",
+    ],
+    "fipsa": [
+        _FOX_MULTI_ATTACK_ZH,
+        "炙烤炎球（Roasted）— 向敌方 Zee 发射火球并施加 2 回合灼烧（Burn）。强化效果：伤害 +20% 且眩晕目标 1 回合。技能威力：89。",
+    ],
+    "wapsa": [
+        _FOX_MULTI_ATTACK_ZH,
+        "水弹沉寂（Bounce Back）— 发射可在敌方 Zee 之间随机弹射的水弹。强化效果：伤害 +20% 且沉默目标 1 回合。技能威力：55。",
+    ],
+    "grapsa": [
+        _FOX_MULTI_ATTACK_ZH,
+        "缠根显形（Roots Global）— 发射多道草系弹幕打击敌方全体。强化效果：伤害 +20% 并清除目标隐身（Stealth）。技能威力：62。",
+    ],
+    "gaisma": [
+        _FOX_MULTI_ATTACK_ZH,
+        "闪光弹射（Flash Bang）— 发射在敌人之间弹射的光球。强化效果：伤害 +20% 并施加致盲（Blind）。技能威力：45。",
+    ],
+    "tumsa": [
+        _FOX_MULTI_ATTACK_ZH,
+        "暗夜熄灯（Lights Out）— 发射多道暗影弹幕打击敌方全体。强化效果：伤害 +20% 并施加 2 回合重伤（Wounded）。技能威力：48。",
+    ],
+    "kosma": [
+        _FOX_MULTI_ATTACK_ZH,
+        "星陨诅咒（Comet）— 发射星界陨弹并施加 2 回合灼烧（Burn）。强化效果：伤害 +20% 并施加 2 回合诅咒（Curse）。技能威力：89。",
+    ],
+    "curve-llama": list(_LLAMA_ABILITIES_ZH),
+    "funky-curve-llama": list(_LLAMA_ABILITIES_ZH),
+    "inaji": list(_INAJI_ABILITIES_ZH),
+    "sacred-inaji": list(_INAJI_ABILITIES_ZH),
+    "niska": [
+        "连蛋破防（Egg-cite）— 向单个敌方 Zee 连续滚出 1–3 颗蛋造成伤害，每次命中降低目标 20% 防御力；后续每次撞击伤害递减 15%。技能威力：67。",
+        "怒潮削攻（Deluge-ional）— 召唤猛烈洪流打击敌方全体，并使敌方伤害降低 20%，持续 1 回合。技能威力：55。",
+    ],
+    "matoka": [
+        "怒火冲撞（Seeing Red）— 暴怒冲向单个敌方 Zee 造成伤害并使其眩晕 1 回合。技能威力：110。",
+        "烈焰流星（Rain Fire）— 召唤流星雨打击敌方全体，并施加 2 回合灼烧（Burn）。技能威力：58。",
+    ],
+    "shukti": [
+        "林间连吮（Forest's Kiss）— 吐舌打击敌方造成伤害，并回复相当于所造成伤害 50% 的生命值；最多连续命中 3 次（命中 2 次概率 70%，1 次与 3 次各 15%）。技能威力：68。",
+        "灵蛙群破（Amphibian Assault）— 召唤森林之灵攻击敌方全体，降低全体敌人 20% 防御力。技能威力：55。",
+    ],
+    "inti": [
+        "光辉惩击（Smite）— 以光辉能量重击目标造成伤害并窃取其增益效果（无法窃取隐身）。技能威力：144。",
+        "太初清场（The Beginning）— 将战场拉回太初状态，对敌方全体造成伤害并清除其全部增益效果。技能威力：69。",
+    ],
+    "yutu": [
+        "北辰弹星（North Star）— 发射一颗在敌方之间随机弹射的星辰造成伤害，首个被击中的敌人会被眩晕。总弹射次数 = 敌方存活数 - 1，每次后续弹射伤害递减 15%。技能威力：65。",
+        "星界风暴（Cosmic Tempest）— 将战场拖入星界平面，召唤风暴打击敌方全体并施加 2 回合持续伤害（DoT）。技能威力：52。",
+    ],
+    "karu": [
+        "虚空吞噬（Devour）— 从异次元召唤传送门打击单个敌人，并回复相当于所造成伤害 50% 的生命值。技能威力：95。",
+        "终焉吸魂（The End）— 将战场拖入终焉虚空，对敌方全体造成伤害，并回复相当于所造成总伤害 50% 的生命值。技能威力：43。",
+    ],
+}
+
 # Exact Trait Power-Up scaling table (Lv.0..20) matching live Zeeverse attribute power-ups.
 # HP/DMG/DEF: 0.5%/lv (1-8), +0.75%/lv (9-12), +1%/lv (13-16), +2%/lv (17-19), 20% at Lv.20
 # CRIT (relative scale on base CRIT): round4(pct * 2.5) -> Lv.10=13.75%, Lv.20=50.0%
@@ -438,6 +561,9 @@ def export_zees(source_root: Path) -> dict:
     zees.extend(EXTRA_ZEES)
     for z in zees:
         z["follower_perks"] = dict(ZEE_FOLLOWER_PERKS[z["id"]])
+        z["abilities_zh"] = list(ZEE_ABILITIES_ZH[z["id"]])
+        if len(z["abilities_zh"]) != len(z["abilities"]):
+            raise ValueError(f"abilities_zh length mismatch for {z['id']}: {len(z['abilities_zh'])} vs {len(z['abilities'])}")
     # Accessible-first display order: Standard Egg Pool -> World Boss / Main Quest ->
     # Limited Foxes -> Event/Mount/Inaji -> Genesis/Mythic Rare NFTs (avoids putting
     # high-base Genesis NFTs like Inti/Sacred Inaji on the first screen at Lv.1).

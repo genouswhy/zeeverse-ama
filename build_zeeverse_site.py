@@ -2376,7 +2376,7 @@ def build_global_search_index(datasets: dict, guides: dict, quest_guides: dict, 
             "sub_zh": f"{z['element']} · {z['role']} · {z['acquisition_zh']}",
             "badge": "Zee",
             "path": f"db/zees.html?q={quote(z['name'])}",
-            "search": " ".join([z["name"], z.get("evo2", ""), z["element"], z["role"], z.get("note_en", ""), z.get("note_zh", ""), *z.get("abilities", [])]),
+            "search": " ".join([z["name"], z.get("evo2", ""), z["element"], z["role"], z.get("note_en", ""), z.get("note_zh", ""), *z.get("abilities", []), *z.get("abilities_zh", [])]),
         })
     for s in datasets["gear"]["sets"]:
         set_frag = f"#{s['id']}" if s.get("id") else ""
