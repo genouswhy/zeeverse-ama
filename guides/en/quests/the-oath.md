@@ -29,7 +29,7 @@ Finishing **`The Oath`** permanently unlocks two huge progression pillars:
 | Category | Exact Requirements | Notes |
 | --- | --- | --- |
 | **Skill Levels** | `Fishing Lv.25` · `Crafting Lv.25` · `Cooking Lv.30` · **`Mining Lv.30`** | Official docs list Mining Lv.25, but breaking open the Hollow gate requires **`Mining Lv.30`** |
-| **Required Zee** | **`Chaka` ×1** | Must be set as your **Follower Zee** in Profile to track smoke trails! |
+| **Required Zee** | **`Chaka` ×1** | Must be placed in the top green **`Follower`** slot via the bottom-right **Zoomba icon** (`TEAM` panel) to track smoke trails! (Add it to your team at a Sanctuary first if it isn't in your 5 active slots.) |
 | **Tools** | **Bamboo+ Fishing Pole** + **Hammer** + Axe/Pickaxe | Hammer is mandatory for opening the Hollow gate |
 | **3-NPC Materials** | **`Bucket ×10`** + **`Moonbloom ×1`** (`Farming Lv.10`) + **`Strange Cake ×1`** (dungeon/Mulcher drop) | Stage 3 turn-ins — pre-stocking saves multiple town trips! |
 
@@ -42,7 +42,7 @@ Finishing **`The Oath`** permanently unlocks two huge progression pillars:
 
 1. Climb the mountain and talk to **`Inaji`** to receive **`Licked Raddish`**.
 2. **⚠️ Essential Steps (Common Sticking Point)**:
-   - Open your **Profile** and set **`Chaka`** (fire hound) as your active **Follower Zee**;
+   - Tap the pink **Zoomba** icon in the bottom-right corner to open your **`TEAM`** panel and drag **`Chaka`** (fire hound) into the top green **`Follower`** slot using the 6-dot handle (if `Chaka` isn't in your active 5-Zee team yet, swap it in at a **Sanctuary** first);
    - Open your backpack, **long-click `Licked Raddish`**, and select **`Track`**;
    - A trail of **smoke** points toward the next scent item — follow it and pick up the clue.
 3. Repeat **long-click `Track` → follow smoke** for a total of **3 scent items**.
@@ -71,7 +71,7 @@ Report back to **`Inaji`** once all 3 favors are done.
 
 ## v1.21.x Updates & Anti-Softlock FAQ
 
-- **Clicking `Licked Raddish` does nothing?** Make sure **`Chaka`** is actively set as your **Follower** in Profile, and **long-click** (not single-click) the item to trigger **`Track`**.
+- **Clicking `Licked Raddish` does nothing?** Make sure **`Chaka`** is dragged into the top green **`Follower`** slot via the bottom-right **Zoomba** icon (`TEAM` panel; add it at a Sanctuary first if not in your 5 slots), and **long-click** (not single-click) the item to trigger **`Track`**.
 - **Ran out of special bait during Phase 2?** Talk to **`Inaji`** again — quest-bait NPCs reissue bait so you can never softlock.
 - **What do I do with `Totem Flask`?** Sell it directly to **The Hoarder** for **`25,000 Spirit`** (higher with Shaman Collector rank bonus).
 
