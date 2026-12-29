@@ -262,7 +262,10 @@
         "evo2": [
           "Cooking"
         ]
-      }
+      },
+      "evo3_ability_indices": [
+        2
+      ]
     },
     {
       "id": "gongo",
@@ -307,7 +310,10 @@
         "evo2": [
           "Herbalism"
         ]
-      }
+      },
+      "evo3_ability_indices": [
+        1
+      ]
     },
     {
       "id": "taka",
@@ -352,7 +358,10 @@
         "evo2": [
           "Farming"
         ]
-      }
+      },
+      "evo3_ability_indices": [
+        1
+      ]
     },
     {
       "id": "zoomba",
@@ -397,7 +406,10 @@
         "evo2": [
           "Mining"
         ]
-      }
+      },
+      "evo3_ability_indices": [
+        1
+      ]
     },
     {
       "id": "drax",
@@ -485,7 +497,10 @@
         "evo2": [
           "Woodcutting"
         ]
-      }
+      },
+      "evo3_ability_indices": [
+        2
+      ]
     },
     {
       "id": "squill",
@@ -530,7 +545,10 @@
         "evo2": [
           "Herbalism"
         ]
-      }
+      },
+      "evo3_ability_indices": [
+        0
+      ]
     },
     {
       "id": "hotpot",
@@ -575,7 +593,10 @@
         "evo2": [
           "Mining"
         ]
-      }
+      },
+      "evo3_ability_indices": [
+        2
+      ]
     },
     {
       "id": "chaka",
@@ -620,7 +641,10 @@
         "evo2": [
           "Cooking"
         ]
-      }
+      },
+      "evo3_ability_indices": [
+        1
+      ]
     },
     {
       "id": "moku",

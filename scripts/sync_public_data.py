@@ -302,6 +302,19 @@ _INAJI_ABILITIES_ZH = [
     "天界回响（Empyrean Echo，CD 2）— 化作天界怒光在敌阵间瞬移打击，基础命中 1 名敌人且每层能量涌动额外多打击 1 个目标；每次命中为自身提供相当于所造成伤害 50% 的护盾。施放后消耗全部能量涌动层数。",
 ]
 
+# Legacy Evolution 3 (Evo 3) ability drafts present in Zees Chart.xlsx (old whitepaper).
+# Not live in-game; Dec 17, 2026 AMA explicitly stated 0% probability of EVO3 in 2027.
+ZEE_EVO3_ABILITIES: dict[str, set[str]] = {
+    "chomp": {"Chompion's Bite"},
+    "gongo": {"Thorny Storm"},
+    "taka": {"Baaad Mood"},
+    "zoomba": {"Bee Sweet!"},
+    "trumpy": {"Take Cover"},
+    "squill": {"Rainmaker"},
+    "hotpot": {"The Final Pot"},
+    "chaka": {"Fly-Bye"},
+}
+
 # Full Chinese translations for every Zee's abilities (1:1 aligned with English abilities order and Battle Simulator names).
 ZEE_ABILITIES_ZH: dict[str, list[str]] = {
     "chomp": [
@@ -564,6 +577,17 @@ def export_zees(source_root: Path) -> dict:
         z["abilities_zh"] = list(ZEE_ABILITIES_ZH[z["id"]])
         if len(z["abilities_zh"]) != len(z["abilities"]):
             raise ValueError(f"abilities_zh length mismatch for {z['id']}: {len(z['abilities_zh'])} vs {len(z['abilities'])}")
+        evo3_names = ZEE_EVO3_ABILITIES.get(z["id"], set())
+        if evo3_names:
+            evo3_indices = [
+                idx for idx, raw in enumerate(z["abilities"])
+                if re.split(r"\s+[-–—]\s+", raw, maxsplit=1)[0].strip() in evo3_names
+            ]
+            if len(evo3_indices) != len(evo3_names):
+                raise ValueError(
+                    f"evo3_ability_indices mismatch for {z['id']}: matched {evo3_indices} for {sorted(evo3_names)}"
+                )
+            z["evo3_ability_indices"] = evo3_indices
     # Accessible-first display order: Standard Egg Pool -> World Boss / Main Quest ->
     # Limited Foxes -> Event/Mount/Inaji -> Genesis/Mythic Rare NFTs (avoids putting
     # high-base Genesis NFTs like Inti/Sacred Inaji on the first screen at Lv.1).
@@ -3283,6 +3307,27 @@ def audit_consistency(payloads: dict[str, dict]) -> None:
         skills_map = bs["skills"]
         if set(bs["species_kits"].keys()) != set(zees_by_id.keys()):
             errors.append(f"battle_sim.json species_kits mismatch vs zees.json: {set(zees_by_id) ^ set(bs['species_kits'])}")
+        # 4a. Evo 3 ability flags match live species_kits vs legacy whitepaper entries
+        for zid, z in zees_by_id.items():
+            kit = bs["species_kits"].get(zid) or {}
+            live_ids = [s for s in kit.get("evo2", kit.get("evo1", [])) if s != "direct_attack"]
+            live_names_norm = {
+                re.sub(r"[^a-z0-9]+", "", skills_map[s]["name_en"].lower())
+                for s in live_ids if s in skills_map
+            }
+            evo3_idxs = z.get("evo3_ability_indices") or []
+            abs_en = z.get("abilities") or []
+            if len(abs_en) - len(evo3_idxs) != len(live_ids):
+                errors.append(
+                    f"zees.json {zid}: abilities({len(abs_en)}) - evo3({len(evo3_idxs)}) != live({len(live_ids)})"
+                )
+            for idx in evo3_idxs:
+                if not (0 <= idx < len(abs_en)):
+                    errors.append(f"zees.json {zid}: invalid evo3_ability_index {idx}")
+                    continue
+                ab_name = re.split(r"\s+[-–—]\s+", abs_en[idx], maxsplit=1)[0].strip()
+                if re.sub(r"[^a-z0-9]+", "", ab_name.lower()) in live_names_norm:
+                    errors.append(f"zees.json {zid}: ability '{ab_name}' marked evo3 but exists in live kit")
         for zid, kit in bs["species_kits"].items():
             for sk in kit["evo1"] + kit["evo2"]:
                 if sk not in skills_map:

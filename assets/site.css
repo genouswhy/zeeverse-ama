@@ -1091,6 +1091,33 @@ tbody tr:last-child td { border-bottom: 0; }
 .zee-note { margin: 0; font-size: .88rem; color: var(--body); line-height: 1.55; }
 .zee-abilities { margin: 0; padding-left: 1.15rem; font-size: .85rem; color: var(--muted); }
 .zee-abilities li { margin: .25rem 0; }
+.zee-abilities li.zee-ability-evo3 {
+  list-style: none;
+  margin: .45rem 0 .25rem -1.15rem;
+  padding: .42rem .58rem;
+  border-radius: 8px;
+  border: 1px dashed var(--warn-line);
+  background: var(--warn-bg);
+  color: var(--body);
+  line-height: 1.5;
+}
+.zee-ability-badge {
+  margin-right: .42rem;
+  vertical-align: .06em;
+  font-size: .72rem;
+  padding: .08rem .42rem;
+}
+.zee-evo3-note {
+  margin: .5rem 0 0;
+  padding: .45rem .6rem;
+  border-radius: 8px;
+  border: 1px solid var(--warn-line);
+  background: color-mix(in srgb, var(--warn-bg) 72%, var(--surface));
+  color: var(--warn-ink);
+  font-size: .78rem;
+  line-height: 1.5;
+}
+.zee-evo3-note a { color: inherit; font-weight: 700; text-decoration: underline; white-space: nowrap; }
 .zee-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .35rem .5rem; margin-top: auto; padding-top: .5rem; border-top: 1px solid var(--line-soft); font-size: .8rem; color: var(--muted); }
 
 /* Gear & Items */

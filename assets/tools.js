@@ -753,9 +753,31 @@
             ((isZh && z.abilities_zh?.length) ? z.abilities_zh : (z.abilities || [])).length
               ? (() => {
                   const abList = (isZh && z.abilities_zh?.length) ? z.abilities_zh : (z.abilities || []);
+                  const evo3Set = new Set(z.evo3_ability_indices || []);
+                  const evo3Count = abList.reduce((acc, _, idx) => acc + (evo3Set.has(idx) ? 1 : 0), 0);
+                  const liveCount = abList.length - evo3Count;
+                  const summaryText = evo3Count > 0
+                    ? (isZh ? `展开技能详情 (${liveCount} 实装 + ${evo3Count} 三阶未实装)` : `Abilities (${liveCount} live + ${evo3Count} EVO3 unreleased)`)
+                    : (isZh ? `展开技能详情 (${abList.length})` : `Abilities (${abList.length})`);
+                  const amaHref = `${ROOT}${isZh ? "zh/" : ""}2026-12-17.html#section-4`;
                   return el("details", {}, [
-                    el("summary", { style: "cursor:pointer;font-size:.85rem;font-weight:700;color:var(--green)", text: isZh ? `展开技能详情 (${abList.length})` : `Abilities (${abList.length})` }),
-                    el("ul", { class: "zee-abilities" }, abList.map((ab) => el("li", { text: ab }))),
+                    el("summary", { style: "cursor:pointer;font-size:.85rem;font-weight:700;color:var(--green)", text: summaryText }),
+                    el("ul", { class: "zee-abilities" }, abList.map((ab, idx) =>
+                      evo3Set.has(idx)
+                        ? el("li", { class: "zee-ability-evo3" }, [
+                            el("span", { class: "badge badge-warn zee-ability-badge", text: isZh ? "三阶 · 未实装" : "EVO3 · Unreleased" }),
+                            document.createTextNode(ab),
+                          ])
+                        : el("li", { text: ab })
+                    )),
+                    evo3Count > 0
+                      ? el("p", { class: "zee-evo3-note" }, [
+                          document.createTextNode(isZh
+                            ? "注：标有「三阶 · 未实装」的技能源自老版本游戏白皮书，最终以游戏实装为准；根据最近一期 AMA（2026-12-17），三阶进化在 2027 年预计不会实装（概率 0%）。"
+                            : "Note: Abilities marked \"EVO3 · Unreleased\" come from an older game whitepaper and remain subject to final in-game release. Per the Dec 17, 2026 AMA, EVO3 is not expected to ship in 2027 (0% probability). "),
+                          el("a", { href: amaHref, text: isZh ? "查看 AMA 原文 ↗" : "Read AMA recap ↗" }),
+                        ])
+                      : null,
                   ]);
                 })()
               : null,
