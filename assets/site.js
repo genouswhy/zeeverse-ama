@@ -52,6 +52,7 @@ function makeSnippet(text, hit, length) {
 const SYNONYM_GROUPS = [
   ["烤鱼", "熟鱼", "钓鱼", "烹饪", "fish", "fishing", "cooking", "glooper", "snork"],
   ["世界boss", "大boss", "mulcher", "moku", "molko", "flatten", "world boss"],
+  ["heist", "掠夺", "金库", "守库", "抢劫", "hrt", "$hrt", "melon tusk", "heist token"],
   ["能量药", "体力", "能量", "energy", "potion"],
   ["装备", "套装", "面具", "武器", "gear", "equipment", "set", "mask", "staff", "shield", "mace"],
   ["属性", "克制", "火", "水", "草", "暗物质", "星界", "光辉", "element", "fire", "water", "grass", "dark matter", "astral", "radiant"],

@@ -86,6 +86,7 @@ COPY = {
         "nav_guides": "Start Here",
         "nav_quests": "Quests",
         "nav_mulcher": "World Boss Mulcher",
+        "nav_heist": "Heist Raids",
         "nav_builds": "Builds",
         "nav_zees": "Zeedex",
         "nav_items": "Items & Gear",
@@ -162,6 +163,7 @@ COPY = {
         "nav_guides": "新手入门",
         "nav_quests": "任务攻略",
         "nav_mulcher": "世界 Boss Mulcher",
+        "nav_heist": "Heist 掠夺",
         "nav_builds": "常用 Build",
         "nav_zees": "Zee 全图鉴",
         "nav_items": "装备与物品",
@@ -234,6 +236,7 @@ GAME_ICONS: dict[str, str] = {
     "guides": "media/items/135000001.webp",          # Spiritual Totem
     "quests": "media/items/135110012.webp",          # Ceremonial Shield Recipe (Scroll)
     "mulcher": "media/zees/mulcher.webp",            # World Boss Mulcher
+    "heist": "media/items/100820000.webp",           # Heist Token (Golden Vault Seal)
     "economy": "media/items/133800006.webp",         # Sun Idol (Gold Relic)
     "zees": "media/items/101110000.webp",            # Fiery Genesis Egg
     "items": "media/items/100220041.webp",           # The Shield of Souls
@@ -290,11 +293,12 @@ def html_page(
             "kind": "group",
             "id": "group-guides",
             "label": words["nav_group_guides"],
-            "keys": {"guides", "quests", "mulcher", "economy"},
+            "keys": {"guides", "quests", "mulcher", "heist", "economy"},
             "items": [
                 ("guides", words["nav_guides"], "3 步开荒、世界地图与升级进化" if is_zh else "Starter roadmap, map & evolution", root + loc + "guides/index.html"),
                 ("quests", words["nav_quests"], "主线三章 + 10 条独立图文" if is_zh else "Campaign + 10 standalone quests", root + loc + "quests/index.html"),
                 ("mulcher", words["nav_mulcher"], "平民单刷、30m 刷新与 100% 掉落" if is_zh else "Solo tactics, 30m respawn & drops", root + loc + "guides/mulcher.html"),
+                ("heist", words["nav_heist"], "金库 72h 产 $HRT、门票与 +20% 守库规则" if is_zh else "72h Vault $HRT, Tokens & +20% defense", root + loc + "guides/heist.html"),
                 ("economy", words["nav_economy"], "$VEE / Gold / Spirit 互转速查" if is_zh else "$VEE / Gold / Spirit pathfinder", root + loc + "economy/index.html"),
             ],
         },
@@ -1990,6 +1994,7 @@ def builds_hub_page(locale: str, builds_data: dict, zees_data: dict, media_manif
     <a class="btn-link primary" href="{root}{loc}tools/battle-simulator.html">🎮 {"打开 3v3 / 5v5 战斗模拟器自由改配" if is_zh else "Open 3v3 / 5v5 Battle Simulator"}</a>
     <a class="btn-link" href="{root}{loc}db/zees.html#matchups">{"打开 7 属性克制盘 & 鸟人套检测" if is_zh else "Open Element Wheel & Bird Set Checker"}</a>
     <a class="btn-link" href="{root}{loc}guides/mulcher.html">{"查看 Mulcher 完整掉落与机制" if is_zh else "Read Full Mulcher Guide"}</a>
+    <a class="btn-link" href="{root}{loc}guides/heist.html">{"查看 Heist 掠夺与金库规则" if is_zh else "Read Full Heist Raid Guide"}</a>
   </div>
 </section>
 <script id="page-data" type="application/json">{payload}</script>
@@ -2665,7 +2670,7 @@ def build(reports, output, embed_origin=None, media_base=None, image_base=None):
             files[rel_g] = html_page(
                 locale, rel_g, f"{g['title']} · {SITE_NAME}",
                 guide_page(locale, g, glist, datasets["mulcher"], rel_g),
-                article=True, active_nav=("mulcher" if g["slug"] == "mulcher" else "guides"),
+                article=True, active_nav=("mulcher" if g["slug"] == "mulcher" else ("heist" if g["slug"] == "heist" else "guides")),
             )
 
         rel_quests = f"{prefix}quests/index.html"
