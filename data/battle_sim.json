@@ -3196,6 +3196,20 @@
       }
     },
     {
+      "id": "mid_umbra",
+      "label_zh": "零传奇暗影自制套 + 利爪 + 礼仪盾",
+      "label_en": "Zero-Leg Craftable Umbra + Claw + Ceremonial",
+      "slots": {
+        "mask": "100730001",
+        "shirt": "100730002",
+        "pants": "100730003",
+        "weapon": "100420029",
+        "offhand": "100730005",
+        "ring": "103010009",
+        "necklace": "103010010"
+      }
+    },
+    {
       "id": "budget_bird",
       "label_zh": "平民鸟人套 + 利爪 + 礼仪盾",
       "label_en": "Budget Bird + Claw + Ceremonial",
@@ -3681,17 +3695,17 @@
       "id": "build_dungeon_mid",
       "format": "5v5",
       "defender_bonus": false,
-      "label_zh": "Build 实测 · 暗影进阶 5v5：Lv.76 Drax+Zoomba+Rako+Chomp+Taka (L10词条·战术前瞻) vs Lv.82 暗影波次",
-      "label_en": "Build · Dungeon Mid 5v5: Lv.76 Drax+Zoomba+Rako+Chomp+Taka (L10 Traits · Tactical) vs Lv.82 Auto",
+      "label_zh": "Build 实测 · 暗影进阶 5v5（零传奇）：Lv.76 Drax+Zoomba+Rako+Chomp+Taka (暗影自制套+L10) vs Lv.82 精英",
+      "label_en": "Build · Dungeon Mid 5v5 (Zero-Leg): Lv.76 Drax+Zoomba+Rako+Chomp+Taka (Craftable Umbra+L10) vs Lv.82",
       "sideA": {
         "ai": "tactical",
         "nina_start": "dmg",
         "gear": {
-          "mask": "100220061",
-          "shirt": "100220086",
-          "pants": "100220084",
-          "weapon": "100220042",
-          "offhand": "100220041",
+          "mask": "100730001",
+          "shirt": "100730002",
+          "pants": "100730003",
+          "weapon": "100420029",
+          "offhand": "100730005",
           "ring": "103010009",
           "necklace": "103010010"
         },
@@ -4184,23 +4198,23 @@
       "id": "build_heist_atk_mid",
       "format": "3v3",
       "defender_bonus": true,
-      "label_zh": "Build 实测 · Heist 进攻进阶：Lv.99 Inaji+Chomp+Zoomba (L10词条·战术前瞻) 破三狐守军",
-      "label_en": "Build · Heist Attack Mid: Lv.99 Inaji+Chomp+Zoomba (L10 · Tactical) vs Tri-Fox +20% Vault",
+      "label_zh": "Build 实测 · Heist 进攻进阶（零传奇）：Lv.99 Drax+Chomp+Zoomba (暗影自制套+L10) 破 +20% 史诗守军",
+      "label_en": "Build · Heist Attack Mid (Zero-Leg): Lv.99 Drax+Chomp+Zoomba (Umbra+L10) vs +20% Epic Auto Vault",
       "sideA": {
         "ai": "tactical",
         "nina_start": "dmg",
         "gear": {
-          "mask": "100220061",
-          "shirt": "100220086",
-          "pants": "100220084",
-          "weapon": "100220042",
-          "offhand": "100220041",
+          "mask": "100730001",
+          "shirt": "100730002",
+          "pants": "100730003",
+          "weapon": "100420029",
+          "offhand": "100730005",
           "ring": "103010009",
           "necklace": "103010010"
         },
         "team": [
           {
-            "id": "inaji",
+            "id": "drax",
             "level": 99,
             "traits": [
               {
@@ -4212,11 +4226,11 @@
                 "level": 10
               },
               {
-                "stat": "dmg",
+                "stat": "def",
                 "level": 10
               },
               {
-                "stat": "dmg",
+                "stat": "def",
                 "level": 10
               }
             ]
@@ -4271,11 +4285,11 @@
         "ai": "auto",
         "nina_start": "dmg",
         "gear": {
-          "mask": "100220061",
-          "shirt": "100220086",
-          "pants": "100220084",
-          "weapon": "100220042",
-          "offhand": "100620000",
+          "mask": "100420026",
+          "shirt": "100420027",
+          "pants": "100420028",
+          "weapon": "100420029",
+          "offhand": "100730005",
           "ring": "103010009",
           "necklace": "103010010"
         },
@@ -4691,17 +4705,17 @@
       "id": "build_heist_def_mid",
       "format": "3v3",
       "defender_bonus": true,
-      "label_zh": "Build 实测 · Heist 防守进阶：B 队自动三狐号角 (L10词条+20%) 抗战术前瞻破盾攻方",
-      "label_en": "Build · Heist Defense Mid: Team B Auto Tri-Fox Nina (L10 +20%) vs Tactical Raider",
+      "label_zh": "Build 实测 · Heist 防守进阶（零传奇）：B 队自动 Inaji+Chomp+Taka (暗影自制套+L10+20%) 抗战术攻方",
+      "label_en": "Build · Heist Defense Mid (Zero-Leg): Team B Auto Inaji+Chomp+Taka (Umbra+L10 +20%) vs Tactical Raider",
       "sideA": {
         "ai": "tactical",
         "nina_start": "dmg",
         "gear": {
-          "mask": "100220062",
-          "shirt": "100220086",
-          "pants": "100220084",
-          "weapon": "100740004",
-          "offhand": "100620000",
+          "mask": "100420026",
+          "shirt": "100420027",
+          "pants": "100420028",
+          "weapon": "100420029",
+          "offhand": "100730005",
           "ring": "103010009",
           "necklace": "103010010"
         },
@@ -4778,17 +4792,39 @@
         "ai": "auto",
         "nina_start": "dmg",
         "gear": {
-          "mask": "100220061",
-          "shirt": "100220086",
-          "pants": "100220084",
-          "weapon": "100220042",
-          "offhand": "100620000",
+          "mask": "100730001",
+          "shirt": "100730002",
+          "pants": "100730003",
+          "weapon": "100420029",
+          "offhand": "100730005",
           "ring": "103010009",
           "necklace": "103010010"
         },
         "team": [
           {
-            "id": "fipsa",
+            "id": "inaji",
+            "level": 99,
+            "traits": [
+              {
+                "stat": "hp",
+                "level": 10
+              },
+              {
+                "stat": "hp",
+                "level": 10
+              },
+              {
+                "stat": "dmg",
+                "level": 10
+              },
+              {
+                "stat": "dmg",
+                "level": 10
+              }
+            ]
+          },
+          {
+            "id": "chomp",
             "level": 99,
             "traits": [
               {
@@ -4810,29 +4846,7 @@
             ]
           },
           {
-            "id": "wapsa",
-            "level": 99,
-            "traits": [
-              {
-                "stat": "dmg",
-                "level": 10
-              },
-              {
-                "stat": "dmg",
-                "level": 10
-              },
-              {
-                "stat": "dmg",
-                "level": 10
-              },
-              {
-                "stat": "spd",
-                "level": 10
-              }
-            ]
-          },
-          {
-            "id": "grapsa",
+            "id": "taka",
             "level": 99,
             "traits": [
               {

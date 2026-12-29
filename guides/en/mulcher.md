@@ -6,9 +6,9 @@ category: Combat & Dungeons
 icon: 🌿
 order: 3
 verified_patch: 1.21.2
-verified_date: 2026-12-28
+verified_date: 2026-12-29
 confidence: official
-summary: Budget-friendly solo tactics (Chaka/Chakari + Hotpot zero-turn swaps around the 3-turn cycle, cheap potions & speed sniping), the full 12-item 100% drop table, plus optional endgame gear math.
+summary: Zero-Legendary budget 2-wave solo tactics (~$2 Rare armor + Chakari/Hotpot swaps), craftable Umbra 88% 1-shot solos, cheap potions & speed sniping, the full 12-item 100% drop table, plus optional scarce-Legendary endgame math.
 ---
 
 ## 1. Core Specs & Fastest Route
@@ -63,12 +63,17 @@ You do **not** need top-tier legendary gear to solo Mulcher. Understanding the *
 5. **Fixed Round Resolution Order**:
    - Each round resolves **① Start-of-turn statuses (set AoE → Lifesteal before Burn → Burn ticks) → ② All player abilities → ③ Boss strike & instant reflects → ④ Defeats**. Because Burn ticks at the very start of the round, a low-HP Mulcher often falls to Burn before it gets to strike.
 
-## 4. Optional Endgame & Competitive Top-Damage Loadouts (Advanced Reference)
+## 4. Mid-Game Craftable Solos vs. Ultra-Scarce Endgame Ceiling
 
-> This section is strictly for **geared players racing other veterans for Top Damage**. Budget/solo players should focus on Section 3 first.
+> Most Genesis Legendaries (`Celestial Mask`, `The Mace/Shield of Souls`, `Soulkeeper`) have only **~20–26 total supply** and are frequently unlisted or cost hundreds of USD on OpenSea. **Do not treat Legendaries as "budget" or entry upgrades**—use the craftable Epic progression below first.
 
-- **Best Single-Piece Comfort Upgrade**: If you later want one high-impact piece before chasing full sets, a single **`Celestial Mask`** (flat 20% Lifesteal) easily tops off `Fall Season` chip damage on its own.
-- **Pacha > 80% HP Rule & Zero-Turn Swaps**: Pacha's `+40% Fire DMG` (2pc Top+Bottom) requires **`HP > 80%`** and shuts off the instant HP drops below threshold. Swap to a full-HP Fire reserve right after taking a heavy hit—or soak Turn-3 `Flatten` with a spare Zee per Section 3—to keep `+40%` up.
+- **True Mid-Game Solo Upgrade (Zero-Legendary, Craftable): 5v5 `Simulacrum Umbra` 3-Piece Set**:
+  - `Simulacrum Umbra` (Mask/Top/Bottom) and `Ceremonial Shield` are all craftable from 5v5 Umbra dungeon recipe drops, granting `+750 HP / +15% HP` plus scaling missing-HP lifesteal (`+5%` Bloodthirst per 20% HP missing).
+  - 300-run benchmark: a pure standard Fire squad (`3×Chakari + 2×Hotpot`) in Umbra 3pc + `The Claw` + `Ceremonial Shield` + farmable Ring/Necklace reaches **88.0% 1-shot solos** with Turn-3 swaps (and **97.0%** if you later upgrade the off-hand to a liquid `Nina Wach'a`, ~$105 on OpenSea).
+  - Before crafting Umbra, ~`$2` Rare 3pc (`Hexopus Mask + Coconut Top + Loincloth`) + `The Claw` + `Ceremonial Shield` already deals **74,831 DMG/wave (62.4% HP)**—heal free at the east WILDS Sanctuary and finish uncontested in 2 waves (damage credit persists).
+- **Ultra-Scarce Genesis Legendary Ceiling (For Veterans Racing Top Damage)**:
+  - **`Celestial Mask`** (only 23 supply, flat 20% Lifesteal) effortlessly tops off `Fall Season` chip damage for competitive speed-races, though it is rarely listed on secondary markets;
+  - **Pacha > 80% HP Rule & Zero-Turn Swaps**: Legacy Fire Pacha (only 20–28 supply per piece, Epic rarity yet priced near Legendaries at ~`$310`/pc) grants `+40% Fire DMG` (2pc Top+Bottom) only while **`HP > 80%`**. Swap to a full-HP Fire reserve right after taking a heavy hit—or soak Turn-3 `Flatten` with a spare Zee per Section 3—to keep `+40%` up.
 - **Damage Benchmarks**: Max-level Fire squads take roughly `350–420` from `Fall Season` and `2,200–2,500` from `Flatten` (never crits); lower-level or lower-DEF teams take noticeably more, making Turn-3 swap soaking and `Potion of Guarding` even more valuable.
 - **Main-Hand Choice (`The Mace of Souls` vs. `Fox Staff`)**:
   - Against single-target Mulcher, `Blossoming Wand of Huli Jing` (`Fox Staff`) has no second target to bounce onto;

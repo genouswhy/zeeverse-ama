@@ -1,9 +1,9 @@
 {
   "verified_patch": "1.21.2",
-  "verified_date": "2026-12-28",
+  "verified_date": "2026-12-29",
   "methodology": {
-    "enemy_zh": "敌方采用游戏原生自动攻击（Auto-Play）；Heist 守军启用 +20% 面板加成",
-    "enemy_en": "Opponents run live Auto-Play; Heist defenders receive the +20% stat bonus",
+    "enemy_zh": "敌方采用游戏原生自动攻击（Auto-Play）；Heist 守军启用 +20% 面板加成；装备按 OpenSea 真实流通度与游戏内可自制门槛严格分层（入门/进阶均零稀缺创世传奇）",
+    "enemy_en": "Opponents run live Auto-Play; Heist defenders get +20% stats; tiers follow real OpenSea liquidity & craftability (zero scarce Legendaries in Entry & Mid)",
     "player_zh": "我方采用贴合有思考人工操作的战术前瞻（约 0.06–0.30 秒/手，避开纯随机且非超人长算）",
     "player_en": "Player side uses human-realistic tactical lookahead (~0.06–0.30s/move, smart focus & skill timing)",
     "mulcher_zh": "Mulcher 采用强制自动 + 单宠上场 + 零回合切宠，每套配置 300 局蒙特卡洛实测",
@@ -14,29 +14,29 @@
       "id": "dungeons",
       "zh": "地牢推图 & 练级",
       "en": "Dungeons & Leveling",
-      "desc_zh": "覆盖 Lv.50 一阶 3v3 越级推图（含 The Wicker 刷级）、Lv.76 暗影 5v5 全存活与 30F 极速速通。",
-      "desc_en": "Covers Lv.50 Evo1 3v3 progression (incl. The Wicker), Lv.76 5v5 Umbra 100% clears, and 30F speed farming."
+      "desc_zh": "按真实装备门槛分层：Lv.50 鸟人平民 3v3 越级、Lv.76 零传奇暗影自制 5v5 全存活与 30F 稀缺传奇极速速通。",
+      "desc_en": "Tiered by real gear cost: Lv.50 Budget Bird 3v3, Lv.76 Zero-Legendary craftable Umbra 5v5 100% clear, and 30F scarce-Legendary speed farm."
     },
     {
       "id": "mulcher",
       "zh": "世界 Boss · Mulcher",
       "en": "World Boss · Mulcher",
-      "desc_zh": "强制自动 + 单宠上场 + 零回合切宠：实测单件天体面具入门门槛、纯常规池 100% 单杀与火系 Pacha 竞速第一。",
-      "desc_en": "Forced 1-Zee Auto + zero-turn swaps: 1-piece Celestial solo threshold, 100% Standard-Pool clear & Pacha Top-Damage race."
+      "desc_zh": "强制自动 + 单宠上场 + 零回合切宠：零传奇平民 2 波单杀、零传奇暗影自制吸血套 88% 一波单杀与高阶创世传奇 Pacha 竞速第一。",
+      "desc_en": "Forced 1-Zee Auto + zero-turn swaps: Zero-Legendary budget 2-wave solo, craftable Umbra 88% 1-shot solo & scarce-Legendary Pacha Top-Damage race."
     },
     {
       "id": "heist_attack",
       "zh": "Heist 进攻 (3v3)",
       "en": "Heist Attack (3v3)",
-      "desc_zh": "我方人工战术操作 vs 敌方 +20% 自动守军：覆盖平民鸟人控盾、进阶浪人续航与顶配 96% 全能破防。",
-      "desc_en": "Smart human raids vs. +20% Auto vaults: Budget Bird control, Mid Ronin sustain, and 96% Endgame meta breaker."
+      "desc_zh": "我方人工战术操作 vs 敌方 +20% 自动守军：鸟人平民控盾、零传奇暗影自制 80% 破阵与顶配传奇 96% 全能破防。",
+      "desc_en": "Smart human raids vs. +20% Auto vaults: Budget Bird control, Zero-Legendary craftable Umbra 80% breaker & Endgame 96% Legendary meta."
     },
     {
       "id": "heist_defense",
       "zh": "Heist 防守 (3v3)",
       "en": "Heist Defense (3v3)",
-      "desc_zh": "我方自动守库 (+20%) 抗击智能人类攻方：实证高速全攻/控场 + 号角压制远胜被动乌龟阵与审判均血。",
-      "desc_en": "Auto-played vault (+20%) vs. smart human raiders: fast offense/CC + Nina Wach'a decisively outperforms passive turtle comps."
+      "desc_zh": "我方自动守库 (+20%) 抗击智能人类攻方：鸟人平民快攻、零传奇暗影浪人 72.5% 守库与顶配传奇号角压制。",
+      "desc_en": "Auto-played vault (+20%) vs. smart human raiders: Budget Bird pressure, Zero-Legendary Umbra Ronin 72.5% defense & Endgame Legendary Nina."
     }
   ],
   "builds": [
@@ -181,19 +181,19 @@
       "id": "dungeon-mid",
       "mode": "dungeons",
       "tier": "mid",
-      "tier_zh": "进阶 · 5v5",
-      "tier_en": "Mid · 5v5",
-      "title_zh": "暗影 5v5 满员速推队（Rako 潜影群攻 + 灵魂锤盾）",
-      "title_en": "Umbra 5v5 100% Clear Squad (Rako AoE + Soul Mace/Shield)",
-      "summary_zh": "二阶常规主力搭 Rako，穿上天体面具 + 灵魂守望者 2 件 + 灵魂锤盾，跨级挑战暗影 5v5 达成 100% 满员最速通关。",
-      "summary_en": "Evo2 standard core + Rako in Celestial Mask, 2pc Soulkeeper, and Mace/Shield of Souls—100% full-alive over-level Umbra 5v5 clear.",
+      "tier_zh": "进阶 · 零传奇 5v5",
+      "tier_en": "Mid · Zero-Leg 5v5",
+      "title_zh": "零传奇暗影自制 5v5 满员推图队（Simulacrum Umbra + 利爪礼仪盾）",
+      "title_en": "Zero-Legendary Craftable Umbra 5v5 Squad (100% Clear)",
+      "summary_zh": "完全无需昂贵传奇装：穿 5v5 暗影副本掉落图纸自制的 Simulacrum Umbra 3 件套 + 礼仪盾 + 利爪，跨 6–8 级打 Lv.82–84 暗影精英同样 100% 满员通关。",
+      "summary_en": "Zero scarce Legendaries needed: craftable 5v5 Umbra 3pc + Ceremonial Shield + The Claw clears over-level Lv.82–84 Umbra waves 100% full-alive.",
       "evidence": {
-        "win_rate_zh": "越级通关率 100% (15/15)",
-        "win_rate_en": "100% Over-Level Clear (15/15)",
-        "metric_zh": "均场 43.4 手（最速）· 5.00/5 满员",
-        "metric_en": "43.4 turns (Fastest) · 5.00/5 alive",
-        "benchmark_zh": "Lv.76 常规+Rako vs Lv.80–82 暗影 5v5 自动精英波次",
-        "benchmark_en": "Lv.76 Standard+Rako vs Lv.80–82 Umbra 5v5 Auto waves",
+        "win_rate_zh": "越级通关率 100% (30/30)",
+        "win_rate_en": "100% Over-Level Clear (30/30)",
+        "metric_zh": "均场 60.9 手 · 5.00/5 满员（狐花套快至 46.0 手）",
+        "metric_en": "60.9 turns · 5.00/5 alive (Foxblossom: 46.0t)",
+        "benchmark_zh": "Lv.76 零传奇史诗装 vs Lv.82–84 暗影 5v5 自动精英波次（30 局）",
+        "benchmark_en": "Lv.76 Zero-Legendary Epic gear vs Lv.82–84 Umbra 5v5 Auto elites (30 runs)",
         "sim_preset": "build_dungeon_mid"
       },
       "zees": [
@@ -249,8 +249,8 @@
         },
         {
           "id": "rako",
-          "role_zh": "Rakoru 潜影转全体爆发",
-          "role_en": "Rakoru Stealth AoE Burst",
+          "role_zh": "Rakoru 潜影转全体爆发（无 Rako 换 Gongo/Hotpot）",
+          "role_en": "Rakoru Stealth AoE (Alt: Gongo/Hotpot)",
           "traits": [
             {
               "stat": "dmg",
@@ -325,39 +325,49 @@
       ],
       "gear": [
         {
-          "id": "100220061",
-          "label_zh": "Celestial Mask（20%吸血）",
-          "label_en": "Celestial Mask (20% Lifesteal)"
+          "id": "100730001",
+          "label_zh": "Simulacrum Umbra 面具（暗影图纸自制）",
+          "label_en": "Simulacrum Umbra Mask (Craftable)"
         },
         {
-          "id": "100220086",
-          "label_zh": "Soulkeeper 上衣（+20%护盾）",
-          "label_en": "Soulkeeper Top (+20% Shield)"
+          "id": "100730002",
+          "label_zh": "Simulacrum Umbra 上衣（失血递增吸血）",
+          "label_en": "Simulacrum Umbra Top (Missing-HP Leech)"
         },
         {
-          "id": "100220084",
-          "label_zh": "Soulkeeper 裤子（全队免死）",
-          "label_en": "Soulkeeper Bottoms (Team Save)"
+          "id": "100730003",
+          "label_zh": "Simulacrum Umbra 裤子（+250/+5%血）",
+          "label_en": "Simulacrum Umbra Bottom (+250/+5% HP)"
         },
         {
-          "id": "100220042",
-          "label_zh": "The Mace of Souls（半血+60%）",
-          "label_en": "Mace of Souls (+60% <50% HP)"
+          "id": "100420029",
+          "label_zh": "The Claw（平民史诗武器 · +4%全属性）",
+          "label_en": "The Claw (Budget Epic · +4% All/+4 SPD)"
         },
         {
-          "id": "100220041",
-          "label_zh": "The Shield of Souls（消闪避）",
-          "label_en": "Shield of Souls (No Dodge)"
+          "id": "100730005",
+          "label_zh": "Ceremonial Shield（暗影自制副手盾）",
+          "label_en": "Ceremonial Shield (Craftable Off-Hand)"
+        },
+        {
+          "id": "103010009",
+          "label_zh": "Twisted Gold Ring（可肝首饰 · +16攻）",
+          "label_en": "Twisted Gold Ring (+16 DMG)"
+        },
+        {
+          "id": "103010010",
+          "label_zh": "Spiral Gold Necklace（可肝首饰 · +100血）",
+          "label_en": "Spiral Gold Necklace (+100 HP)"
         }
       ],
       "tips_zh": [
-        "天体面具 + 灵魂 2 件套是暗影 5v5 质变点：同阵若只穿鸟人衣裤+礼仪盾，胜率从 100% 跌至 80.0%（63.3 手）。",
-        "无 Rako 时的纯蛋池平替：Trumpy+Hotpot+Zoomba+Chomp+Taka（48.7 手）或 Drax+Zoomba+Gongo+Chomp+Taka（49.3 手），均 100% 满员过图。",
+        "经济友好实证：暗影 3 件套与礼仪盾均由 5v5 暗影副本掉落图纸自制（无需高价创世传奇）；若改穿狐花 3 件套（Epic）可提速至 46.0 手、连 $13 平民鸟人套也能 100%（30/30，49.8 手）满员稳通。",
+        "纯蛋池无 Rako 同样零压力：Trumpy+Hotpot+Zoomba+Chomp+Taka 配暗影 3 件套 100% 满员（65.9 手），换狐花套快至 49.7 手。",
         "切勿带低练度 Moku 进暗影高层，嘲讽开局极易被 5 名敌人集火秒杀。"
       ],
       "tips_en": [
-        "Celestial + 2pc Soulkeeper is the Umbra breakthrough: running Bird/Ceremonial on the same squad drops WR from 100% to 80.0% (63.3t).",
-        "Pure Standard-Pool alts (no Rako): Trumpy+Hotpot+Zoomba+Chomp+Taka (48.7t) or Drax+Zoomba+Gongo+Chomp+Taka (49.3t)—both 100% clear.",
+        "Real-budget proof: Umbra 3pc & Ceremonial Shield are craftable from 5v5 Umbra drops (zero Legendaries). Swapping to Epic Foxblossom speeds clears to 46.0t, and even ~$13 Bird Person clears 100% (30/30, 49.8t).",
+        "Pure Standard-Pool alt (no Rako): Trumpy+Hotpot+Zoomba+Chomp+Taka also clears 100% full-alive (65.9t in Umbra, 49.7t in Foxblossom).",
         "Never bring under-leveled Moku into high Umbra floors—opening Taunt draws fatal 5v5 focus fire."
       ]
     },
@@ -365,19 +375,19 @@
       "id": "dungeon-endgame",
       "mode": "dungeons",
       "tier": "endgame",
-      "tier_zh": "高阶 · 30F 速刷",
-      "tier_en": "Endgame · 30F Speed",
-      "title_zh": "暗影 30F 极速 28 手压制队（圣浪人 + 创世三核）",
-      "title_en": "Umbra 30F 28-Turn Speed Clear (Sacred Inaji + Genesis Core)",
-      "summary_zh": "以 Sacred Inaji 半伤嘲讽反伤托底，配合 Inti/Yutu/Karu 高速控杀与 Zuulu 续航，比旧暗影狐杖阵提速 2.46 倍。",
-      "summary_en": "Sacred Inaji reflect tanking + Inti/Yutu/Karu burst and Zuulu sustain—2.46× faster than old Umbra/Fox/Judicator comps.",
+      "tier_zh": "高阶 · 稀缺传奇 30F",
+      "tier_en": "Endgame · Scarce Leg 30F",
+      "title_zh": "暗影 30F 极速 28 手压制队（圣浪人 + 创世三核 · 稀缺传奇顶配）",
+      "title_en": "Umbra 30F 28-Turn Speed Clear (Sacred Inaji + Genesis · Scarce Legendaries)",
+      "summary_zh": "顶配竞速上限参考（全套创世传奇，单件全服仅 22–26 件、OpenSea 长期缺货）：Sacred Inaji 反伤托底配 Inti/Yutu/Karu 爆发，28.3 手极速速刷 30F。",
+      "summary_en": "Endgame ceiling reference (ultra-scarce Genesis Legendaries, ~22–26 supply each, rarely listed): Sacred Inaji + Inti/Yutu/Karu speed-clears 30F in 28.3 turns.",
       "evidence": {
         "win_rate_zh": "30F 通关率 100% (15/15)",
         "win_rate_en": "100% Umbra 30F Clear (15/15)",
         "metric_zh": "均场 28.3 手（快 2.46×）· 5.00/5 满员",
         "metric_en": "28.3 turns (2.46× faster) · 5.00/5 alive",
-        "benchmark_zh": "Lv.86 跨级压测 vs Lv.90–95 暗影 30F 自动精英队",
-        "benchmark_en": "Lv.86 stress test vs Lv.90–95 Umbra 30F Auto elites",
+        "benchmark_zh": "Lv.86 稀缺传奇顶配跨级压测 vs Lv.90–95 暗影 30F 自动精英队",
+        "benchmark_en": "Lv.86 Scarce-Legendary stress test vs Lv.90–95 Umbra 30F Auto elites",
         "sim_preset": "build_dungeon_endgame"
       },
       "zees": [
@@ -510,58 +520,58 @@
       "gear": [
         {
           "id": "100220061",
-          "label_zh": "Celestial Mask（20%吸血）",
-          "label_en": "Celestial Mask (20% Lifesteal)"
+          "label_zh": "Celestial Mask（极稀缺传奇 · 20%吸血）",
+          "label_en": "Celestial Mask (Ultra-Rare Leg · 20% Leech)"
         },
         {
           "id": "100220086",
-          "label_zh": "Soulkeeper 上衣（+20%护盾）",
-          "label_en": "Soulkeeper Top (+20% Shield)"
+          "label_zh": "Soulkeeper 上衣（极稀缺传奇 · +20%护盾）",
+          "label_en": "Soulkeeper Top (Ultra-Rare Leg · +20% Shield)"
         },
         {
           "id": "100220084",
-          "label_zh": "Soulkeeper 裤子（全队免死）",
-          "label_en": "Soulkeeper Bottoms (Team Save)"
+          "label_zh": "Soulkeeper 裤子（极稀缺传奇 · 全队免死）",
+          "label_en": "Soulkeeper Bottoms (Ultra-Rare Leg · Save)"
         },
         {
           "id": "100220042",
-          "label_zh": "The Mace of Souls（半血+60%）",
-          "label_en": "Mace of Souls (+60% <50% HP)"
+          "label_zh": "The Mace of Souls（极稀缺传奇 · 半血+60%）",
+          "label_en": "Mace of Souls (Ultra-Rare Leg · +60% <50%)"
         },
         {
           "id": "100220041",
-          "label_zh": "The Shield of Souls（消闪避）",
-          "label_en": "Shield of Souls (No Dodge)"
+          "label_zh": "The Shield of Souls（极稀缺传奇 · 消闪避）",
+          "label_en": "Shield of Souls (Ultra-Rare Leg · No Dodge)"
         }
       ],
       "tips_zh": [
+        "门槛提示：本套 5 件创世传奇全服总量均仅约 22–26 件、OpenSea 长期无现货（历史成交单件数百美元起），仅面向已有存量神装的老玩家；未凑齐请直接用上方零传奇暗影/狐花史诗套稳刷。",
         "相比旧推荐「暗影套+狐杖+审判」（69.5 手），本套 28.3 手且 5/5 满员；30F 实测灵魂锤也快于狐杖（38.1 手 vs 42.4 手）。",
-        "无创世三神（Inti/Yutu/Karu）的顶级替补：Matoka+Niska+Shukti+Zoomba+Sacred Inaji（配 Anunnaki 或天体面具，同样 100% 满员、37.1 手）。",
-        "灵魂之盾消除普攻自然闪避，在 30F 高闪避精英战里稳定性远胜审判法杖。"
+        "无创世三神（Inti/Yutu/Karu）的顶配替补：Matoka+Niska+Shukti+Zoomba+Sacred Inaji（同样 100% 满员、37.1 手）。"
       ],
       "tips_en": [
+        "Scarcity note: Each Genesis Legendary here has ~22–26 total supply and is frequently unlisted on OpenSea (hundreds of USD+ last sales). Use the Zero-Legendary Mid Epic build above until you own them.",
         "Cuts clear time 2.46× vs. old Umbra+Fox+Judicator (28.3t vs. 69.5t) at 5/5 survival; Mace also beats Fox Staff in 30F (38.1t vs. 42.4t).",
-        "Non-Genesis endgame alt: Matoka+Niska+Shukti+Zoomba+Sacred Inaji (with Anunnaki or Celestial Mask) clears 100% full-alive in 37.1t.",
-        "Shield of Souls removes natural dodge on Umbra 30F elites and avoids Judicator HP-equalize drag."
+        "Non-Genesis endgame alt: Matoka+Niska+Shukti+Zoomba+Sacred Inaji clears 100% full-alive in 37.1t."
       ]
     },
     {
       "id": "mulcher-entry",
       "mode": "mulcher",
       "tier": "entry",
-      "tier_zh": "入门 · 单刷门槛",
-      "tier_en": "Entry · Solo Threshold",
-      "title_zh": "单件天体面具单刷轮换流（Chakari 主 C + Hotpot 吃重击）",
-      "title_en": "1-Piece Celestial Solo Rotation (Chakari DPS + Hotpot Swap)",
-      "summary_zh": "常规火蛋池配合零回合切宠，戴上首件核心传奇 Celestial Mask 即可跨越单人一波单杀 Mulcher 的续航门槛。",
-      "summary_en": "Standard Fire pool + Turn-3 zero-turn Hotpot swap: equipping a single Celestial Mask unlocks reliable 1-shot solo clears.",
+      "tier_zh": "入门 · 零传奇平民",
+      "tier_en": "Entry · Zero-Legendary",
+      "title_zh": "零传奇平民火蛋池轮换流（Chakari 主 C + Hotpot 吃重击）",
+      "title_en": "Zero-Legendary Budget Fire Rotation (Chakari + Hotpot)",
+      "summary_zh": "真正零传奇、全常规火蛋池：穿 OpenSea 仅 ~$2 蓝装三件（Hexopus + Coconut + Loincloth）配利爪与自制礼仪盾，靠第 3 轮零回合切 Hotpot 单波打掉 62.4% 总血，无竞争 2 波稳杀。",
+      "summary_en": "Truly zero-Legendary standard Fire squad: ~$2 Rare Weekly Harvest 3pc (Hexopus + Coconut + Loincloth) + The Claw + craftable Ceremonial Shield deals 62.4% of Mulcher's HP in 1 wave for easy 2-wave solos.",
       "evidence": {
-        "win_rate_zh": "单人一波单杀率 61.3% (184/300)",
-        "win_rate_en": "61.3% 1-Shot Solo Clear (184/300)",
-        "metric_zh": "均伤 1,641/轮 · 72.9 轮清场",
-        "metric_en": "1,641 DMG/rnd · 72.9 rounds",
-        "benchmark_zh": "Lv.99 常规 5 宠（2×Chakari+2×Hotpot+Drax）+ 零回合切宠 · 300 局",
-        "benchmark_en": "Lv.99 Standard 5-Zee (2×Chakari+2×Hotpot+Drax) + T3 swap · 300 runs",
+        "win_rate_zh": "单波均伤 74,831 (62.4% 总血)",
+        "win_rate_en": "74,831 Avg DMG/Wave (62.4% HP)",
+        "metric_zh": "1,540 伤/轮 · 48.5 轮 · 2 波稳杀",
+        "metric_en": "1,540 DMG/rnd · 48.5 rnds · 2-Wave Solo",
+        "benchmark_zh": "Lv.99 纯常规 5 宠（2×Chakari+2×Hotpot+Drax）零传奇 + 零回合切宠 · 300 局",
+        "benchmark_en": "Lv.99 Standard 5-Zee (2×Chakari+2×Hotpot+Drax) Zero-Leg + T3 swap · 300 runs",
         "sim_preset": ""
       },
       "zees": [
@@ -648,19 +658,29 @@
       ],
       "gear": [
         {
-          "id": "100220061",
-          "label_zh": "Celestial Mask（单件质变·20%吸血）",
-          "label_en": "Celestial Mask (Key 1st Piece · 20% Leech)"
+          "id": "100420022",
+          "label_zh": "Hexopus Mask（平民蓝装 · +100血，约 $1.2）",
+          "label_en": "Hexopus Mask (Budget Rare · +100 HP, ~$1.2)"
+        },
+        {
+          "id": "100420024",
+          "label_zh": "Coconut Top（平民蓝装 · +16防，约 $0.6）",
+          "label_en": "Coconut Top (Budget Rare · +16 DEF, ~$0.6)"
+        },
+        {
+          "id": "100420025",
+          "label_zh": "Loincloth（平民蓝装 · +16攻，约 $0.2）",
+          "label_en": "Loincloth (Budget Rare · +16 ATK, ~$0.2)"
         },
         {
           "id": "100420029",
-          "label_zh": "The Claw（平民过渡武器）",
-          "label_en": "The Claw (Budget Weapon)"
+          "label_zh": "The Claw（平民史诗武器 · +4%全属性）",
+          "label_en": "The Claw (Budget Epic Weapon)"
         },
         {
           "id": "100730005",
-          "label_zh": "Ceremonial Shield（平民副手盾）",
-          "label_en": "Ceremonial Shield (Budget Shield)"
+          "label_zh": "Ceremonial Shield（暗影副本图纸自制盾）",
+          "label_en": "Ceremonial Shield (Craftable Shield)"
         },
         {
           "id": "101710018",
@@ -674,40 +694,40 @@
         }
       ],
       "tips_zh": [
-        "300 局实测：完全零吸血时常规 5 宠无法单波击穿 12 万血（0% 一波清），但零回合切 Hotpot 吃第 3 轮 Flatten 可把输出暴涨 +45%（1,007→1,463 伤/轮）。",
-        "补上单件 Celestial Mask（20% 吸血）即迎来质变，一波单杀率跃升至 61.3%；未凑齐前建议配合世界频道组队蹭满奖励。",
-        "常规单刷 Chakari 稳压 Zoomba（群奶浪费自动回合）；战前喝便宜的 Fortuity + Guarding，纯单刷无需速度药。"
+        "300 局实测真相：零吸血平民装无法单波打穿 12 万血，但第 2 次 Fall Season 后零回合切 Hotpot 吃 Flatten 可把输出暴涨 +38.4%（1,113→1,540 伤/轮），单波打掉 74,831 血（62.4%）；哪怕不带主副手仅穿 $2 蓝装也有 62,446/波，完全裸装也有 58,114/波。",
+        "零传奇单杀实操：无竞争时打完第一波直接回东边 WILDS 据点 Sanctuary 免费回血再进场收尾（此前伤害保留），2 波稳拿掉落箱；多人刷新时也可进场吃经验。切勿盲目追全服仅 23 件的传奇 Celestial Mask，想一波单杀请直接肝下方暗影自制吸血套。",
+        "注意多火阵容不要指望触发鸟人套 +10%（火属性重复无法激活套装特效）；常规单刷 Chakari 稳压 Zoomba，战前喝便宜的 Fortuity + Guarding，纯单刷无需速度药。"
       ],
       "tips_en": [
-        "300-run proof: zero-leech Standard teams cannot 1-shot 120k HP (0%), though Turn-3 Hotpot swapping boosts DPS +45% (1,007→1,463/rnd).",
-        "Adding a single Celestial Mask unlocks 61.3% 1-shot solo clears; before owning one, join public spawns for full drops.",
-        "Chakari beats Zoomba in solo auto DPS (heals waste turns); drink cheap Fortuity + Guarding and skip Swiftness when soloing."
+        "300-run reality check: zero-leech budget gear won't 1-shot 120k HP, but Turn-3 Hotpot swapping boosts DPS +38.4% (1,113→1,540/rnd) for 74,831 DMG/wave (62.4% HP). Even ~$2 Rare 3pc alone deals 62,446/wave (naked: 58,114/wave).",
+        "Practical 2-wave solo: when uncontested, heal free at the east WILDS Sanctuary after wave 1 and re-enter (damage credit persists) to finish in 2 waves. Don't chase 23-supply Celestial Mask—farm the craftable Umbra set below for 1-shots.",
+        "Avoid expecting Bird Person +10% on multi-Fire rosters (duplicate Fire disables its set bonus); Chakari beats Zoomba in solo auto DPS, and cheap Fortuity + Guarding beat pricey Power/Swiftness."
       ]
     },
     {
       "id": "mulcher-mid",
       "mode": "mulcher",
       "tier": "mid",
-      "tier_zh": "进阶 · 100% 单杀",
-      "tier_en": "Mid · 100% Solo",
-      "title_zh": "零稀缺宠 100% 一波稳刷流（天体面具 + 灵魂锤盾）",
-      "title_en": "Zero-Rare 100% Guaranteed Solo (Celestial + Soul Mace/Shield)",
-      "summary_zh": "全员常规蛋池火宠，只需把武器升级为灵魂锤（搭灵魂盾/衣裤），零回合切 Hotpot 即可达成 300/300 零翻车一波单杀。",
-      "summary_en": "Pure standard-pool Fire roster upgraded with Mace of Souls (+ Soulkeeper & Shield of Souls): 300/300 flawless 1-shot solos.",
+      "tier_zh": "进阶 · 零传奇单杀",
+      "tier_en": "Mid · Zero-Leg Solo",
+      "title_zh": "零传奇暗影自制吸血单杀流（3×Chakari + 2×Hotpot）",
+      "title_en": "Zero-Legendary Craftable Umbra Solo (3×Chakari + 2×Hotpot)",
+      "summary_zh": "无需全服仅 23 件的天体面具：5v5 暗影副本自制的 Simulacrum Umbra 3 件套提供 +750/+15% 血与失血递增吸血，纯常规火宠零回合切宠即达 88.0% 一波单杀。",
+      "summary_en": "Skip the 23-supply Celestial Mask: craftable 5v5 Simulacrum Umbra 3pc (+750/+15% HP + missing-HP leech) lets a pure standard Fire squad hit 88.0% 1-shot solos.",
       "evidence": {
-        "win_rate_zh": "单人一波单杀率 100.0% (300/300)",
-        "win_rate_en": "100.0% 1-Shot Solo (300/300)",
-        "metric_zh": "均伤 2,248/轮 · 54.3 轮 · 4.55/5 存活",
-        "metric_en": "2,248 DMG/rnd · 54.3 rnds · 4.55/5 alive",
-        "benchmark_zh": "Lv.99 纯常规 5 宠 + 第 3 轮零回合切 Hotpot · 300 局",
-        "benchmark_en": "Lv.99 Standard 5-Zee + Turn-3 Hotpot swap · 300 runs",
+        "win_rate_zh": "单人一波单杀率 88.0% (264/300)",
+        "win_rate_en": "88.0% 1-Shot Solo (264/300)",
+        "metric_zh": "均伤 1,811/轮 · 65.9 轮 · 2.17/5 存活",
+        "metric_en": "1,811 DMG/rnd · 65.9 rnds · 2.17/5 alive",
+        "benchmark_zh": "Lv.99 纯常规火宠（3×Chakari+2×Hotpot）+ 暗影 3 件套 + 零回合切宠 · 300 局",
+        "benchmark_en": "Lv.99 Standard Fire (3×Chakari+2×Hotpot) + Craftable Umbra 3pc + T3 swap · 300 runs",
         "sim_preset": ""
       },
       "zees": [
         {
           "id": "chaka",
-          "role_zh": "2× Chakari 常规火系主力轮换",
-          "role_en": "2× Chakari Standard Fire Leads",
+          "role_zh": "3× Chakari 全火系主力轮换（灼烧+反伤吸血）",
+          "role_en": "3× Chakari Pure Fire DPS Rotation",
           "traits": [
             {
               "stat": "dmg",
@@ -731,33 +751,8 @@
         },
         {
           "id": "hotpot",
-          "role_zh": "2× Maocai 第 3 轮零回合吃 Flatten",
+          "role_zh": "2× Maocai 第 3 轮零回合硬吃 Flatten",
           "role_en": "2× Maocai Turn-3 Flatten Soakers",
-          "traits": [
-            {
-              "stat": "hp",
-              "level": 10
-            },
-            {
-              "stat": "hp",
-              "level": 10
-            },
-            {
-              "stat": "def",
-              "level": 10
-            },
-            {
-              "stat": "def",
-              "level": 10
-            }
-          ],
-          "traits_zh": "2血2防 Lv.10",
-          "traits_en": "2HP+2DEF L10"
-        },
-        {
-          "id": "drax",
-          "role_zh": "Draxotl 兜底抗重击",
-          "role_en": "Draxotl Backup Tank",
           "traits": [
             {
               "stat": "hp",
@@ -787,59 +782,79 @@
       ],
       "gear": [
         {
-          "id": "100220061",
-          "label_zh": "Celestial Mask（20%吸血）",
-          "label_en": "Celestial Mask (20% Lifesteal)"
+          "id": "100730001",
+          "label_zh": "Simulacrum Umbra 面具（暗影自制 · +250/+5%血）",
+          "label_en": "Simulacrum Umbra Mask (Craftable · +250/+5% HP)"
         },
         {
-          "id": "100220086",
-          "label_zh": "Soulkeeper 上衣（+20%护盾）",
-          "label_en": "Soulkeeper Top (+20% Shield)"
+          "id": "100730002",
+          "label_zh": "Simulacrum Umbra 上衣（每掉20%血+5%吸血）",
+          "label_en": "Simulacrum Umbra Top (+5% Leech/20% Missing HP)"
         },
         {
-          "id": "100220084",
-          "label_zh": "Soulkeeper 裤子（全队免死）",
-          "label_en": "Soulkeeper Bottoms (Team Save)"
+          "id": "100730003",
+          "label_zh": "Simulacrum Umbra 裤子（2/3件激活失血吸血）",
+          "label_en": "Simulacrum Umbra Bottom (Activates Leech Set)"
         },
         {
-          "id": "100220042",
-          "label_zh": "The Mace of Souls（半血+60%）",
-          "label_en": "Mace of Souls (+60% <50% HP)"
+          "id": "100420029",
+          "label_zh": "The Claw（平民史诗武器 · +4%全属性）",
+          "label_en": "The Claw (Budget Epic Weapon)"
         },
         {
-          "id": "100220041",
-          "label_zh": "The Shield of Souls（消闪避）",
-          "label_en": "Shield of Souls (No Dodge)"
+          "id": "100730005",
+          "label_zh": "Ceremonial Shield（暗影自制副手盾）",
+          "label_en": "Ceremonial Shield (Craftable Shield)"
+        },
+        {
+          "id": "103010009",
+          "label_zh": "Twisted Gold Ring（可肝首饰 · +16攻）",
+          "label_en": "Twisted Gold Ring (+16 DMG)"
+        },
+        {
+          "id": "103010010",
+          "label_zh": "Spiral Gold Necklace（可肝首饰 · +100血）",
+          "label_en": "Spiral Gold Necklace (+100 HP)"
+        },
+        {
+          "id": "101710018",
+          "label_zh": "Potion of Fortuity (+12%暴击)",
+          "label_en": "Potion of Fortuity (+12% CRT)"
+        },
+        {
+          "id": "101710017",
+          "label_zh": "Potion of Guarding (+12%防御)",
+          "label_en": "Potion of Guarding (+12% DEF)"
         }
       ],
       "tips_zh": [
-        "主手升级成 The Mace of Souls 即刻锁死 100% 胜率：即便副手仍用平民 Ceremonial Shield 也已达成 100.0%（64.0 轮，1,906 伤/轮）。",
-        "补齐灵魂衣裤 + 灵魂之盾后提速近 10 轮至 54.3 轮，战终平均存活 4.55/5 只极其安逸。",
-        "紧盯连续 2 次 Fall Season 后零回合切 Hotpot 吃 Flatten，次轮立刻切回 Chakari 吃满半血 +60% 斩杀增伤。"
+        "零传奇替代真相：暗影 3 件套可直接在 5v5 暗影本刷图纸自制（OpenSea 现货也远低于传奇价位），高血量 + 失血递增吸血完美接管续航；不戴戒指项链也能打出 70.3%（211/300）单波击杀率。",
+        "阵容细节：把草系 Drax 换成第 3 只火系 Chakari 后，一波单杀率从 78.0% 跳至 88.0%（场均打满 118,802 伤，偶发差一点残血补刀即清）；若已有狐花 3 件套也可打 60.7%（1,894 伤/轮，62.5 轮更快）。",
+        "后续平滑升级：如果预算允许购入一件 OpenSea 有现货的亲民传奇副手 Nina Wach'a（约 $105），替换礼仪盾即可把一波单杀率推至 97.0%（291/300，63.7 轮）。"
       ],
       "tips_en": [
-        "Upgrading to Mace of Souls locks in 100% clear rate even with budget Ceremonial Shield (64.0 rnds, 1,906 DMG/rnd).",
-        "Completing Soulkeeper + Shield of Souls trims ~10 rounds (54.3 rnds) with 4.55/5 surviving on average.",
-        "Zero-turn swap Hotpot in right after 2× Fall Season to soak Flatten, then immediately return Chakari to capitalize on Mace +60%."
+        "Zero-Legendary breakthrough: Umbra 3pc is farmable/craftable from 5v5 Umbra recipes, delivering huge HP + scaling lifesteal that replaces Celestial Mask. Even without Ring/Necklace it hits 70.3% (211/300) 1-shot solos.",
+        "Roster optimization: swapping Drax for a 3rd Fire Chakari jumps 1-shot rate from 78.0% to 88.0% (118,802 avg DMG/wave). Epic Foxblossom 3pc also clears 60.7% at faster 1,894 DMG/rnd (62.5 rnds).",
+        "Optional liquid upgrade: swapping Ceremonial Shield for a single tradeable Nina Wach'a (~$105 on OpenSea) lifts 1-shot solo rate to 97.0% (291/300, 63.7 rnds)."
       ]
     },
     {
       "id": "mulcher-endgame",
       "mode": "mulcher",
       "tier": "endgame",
-      "tier_zh": "高阶 · 竞速第一",
-      "tier_en": "Endgame · Top Damage",
-      "title_zh": "火系 Pacha 80% 血线竞速流（37.5 轮抢 Top Damage）",
-      "title_en": "Fire Pacha >80% HP Speed Race (37.5-Round Top Damage)",
-      "summary_zh": "多人抢第一天花板配装：Matoka/Fipsa 全攻首发 + 零回合切满血保 Pacha +40% 增伤 + 灵魂锤盾最优数学期望。",
-      "summary_en": "Peak multiplayer race setup: all-offense Fire leads, zero-turn swaps for Pacha +40% DMG, and optimal Mace + Shield of Souls.",
+      "tier_zh": "高阶 · 稀缺传奇竞速",
+      "tier_en": "Endgame · Scarce Leg Race",
+      "title_zh": "火系 Pacha 80% 血线竞速流（38 轮抢 Top Damage · 稀缺顶配）",
+      "title_en": "Fire Pacha >80% HP Speed Race (38-Rnd Top Damage · Scarce Ceiling)",
+      "summary_zh": "多人抢第一天花板参考（极稀缺创世传奇/帕查套，单件全服仅 20–28 件、长期缺货）：Matoka/Fipsa 全攻首发 + 保 80% 血线 Pacha + 灵魂锤盾最优期望。",
+      "summary_en": "Multiplayer Top-Damage ceiling (ultra-scarce 20–28 supply Genesis Legendaries & Pacha pieces): all-offense Fire leads + >80% HP Pacha swaps + Mace & Shield of Souls.",
       "evidence": {
         "win_rate_zh": "单杀率 100.0% · 竞速最快",
         "win_rate_en": "100.0% Clear · Peak DPS",
-        "metric_zh": "均伤 3,268/轮 · 37.5 轮 · 4.90/5 存活",
-        "metric_en": "3,268 DMG/rnd · 37.5 rnds · 4.90/5 alive",
-        "benchmark_zh": "Lv.99 高阶火队 + >80% 血线零回合切宠 · 300 局武器对比",
-        "benchmark_en": "Lv.99 Endgame Fire + >80% HP swap · 300-run gear benchmark",
+        "metric_zh": "均伤 3,240/轮 · 38.0 轮 · 5.00/5 存活",
+        "metric_en": "3,240 DMG/rnd · 38.0 rnds · 5.00/5 alive",
+        "benchmark_zh": "Lv.99 稀缺传奇火队 + >80% 血线零回合切宠 · 300 局实测",
+        "benchmark_en": "Lv.99 Scarce-Legendary Fire + >80% HP swap · 300 runs",
         "sim_preset": ""
       },
       "zees": [
@@ -927,28 +942,28 @@
       "gear": [
         {
           "id": "100220061",
-          "label_zh": "Celestial Mask（20%吸血）",
-          "label_en": "Celestial Mask (20% Lifesteal)"
+          "label_zh": "Celestial Mask（极稀缺传奇 · 20%吸血）",
+          "label_en": "Celestial Mask (Ultra-Rare Leg · 20% Leech)"
         },
         {
           "id": "100220030",
-          "label_zh": "Pacha 上衣（>80%血 +40%伤）",
-          "label_en": "Pacha Top (>80% HP +40% DMG)"
+          "label_zh": "Pacha 上衣（极稀缺创世 · >80%血+40%伤）",
+          "label_en": "Pacha Top (Ultra-Rare · >80% HP +40% DMG)"
         },
         {
           "id": "100220028",
-          "label_zh": "Pacha 裤子（2件激活）",
-          "label_en": "Pacha Bottoms (2pc active)"
+          "label_zh": "Pacha 裤子（极稀缺创世 · 2件激活）",
+          "label_en": "Pacha Bottoms (Ultra-Rare · 2pc active)"
         },
         {
           "id": "100220042",
-          "label_zh": "The Mace of Souls（半血+60%）",
-          "label_en": "Mace of Souls (+60% <50% HP)"
+          "label_zh": "The Mace of Souls（极稀缺传奇 · 半血+60%）",
+          "label_en": "Mace of Souls (Ultra-Rare Leg · +60% <50%)"
         },
         {
           "id": "100220041",
-          "label_zh": "The Shield of Souls（消除闪避）",
-          "label_en": "Shield of Souls (No Natural Dodge)"
+          "label_zh": "The Shield of Souls（极稀缺传奇 · 消闪避）",
+          "label_en": "Shield of Souls (Ultra-Rare Leg · No Dodge)"
         },
         {
           "id": "101710020",
@@ -957,14 +972,14 @@
         }
       ],
       "tips_zh": [
-        "300 局同阵容对照：灵魂锤（37.5 轮 / 3,268 伤）稳压狐杖（43.0 轮 / 2,827 伤）；灵魂盾稳压号角 Nina（38.4 轮 / 3,194 伤）。",
-        "血线被 Flatten 打下 80% 立刻零回合切满血火系替补，全程维持 Pacha 2 件套 +40% 增伤。",
-        "仅多人贴身竞速时喝 Potion of Swiftness，靠速度线抢先出手拿下最后一轮残血补刀。"
+        "稀缺度提醒：Celestial（全服 23 件）、灵魂锤/盾（22/25 件）及 Pacha 衣裤（28/20 件，虽标史诗但挂单价高达 ~$310/件）均属极稀缺创世资产，普通单刷玩家请直接走上方暗影自制套。",
+        "300 局同阵容对照：灵魂锤（38.0 轮 / 3,240 伤）稳压狐杖（43.0 轮 / 2,827 伤）；灵魂盾稳压号角 Nina（38.4 轮 / 3,194 伤）。",
+        "血线被 Flatten 打下 80% 立刻零回合切满血火系替补保 Pacha +40%；仅多人贴身竞速时喝 Potion of Swiftness 抢最后一轮先手。"
       ],
       "tips_en": [
-        "300-run gear duel: Mace (37.5 rnds, 3,268/rnd) beats Fox Staff (43.0 rnds, 2,827/rnd); Shield beats Nina (38.4 rnds, 3,194/rnd).",
-        "Immediately zero-turn swap to a full-HP Fire reserve whenever Flatten dips below 80% HP to preserve Pacha +40%.",
-        "Drink Potion of Swiftness only in tight multiplayer races to strike first on the final low-HP round."
+        "Scarcity note: Celestial (23 supply), Mace/Shield of Souls (22/25), and legacy Pacha Top/Bottom (28/20, ~$310/pc listed) are ultra-scarce collector pieces. Everyday solo players should run the craftable Umbra build above.",
+        "300-run gear duel: Mace (38.0 rnds, 3,240/rnd) beats Fox Staff (43.0 rnds, 2,827/rnd); Shield beats Nina (38.4 rnds, 3,194/rnd).",
+        "Zero-turn swap to a full-HP Fire reserve whenever Flatten dips below 80% HP; drink Swiftness only in tight multiplayer races for final-round speed priority."
       ]
     },
     {
@@ -1105,26 +1120,26 @@
       "id": "heist-atk-mid",
       "mode": "heist_attack",
       "tier": "mid",
-      "tier_zh": "进阶 · 胜率 87.5%",
-      "tier_en": "Mid · 87.5% WR",
-      "title_zh": "浪人反伤续航破阵队（Inaji + Chomp + Zoomba）",
-      "title_en": "Ronin Sustain Breaker (Inaji + Chomp + Zoomba)",
-      "summary_zh": "无需创世神宠：Inaji 半伤反弹配合天体吸血与灵魂免死，在 Lv.99 +20% 守军火力下打出 87.5% 胜率与近满员存活。",
-      "summary_en": "No Genesis NFTs needed: Inaji reflect tanking + Celestial/Soulkeeper sustain hits 87.5% WR with 2.94/3 surviving vs. Lv.99 vaults.",
+      "tier_zh": "进阶 · 零传奇 80.0%",
+      "tier_en": "Mid · Zero-Leg 80.0%",
+      "title_zh": "零传奇暗影续航破阵队（Drax + Chomp + Zoomba / 浪人变体）",
+      "title_en": "Zero-Legendary Umbra Sustain Raid (Drax + Chomp + Zoomba / Inaji)",
+      "summary_zh": "零稀缺传奇、纯常规蛋池即可组建：5v5 暗影副本自制的 Simulacrum Umbra 3 件套 + 利爪礼仪盾赋予厚血与失血吸血，稳吃中阶 +20% 守军高达 80.0% 胜率。",
+      "summary_en": "Zero scarce Legendaries & pure Standard Pool: craftable Umbra 3pc + The Claw + Ceremonial Shield hits 80.0% WR vs. Lv.99 Mid +20% vaults.",
       "evidence": {
-        "win_rate_zh": "进攻胜率 87.5% (35/40)",
-        "win_rate_en": "87.5% Raid WR (35/40)",
-        "metric_zh": "均场 54.4 手 · 2.94/3 近满员",
-        "metric_en": "54.4 turns · 2.94/3 alive",
-        "benchmark_zh": "Lv.99 进阶队人工策略 vs 4 套 Lv.99 +20% 自动守军",
-        "benchmark_en": "Lv.99 Mid Human vs 4× Lv.99 +20% Auto vaults",
+        "win_rate_zh": "进攻胜率 80.0% (32/40)",
+        "win_rate_en": "80.0% Raid WR (32/40)",
+        "metric_zh": "均场 80.7 手 · 2.78/3 存活（Inaji 变体 77.5% · 69.9 手）",
+        "metric_en": "80.7 turns · 2.78/3 alive (Inaji alt: 77.5% · 69.9t)",
+        "benchmark_zh": "Lv.99 零传奇史诗队人工策略 vs 4 套 Lv.99 史诗 +20% 自动守军",
+        "benchmark_en": "Lv.99 Zero-Legendary Mid Human vs 4× Lv.99 Epic +20% Auto vaults",
         "sim_preset": "build_heist_atk_mid"
       },
       "zees": [
         {
-          "id": "inaji",
-          "role_zh": "半伤嘲讽反伤+充能核心",
-          "role_en": "Half-DMG Reflect + Surge Core",
+          "id": "drax",
+          "role_zh": "Draxotl 嘲讽爆盾主坦（有 Inaji 可平替提速）",
+          "role_en": "Draxotl Taunt Shield Tank (Alt: Inaji)",
           "traits": [
             {
               "stat": "hp",
@@ -1135,16 +1150,16 @@
               "level": 10
             },
             {
-              "stat": "dmg",
+              "stat": "def",
               "level": 10
             },
             {
-              "stat": "dmg",
+              "stat": "def",
               "level": 10
             }
           ],
-          "traits_zh": "2血2攻 Lv.10",
-          "traits_en": "2HP+2DMG L10"
+          "traits_zh": "2血2防 Lv.10",
+          "traits_en": "2HP+2DEF L10"
         },
         {
           "id": "chomp",
@@ -1199,59 +1214,69 @@
       ],
       "gear": [
         {
-          "id": "100220061",
-          "label_zh": "Celestial Mask（20%吸血）",
-          "label_en": "Celestial Mask (20% Lifesteal)"
+          "id": "100730001",
+          "label_zh": "Simulacrum Umbra 面具（暗影图纸自制）",
+          "label_en": "Simulacrum Umbra Mask (Craftable)"
         },
         {
-          "id": "100220086",
-          "label_zh": "Soulkeeper 上衣（+20%护盾）",
-          "label_en": "Soulkeeper Top (+20% Shield)"
+          "id": "100730002",
+          "label_zh": "Simulacrum Umbra 上衣（失血递增吸血）",
+          "label_en": "Simulacrum Umbra Top (Missing-HP Leech)"
         },
         {
-          "id": "100220084",
-          "label_zh": "Soulkeeper 裤子（全队免死）",
-          "label_en": "Soulkeeper Bottoms (Team Save)"
+          "id": "100730003",
+          "label_zh": "Simulacrum Umbra 裤子（+250/+5%血）",
+          "label_en": "Simulacrum Umbra Bottom (+250/+5% HP)"
         },
         {
-          "id": "100220042",
-          "label_zh": "The Mace of Souls（半血+60%）",
-          "label_en": "Mace of Souls (+60% <50% HP)"
+          "id": "100420029",
+          "label_zh": "The Claw（平民史诗武器 · +4%全属性）",
+          "label_en": "The Claw (Budget Epic · +4% All/+4 SPD)"
         },
         {
-          "id": "100220041",
-          "label_zh": "The Shield of Souls（消闪避）",
-          "label_en": "Shield of Souls (No Dodge)"
+          "id": "100730005",
+          "label_zh": "Ceremonial Shield（暗影自制副手盾）",
+          "label_en": "Ceremonial Shield (Craftable Off-Hand)"
+        },
+        {
+          "id": "103010009",
+          "label_zh": "Twisted Gold Ring（可肝首饰 · +16攻）",
+          "label_en": "Twisted Gold Ring (+16 DMG)"
+        },
+        {
+          "id": "103010010",
+          "label_zh": "Spiral Gold Necklace（可肝首饰 · +100血）",
+          "label_en": "Spiral Gold Necklace (+100 HP)"
         }
       ],
       "tips_zh": [
-        "获胜局平均存活 2.94/3 只几乎零减员，反伤+吸血+全队免死极其克制快攻号角守军。",
-        "无 Inaji 的纯蛋池速攻替代：Chomp+Taka+Zoomba 配大脚怪面具+狐杖+号角（胜率 75.0%，均场仅 38.4 手专炸厚盾队）。",
-        "遇敌方奶/盾位用 Chomp 点晕锁死，进半血后灵魂锤 +60% 配灵魂盾必中一击收割。"
+        "实测碾压：同样零传奇史诗档位，暗影 3 件套的厚血与失血吸血胜率高达 80.0%，大幅领先同阵穿鸟人套（57.5%）与狐花套（47.5%）。",
+        "已有浪人 Inaji 的提速变体：用 Inaji 替换 Drax 胜率 77.5%（31/40），提速近 11 手至 69.9 手且 2.81/3 近满员；偏快攻也可选纯蛋池「Chomp+Taka+Zoomba」（75.0%，65.4 手）。",
+        "开局用 Chomp 首跳点晕对方治疗或核心输出，残血自动触发暗影吸血稳步翻盘。"
       ],
       "tips_en": [
-        "Near-flawless 2.94/3 average survival in wins—reflect + leech + lethal save shuts down burst Nina vaults.",
-        "Pure Standard-Pool fast alt (no Inaji): Chomp+Taka+Zoomba with Sasquatch+Fox Staff+Nina (75.0% WR, blazing 38.4t shield-break).",
-        "Lock enemy healers with Chomp's stun, then finish cleanly with Mace +60% and Shield of Souls' no-dodge hits."
+        "Verified Epic winner: Umbra 3pc's massive HP + missing-HP leech hits 80.0% WR, easily beating Bird Person (57.5%) and Foxblossom (47.5%) on the same squad.",
+        "Faster variants: swapping Drax for Inaji hits 77.5% (31/40) 11 turns faster at 69.9t with 2.81/3 alive; standard Chomp+Taka+Zoomba hits 75.0% in 65.4t.",
+        "Open with Chomp's bounce stun on enemy healers or carries and let Umbra lifesteal stabilize mid-fight."
       ]
     },
     {
       "id": "heist-atk-endgame",
       "mode": "heist_attack",
       "tier": "endgame",
-      "tier_zh": "高阶 · 胜率 96.0%",
-      "tier_en": "Endgame · 96.0% WR",
-      "title_zh": "顶配 3v3 全能破防王（Zoomba + Yutu + Sacred Inaji）",
-      "title_en": "Endgame Meta Vault Breaker (Zoomba + Yutu + Sacred Inaji)",
-      "summary_zh": "面对 5 套主流高阶 +20% 自动守军斩获 96.0% 胜率（48/50），较旧推荐高出 +72%，32 手内稳吃双浪人与双 Matoka。",
-      "summary_en": "Dominates 5 meta Lv.99 +20% vaults at 96.0% WR (48/50, +72% over old burst build) in just 32.3 turns with 2.81/3 alive.",
+      "tier_zh": "高阶 · 稀缺传奇 96.0%",
+      "tier_en": "Endgame · Scarce Leg 96%",
+      "title_zh": "顶配 3v3 全能破防王（Zoomba + Yutu + Sacred Inaji · 稀缺传奇）",
+      "title_en": "Endgame Meta Vault Breaker (Zoomba + Yutu + Sacred Inaji · Scarce Leg)",
+      "summary_zh": "面对 5 套主流高阶 +20% 顶配传奇守军斩获 96.0% 胜率（48/50），较旧推荐高出 +72%（仅限已拥有稀缺创世传奇的老玩家参考）。",
+      "summary_en": "Dominates 5 meta Lv.99 +20% Legendary vaults at 96.0% WR (48/50, +72% over old burst)—endgame reference for ultra-scarce Genesis Legendary owners.",
       "evidence": {
         "win_rate_zh": "进攻胜率 96.0% (48/50)",
         "win_rate_en": "96.0% Meta Raid WR (48/50)",
         "metric_zh": "均场 32.3 手 · 2.81/3 存活（超旧版 +72%）",
         "metric_en": "32.3 turns · 2.81/3 alive (+72% vs old)",
-        "benchmark_zh": "Lv.99 顶配人工策略 vs 5 套主流高阶 +20% 自动守军",
-        "benchmark_en": "Lv.99 Endgame Human vs 5× Meta +20% Auto vaults",
+        "benchmark_zh": "Lv.99 稀缺传奇顶配人工策略 vs 5 套主流高阶 +20% 自动守军",
+        "benchmark_en": "Lv.99 Scarce-Legendary Human vs 5× Meta +20% Auto vaults",
         "sim_preset": "build_heist_atk_endgame"
       },
       "zees": [
@@ -1334,39 +1359,39 @@
       "gear": [
         {
           "id": "100220061",
-          "label_zh": "Celestial Mask（20%吸血）",
-          "label_en": "Celestial Mask (20% Lifesteal)"
+          "label_zh": "Celestial Mask（极稀缺传奇 · 20%吸血）",
+          "label_en": "Celestial Mask (Ultra-Rare Leg · 20% Leech)"
         },
         {
           "id": "100220086",
-          "label_zh": "Soulkeeper 上衣（+20%护盾）",
-          "label_en": "Soulkeeper Top (+20% Shield)"
+          "label_zh": "Soulkeeper 上衣（极稀缺传奇 · +20%护盾）",
+          "label_en": "Soulkeeper Top (Ultra-Rare Leg · +20% Shield)"
         },
         {
           "id": "100220084",
-          "label_zh": "Soulkeeper 裤子（全队免死）",
-          "label_en": "Soulkeeper Bottoms (Team Save)"
+          "label_zh": "Soulkeeper 裤子（极稀缺传奇 · 全队免死）",
+          "label_en": "Soulkeeper Bottoms (Ultra-Rare Leg · Save)"
         },
         {
           "id": "100220042",
-          "label_zh": "The Mace of Souls（半血+60%）",
-          "label_en": "Mace of Souls (+60% <50% HP)"
+          "label_zh": "The Mace of Souls（极稀缺传奇 · 半血+60%）",
+          "label_en": "Mace of Souls (Ultra-Rare Leg · +60% <50%)"
         },
         {
           "id": "100220041",
-          "label_zh": "The Shield of Souls（消闪避）",
-          "label_en": "Shield of Souls (No Dodge)"
+          "label_zh": "The Shield of Souls（极稀缺传奇 · 消闪避）",
+          "label_en": "Shield of Souls (Ultra-Rare Leg · No Dodge)"
         }
       ],
       "tips_zh": [
+        "稀缺度提醒：本套 5 件创世传奇全服仅约 22–26 件且 OpenSea 长期缺货；日常打普通/中阶金库请优先使用上方零传奇暗影自制续航队。",
         "实证反差：旧推荐 Inti+Yutu+Rako（大脚怪+狐杖+号角）面对 5 套主流高阶防阵仅 24.0%（12/50）；本套直接提升 +72% 至 96.0%。",
-        "追求极限回合速度可换「Inti + Yutu + Sacred Inaji」（胜率 76.0%，均场仅 26.7 手）。",
-        "Zuulu 净化配合灵魂免死与天体吸血，能硬吃守军 +20% 首轮爆发后由 Yutu+Sacred Inaji 反推清场。"
+        "追求极限回合速度可换「Inti + Yutu + Sacred Inaji」（胜率 76.0%，均场仅 26.7 手）。"
       ],
       "tips_en": [
+        "Scarcity note: All 5 Genesis Legendaries here have ~22–26 total supply and are rarely listed; use the Zero-Legendary Umbra Mid build above for everyday raids.",
         "Massive upgrade: old Inti+Yutu+Rako (Sasq+Fox+Nina) scored just 24.0% (12/50) vs. the same 5 meta vaults; this lineup hits 96.0%.",
-        "For pure speed clearing, Inti+Yutu+Sacred Inaji finishes in 26.7 turns at 76.0% WR.",
-        "Zuulu cleanse + Soulkeeper lethal save + Celestial leech absorbs +20% defender bursts before Yutu & Sacred Inaji sweep."
+        "For pure speed clearing, Inti+Yutu+Sacred Inaji finishes in 26.7 turns at 76.0% WR."
       ]
     },
     {
@@ -1507,26 +1532,51 @@
       "id": "heist-def-mid",
       "mode": "heist_defense",
       "tier": "mid",
-      "tier_zh": "进阶 · 守率 62.5%",
-      "tier_en": "Mid · 62.5% Def WR",
-      "title_zh": "三狐高速控烧号角守库阵（Fipsa + Wapsa + Grapsa）",
-      "title_en": "Tri-Fox Fast CC & Burn Nina Defense (Fipsa + Wapsa + Grapsa)",
-      "summary_zh": "三系狐狸 1 回合短 CD 多段充能几乎零废手，配合号角 Nina +25% 增伤与灵魂锤，在 28 手内强压人类攻方。",
-      "summary_en": "Elemental Foxes fire 1-CD multi-hits with zero wasted Auto turns; paired with Nina Wach'a + Mace, they hold 62.5% vs. smart raiders.",
+      "tier_zh": "进阶 · 零传奇 72.5%",
+      "tier_en": "Mid · Zero-Leg 72.5%",
+      "title_zh": "零传奇暗影浪人反伤守库阵（Inaji + Chomp + Taka）",
+      "title_en": "Zero-Legendary Umbra Ronin Defense (Inaji + Chomp + Taka)",
+      "summary_zh": "无需全套昂贵创世传奇：Inaji 半伤反伤嘲讽配 Chomp 点晕与 Taka 群清，穿 5v5 暗影自制 3 件套 + 利爪礼仪盾，抗击中阶智能人类攻方高达 72.5% 守率。",
+      "summary_en": "Zero scarce Legendaries: Inaji reflect taunt + Chomp stun + Taka dispel in craftable Umbra 3pc + The Claw + Ceremonial Shield holds 72.5% vs. smart Mid raiders.",
       "evidence": {
-        "win_rate_zh": "自动守库胜率 62.5% (25/40)",
-        "win_rate_en": "62.5% Auto Defense WR (25/40)",
-        "metric_zh": "均场 28.7 手 · 2.60/3 存活（超乌龟阵 +42.5%）",
-        "metric_en": "28.7 turns · 2.60/3 alive (+42.5% vs turtle)",
-        "benchmark_zh": "Lv.99 自动守军 (+20%) vs 4 套 Lv.99 手动策略攻方",
-        "benchmark_en": "Lv.99 Auto Vault (+20%) vs 4× Lv.99 Human raiders",
+        "win_rate_zh": "自动守库胜率 72.5% (29/40)",
+        "win_rate_en": "72.5% Auto Defense WR (29/40)",
+        "metric_zh": "均场 60.4 手 · 2.24/3 存活（超乌龟阵 +50%）",
+        "metric_en": "60.4 turns · 2.24/3 alive (+50% vs turtle)",
+        "benchmark_zh": "Lv.99 零传奇史诗自动守军 (+20%) vs 4 套 Lv.99 史诗手动策略攻方",
+        "benchmark_en": "Lv.99 Zero-Legendary Auto Vault (+20%) vs 4× Lv.99 Epic Human raiders",
         "sim_preset": "build_heist_def_mid"
       },
       "zees": [
         {
-          "id": "fipsa",
-          "role_zh": "火狐·多段灼烧+强化眩晕",
-          "role_en": "Fire Fox · Burn + Empowered Stun",
+          "id": "inaji",
+          "role_zh": "半伤嘲讽反伤+充能核心",
+          "role_en": "Half-DMG Reflect Taunt + Surge",
+          "traits": [
+            {
+              "stat": "hp",
+              "level": 10
+            },
+            {
+              "stat": "hp",
+              "level": 10
+            },
+            {
+              "stat": "dmg",
+              "level": 10
+            },
+            {
+              "stat": "dmg",
+              "level": 10
+            }
+          ],
+          "traits_zh": "2血2攻 Lv.10",
+          "traits_en": "2HP+2DMG L10"
+        },
+        {
+          "id": "chomp",
+          "role_zh": "Crunch 点晕+潜影高威胁收割",
+          "role_en": "Crunch Stun + Stealth Carry",
           "traits": [
             {
               "stat": "dmg",
@@ -1549,34 +1599,9 @@
           "traits_en": "3DMG+1SPD L10"
         },
         {
-          "id": "wapsa",
-          "role_zh": "水狐·弹射伤害+强化沉默",
-          "role_en": "Water Fox · Bounce + Silence",
-          "traits": [
-            {
-              "stat": "dmg",
-              "level": 10
-            },
-            {
-              "stat": "dmg",
-              "level": 10
-            },
-            {
-              "stat": "dmg",
-              "level": 10
-            },
-            {
-              "stat": "spd",
-              "level": 10
-            }
-          ],
-          "traits_zh": "3攻1速 Lv.10",
-          "traits_en": "3DMG+1SPD L10"
-        },
-        {
-          "id": "grapsa",
-          "role_zh": "草狐·群攻清场+强化破潜",
-          "role_en": "Grass Fox · AoE + Reveal Stealth",
+          "id": "taka",
+          "role_zh": "Tonka 群体清增益+护盾增攻",
+          "role_en": "Tonka AoE Dispel + Shield ATK",
           "traits": [
             {
               "stat": "dmg",
@@ -1601,59 +1626,69 @@
       ],
       "gear": [
         {
-          "id": "100220061",
-          "label_zh": "Celestial Mask（20%吸血）",
-          "label_en": "Celestial Mask (20% Lifesteal)"
+          "id": "100730001",
+          "label_zh": "Simulacrum Umbra 面具（暗影图纸自制）",
+          "label_en": "Simulacrum Umbra Mask (Craftable)"
         },
         {
-          "id": "100220086",
-          "label_zh": "Soulkeeper 上衣（+20%护盾）",
-          "label_en": "Soulkeeper Top (+20% Shield)"
+          "id": "100730002",
+          "label_zh": "Simulacrum Umbra 上衣（失血递增吸血）",
+          "label_en": "Simulacrum Umbra Top (Missing-HP Leech)"
         },
         {
-          "id": "100220084",
-          "label_zh": "Soulkeeper 裤子（全队免死）",
-          "label_en": "Soulkeeper Bottoms (Team Save)"
+          "id": "100730003",
+          "label_zh": "Simulacrum Umbra 裤子（+250/+5%血）",
+          "label_en": "Simulacrum Umbra Bottom (+250/+5% HP)"
         },
         {
-          "id": "100220042",
-          "label_zh": "The Mace of Souls（半血+60%）",
-          "label_en": "Mace of Souls (+60% <50% HP)"
+          "id": "100420029",
+          "label_zh": "The Claw（平民史诗武器 · +4%全属性）",
+          "label_en": "The Claw (Budget Epic · +4% All/+4 SPD)"
         },
         {
-          "id": "100620000",
-          "label_zh": "Nina Wach'a（号角·短回合+25%）",
-          "label_en": "Nina Wach'a (Short-Burst ±25%)"
+          "id": "100730005",
+          "label_zh": "Ceremonial Shield（暗影自制副手盾）",
+          "label_en": "Ceremonial Shield (Craftable Off-Hand)"
+        },
+        {
+          "id": "103010009",
+          "label_zh": "Twisted Gold Ring（可肝首饰 · +16攻）",
+          "label_en": "Twisted Gold Ring (+16 DMG)"
+        },
+        {
+          "id": "103010010",
+          "label_zh": "Spiral Gold Necklace（可肝首饰 · +100血）",
+          "label_en": "Spiral Gold Necklace (+100 HP)"
         }
       ],
       "tips_zh": [
-        "同场对照：Lv.99 Drax+Zoomba+Trumpy 乌龟防阵面对智能攻方仅守住 20.0%（8/40），三狐号角高达 62.5%！",
-        "若未收集三狐，纯蛋池最佳替补为「Chomp + Taka + Zoomba」（同配装守率 40.0%）或「双 Chomp + Taka」（32.5%）。",
-        "副手必选号角 Nina Wach'a：短回合 +25% 攻防交替能把守军 +20% 属性红利放大到极致。"
+        "同场实测反差：同样零传奇史诗档位，传统乌龟防阵（Drax+Zoomba+Trumpy）面对智能攻方仅守住 22.5%（9/40）；本套暗影反伤攻控阵高达 72.5%（29/40），穿主机套 Mainframe 也有 65.0%（45.0 手更快）。",
+        "零浪人纯蛋池最佳替补：「Chomp + Taka + Hotpot」穿平民鸟人套/主机套/暗影套均可守住 52.5%–62.5%；三狐在缺少号角 Nina 与灵魂锤时身板偏脆（零传奇档位约 45%–47.5%），更适合留到高阶号角体系。",
+        "暗影 3 件套与礼仪盾均在 5v5 暗影副本自产自造，与 Heist 进攻/地牢/Mulcher 进阶通用一套装备，性价比极高。"
       ],
       "tips_en": [
-        "Head-to-head proof: Lv.99 Drax+Zoomba+Trumpy held only 20.0% (8/40) vs. the same smart raiders, while Tri-Fox Nina hit 62.5%.",
-        "No Foxes? Best pure Standard-Pool fallback with the same gear is Chomp+Taka+Zoomba (40.0% WR) or 2×Chomp+Taka (32.5%).",
-        "Nina Wach'a is BiS off-hand for defense, amplifying the +20% defender stat edge during opening burst rounds."
+        "Head-to-head proof: in Zero-Legendary Epic tiers, passive Drax+Zoomba+Trumpy held only 22.5% (9/40) vs. smart raiders, while Umbra Ronin hit 72.5% (29/40; Mainframe variant holds 65.0% in 45.0t).",
+        "Pure Standard-Pool alt (no Inaji): Chomp+Taka+Hotpot holds 52.5%–62.5% across Bird/Mainframe/Umbra. Tri-Fox is squishier without Nina/Mace (~45%–47.5% without Legendaries) and shines later with Nina.",
+        "Umbra 3pc + Ceremonial Shield are farmable in 5v5 Umbra and share the exact same loadout across Dungeons, Mulcher, and Heist Attack Mid."
       ]
     },
     {
       "id": "heist-def-endgame",
       "mode": "heist_defense",
       "tier": "endgame",
-      "tier_zh": "高阶 · 守率 56.0%",
-      "tier_en": "Endgame · 56.0% Def WR",
-      "title_zh": "顶配高速群攻号角防阵（Inti + Yutu + Karu / 双 Matoka + Niska）",
-      "title_en": "Endgame Speed-Burst Nina Defense (Inti+Yutu+Karu / 2×Matoka+Niska)",
-      "summary_zh": "高速全攻 + 窃益弹晕吸血配合灵魂锤与号角 Nina，硬抗 5 套顶配手动攻方达 56.0% 守率；双 Matoka+Niska 同样达 54.0%。",
-      "summary_en": "High-speed AoE/CC offense + Mace + Nina holds 56.0% even against 5 elite human raiders (non-Genesis 2×Matoka+Niska holds 54.0%).",
+      "tier_zh": "高阶 · 稀缺传奇 56.0%",
+      "tier_en": "Endgame · Scarce Leg 56%",
+      "title_zh": "顶配高速群攻号角防阵（Inti + Yutu + Karu / 双 Matoka + Niska · 稀缺传奇）",
+      "title_en": "Endgame Speed-Burst Nina Defense (Inti+Yutu+Karu / 2×Matoka+Niska · Scarce Leg)",
+      "summary_zh": "顶配稀缺传奇守库天花板参考（单件创世传奇全服仅 22–26 件、长期缺货）：高速全攻配灵魂锤 + 号角 Nina，硬抗 5 套顶配手动攻方达 56.0% 守率。",
+      "summary_en": "Endgame vault ceiling (ultra-scarce 22–26 supply Genesis Legendaries + Nina Wach'a): fast AoE/CC offense holds 56.0% even against 5 elite human raiders.",
       "evidence": {
         "win_rate_zh": "抗顶配攻方守率 56.0% (28/50)",
         "win_rate_en": "56.0% vs Endgame Raiders (28/50)",
         "metric_zh": "均场 26.1 手 · 双 Matoka+Niska 54.0%（全池 80.1%）",
         "metric_en": "26.1t · 2×Matoka+Niska 54.0% (80.1% full pool)",
-        "benchmark_zh": "Lv.99 自动守军 (+20%) vs 5 套顶配手动攻方（22 万局交叉验证）",
-        "benchmark_en": "Lv.99 Auto Vault (+20%) vs 5× Meta Human raiders (226k-match verified)",
+        "benchmark_zh": "Lv.99 稀缺传奇自动守军 (+20%) vs 5 套顶配手动攻方（22 万局交叉验证）",
+        "benchmark_en": "Lv.99 Scarce-Legendary Auto Vault (+20%) vs 5× Meta Human raiders (226k-match verified)",
         "sim_preset": "build_heist_def_endgame"
       },
       "zees": [
@@ -1736,39 +1771,39 @@
       "gear": [
         {
           "id": "100220061",
-          "label_zh": "Celestial Mask（20%吸血）",
-          "label_en": "Celestial Mask (20% Lifesteal)"
+          "label_zh": "Celestial Mask（极稀缺传奇 · 20%吸血）",
+          "label_en": "Celestial Mask (Ultra-Rare Leg · 20% Leech)"
         },
         {
           "id": "100220086",
-          "label_zh": "Soulkeeper 上衣（+20%护盾）",
-          "label_en": "Soulkeeper Top (+20% Shield)"
+          "label_zh": "Soulkeeper 上衣（极稀缺传奇 · +20%护盾）",
+          "label_en": "Soulkeeper Top (Ultra-Rare Leg · +20% Shield)"
         },
         {
           "id": "100220084",
-          "label_zh": "Soulkeeper 裤子（全队免死）",
-          "label_en": "Soulkeeper Bottoms (Team Save)"
+          "label_zh": "Soulkeeper 裤子（极稀缺传奇 · 全队免死）",
+          "label_en": "Soulkeeper Bottoms (Ultra-Rare Leg · Save)"
         },
         {
           "id": "100220042",
-          "label_zh": "The Mace of Souls（半血+60%）",
-          "label_en": "Mace of Souls (+60% <50% HP)"
+          "label_zh": "The Mace of Souls（极稀缺传奇 · 半血+60%）",
+          "label_en": "Mace of Souls (Ultra-Rare Leg · +60% <50%)"
         },
         {
           "id": "100620000",
-          "label_zh": "Nina Wach'a（实测最优守库副手）",
-          "label_en": "Nina Wach'a (BiS Defense Off-Hand)"
+          "label_zh": "Nina Wach'a（号角 · 最优守库副手，约 $105）",
+          "label_en": "Nina Wach'a (BiS Defense Off-Hand, ~$105)"
         }
       ],
       "tips_zh": [
+        "稀缺度提醒：除号角 Nina Wach'a（全服 106 件、OpenSea 有现货约 $105）外，其余 4 件创世传奇均仅 22–26 件且长期无挂单；中阶玩家请优先使用上方零传奇暗影浪人守库阵。",
         "关键避坑：旧推荐「Sacred Inaji+Gongo+Squill + 狐花+审判法杖」抗顶配手动攻方 0.0%（0/50）惨败——审判均血会把满血队友拉下半血，白送攻方灵魂锤 +60% 斩杀。",
-        "无创世三神首选「双 Matoka + Niska」同配装：抗顶配攻方 54.0%（25.0 手），22 万+ 局大样本全池对阵守率高达 80.1%！",
-        "守库副手实证排序：号角 Nina Wach'a > 灵魂之盾 > 审判法杖。"
+        "无创世三神首选「双 Matoka + Niska」同配装：抗顶配攻方 54.0%（25.0 手），22 万+ 局大样本全池对阵守率高达 80.1%！"
       ],
       "tips_en": [
+        "Scarcity note: Aside from Nina Wach'a (106 supply, ~$105 listed), the other 4 Genesis Legendaries have ~22–26 supply and are rarely listed; use the Zero-Legendary Umbra Ronin vault above until endgame.",
         "Avoid trap: old Sacred Inaji+Gongo+Squill + Foxblossom+Judicator scored 0.0% (0/50)—Judicator pulls healthy allies under 50% HP right into enemy Mace +60% range.",
-        "Best non-Genesis vault: 2×Matoka+Niska with the same gear holds 54.0% vs. elite raiders (25.0t) and 80.1% across a 226k-match pool.",
-        "Verified off-hand ranking for Auto defense: Nina Wach'a > Shield of Souls > Judicator's Staff."
+        "Best non-Genesis vault: 2×Matoka+Niska with the same gear holds 54.0% vs. elite raiders (25.0t) and 80.1% across a 226k-match pool."
       ]
     }
   ]
