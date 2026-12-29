@@ -3544,6 +3544,27 @@ def export_treasure_maps() -> dict:
                 "clue": "media/treasure/spot-11-clue.webp",
             },
         },
+        {
+            "id": "spot-12",
+            "num": 12,
+            "region": "MEADOW",
+            "region_zh": "草甸 MEADOW",
+            "title_zh": "草甸北部 · 泥潭之井（Well of Mire）西侧草坡",
+            "title_en": "Northern Meadow · Grassy Slope West of Well of Mire",
+            "clue_hint_zh": "左下是石柱环绕的草人圆环，红叉落在东北方环状小路顶端（泥潭之井旁），上方为海岸悬崖",
+            "clue_hint_en": "Stone-ringed Wicker circle bottom-left; red X sits at the top loop of the curved trail NE of it (by Well of Mire), below the northern cliff",
+            "route_zh": "从草甸（MEADOW）中央草人/石柱环向东北沿黄色弯路直走，抵达泥潭之井（Well of Mire）即达",
+            "route_en": "Follow the winding yellow path NE from the central Meadow Wicker stone ring straight to the Well of Mire",
+            "landmark_zh": "站在泥潭之井（Well of Mire）棕紫色井口正西侧草地上（井口东侧即为 NPC Ashurak，西侧有金黄色白桦树丛）",
+            "landmark_en": "Stand on the grass immediately west of the brown-and-purple Well of Mire (NPC Ashurak stands just east of the well, with golden birch trees to the west)",
+            "credit_zh": "线索提供：Spotlight（Discord: SNK [LABS]）",
+            "credit_en": "Clue by Spotlight (Discord: SNK [LABS])",
+            "images": {
+                "map": "media/treasure/spot-12-map.webp",
+                "scene": "media/treasure/spot-12-scene.webp",
+                "clue": "media/treasure/spot-12-clue.webp",
+            },
+        },
     ]
     return {
         "verified_patch": "1.21.2",
@@ -3556,9 +3577,9 @@ def export_treasure_maps() -> dict:
             {
                 "name": "Spotlight",
                 "discord": "SNK [LABS]",
-                "spots": [10, 11],
-                "note_zh": "在 Zeeverse 官方 Discord #中文交流 主动分享多张历史挖宝点位截图，并精准指认 #10（遗迹东谷 Kurei 茅草屋 / 原火锅点位）与 #11（丛林中东巨树岔口 / 原火狗区域）线索。",
-                "note_en": "Shared legacy dig-spot reference screenshots in official Discord #中文交流 and pinpointed clues for #10 (East Ruins Kurei's Hut / former Hotpot area) and #11 (East-Central Jungle Giant Tree / former Fire-dog area).",
+                "spots": [10, 11, 12],
+                "note_zh": "在 Zeeverse 官方 Discord #中文交流 主动分享多张历史挖宝点位截图，并精准指认 #10（遗迹东谷 Kurei 茅草屋 / 原火锅点位）、#11（丛林中东巨树岔口 / 原火狗区域）与 #12（草甸北部泥潭之井）等线索。",
+                "note_en": "Shared legacy dig-spot reference screenshots in official Discord #中文交流 and pinpointed clues for #10 (East Ruins Kurei's Hut / former Hotpot area), #11 (East-Central Jungle Giant Tree / former Fire-dog area), and #12 (Northern Meadow Well of Mire).",
             }
         ],
         "regions": regions,

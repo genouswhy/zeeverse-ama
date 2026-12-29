@@ -13,7 +13,7 @@ summary: Complete v1.21.0 rebuilt world atlas, every dungeon/portal/station loca
 
 > **Universal Navigation Trick**: Open the in-game **Map** and type any dungeon, ore, well, or station name into the **Search box** at the bottom of the left Legend—the game highlights it and draws a live white trail on your minimap.
 >
-> **Treasure Map Dig Spots**: v1.21.0 redrew all ~20 dig spots across the new map—match your parchment clue visually in our [🗺️ Treasure Map Dig Spots Guide](tool:treasure-maps) (11 verified spots with world map pins & 3D standing screenshots).
+> **Treasure Map Dig Spots**: v1.21.0 redrew all ~20 dig spots across the new map—match your parchment clue visually in our [🗺️ Treasure Map Dig Spots Guide](tool:treasure-maps) (12 verified spots with world map pins & 3D standing screenshots).
 
 ## 1. All 7 Regions of the v1.21.0 Rebuilt World
 
