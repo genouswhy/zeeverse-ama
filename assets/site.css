@@ -654,7 +654,7 @@ button, input, select { font: inherit; }
 .spotlight-card h3 { margin: 0; font-size: 1.12rem; font-weight: 900; }
 .spotlight-card p { margin: 0; color: var(--muted); font-size: .9rem; }
 .spotlight-links { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .35rem; }
-.credit-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.credit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 1rem; }
 .credit-card {
   padding: 1.15rem 1.25rem;
   border: 1px solid color-mix(in srgb, var(--accent) 42%, var(--line));

@@ -6,14 +6,14 @@ category: World & FAQ
 icon: 🗺️
 order: 6
 verified_patch: 1.21.2
-verified_date: 2026-12-27
+verified_date: 2026-12-29
 confidence: official
 summary: Complete v1.21.0 rebuilt world atlas, every dungeon/portal/station location, fast-travel network, patch highlights, and vetted community FAQ.
 ---
 
 > **Universal Navigation Trick**: Open the in-game **Map** and type any dungeon, ore, well, or station name into the **Search box** at the bottom of the left Legend—the game highlights it and draws a live white trail on your minimap.
 >
-> **Treasure Map Dig Spots**: v1.21.0 redrew all ~20 dig spots across the new map—match your parchment clue visually in our [🗺️ Treasure Map Dig Spots Guide](tool:treasure-maps) (9 verified spots with world map pins & 3D standing screenshots).
+> **Treasure Map Dig Spots**: v1.21.0 redrew all ~20 dig spots across the new map—match your parchment clue visually in our [🗺️ Treasure Map Dig Spots Guide](tool:treasure-maps) (11 verified spots with world map pins & 3D standing screenshots).
 
 ## 1. All 7 Regions of the v1.21.0 Rebuilt World
 

@@ -1672,6 +1672,7 @@
             `#${sp.num}`, String(sp.num), sp.id, sp.region, sp.region_zh,
             sp.title_zh, sp.title_en, sp.clue_hint_zh, sp.clue_hint_en,
             sp.route_zh, sp.route_en, sp.landmark_zh, sp.landmark_en,
+            sp.credit_zh || "", sp.credit_en || "",
           ].join(" ").toLowerCase();
           if (!hay.includes(q)) return false;
         }
@@ -1777,6 +1778,9 @@
                   document.createTextNode(isZh ? reg.zh : reg.en),
                 ]),
                 el("h3", { text: isZh ? sp.title_zh : sp.title_en }),
+                ...((isZh ? sp.credit_zh : sp.credit_en)
+                  ? [el("span", { class: "badge badge-verified", text: `🙏 ${isZh ? sp.credit_zh : sp.credit_en}` })]
+                  : []),
               ]),
               el("a", {
                 class: "tm-back-top",

@@ -1,10 +1,22 @@
 {
   "verified_patch": "1.21.2",
-  "verified_date": "2026-12-27",
-  "documented_count": 9,
+  "verified_date": "2026-12-29",
+  "documented_count": 11,
   "total_spots_approx": 20,
   "source_notion_url": "https://highfalutin-tracker-018.notion.site/412491e0913580b1a864db55a52a7535",
   "shovel_item_id": "135300098",
+  "contributors": [
+    {
+      "name": "Spotlight",
+      "discord": "SNK [LABS]",
+      "spots": [
+        10,
+        11
+      ],
+      "note_zh": "在 Zeeverse 官方 Discord #中文交流 主动分享多张历史挖宝点位截图，并精准指认 #10（遗迹东谷 Kurei 茅草屋 / 原火锅点位）与 #11（丛林中东巨树岔口 / 原火狗区域）线索。",
+      "note_en": "Shared legacy dig-spot reference screenshots in official Discord #中文交流 and pinpointed clues for #10 (East Ruins Kurei's Hut / former Hotpot area) and #11 (East-Central Jungle Giant Tree / former Fire-dog area)."
+    }
+  ],
   "regions": [
     {
       "id": "WAKATLAN",
@@ -23,6 +35,12 @@
       "en": "Meadow",
       "zh": "草甸 MEADOW",
       "color": "#c98b1e"
+    },
+    {
+      "id": "JUNGLE",
+      "en": "Jungle",
+      "zh": "丛林 JUNGLE",
+      "color": "#0d9488"
     },
     {
       "id": "WILDS",
@@ -207,6 +225,48 @@
         "map": "media/treasure/spot-09-map.webp",
         "scene": "media/treasure/spot-09-scene.webp",
         "clue": "media/treasure/spot-09-clue.webp"
+      }
+    },
+    {
+      "id": "spot-10",
+      "num": 10,
+      "region": "RUINS",
+      "region_zh": "遗迹 RUINS",
+      "title_zh": "遗迹东侧山谷 · NPC Kurei 茅草屋前灰石空地",
+      "title_en": "East Ruins Valley · Grey Stone Clearing by NPC Kurei's Hut",
+      "clue_hint_zh": "马蹄形山谷北端有木屋轮廓，红叉紧贴木屋东南门前；右侧带螺旋盘山小路，底部横贯主干道",
+      "clue_hint_en": "U-shaped valley with a hut on the NW rim and red X right outside its SE door; curly spiral path to the right above the main road",
+      "route_zh": "从遗迹（RUINS）向东跨过峡谷，或由草甸（MEADOW）西侧农田与绿沙漏向西翻坡进入东遗迹山谷",
+      "route_en": "Cross east from central RUINS across the gorge, or walk west over the ridge from western MEADOW farms",
+      "landmark_zh": "站在绿色尖顶茅草屋大门正东侧、大片灰白碎石空地东北边缘（西南侧为 NPC Kurei，东侧游荡 Lv.25 野生 Drax；原老版火锅点位附近）",
+      "landmark_en": "Stand on the NE edge of the grey stone clearing just outside the green-roofed thatched hut (NPC Kurei stands SW, Lv.25 wild Drax roam east; formerly the old Hotpot landmark)",
+      "credit_zh": "线索提供：Spotlight（Discord: SNK [LABS]）",
+      "credit_en": "Clue by Spotlight (Discord: SNK [LABS])",
+      "images": {
+        "map": "media/treasure/spot-10-map.webp",
+        "scene": "media/treasure/spot-10-scene.webp",
+        "clue": "media/treasure/spot-10-clue.webp"
+      }
+    },
+    {
+      "id": "spot-11",
+      "num": 11,
+      "region": "JUNGLE",
+      "region_zh": "丛林 JUNGLE",
+      "title_zh": "丛林中东林道 · 巨型板根大树旁 Lv.45 Chaka 岔路口",
+      "title_en": "East-Central Jungle · Giant Tree Trail Fork by Lv.45 Chaka",
+      "clue_hint_zh": "中央大片椭圆环山路（顶部突出方台），红叉落在东北角东来小路与环路的丁字岔口处，上方有弯曲河流",
+      "clue_hint_en": "Large oval loop road (small square shrine at top) below a winding river; red X sits right at the NE T-junction where the east trail joins the loop",
+      "route_zh": "从丛林中央灰色金字塔传送门向东直行，位于丛林东侧紫色传送门正北、北岸河流正南的林间小道",
+      "route_en": "Walk east from the central Jungle grey pyramid portal—just north of the eastern purple portal and south of the northern river",
+      "landmark_zh": "站在丛林土路弯道上、紧贴左侧巨型板根大树东南侧（前方竹林间有三根苔藓石柱，东侧游荡 Lv.45 野生 Chaka；原老版火狗雕像区域）",
+      "landmark_en": "Stand on the jungle dirt trail bend right SE of the giant buttress-root tree (three mossy stone pillars sit among bamboo just south, with Lv.45 wild Chaka roaming east; formerly the old Fire-dog statue area)",
+      "credit_zh": "线索提供：Spotlight（Discord: SNK [LABS]）",
+      "credit_en": "Clue by Spotlight (Discord: SNK [LABS])",
+      "images": {
+        "map": "media/treasure/spot-11-map.webp",
+        "scene": "media/treasure/spot-11-scene.webp",
+        "clue": "media/treasure/spot-11-clue.webp"
       }
     }
   ]
