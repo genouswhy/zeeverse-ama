@@ -69,8 +69,8 @@ Heist 属于 **3v3 攻守不对称对战**（进攻方由你手操或自动，�
 
 ## 六、直达配装与工具
 
-- **Heist 进攻 3 阶实证配装（入门 → 进阶 → 高阶）**：[查看 Heist 进攻 Build](builds:#heist_attack)
-- **Heist 防守 3 阶实证配装（+20% 守库最优解）**：[查看 Heist 防守 Build](builds:#heist_defense)
+- **Heist 进攻多档配装（入门 → 进阶 → 高阶）**：[查看 Heist 进攻 Build](builds:#heist_attack)
+- **Heist 防守多档配装（+20% 守库推荐）**：[查看 Heist 防守 Build](builds:#heist_defense)
 - **自由试阵与 100 局胜率推演**：[打开 3v3 / 5v5 战斗模拟器](tool:battle-simulator)
 - **`$HRT` → `Gold` → `$VEE` 兑换路径查询**：[打开代币与经济专区](economy:#currency-helper)
 - **装备属性与套装被动查询**：[打开装备与物品原画库](db:items)

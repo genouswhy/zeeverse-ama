@@ -310,8 +310,20 @@ const tacUmbraFocus = Engine.runBatch({
 }, zeesData, simData, elementsData, 100, 5000);
 assert(tacUmbraFocus.winRateA >= 0.70, `Tactical umbra 5v5 mirror vs Focus expected >=70%, got ${(tacUmbraFocus.winRateA * 100).toFixed(1)}%`);
 
+const buildsData = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "builds.json"), "utf-8"));
+const expectedBuildPresets = buildsData.builds
+  .map((b) => b.evidence && b.evidence.sim_preset)
+  .filter(Boolean);
 const buildPresets = simData.match_presets.filter((mp) => mp.id.startsWith("build_"));
-assert.strictEqual(buildPresets.length, 9, `Expected 9 build_* presets, got ${buildPresets.length}`);
+assert.strictEqual(
+  buildPresets.length,
+  expectedBuildPresets.length,
+  `Expected ${expectedBuildPresets.length} build_* presets matching builds.json, got ${buildPresets.length}`
+);
+const buildPresetIds = new Set(buildPresets.map((bp) => bp.id));
+for (const pid of expectedBuildPresets) {
+  assert(buildPresetIds.has(pid), `builds.json sim_preset "${pid}" missing from battle_sim.json`);
+}
 for (const bp of buildPresets) {
   assert.strictEqual(bp.sideA.ai, "tactical", `${bp.id} sideA.ai must be tactical`);
   for (const u of bp.sideA.team) {

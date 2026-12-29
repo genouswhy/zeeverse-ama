@@ -3692,11 +3692,126 @@
       }
     },
     {
+      "id": "build_dungeon_entry_speed",
+      "format": "3v3",
+      "defender_bonus": false,
+      "label_zh": "Build 推荐 · 地牢入门速刷 3v3：Lv.50 Taka+Zoomba+Chomp (鸟人+Lv.5 词条·聪明手操) vs Lv.56 自动波次",
+      "label_en": "Build · Dungeon Entry Speed 3v3: Lv.50 Taka+Zoomba+Chomp (Bird+Lv.5 · Smart Manual) vs Lv.56 Auto",
+      "sideA": {
+        "ai": "tactical",
+        "nina_start": "dmg",
+        "gear": {
+          "mask": "100420026",
+          "shirt": "100420027",
+          "pants": "100420028",
+          "weapon": "100420029",
+          "offhand": "100730005",
+          "ring": "",
+          "necklace": ""
+        },
+        "team": [
+          {
+            "id": "taka",
+            "level": 50,
+            "traits": [
+              {
+                "stat": "dmg",
+                "level": 5
+              },
+              {
+                "stat": "dmg",
+                "level": 5
+              },
+              {
+                "stat": "dmg",
+                "level": 5
+              },
+              {
+                "stat": "spd",
+                "level": 5
+              }
+            ]
+          },
+          {
+            "id": "zoomba",
+            "level": 50,
+            "traits": [
+              {
+                "stat": "hp",
+                "level": 5
+              },
+              {
+                "stat": "hp",
+                "level": 5
+              },
+              {
+                "stat": "hp",
+                "level": 5
+              },
+              {
+                "stat": "hp",
+                "level": 5
+              }
+            ]
+          },
+          {
+            "id": "chomp",
+            "level": 50,
+            "traits": [
+              {
+                "stat": "dmg",
+                "level": 5
+              },
+              {
+                "stat": "dmg",
+                "level": 5
+              },
+              {
+                "stat": "dmg",
+                "level": 5
+              },
+              {
+                "stat": "spd",
+                "level": 5
+              }
+            ]
+          }
+        ]
+      },
+      "sideB": {
+        "ai": "auto",
+        "nina_start": "dmg",
+        "gear": {
+          "mask": "",
+          "shirt": "",
+          "pants": "",
+          "weapon": "",
+          "offhand": "",
+          "ring": "",
+          "necklace": ""
+        },
+        "team": [
+          {
+            "id": "hotpot",
+            "level": 56
+          },
+          {
+            "id": "taka",
+            "level": 56
+          },
+          {
+            "id": "squill",
+            "level": 56
+          }
+        ]
+      }
+    },
+    {
       "id": "build_dungeon_mid",
       "format": "5v5",
       "defender_bonus": false,
-      "label_zh": "Build 推荐 · 暗影进阶 5v5（零传奇）：Lv.76 Drax+Zoomba+Rako+Chomp+Taka (暗影自制套+Lv.10) vs Lv.82 精英",
-      "label_en": "Build · Dungeon Mid 5v5 (Zero-Leg): Lv.76 Drax+Zoomba+Rako+Chomp+Taka (Craftable Umbra+Lv.10) vs Lv.82",
+      "label_zh": "Build 实测 · 暗影进阶 5v5（零传奇）：Lv.76 Drax+Zoomba+Rako+Chomp+Taka (暗影自制套+L10) vs Lv.82 精英",
+      "label_en": "Build · Dungeon Mid 5v5 (Zero-Leg): Lv.76 Drax+Zoomba+Rako+Chomp+Taka (Craftable Umbra+L10) vs Lv.82",
       "sideA": {
         "ai": "tactical",
         "nina_start": "dmg",
@@ -4195,11 +4310,180 @@
       }
     },
     {
+      "id": "build_heist_atk_entry_fast",
+      "format": "3v3",
+      "defender_bonus": true,
+      "label_zh": "Build 推荐 · Heist 进攻入门速攻：Lv.75 Chomp+Zoomba+Taka (鸟人+Lv.5 词条·聪明手操) 破 +20% 守军",
+      "label_en": "Build · Heist Attack Entry Fast: Lv.75 Chomp+Zoomba+Taka (Bird+Lv.5 · Smart Manual) vs +20% Auto Vault",
+      "sideA": {
+        "ai": "tactical",
+        "nina_start": "dmg",
+        "gear": {
+          "mask": "100420026",
+          "shirt": "100420027",
+          "pants": "100420028",
+          "weapon": "100420029",
+          "offhand": "100730005",
+          "ring": "",
+          "necklace": ""
+        },
+        "team": [
+          {
+            "id": "chomp",
+            "level": 75,
+            "traits": [
+              {
+                "stat": "dmg",
+                "level": 5
+              },
+              {
+                "stat": "dmg",
+                "level": 5
+              },
+              {
+                "stat": "dmg",
+                "level": 5
+              },
+              {
+                "stat": "spd",
+                "level": 5
+              }
+            ]
+          },
+          {
+            "id": "zoomba",
+            "level": 75,
+            "traits": [
+              {
+                "stat": "hp",
+                "level": 5
+              },
+              {
+                "stat": "hp",
+                "level": 5
+              },
+              {
+                "stat": "hp",
+                "level": 5
+              },
+              {
+                "stat": "hp",
+                "level": 5
+              }
+            ]
+          },
+          {
+            "id": "taka",
+            "level": 75,
+            "traits": [
+              {
+                "stat": "dmg",
+                "level": 5
+              },
+              {
+                "stat": "dmg",
+                "level": 5
+              },
+              {
+                "stat": "dmg",
+                "level": 5
+              },
+              {
+                "stat": "spd",
+                "level": 5
+              }
+            ]
+          }
+        ]
+      },
+      "sideB": {
+        "ai": "auto",
+        "nina_start": "dmg",
+        "gear": {
+          "mask": "100420026",
+          "shirt": "100420027",
+          "pants": "100420028",
+          "weapon": "100420029",
+          "offhand": "100730005",
+          "ring": "",
+          "necklace": ""
+        },
+        "team": [
+          {
+            "id": "drax",
+            "level": 75,
+            "traits": [
+              {
+                "stat": "hp",
+                "level": 5
+              },
+              {
+                "stat": "hp",
+                "level": 5
+              },
+              {
+                "stat": "def",
+                "level": 5
+              },
+              {
+                "stat": "def",
+                "level": 5
+              }
+            ]
+          },
+          {
+            "id": "zoomba",
+            "level": 75,
+            "traits": [
+              {
+                "stat": "hp",
+                "level": 5
+              },
+              {
+                "stat": "hp",
+                "level": 5
+              },
+              {
+                "stat": "hp",
+                "level": 5
+              },
+              {
+                "stat": "hp",
+                "level": 5
+              }
+            ]
+          },
+          {
+            "id": "trumpy",
+            "level": 75,
+            "traits": [
+              {
+                "stat": "hp",
+                "level": 5
+              },
+              {
+                "stat": "hp",
+                "level": 5
+              },
+              {
+                "stat": "def",
+                "level": 5
+              },
+              {
+                "stat": "def",
+                "level": 5
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
       "id": "build_heist_atk_mid",
       "format": "3v3",
       "defender_bonus": true,
-      "label_zh": "Build 推荐 · Heist 进攻进阶（零传奇）：Lv.99 Drax+Chomp+Zoomba (暗影自制套+Lv.10) 破 +20% 史诗守军",
-      "label_en": "Build · Heist Attack Mid (Zero-Leg): Lv.99 Drax+Chomp+Zoomba (Umbra+Lv.10) vs +20% Epic Auto Vault",
+      "label_zh": "Build 推荐 · Heist 进攻进阶（纯蛋池）：Lv.99 Taka+Chomp+Zoomba (暗影自制套+Lv.10) 破 +20% 史诗守军",
+      "label_en": "Build · Heist Attack Mid (Standard Pool): Lv.99 Taka+Chomp+Zoomba (Umbra+Lv.10) vs +20% Epic Auto Vault",
       "sideA": {
         "ai": "tactical",
         "nina_start": "dmg",
@@ -4214,23 +4498,23 @@
         },
         "team": [
           {
-            "id": "drax",
+            "id": "taka",
             "level": 99,
             "traits": [
               {
-                "stat": "hp",
+                "stat": "dmg",
                 "level": 10
               },
               {
-                "stat": "hp",
+                "stat": "dmg",
                 "level": 10
               },
               {
-                "stat": "def",
+                "stat": "dmg",
                 "level": 10
               },
               {
-                "stat": "def",
+                "stat": "spd",
                 "level": 10
               }
             ]
@@ -4275,6 +4559,175 @@
               },
               {
                 "stat": "hp",
+                "level": 10
+              }
+            ]
+          }
+        ]
+      },
+      "sideB": {
+        "ai": "auto",
+        "nina_start": "dmg",
+        "gear": {
+          "mask": "100420026",
+          "shirt": "100420027",
+          "pants": "100420028",
+          "weapon": "100420029",
+          "offhand": "100730005",
+          "ring": "103010009",
+          "necklace": "103010010"
+        },
+        "team": [
+          {
+            "id": "fipsa",
+            "level": 99,
+            "traits": [
+              {
+                "stat": "dmg",
+                "level": 10
+              },
+              {
+                "stat": "dmg",
+                "level": 10
+              },
+              {
+                "stat": "dmg",
+                "level": 10
+              },
+              {
+                "stat": "spd",
+                "level": 10
+              }
+            ]
+          },
+          {
+            "id": "wapsa",
+            "level": 99,
+            "traits": [
+              {
+                "stat": "dmg",
+                "level": 10
+              },
+              {
+                "stat": "dmg",
+                "level": 10
+              },
+              {
+                "stat": "dmg",
+                "level": 10
+              },
+              {
+                "stat": "spd",
+                "level": 10
+              }
+            ]
+          },
+          {
+            "id": "grapsa",
+            "level": 99,
+            "traits": [
+              {
+                "stat": "dmg",
+                "level": 10
+              },
+              {
+                "stat": "dmg",
+                "level": 10
+              },
+              {
+                "stat": "dmg",
+                "level": 10
+              },
+              {
+                "stat": "spd",
+                "level": 10
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "build_heist_atk_mid_ronin",
+      "format": "3v3",
+      "defender_bonus": true,
+      "label_zh": "Build 推荐 · Heist 进攻进阶（浪人零传奇）：Lv.99 Inaji+Zoomba+Taka (暗影自制套+Lv.10) 破 +20% 史诗守军",
+      "label_en": "Build · Heist Attack Mid (Umbra Ronin): Lv.99 Inaji+Zoomba+Taka (Umbra+Lv.10) vs +20% Epic Auto Vault",
+      "sideA": {
+        "ai": "tactical",
+        "nina_start": "dmg",
+        "gear": {
+          "mask": "100730001",
+          "shirt": "100730002",
+          "pants": "100730003",
+          "weapon": "100420029",
+          "offhand": "100730005",
+          "ring": "103010009",
+          "necklace": "103010010"
+        },
+        "team": [
+          {
+            "id": "inaji",
+            "level": 99,
+            "traits": [
+              {
+                "stat": "hp",
+                "level": 10
+              },
+              {
+                "stat": "hp",
+                "level": 10
+              },
+              {
+                "stat": "dmg",
+                "level": 10
+              },
+              {
+                "stat": "dmg",
+                "level": 10
+              }
+            ]
+          },
+          {
+            "id": "zoomba",
+            "level": 99,
+            "traits": [
+              {
+                "stat": "hp",
+                "level": 10
+              },
+              {
+                "stat": "hp",
+                "level": 10
+              },
+              {
+                "stat": "hp",
+                "level": 10
+              },
+              {
+                "stat": "hp",
+                "level": 10
+              }
+            ]
+          },
+          {
+            "id": "taka",
+            "level": 99,
+            "traits": [
+              {
+                "stat": "dmg",
+                "level": 10
+              },
+              {
+                "stat": "dmg",
+                "level": 10
+              },
+              {
+                "stat": "dmg",
+                "level": 10
+              },
+              {
+                "stat": "spd",
                 "level": 10
               }
             ]
@@ -4702,6 +5155,175 @@
       }
     },
     {
+      "id": "build_heist_def_mid_std",
+      "format": "3v3",
+      "defender_bonus": true,
+      "label_zh": "Build 推荐 · Heist 防守进阶（纯蛋池）：B 队自动 Chomp+Taka+Drax (暗影自制套+Lv.10+20%) 抗聪明手操攻方",
+      "label_en": "Build · Heist Defense Mid (Standard Pool): Team B Auto Chomp+Taka+Drax (Umbra+Lv.10 +20%) vs Smart Manual Raider",
+      "sideA": {
+        "ai": "tactical",
+        "nina_start": "dmg",
+        "gear": {
+          "mask": "100420026",
+          "shirt": "100420027",
+          "pants": "100420028",
+          "weapon": "100420029",
+          "offhand": "100730005",
+          "ring": "103010009",
+          "necklace": "103010010"
+        },
+        "team": [
+          {
+            "id": "chomp",
+            "level": 99,
+            "traits": [
+              {
+                "stat": "dmg",
+                "level": 10
+              },
+              {
+                "stat": "dmg",
+                "level": 10
+              },
+              {
+                "stat": "dmg",
+                "level": 10
+              },
+              {
+                "stat": "spd",
+                "level": 10
+              }
+            ]
+          },
+          {
+            "id": "taka",
+            "level": 99,
+            "traits": [
+              {
+                "stat": "dmg",
+                "level": 10
+              },
+              {
+                "stat": "dmg",
+                "level": 10
+              },
+              {
+                "stat": "dmg",
+                "level": 10
+              },
+              {
+                "stat": "spd",
+                "level": 10
+              }
+            ]
+          },
+          {
+            "id": "zoomba",
+            "level": 99,
+            "traits": [
+              {
+                "stat": "hp",
+                "level": 10
+              },
+              {
+                "stat": "hp",
+                "level": 10
+              },
+              {
+                "stat": "hp",
+                "level": 10
+              },
+              {
+                "stat": "hp",
+                "level": 10
+              }
+            ]
+          }
+        ]
+      },
+      "sideB": {
+        "ai": "auto",
+        "nina_start": "dmg",
+        "gear": {
+          "mask": "100730001",
+          "shirt": "100730002",
+          "pants": "100730003",
+          "weapon": "100420029",
+          "offhand": "100730005",
+          "ring": "103010009",
+          "necklace": "103010010"
+        },
+        "team": [
+          {
+            "id": "chomp",
+            "level": 99,
+            "traits": [
+              {
+                "stat": "dmg",
+                "level": 10
+              },
+              {
+                "stat": "dmg",
+                "level": 10
+              },
+              {
+                "stat": "dmg",
+                "level": 10
+              },
+              {
+                "stat": "spd",
+                "level": 10
+              }
+            ]
+          },
+          {
+            "id": "taka",
+            "level": 99,
+            "traits": [
+              {
+                "stat": "dmg",
+                "level": 10
+              },
+              {
+                "stat": "dmg",
+                "level": 10
+              },
+              {
+                "stat": "dmg",
+                "level": 10
+              },
+              {
+                "stat": "spd",
+                "level": 10
+              }
+            ]
+          },
+          {
+            "id": "drax",
+            "level": 99,
+            "traits": [
+              {
+                "stat": "hp",
+                "level": 10
+              },
+              {
+                "stat": "hp",
+                "level": 10
+              },
+              {
+                "stat": "def",
+                "level": 10
+              },
+              {
+                "stat": "def",
+                "level": 10
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
       "id": "build_heist_def_mid",
       "format": "3v3",
       "defender_bonus": true,
@@ -4864,6 +5486,175 @@
               {
                 "stat": "spd",
                 "level": 10
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "build_heist_def_endgame_sustain",
+      "format": "3v3",
+      "defender_bonus": true,
+      "label_zh": "Build 推荐 · Heist 防守高阶（攻守一体）：B 队自动圣浪人+Yutu+Zoomba (灵魂盾+Lv.20+20%) 抗 Squill 破阵",
+      "label_en": "Build · Heist Defense Endgame (Dual-Use): Team B Auto Sacred Inaji+Yutu+Zoomba (Shield+Lv.20 +20%) vs Squill Raider",
+      "sideA": {
+        "ai": "tactical",
+        "nina_start": "dmg",
+        "gear": {
+          "mask": "100220061",
+          "shirt": "100220086",
+          "pants": "100220084",
+          "weapon": "100220042",
+          "offhand": "100220041",
+          "ring": "103010009",
+          "necklace": "103010010"
+        },
+        "team": [
+          {
+            "id": "squill",
+            "level": 99,
+            "traits": [
+              {
+                "stat": "hp",
+                "level": 20
+              },
+              {
+                "stat": "hp",
+                "level": 20
+              },
+              {
+                "stat": "hp",
+                "level": 20
+              },
+              {
+                "stat": "hp",
+                "level": 20
+              }
+            ]
+          },
+          {
+            "id": "yutu",
+            "level": 99,
+            "traits": [
+              {
+                "stat": "dmg",
+                "level": 20
+              },
+              {
+                "stat": "dmg",
+                "level": 20
+              },
+              {
+                "stat": "dmg",
+                "level": 20
+              },
+              {
+                "stat": "spd",
+                "level": 20
+              }
+            ]
+          },
+          {
+            "id": "sacred-inaji",
+            "level": 99,
+            "traits": [
+              {
+                "stat": "hp",
+                "level": 20
+              },
+              {
+                "stat": "hp",
+                "level": 20
+              },
+              {
+                "stat": "dmg",
+                "level": 20
+              },
+              {
+                "stat": "dmg",
+                "level": 20
+              }
+            ]
+          }
+        ]
+      },
+      "sideB": {
+        "ai": "auto",
+        "nina_start": "dmg",
+        "gear": {
+          "mask": "100220061",
+          "shirt": "100220086",
+          "pants": "100220084",
+          "weapon": "100220042",
+          "offhand": "100220041",
+          "ring": "103010009",
+          "necklace": "103010010"
+        },
+        "team": [
+          {
+            "id": "sacred-inaji",
+            "level": 99,
+            "traits": [
+              {
+                "stat": "hp",
+                "level": 20
+              },
+              {
+                "stat": "hp",
+                "level": 20
+              },
+              {
+                "stat": "dmg",
+                "level": 20
+              },
+              {
+                "stat": "dmg",
+                "level": 20
+              }
+            ]
+          },
+          {
+            "id": "yutu",
+            "level": 99,
+            "traits": [
+              {
+                "stat": "dmg",
+                "level": 20
+              },
+              {
+                "stat": "dmg",
+                "level": 20
+              },
+              {
+                "stat": "dmg",
+                "level": 20
+              },
+              {
+                "stat": "spd",
+                "level": 20
+              }
+            ]
+          },
+          {
+            "id": "zoomba",
+            "level": 99,
+            "traits": [
+              {
+                "stat": "hp",
+                "level": 20
+              },
+              {
+                "stat": "hp",
+                "level": 20
+              },
+              {
+                "stat": "hp",
+                "level": 20
+              },
+              {
+                "stat": "hp",
+                "level": 20
               }
             ]
           }

@@ -889,7 +889,7 @@ def guide_page(locale: str, guide: dict, all_guides: list[dict], mulcher_data: d
 </article></div></main>"""
 
 
-def guides_hub_page(locale: str, guides: list[dict], rel_path: str) -> str:
+def guides_hub_page(locale: str, guides: list[dict], rel_path: str, builds_count: int = 17) -> str:
     is_zh = locale == "zh"
     words = COPY[locale]
     root = root_prefix_for(rel_path)
@@ -913,7 +913,7 @@ def guides_hub_page(locale: str, guides: list[dict], rel_path: str) -> str:
          "按阶段筛选主线三章与 10 条经典任务，直达 關關图文与 Jayden 视频章节。" if is_zh else "Filter Main Campaign Parts 1–3 and all 10 classic quests with direct GuanGuan & Jayden links.",
          f"{root}{loc}quests/index.html"),
         ("builds", "独立专区" if is_zh else "Dedicated Hub", "常用 Build 推荐（地牢 / Boss / Heist）" if is_zh else "Recommended Builds (PvE / Boss / Heist)",
-         "12 套推荐阵容（入门→进阶→高阶），附手操/自动双胜率、4 词条加点与一键导入模拟器。" if is_zh else "12 tested Builds (Entry → Mid → Endgame) with Manual vs Auto win rates, 4-trait templates & 1-click Simulator import.",
+         f"{builds_count} 套推荐阵容（入门→进阶→高阶），附手操/自动双胜率、4 词条加点与一键导入模拟器。" if is_zh else f"{builds_count} tested Builds (Entry → Mid → Endgame) with Manual vs Auto win rates, 4-trait templates & 1-click Simulator import.",
          f"{root}{loc}builds/index.html"),
         ("economy", "独立专区" if is_zh else "Dedicated Hub", "代币与经济（$VEE / Gold / Spirit）" if is_zh else "Token Economy ($VEE / Gold / Spirit)",
          "参考官网结构单列：互转速查器、1:1 矩阵、GEX/Marketplace 与生活技能变现。" if is_zh else "Standalone Tokenomics hub: interactive conversion pathfinder, GEX/Marketplace & life-skill earning.",
@@ -984,7 +984,7 @@ def guides_hub_page(locale: str, guides: list[dict], rel_path: str) -> str:
 </main>"""
 
 
-def portal_home_page(locale: str, guides: list[dict], latest_ama: tuple, ama_count: int, zees_count: int, items_count: int, search_index_src: str, transcript_index_src: str, rel_path: str) -> str:
+def portal_home_page(locale: str, guides: list[dict], latest_ama: tuple, ama_count: int, zees_count: int, items_count: int, search_index_src: str, transcript_index_src: str, rel_path: str, builds_count: int = 17) -> str:
     is_zh = locale == "zh"
     words = COPY[locale]
     root = root_prefix_for(rel_path)
@@ -997,8 +997,8 @@ def portal_home_page(locale: str, guides: list[dict], latest_ama: tuple, ama_cou
          f"收录全部 {zees_count} 种 Zee 实机原画、双宠对比，内置 7 属性克制盘与鸟人套检测。" if is_zh else f"All {zees_count} Zees with real EVO1/EVO2 art, compare tray, 7-element wheel & Bird Set checker.",
          f"{zees_count} Zees · 7 Elements", f"{root}{loc}db/zees.html"),
         ("builds", "常用 Build 推荐" if is_zh else "Recommended Builds",
-         "12 套推荐阵容（入门→进阶→高阶），覆盖地牢、Mulcher 与 Heist 攻守，附手操/自动双胜率并支持一键导入模拟器。" if is_zh else "12 tested Builds (Entry → Mid → Endgame) for Dungeons, Mulcher & Heist with Manual vs Auto win rates and 1-click Simulator import.",
-         "4 场景 · 12 套推荐" if is_zh else "4 Modes · 12 Tested Builds", f"{root}{loc}builds/index.html"),
+         f"{builds_count} 套推荐阵容（入门→进阶→高阶），覆盖地牢、Mulcher 与 Heist 攻守，附手操/自动双胜率并支持一键导入模拟器。" if is_zh else f"{builds_count} tested Builds (Entry → Mid → Endgame) for Dungeons, Mulcher & Heist with Manual vs Auto win rates and 1-click Simulator import.",
+         f"4 场景 · {builds_count} 套推荐" if is_zh else f"4 Modes · {builds_count} Tested Builds", f"{root}{loc}builds/index.html"),
         ("quests", "任务攻略专区" if is_zh else "Quests Hub",
          "主线三段战役与 10 条经典支线筛选速查，每条直链 關關图文与 Jayden 视频。" if is_zh else "Main Campaign Parts 1–3 & 10 filterable quests with GuanGuan & Jayden direct links.",
          "Campaign + 10 Quests", f"{root}{loc}quests/index.html"),
@@ -1046,7 +1046,7 @@ def portal_home_page(locale: str, guides: list[dict], latest_ama: tuple, ama_cou
     ama_badge = f"最新第 {ama_count} 期 · {day}" if is_zh else f"Latest Issue #{ama_count} · {day}"
     sim_spot_href = f"{root}{loc}tools/battle-simulator.html"
     builds_spot_href = f"{root}{loc}builds/index.html"
-    sim_spot_title = "12 套推荐 Build & 3v3/5v5 战斗模拟器" if is_zh else "12 Tested Builds & Battle Simulator"
+    sim_spot_title = f"{builds_count} 套推荐 Build & 3v3/5v5 战斗模拟器" if is_zh else f"{builds_count} Tested Builds & Battle Simulator"
     sim_spot_desc = (
         "地牢、Mulcher 与 Heist 攻守 4 大场景均提供手操与自动双模式胜率对比，附每宠 4 词条加点与一键导入模拟器试玩。"
         if is_zh else
@@ -1141,7 +1141,7 @@ def portal_home_page(locale: str, guides: list[dict], latest_ama: tuple, ama_cou
       <h3>{escape(sim_spot_title)}</h3>
       <p>{escape(sim_spot_desc)}</p>
       <div class="spotlight-links">
-        <a class="btn-link primary" href="{builds_spot_href}">{"查看 12 套推荐 Build" if is_zh else "Browse 12 Tested Builds"} →</a>
+        <a class="btn-link primary" href="{builds_spot_href}">{f"查看 {builds_count} 套推荐 Build" if is_zh else f"Browse {builds_count} Tested Builds"} →</a>
         <a class="btn-link" href="{sim_spot_href}">{"打开战斗模拟器" if is_zh else "Open Battle Simulator"}</a>
       </div>
     </article>
@@ -1949,17 +1949,21 @@ def builds_hub_page(locale: str, builds_data: dict, zees_data: dict, media_manif
         ensure_ascii=False,
         separators=(",", ":"),
     ).replace("<", r"\u003c")
+    n_builds = len(builds_data.get("builds") or [])
+    mode_counts = {}
+    for b in builds_data.get("builds") or []:
+        mode_counts[b["mode"]] = mode_counts.get(b["mode"], 0) + 1
     tab_btns = "".join(
-        f'<button type="button" role="tab" data-bmode="{escape(m["id"])}" aria-selected="{"true" if i == 0 else "false"}">{escape(m["zh"] if is_zh else m["en"])}</button>'
+        f'<button type="button" role="tab" data-bmode="{escape(m["id"])}" aria-selected="{"true" if i == 0 else "false"}">{escape(m["zh"] if is_zh else m["en"])} ({mode_counts.get(m["id"], 0)})</button>'
         for i, m in enumerate(builds_data["modes"])
     )
     method = builds_data.get("methodology") or {}
     return f"""<main class="wrap tool-page" id="main">
 <section class="hero">
   <div class="hero-top"><p class="kicker">Zeeverse · {"热门 Build 推荐" if is_zh else "Recommended Team & Gear Builds"}</p>
-  <span class="patch-pill">v{CURRENT_PATCH} · {"12 套推荐 · 手操 / 自动双胜率" if is_zh else "12 Builds · Manual vs Auto WR"}</span></div>
+  <span class="patch-pill">v{CURRENT_PATCH} · {f"{n_builds} 套推荐 · 手操 / 自动双胜率" if is_zh else f"{n_builds} Builds · Manual vs Auto WR"}</span></div>
   <h1>{"常用 Build 推荐：地牢、世界 Boss 与 Heist 攻守" if is_zh else "Recommended Builds: Dungeons, Mulcher & Heist"}</h1>
-  <p class="intro">{"告别拍脑袋配队！4 大战斗场景按「入门 → 进阶 → 高阶」给出 3 套差异化推荐，全部列出「手操 vs 自动」两种模式下的真实胜率对比（方便感受手操差距），并附每只 Zee 的 4 词条加点模板；所有 3v3 / 5v5 方案均支持一键导入站内模拟器试玩。" if is_zh else "Zero guesswork: all 4 combat modes feature 3 tiered builds (Entry → Mid → Endgame) with side-by-side Manual vs Auto win rates so you can feel the difference right away, plus per-Zee 4-Trait templates and 1-click Battle Simulator import."}</p>
+  <p class="intro">{"告别拍脑袋配队！4 大战斗场景按「入门 → 进阶 → 高阶」精选多套不同风格与获取门槛的阵容（白送开荒、蛋池速刷、活动浪人、攻守一体等），全部列出「手操 vs 自动」双模式胜率对比，并附每只 Zee 的 4 词条加点模板；所有 3v3 / 5v5 方案均支持一键导入站内模拟器试玩。" if is_zh else "Zero guesswork: all 4 combat modes feature multiple distinct builds across Entry → Mid → Endgame (free starter, speed farm, standard-pool, event Ronin, dual-use sustain & burst) with side-by-side Manual vs Auto win rates, per-Zee 4-Trait templates, and 1-click Battle Simulator import."}</p>
   <div class="builds-method-box">
     <strong>{"🧪 测试规则说明：" if is_zh else "🧪 How We Tested:"}</strong>
     <span>{escape(method.get("enemy_zh" if is_zh else "enemy_en", ""))}</span>
@@ -2654,16 +2658,18 @@ def build(reports, output, embed_origin=None, media_base=None, image_base=None):
         prefix = locale_prefix_for(locale)
         glist = guides[locale]
 
+        builds_count = len(datasets["builds"]["builds"])
         rel_home = f"{prefix}index.html"
         home_body = portal_home_page(
             locale, glist, latest_by_locale[locale], len(dates),
             datasets["zees"]["count"], datasets["items"]["count"],
             search_index_src, transcript_index_src, rel_home,
+            builds_count=builds_count,
         )
         files[rel_home] = html_page(locale, rel_home, words["site_title"], home_body, active_nav="home")
 
         rel_ghub = f"{prefix}guides/index.html"
-        files[rel_ghub] = html_page(locale, rel_ghub, f"{words['nav_guides']} · {SITE_NAME}", guides_hub_page(locale, glist, rel_ghub), active_nav="guides")
+        files[rel_ghub] = html_page(locale, rel_ghub, f"{words['nav_guides']} · {SITE_NAME}", guides_hub_page(locale, glist, rel_ghub, builds_count=builds_count), active_nav="guides")
 
         for g in glist:
             rel_g = g["rel_path"]
