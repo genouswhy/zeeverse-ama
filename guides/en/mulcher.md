@@ -84,6 +84,6 @@ You do **not** need top-tier legendary gear to solo Mulcher. Understanding the *
 
 ## 5. Other Dungeon Bosses & Upcoming 2027 World Bosses
 
-- **Campaign Caves, 5v5 Umbra & Hollow Trials**: Full boss counterplay (`Cragoth`, `Dredger`, `Thatch & Thresh`, `Vorah / Vulcan / Seether`), `Stronghold of Umbra` drops, and 0-Energy `Hollow Trials` endless pushing are now organized in the dedicated [🏰 Dungeons & Hollow Trials Guide](guide:dungeons).
+- **Classic/Campaign Caves, 5v5 Umbra & Hollow Trials**: Full boss counterplay (`Cragoth`, `Dredger`, `Thatch & Thresh`, `Vorah / Vulcan / Seether`) is in [🏰 Classic & Campaign Dungeons](guide:dungeons); endgame 5v5 drops and 0-Energy endless pushing have their own guides in [🌑 5v5 Stronghold of Umbra](guide:umbra) and [♾️ Hollow Trials](guide:hollow-trials).
 
 > **Upcoming 2027 World Bosses**: **Emberwing** (feathers to craft new gear or upgrade Bird Person set) and a **Fishing Boss** (planned ~20-slot fish basket)—hear [2026-12-17 AMA (10:42)](transcript:2026-12-17#t-642).

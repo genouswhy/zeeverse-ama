@@ -72,7 +72,7 @@ summary: 全网最完整的 A Cut Made 四阶段攻略：精准标注 Kurei 连�
 - **`Kurei` 一直赶我走、任务没更新？** 一定要连续点他对话满 **3 次**，他才会松口指向主城仓库后的 **`Tuno`**。
 - **合成 `Potion of Truth` 缺 `Empty Vial` 怎么最快拿到？** 最省时是在主城 **GEX** 直接买 1 个；不想花钱的话去打野外高阶 `Fipsa` / `Lapsa` 也有概率掉，或者留意仓库里是不是还留着以前打到的空瓶。
 - **解锁 5v5 Umbra 后怎么最快跑过去刷？** `Stronghold of Umbra` 位于地图西北角 **`RUINS`**（自带 `Stash + Sanctuary + The Hoarder` 完整野外据点）。前期从主城走 `Village totem → Woods totem` 北上最快；以后打 5v5 Boss 掉出 **`Tablet of Ritual Site Teleport`** 并练到萨满 Lv.35 后，就能放 **`Ritual Site Teleport`** 一键直飞门口！
-- **5v5 Umbra 推荐用什么阵容配装？** 参见 [常用 Build · 5v5 暗影续航队](builds:#dungeons) 与 [🏰 地牢与无尽试炼全攻略](guide:dungeons)（注意千万别带低级 `Moku` 进暗影高层放嘲讽送死）。
+- **5v5 Umbra 推荐用什么阵容配装？** 参见 [常用 Build · 5v5 暗影续航队](builds:#dungeons) 与独立专题 [🌑 暗影 5v5（Stronghold of Umbra）进阶攻略](guide:umbra)（注意千万别带低级 `Moku` 进暗影高层放嘲讽送死）。
 
 ## 参考来源与致谢
 

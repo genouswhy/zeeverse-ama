@@ -84,6 +84,6 @@ Jackal 已在 2026-12-17 AMA 公布全部 12 项掉落概率（合计 100%），
 
 ## 五、其他地牢首领与 2027 新世界 Boss
 
-- **主线洞窟、暗影 5v5 与无尽试炼**：`Cragoth`、`Dredger`、`Thatch & Thresh`、`Vorah / Vulcan / Seether` 的完整机制应对，以及 `Stronghold of Umbra` 与 `Hollow Trials`（0 体力无尽试炼）玩法已统一收录在独立专题页 [🏰 地牢与无尽试炼全攻略](guide:dungeons)。
+- **普通地牢、暗影 5v5 与无尽试炼**：`Cragoth`、`Dredger`、`Thatch & Thresh`、`Vorah / Vulcan / Seether` 的完整机制应对见 [🏰 普通地牢攻略](guide:dungeons)；终局 5v5 副本与 0 体力无尽冲层分别见 [🌑 暗影 5v5（Stronghold of Umbra）](guide:umbra) 与 [♾️ 无尽试炼（Hollow Trials）](guide:hollow-trials)。
 
 > **2027 新世界 Boss 预告**：团队已规划源自社区提案的 **Emberwing**（掉落羽毛可升级鸟人套）与 **钓鱼 Boss**（预计掉落约 20 格鱼篮），详听 [2026-12-17 AMA 原声（10:42）](transcript:2026-12-17#t-642)。

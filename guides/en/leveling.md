@@ -11,7 +11,7 @@ confidence: verified
 summary: Live-verified leveling rules (no XP split, overflow reset on level-up), staged F2P progression through The Well / The Ship / The Wicker, plus exact XP thresholds.
 ---
 
-> Want exact run counts and energy budgets for your own target level? Open the [Zee Leveling XP & Energy Calculator](tool:xp-calculator). For full dungeon mechanics, 5v5 Umbra drops, and 0-Energy Hollow Trials pushing, read the [🏰 Dungeons & Hollow Trials Guide](guide:dungeons).
+> Want exact run counts and energy budgets for your own target level? Open the [Zee Leveling XP & Energy Calculator](tool:xp-calculator). For dungeon mechanics and endgame combat guides, see [🏰 Classic & Campaign Dungeons](guide:dungeons), [🌑 5v5 Umbra](guide:umbra), and [♾️ Hollow Trials](guide:hollow-trials).
 
 ## 1. Three Core Leveling Rules (Essential for Every Player)
 

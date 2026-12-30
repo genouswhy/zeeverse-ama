@@ -1,118 +1,65 @@
 ---
 slug: dungeons
-title: 地牢与无尽试炼全攻略：暗影 5v5、主线洞窟与 Hollow Trials 冲层
-subtitle: 全地牢体力/冷却总表、首领机制应对、Stronghold of Umbra 产出，以及无尽试炼 0 体力 20/40/60/80 档位与低层叠盾打法
+title: 普通地牢攻略：经典地牢、主线 5 座洞窟与首领机制
+subtitle: Dungeon of Eternal Slumber 与 The Mountainside / Overgrowth / Well / Ship / Wicker 全机制、体力分配与关底首领应对
 category: 战斗与副本
 icon: 🏰
 order: 3
 verified_patch: 1.21.2
 verified_date: 2026-12-30
 confidence: verified
-summary: 一页理清 Zeeverse 全系列 PvE 副本：经典地牢、主线 5 座洞窟与关底首领应对、5v5 暗影地牢 Stronghold of Umbra 进阶产出、0 体力 12 小时一轮的 Hollow Trials 无尽试炼领奖与低层叠盾冲层打法，以及 The Forge 改版预告。
+summary: 梳理 Zeeverse 经典 3v3 地牢与主线 5 座洞窟的解锁顺序、刷级与副产物定位、以及 Cragoth / Dredger / Thatch & Thresh 等全地牢首领核心机制应对。
 ---
 
-> 想查精确的 Lv.1→99 升级场次与体力预算？直接看 [快速升级与经验表](guide:leveling) 或 [升级经验与体力计算器](tool:xp-calculator)；想直接抄地牢配装与阵容？跳转 [常用 Build · 地牢与暗影 5v5](builds:#dungeons)。
+> 想查精确的 Lv.1→99 升级场次与体力预算？直接看 [快速升级与经验表](guide:leveling) 或 [升级经验与体力计算器](tool:xp-calculator)；进阶高难副本请看专属页 [🌑 暗影 5v5（Stronghold of Umbra）](guide:umbra) 与 [♾️ 无尽试炼（Hollow Trials）](guide:hollow-trials)。
 
-## 一、全地牢总览与体力 / 冷却速查表
+## 一、全 PvE 地牢体力与去向速查
 
-Zeeverse 的 PvE 地牢按**编队规模、是否消耗体力（Energy）与核心产出**分为五大类。不同阶段的体力优先级很清晰——先把主线推到 `The Wicker`，再视需求分配日常体力给刷级或暗影 5v5，而**无尽试炼（`Hollow Trials`）完全不消耗体力**，每 12 小时白打一次一定要记得进。
+在把日常体力（Energy）投入刷本前，先对照下表分清各类地牢的定位：日常刷级与攒基础资源优先 **`The Wicker` 14 层**，刷暗影图纸与高阶工具木料去 **`Stronghold of Umbra`**，每 12 小时还要记得打一轮 **0 体力**的 **`Hollow Trials`**！
 
-| 地牢名称（游戏内正式名） | 编队 | 体力 / 冷却 | 解锁方式与层数上限 | 核心产出与战略定位 |
+| 地牢类型（游戏内正式名） | 编队 | 体力 / 冷却 | 解锁方式与上限 | 核心产出与专题直达 |
 | --- | :---: | :---: | --- | --- |
-| **Dungeon of Eternal Slumber**（经典地牢） | 3v3 | 1 体力 / 场 | 早期主城解锁（常见 60 层） | 新手过渡与任务前置（`A Cut Made` 前置）；后期刷级效率不如 `The Wicker` |
-| **主线洞窟：`The Mountainside` / `The Overgrowth` / `The Well`** | 3v3 → 5v5 | 1 体力 / 场 | 主线 Part 1–2（5F / 8F / 10F） | 开荒与机制教学（`The Well` 10F 关底为 `Cragoth`） |
-| **主线洞窟：`The Ship` / `The Wicker`** | 5v5 | 1 体力 / 场 | 主线 Part 3（12F / 14F） | **`The Wicker` 14F 为当前版本综合最优刷级点**（1,120 XP/场 + 遗物/烤鱼素材/常规蛋/藏宝图） |
-| **Stronghold of Umbra**（暗影 5v5） | 5v5 | 1 体力 / 场 | 支线 [A Cut Made](quests:a-cut-made)（每 3 层 Boss） | 终局材料与装备核心：`Simulacrum Umbra` 套装图纸、高阶工具木料、藏宝图、传送石板 |
-| **Hollow Trials**（无尽试炼） | 5v5 | **0 体力 · 每 12h 一次** | 支线 [The Oath](quests:the-oath)（无尽爬层） | **零体力日常必打**：战败按推进层数结算 XP，回大厅台子按 **20/40/60/80 档**领高价遗物换大量 `Spirit` |
-| **The Forge**（熔炉地牢） | 5v5 | 活动周期 | 当前锁定（改版筹备中） | 2026-12 AMA 预告下期拟由 40 层竞速改为类 `Hollow Trials` 无尽爬层模式 |
-
-**一句话分配建议**：
-- **缺等级 / 缺蛋 / 缺日常 Spirit**：主力体力优先打 **`The Wicker` 第 14 层**（打不过先用 `The Ship` 第 12 层过渡）；
-- **缺暗影套图纸 / 采矿伐木高阶木料**：体力分给 **`Stronghold of Umbra`** 能稳过的 Boss 层；
-- **每 12 小时固定福利**：无论体力是否耗尽，都要打一轮 **0 体力**的 **`Hollow Trials`**，冲高档位换高价遗物！
+| **Dungeon of Eternal Slumber**（经典地牢） | 3v3 | 1 体力 / 场 | 主城早期解锁（常见 60 层） | 早期过渡与 `A Cut Made` 前置；后期效率低于 `The Wicker` |
+| **主线洞窟：`The Mountainside` / `The Overgrowth` / `The Well`** | 3v3 → 5v5 | 1 体力 / 场 | [主线 Part 1–2](quests:main-campaign)（5F / 8F / 10F） | 新手成长与机制教学（`The Well` 10F 关底为 `Cragoth`） |
+| **主线洞窟：`The Ship` / `The Wicker`** | 5v5 | 1 体力 / 场 | [主线 Part 3](quests:main-campaign#part-3)（12F / 14F） | **`The Wicker` 14F 为当前版本综合最优刷级点**（1,120 XP/场 + 遗物/鱼/蛋/藏宝图） |
+| **Stronghold of Umbra**（暗影 5v5） | 5v5 | 1 体力 / 场 | [A Cut Made](quests:a-cut-made)（每 3 层 Boss） | 暗影套图纸、`Frost`/`Coral Wood` 与传送石板 → [查看暗影 5v5 专题](guide:umbra) |
+| **Hollow Trials**（无尽试炼） | 5v5 | **0 体力 · 每 12h 一次** | [The Oath](quests:the-oath)（无尽爬层） | 战败结 XP + 大厅台子 `20/40/60/80` 档遗物 → [查看无尽试炼专题](guide:hollow-trials) |
 
 ---
 
-## 二、主线洞窟、经典地牢与首领机制应对
+## 二、经典地牢 vs 主线 5 座洞窟：为什么优先推到 `The Wicker`？
 
-1. **为什么不必死磕经典地牢 60 层？**
-   - 很多老攻略建议新人死刷 `Dungeon of Eternal Slumber` 60 层，但在 `v1.21.2` 中，经典地牢仅 3 人出战且单场耗时明显偏长；推完 [主线战役 Part 3](quests:main-campaign#part-3) 后，**`The Wicker` 14 层**（5 人同吃 1,120 满额 XP、15–20 秒一把）单位时间效率高出数倍，还能稳定带出 `Ornate Bottle`、`Ancient Jug`、`Raw Snork`、常规蛋与藏宝图。
-   - **藏宝图提示**：`The Ship`、`The Wicker` 与暗影 Boss 均会掉落 `Treasure Map`，但角色同时最多持有 **1 张**——掉出来后记得先去挖掉（查 [藏宝图实拍点位](tool:treasure-maps)），才能继续掉落下一张。
-2. **全地牢首领核心机制速查表**：
+1. **不必死磕经典地牢 60 层**：
+   - 不少旧攻略推荐在 `Dungeon of Eternal Slumber` 60 层硬刷升级，但在 `v1.21.2` 中，经典地牢仅支持 3 只 Zee 出战、单场耗时明显偏长（70–140 秒）。只需要推到足够解锁任务前置，就可以把重心转向主线 5v5 洞窟。
+2. **主线 5 座洞窟推进路线**：
+   - **Part 1 — `The Mountainside`（5F）**：早期起步试炼，通关奖励与 Stage 4 常规蛋（如 `Drax Egg`）帮新手快速成型。
+   - **Part 2 — `The Overgrowth`（8F）与 `The Well`（10F）**：进入 5v5 编队节奏，`The Well` 10F 关底 `Cragoth` 是第一道机制考题。
+   - **Part 3 — `The Ship`（12F）与 `The Wicker`（14F）**：打通第三章即解锁当前版本最舒服的日常刷图双核：
+     - **`The Ship` 12 层（816 XP / 场，约 15–20 秒）**：刚通第三章还打不过 `The Wicker` 14 层时的最佳过渡刷点，同时掉落藏宝图；
+     - **`The Wicker` 14 层（1,120 XP / 场，约 15–20 秒）**：**全版本综合最优练级与攒资副本**——5 只存活宠物各自拿满全额 `1,120 XP`（队友不平分经验），后排低级宠存活率极高，且同步稳定产出 `Ornate Bottle`、`Ancient Jug`（卖给 The Hoarder 换 `Spirit`）、`Raw Snork`、常规蛋（`Zoomba` / `Hotpot` / `Chaka`）、`Spiral Gold Necklace` 与藏宝图。
+3. **三条刷本小细节**：
+   - **每级达线立刻点升级**：升级时会把当前溢出经验直接清零，切忌攒一大堆经验连升（详查 [快速升级与经验表](guide:leveling)）。
+   - **藏宝图上限 1 张**：`The Ship`、`The Wicker` 与暗影 Boss 掉落的 `Treasure Map` 同时最多持有 **1 张**，出了记得立刻去挖（看 [藏宝图实拍点位](tool:treasure-maps)）才会再掉下一张。
+   - **吃满免费 PvE 加成**：Taming 等级提供最高 `+10%` 全队 HP/DMG/DEF，Spell Book 拖入 **Auto-Cast** 槽位边刷本边练萨满经验，Travel Bag 放烤鱼应急回血。
+
+---
+
+## 三、主线洞窟与地牢首领核心机制应对
 
 | 首领名称 | 所属副本 / 场景 | 核心机制与实战应对要点 |
 | --- | --- | --- |
-| **Cragoth（与蛇头 Crog）** | `The Well` 10F（主线 Part 2） | 被动 `Serpent Shield` 让蛇头替本体分摊 **80% 伤害**；蛇头阵亡后会在 **3 回合**后以 **50% HP** 重生。**打法**：先集火秒掉蛇头，趁 3 回合空窗期把主力爆发全灌给本体。 |
-| **Dredger（沉船首领）** | `The Ship` 12F（主线 Part 3） | `Rough Seas` 全体伤害且**每第 3 次攻击**召唤 1 条触手；血量降至 **50% HP** 时通过 `All Hands` 一次性召唤 **3 条触手**。触手阵亡会造成全体伤害并附加 `Rising Tide`，否则 3 回合后自行沉没。**打法**：奶量吃紧时少盲目清触手，靠 `Zoomba` 净化稳血、直接压本体。 |
+| **Cragoth（与蛇头 Crog）** | `The Well` 10F（主线 Part 2） | 被动 `Serpent Shield` 让蛇头替本体分摊 **80% 伤害**；蛇头被击杀后会在 **3 回合**后以 **50% HP** 重生。**打法**：不要硬刮挂盾本体，先集火秒掉蛇头 `Crog`，趁 3 回合空窗期把主力爆发全灌给本体。 |
+| **Dredger（沉船首领）** | `The Ship` 12F（主线 Part 3） | `Rough Seas` 全体伤害且**每第 3 次攻击**召唤 1 条触手；血量降至 **50% HP** 时通过 `All Hands` 一次性召唤 **3 条触手**。触手阵亡会造成全体伤害并附加 `Rising Tide`，否则 3 回合后自行沉没。**打法**：奶量吃紧时少盲目清触手，靠 `Zoomba` 净化抬血、直接压本体。 |
 | **Thatch & Thresh（柳条双首领）** | `The Wicker` 14F（主线 Part 3） | `Thatch` 全体递增伤害且**每第 3 回合**给双 Boss 各套 **10% 最大血量**护盾（1 回合内未打破即引爆）；`Thresh` 单体递增伤害且**每第 3 击**附带眩晕。**打法**：前排 `Drax` 吃三连击、`Zoomba` 解晕抬血，每逢第 3 回合立刻集火破盾防止引爆。 |
-| **Vorah / Vulcan / Seether** | 进阶与活动首领 | `Vorah` 携带厄运护盾（`Doom Shield`）；`Vulcan` 为火系首领；`Seether` 为草虫首领，低血阶段会施放强化反扑技能 `Guts and Roses`。 |
+| **Vorah / Vulcan / Seether** | 进阶与活动首领 | `Vorah` 携带厄运护盾（`Doom Shield`）；`Vulcan` 为火系首领；`Seether` 为草虫首领，低血阶段有强化反扑技能 `Guts and Roses`。 |
 
-*(世界 Boss Mulcher 的 30 分钟刷新机制、全掉落率表与平民单刷手法请直接看专属 [世界 Boss Mulcher 指南](guide:mulcher)。)*
-
----
-
-## 三、5v5 暗影地牢（`Stronghold of Umbra`）进阶指南
-
-1. **解锁条件与最快跑图路线**：
-   - 完成支线任务 [A Cut Made](quests:a-cut-made) 后永久解锁，入口位于大世界西北角 **`RUINS`**。
-   - `RUINS` 现已配有完整野外据点（**`Stash` 仓库 + `Sanctuary` 庇护所 + `The Hoarder` 金币商人**），不必每趟传回主城。前期可走 `Village totem → Woods totem` 北上；一旦刷出 Boss 掉落的 **`Tablet of Ritual Site Teleport`** 且萨满达到 Lv.35，即可施放 **`Ritual Site Teleport`** 一键直飞门口（详见 [萨满技能指南](guide:shaman-skills)）。
-2. **关卡结构与核心独占产出**：
-   - **敌方配置**：5v5 面对装备逐步成型的敌方萨满队伍（越高层敌方装备品质越高，30 层起为全套高阶/传奇级强度），**每 3 层为一个 Boss 层**（如 18F / 27F / 30F 等）。
-   - **暗影套装图纸（平民终局装核心）**：Boss 层掉落 **`Simulacrum Umbra`** 3 件套（面具 / 上衣 / 裤子）图纸与副手盾 **`Ceremonial Shield`**。暗影 3 件套自带高额血量与按失血递增吸血（每掉 20% 血 +5% 吸血），是零传奇玩家通吃 5v5 暗影、世界 Boss Mulcher 与 Heist 的性价比天花板。
-   - **高阶工具木料**：`Umbra` Boss 掉落 **`Frost Wood`** 与 **`Coral Wood`**，是制作 Lv.40 `Adamantite` 与 Lv.50 `Oceanite` 矿镐/伐木斧的必备材料（见 [生活技能全指南](guide:life-skills)）。
-   - **其他高价值掉落**：`Treasure Map`（藏宝图）与 `Tablet of Ritual Site Teleport`（传送石板）。
-3. **实战避坑**：
-   - **不要在暗影高层带低级宠练级**：虽然高层单场 XP 略高，但耗时极长（27–30 层单场可达数分钟）且伤害高压，单位时间效率远不如 `The Wicker` 14F。
-   - **低级 `Moku` 勿入暗影高层**：`Moku` 的 `Pile On` 会强行嘲讽吸火，低级带进高层容易中途暴毙、吃不到后半程经验。
-   - **务必带满 5 人并善用常规加成**：Taming 免费加成（最高 +10% HP/DMG/DEF）、Spell Book 的 **Auto-Cast 自动施法** 与 Travel Bag 烤鱼回血在暗影本均完全生效。
+*(世界 Boss Mulcher 的 30 分钟刷新机制与 100% 掉落率表见 [世界 Boss Mulcher 指南](guide:mulcher)。)*
 
 ---
 
-## 四、无尽试炼（`Hollow Trials` / 无尽地牢）完整攻略
+## 四、直达配装、计算器与进阶战斗
 
-完成支线 [The Oath](quests:the-oath) 即可永久解锁 **Hollow Trials（无尽试炼）**。它是游戏里最具性价比的**零体力日常玩法**，既能白赚大量 XP，又能稳定产出换取 `Spirit` 的高价遗物。
-
-### 1. 入场周期、体力与战败领奖机制（新人必看！）
-
-| 核心机制 | 实机规则说明 | 避坑与操作要点 |
-| --- | --- | --- |
-| **入场消耗与冷却** | **完全不消耗体力（0 Energy）**；每 **12 小时**可挑战 1 次（5v5 逐层推进） | 理论每天最多 2 轮；即便只打 1 轮也是纯白赚收益，千万别忘进 |
-| **战败经验结算** | 推进过程中战败即结束本轮，系统按**已成功推进的层数结算经验（XP）** | 战败不会白打，不必害怕冲层翻车；同样享受 **Taming 最高 +10% PvE 加成** |
-| **战利品领奖方式** | ⚠️ **遗物不会在战败后自动进包！**必须**回到无尽大厅，点击大厅里的奖励台子**，台子会升起来发放本轮遗物 | 很多新人打完直接退出大厅漏领奖励——每次打完务必回大厅点台子把遗物领走，再卖给 The Hoarder 换 `Spirit` |
-| **遗物奖励分档** | 根据最终推进层数按 **20 / 40 / 60 / 80 层**分档 | **档位越高，越容易开出高阶高价遗物**（如 40 层档起已能稳定博取高价圣物/金乌龟类高值遗物，冲上 60 / 80 层档上限更高） |
-
-### 2. 核心冲层心得：「低层拼命叠盾，带厚盾进高层」
-
-无尽试炼冲高档位（40 / 60 / 80 层）的关键**不是一上来就全输出速秒低层**，而是充分利用低级层敌人伤害温和的窗口，**尽可能给全队叠出极厚的护盾**——带着厚实护盾进入中高压力层数后，扛伤与容错会轻松非常多，能把最终推进层数硬生生抬高一到两个档位。
-
-实战最推荐围绕以下 **4 类叠盾组件** 搭队与配装：
-
-1. **嘲讽吸火 + 自叠盾前排（`Hotpot` / `Inaji`）**：
-   - **火锅 `Hotpot`（Evo2 `Maocai`）**：`Pot-ector` 嘲讽全体并生成相当于自身最大生命值 **26.5%** 的护盾；二技能 `Hot Plot` 对全体造成伤害并将总伤害的 **50%** 转化为自身护盾，低层就能滚出极厚单盾稳吃伤害。
-   - **浪人 `Inaji` / `Sacred Inaji`**：`Transcendence` 全体嘲讽、所受伤害减半并反弹另一半，每次受击或受治疗都会叠加 `Power Surge`；随后施放 `Empyrean Echo` 多目标打击，每次命中把造成伤害的 **50%** 转为自身护盾，越打越肉。
-2. **自带常驻增伤盾主力：`Taka`（Evo2 `Tonka`）**：
-   - 进化二技能 **`Rock Whisperer`** 兼具生成护盾与 **`+50%` 增伤**，且只要护盾没破、没被驱散，增伤效果就会一直保持——在低层先叠好厚盾，进中高层既能扛又能持续打高伤。
-3. **点控反晕护盾辅助：`Gongo`（Evo2 `Tango`）**：
-   - 进化二技能 **`Groove Vibe`** 可给己方关键目标套上**反晕护盾**——任何打到该护盾的敌人都将被眩晕 1 回合，在高层面对高爆发敌方核心时既保住队友护盾又能打断对面输出节奏。
-4. **灵魂头 + 蜜蜂超额群疗转盾（全队叠盾王牌组合）**：
-   - **灵魂头 `Soulkeeper's Mask`** 自带 **治疗 `+20%`** 且能将**溢出治疗量的 `50%` 直接转化为护盾**（如果同时配有 **`Soulkeeper's Top`**，还能再享 **护盾量 `+20%`**）。
-   - 配上 **蜜蜂 `Zoomba`** 在低层全队满血时反复施放群体治疗 **`Bee Positive!`**（全队回血并清减益），溢出的群疗会持续转成全队护盾；再穿插全队套盾技 **`Bee Sweet!`**，一套流程下来全队 5 只 Zee 都能顶着厚盾轻松跨入中高层！
-
-> **补充冲层小技巧**：出发前顺手检查 **Spell Book 的 Auto-Cast 法术槽** 与 **Travel Bag 烤鱼**（中高层应急抬血保住关键辅助不倒）；如果没有稀缺传奇 `Soulkeeper's Mask`，单靠 **`Hotpot` / `Inaji` + `Taka` + `Gongo` + `Zoomba`** 配自制 `Simulacrum Umbra` 3 件套，同样可以靠技能本身在低层把护盾叠起来冲 40–60 层档！
-
----
-
-## 五、`The Forge`（熔炉地牢）现状与改版预告
-
-- **当前状态**：`The Forge` 在 `v1.21.2` 处于锁定 / 重做筹备状态，历史上曾作为 40 层竞速型活动副本开放（也是经典传奇号角 `Nina Wach'a` 的出处）。
-- **官方改版方向（预告，未实装）**：在 [2026-12-03 AMA](ama:2026-12-03) 中，开发团队透露**下一期 `The Forge` 计划取消固定 40 层上限，改为类似 `Hollow Trials` 的无尽爬层模式**（“看你能走多远”），并结合大世界腐化新区域推进；正式上线时间、入场条件与奖励池仍以官方后续公告为准。
-
----
-
-## 六、直达配装、计算器与解锁任务
-
-- **地牢与暗影 5v5 推荐阵容（平民 → 暗影自制 → 顶配）**：[查看常用 Build · 地牢专区](builds:#dungeons)
-- **自由试阵与 5v5 战斗模拟**：[打开 3v3 / 5v5 战斗模拟器](tool:battle-simulator)
-- **Lv.1→99 刷本场次与体力测算**：[打开升级经验计算器](tool:xp-calculator) · [快速升级与经验表](guide:leveling)
-- **三大核心副本解锁攻略**：[主线战役 Part 1–3](quests:main-campaign) · [The Oath（解锁无尽试炼）](quests:the-oath) · [A Cut Made（解锁 5v5 暗影）](quests:a-cut-made)
-- **装备与宠物技能速查**：[装备与物品原画库](db:items) · [Zee 全图鉴](db:zees)
+- **地牢推荐阵容（平民 3v3 → 暗影自制 5v5 → 顶配）**：[查看常用 Build · 地牢专区](builds:#dungeons)
+- **进阶高难副本专题**：[🌑 暗影 5v5（Stronghold of Umbra）](guide:umbra) · [♾️ 无尽试炼（Hollow Trials）](guide:hollow-trials)
+- **升级规划与战前演练**：[快速升级与经验表](guide:leveling) · [升级经验计算器](tool:xp-calculator) · [3v3 / 5v5 战斗模拟器](tool:battle-simulator)
+- **主线解锁流程**：[主线战役 Part 1–3 完整攻略](quests:main-campaign)
