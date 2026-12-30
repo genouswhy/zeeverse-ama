@@ -242,7 +242,7 @@ GAME_ICONS: dict[str, str] = {
     "quests": "media/ui/quests.webp",                # Native HUD: Quest Bookmark Ribbon
     "mulcher": "media/zees/mulcher.webp",            # World Boss Mulcher
     "heist": "media/items/100820000.webp",           # Heist Token (Golden Vault Seal)
-    "economy": "media/ui/economy.webp",              # Native HUD: Market / Exchange Cart
+    "economy": "media/ui/economy.webp",              # Native $VEE Token Icon
     "zees": "media/ui/zees.webp",                    # Native HUD: TEAM / Zees (Red Zoomba)
     "items": "media/ui/items.webp",                  # Native HUD: BACKPACK (Leather Satchel)
     "treasure": "media/ui/treasure.webp",            # Native UI: Treasure Map Wooden Compass
