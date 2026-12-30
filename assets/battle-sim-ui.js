@@ -316,30 +316,63 @@
     return parts.length ? parts.join(" · ") : (isZh ? "未加点 (Lv.0)" : "None (Lv.0)");
   }
 
-  /* ---------- Build Static Frame ---------- */
+  /* ---------- Build 3-Step Progressive Wizard ---------- */
   const wbPresets = (SIM.world_boss && SIM.world_boss.presets) || [];
-  const presetOpts = [
-    el("option", { value: "", text: isZh ? "— 选择预设对阵（一键载入）—" : "— Load Preset Matchup —" }),
-    ...(wbPresets.length ? [el("optgroup", { label: isZh ? "🌳 单刷世界 BOSS (Mulcher)" : "🌳 Solo World Boss (Mulcher)" },
-      wbPresets.map((p) => el("option", { value: p.id, text: isZh ? p.label_zh : p.label_en }))
-    )] : []),
-    el("optgroup", { label: isZh ? "⚔️ 3v3 / 5v5 阵容对阵" : "⚔️ 3v3 / 5v5 Team Matchups" },
-      SIM.match_presets.map((p) => el("option", { value: p.id, text: isZh ? p.label_zh : p.label_en }))
-    ),
-  ];
-  const presetSelect = el("select", { id: "sim-preset-select", class: "sim-select", "aria-label": isZh ? "预设对阵" : "Matchup Preset" }, presetOpts);
+  const presetSelect = el("select", { id: "sim-preset-select", class: "sim-select", "aria-label": isZh ? "快速载入预设模板" : "Load Preset Template" });
 
-  const fmt3Btn = el("button", { type: "button", class: "pill-btn", "data-fmt": "3v3", "aria-pressed": "true", text: "3v3" });
-  const fmt5Btn = el("button", { type: "button", class: "pill-btn", "data-fmt": "5v5", "aria-pressed": "false", text: "5v5" });
-  const fmtWbBtn = el("button", { type: "button", class: "pill-btn", "data-fmt": "world_boss", "aria-pressed": "false", text: isZh ? "🌳 单刷世界 BOSS" : "🌳 Solo World Boss" });
+  function getActiveBattleType() {
+    if (state.format === "world_boss") return "world_boss";
+    if (state.format === "5v5") return "5v5";
+    return state.defenderBonus ? "heist" : "3v3";
+  }
 
-  const modeSymBtn = el("button", { type: "button", class: "pill-btn", "data-mode": "sym", "aria-pressed": "true", text: isZh ? "公平 PvP (无加成)" : "Symmetric PvP (0%)" });
-  const modeHeistBtn = el("button", { type: "button", class: "pill-btn", "data-mode": "heist", "aria-pressed": "false", text: isZh ? "Heist 攻防 (B 队守军 +20%)" : "Heist Raid (Team B +20%)" });
-  const tieRandBtn = el("button", { type: "button", class: "pill-btn", "data-tie": "random", "aria-pressed": "true", text: isZh ? "随机 50/50" : "Random 50/50" });
-  const tieABtn = el("button", { type: "button", class: "pill-btn", "data-tie": "sideA", "aria-pressed": "false", text: isZh ? "A 队先手" : "Team A First" });
-  const tieBBtn = el("button", { type: "button", class: "pill-btn", "data-tie": "sideB", "aria-pressed": "false", text: isZh ? "B 队先手" : "Team B First" });
+  function rebuildPresetOptions() {
+    const curType = getActiveBattleType();
+    const curVal = presetSelect.value;
+    const heistPresets = SIM.match_presets.filter((p) => p.format === "3v3" && p.defender_bonus);
+    const pvp3Presets = SIM.match_presets.filter((p) => p.format === "3v3" && !p.defender_bonus);
+    const pvp5Presets = SIM.match_presets.filter((p) => p.format === "5v5");
 
-  // World Boss dedicated controls (shown only when format === "world_boss")
+    const groups = [
+      { key: "3v3", label: isZh ? "⚔️ 3v3 对战 / 地牢模板" : "⚔️ 3v3 Dungeon & PvP Presets", list: pvp3Presets },
+      { key: "heist", label: isZh ? "🏰 Heist 3v3 攻防模板 (B 队 +20%)" : "🏰 Heist 3v3 Raid Presets (Team B +20%)", list: heistPresets },
+      { key: "5v5", label: isZh ? "🛡️ 5v5 副本 / 团战模板" : "🛡️ 5v5 Dungeon & Team Presets", list: pvp5Presets },
+      { key: "world_boss", label: isZh ? "🌳 单刷世界 BOSS (Mulcher) 模板" : "🌳 Solo World Boss (Mulcher) Presets", list: wbPresets },
+    ];
+    // Put current battle type's templates first so players see relevant presets immediately
+    groups.sort((a, b) => (a.key === curType ? -1 : b.key === curType ? 1 : 0));
+
+    const opts = [
+      el("option", { value: "", text: isZh ? "— 一键载入推荐模板（可选）—" : "— Quick-Load Recommended Preset (Optional) —" }),
+    ];
+    for (const g of groups) {
+      if (!g.list.length) continue;
+      opts.push(el("optgroup", { label: g.label }, g.list.map((p) => el("option", { value: p.id, text: isZh ? p.label_zh : p.label_en }))));
+    }
+    presetSelect.replaceChildren(...opts);
+    if (curVal && presetSelect.querySelector(`option[value="${curVal}"]`)) {
+      presetSelect.value = curVal;
+    }
+  }
+
+  function makeScenarioCard(key, icon, title, sub) {
+    return el("button", {
+      type: "button",
+      class: "sim-mode-card",
+      "data-fmt": key,
+      "aria-pressed": "false",
+    }, [
+      el("span", { class: "sim-mode-title", text: `${icon} ${title}` }),
+      el("small", { class: "sim-mode-sub", text: sub }),
+    ]);
+  }
+
+  const fmt3Btn = makeScenarioCard("3v3", "⚔️", isZh ? "3v3 对战" : "3v3 Battle", isZh ? "普通地牢 · 公平 PvP" : "Classic Dungeons · Fair PvP");
+  const fmtHeistBtn = makeScenarioCard("heist", "🏰", isZh ? "Heist 3v3 攻防" : "Heist 3v3 Raid", isZh ? "掠夺金库 · B 队守军 +20%" : "Vault Raid · Defender +20%");
+  const fmt5Btn = makeScenarioCard("5v5", "🛡️", isZh ? "5v5 副本 / 团战" : "5v5 Team Battle", isZh ? "暗影 5v5 · 洞窟 · 全明星" : "Umbra 5v5 · Caves · All-Star");
+  const fmtWbBtn = makeScenarioCard("world_boss", "🌳", isZh ? "单刷世界 BOSS" : "Solo World Boss", isZh ? "1–5 宠车轮战单挑 Mulcher" : "1–5 Zee Relay vs Mulcher");
+
+  // World Boss dedicated controls (shown only when battle type === "world_boss")
   const wbSizeBtns = [1, 2, 3, 4, 5].map((cnt) =>
     el("button", {
       type: "button", class: "mini-lv-btn", "data-wbsize": String(cnt),
@@ -370,17 +403,11 @@
   }));
   wbTamingSel.addEventListener("change", () => { state.tamingPct = Number(wbTamingSel.value) || 0; markConfigChanged(); });
 
-  const pvpRulesGroup = el("div", { class: "sim-group", id: "sim-pvp-rules" }, [
-    el("span", { class: "filter-label", text: isZh ? "规则" : "Rules" }),
-    modeSymBtn, modeHeistBtn,
-  ]);
-  const pvpTieGroup = el("div", { class: "sim-group", id: "sim-pvp-tie" }, [
-    el("span", { class: "filter-label", text: isZh ? "同速先手" : "Speed Ties" }),
-    tieRandBtn, tieABtn, tieBBtn,
-  ]);
-  const wbControlsGroup = el("div", { class: "sim-group", id: "sim-wb-controls", hidden: true }, [
-    el("span", { class: "filter-label", text: isZh ? "车轮战人数" : "Relay Size" }),
-    ...wbSizeBtns,
+  const wbControlsGroup = el("div", { class: "sim-wiz-wb-row", id: "sim-wb-controls", hidden: true }, [
+    el("div", { class: "sim-group" }, [
+      el("span", { class: "filter-label", text: isZh ? "出战人数" : "Relay Size" }),
+      ...wbSizeBtns,
+    ]),
     wbSwapSel,
     wbTamingSel,
   ]);
@@ -406,6 +433,7 @@
       markConfigChanged();
     },
   });
+  const pvpQuickBtns = el("div", { class: "sim-group", id: "sim-pvp-quick-btns" }, [copyABBtn, swapSidesBtn]);
 
   const batchInput = el("input", {
     id: "sim-batch-count", type: "number", min: "1", max: "1000", step: "1", value: String(state.batchCount),
@@ -416,63 +444,81 @@
     class: "sim-num-input sim-seed-input", "aria-label": isZh ? "随机种子" : "Random Seed",
   });
 
-  const toolbar = el("section", { class: "controls-panel sim-toolbar" }, [
-    el("div", { class: "sim-toolbar-row" }, [
-      el("div", { class: "sim-group" }, [
-        el("span", { class: "filter-label", text: isZh ? "赛制" : "Format" }),
-        fmt3Btn, fmt5Btn, fmtWbBtn,
+  const step2HintEl = el("span", { class: "sim-wiz-hint", id: "sim-step2-hint" });
+
+  const toolbar = el("section", { class: "controls-panel sim-wizard" }, [
+    // Step 1: Choose Battle Type
+    el("div", { class: "sim-wiz-step" }, [
+      el("div", { class: "sim-wiz-head" }, [
+        el("span", { class: "sim-wiz-num", text: "1" }),
+        el("strong", { text: isZh ? "选择战斗类型" : "Choose Battle Type" }),
+        el("span", { class: "sim-wiz-hint", text: isZh ? "同速默认随机先手" : "Speed ties flip 50/50" }),
       ]),
-      pvpRulesGroup,
-      pvpTieGroup,
-      wbControlsGroup,
-      el("div", { class: "sim-group sim-preset-group" }, [
+      el("div", { class: "sim-mode-grid" }, [fmt3Btn, fmtHeistBtn, fmt5Btn, fmtWbBtn]),
+    ]),
+
+    // Step 2: Quick Template & Mode Settings
+    el("div", { class: "sim-wiz-step" }, [
+      el("div", { class: "sim-wiz-head" }, [
+        el("span", { class: "sim-wiz-num", text: "2" }),
+        el("strong", { text: isZh ? "套用模板或微调下方阵容" : "Load a Preset or Tune Lineup Below" }),
+        step2HintEl,
+      ]),
+      el("div", { class: "sim-wiz-row" }, [
         presetSelect,
-        copyABBtn,
-        swapSidesBtn,
+        pvpQuickBtns,
       ]),
+      wbControlsGroup,
     ]),
-    el("div", { class: "sim-toolbar-row sim-run-row" }, [
-      el("div", { class: "sim-group" }, [
-        el("button", {
-          type: "button", id: "sim-run-single", class: "sim-btn-primary",
-          text: isZh ? "▶ 运行单局模拟" : "▶ Run 1 Match",
-          onclick: () => executeSimulation(1),
-        }),
-        el("button", {
-          type: "button", id: "sim-run-batch", class: "sim-btn-accent",
-          text: isZh ? `⚡ 批量模拟 (${state.batchCount} 局)` : `⚡ Run Batch (${state.batchCount})`,
-          onclick: () => executeSimulation(state.batchCount),
-        }),
+
+    // Step 3: Run Simulation
+    el("div", { class: "sim-wiz-step sim-wiz-run" }, [
+      el("div", { class: "sim-wiz-head" }, [
+        el("span", { class: "sim-wiz-num", text: "3" }),
+        el("strong", { text: isZh ? "开始模拟" : "Run Simulation" }),
+        el("span", { class: "sim-wiz-hint", text: isZh ? "配置好下方装备与宠物后，点击运行查看胜率与逐手战报" : "Click to see win rates, telemetry & turn-by-turn replay" }),
       ]),
-      el("div", { class: "sim-group" }, [
-        el("span", { class: "filter-label", text: isZh ? "局数" : "Runs" }),
-        ...[20, 50, 100, 300, 500].map((n) =>
+      el("div", { class: "sim-toolbar-row sim-run-row" }, [
+        el("div", { class: "sim-group" }, [
           el("button", {
-            type: "button", class: "mini-lv-btn sim-count-chip", "data-count": String(n),
-            "aria-pressed": String(state.batchCount === n), text: `${n}`,
-            onclick: () => setBatchCount(n),
-          })
-        ),
-        batchInput,
+            type: "button", id: "sim-run-single", class: "sim-btn-primary",
+            text: isZh ? "▶ 运行单局模拟" : "▶ Run 1 Match",
+            onclick: () => executeSimulation(1),
+          }),
+          el("button", {
+            type: "button", id: "sim-run-batch", class: "sim-btn-accent",
+            text: isZh ? `⚡ 批量模拟 (${state.batchCount} 局)` : `⚡ Run Batch (${state.batchCount})`,
+            onclick: () => executeSimulation(state.batchCount),
+          }),
+        ]),
+        el("div", { class: "sim-group" }, [
+          el("span", { class: "filter-label", text: isZh ? "局数" : "Runs" }),
+          ...[20, 50, 100, 300, 500].map((n) =>
+            el("button", {
+              type: "button", class: "mini-lv-btn sim-count-chip", "data-count": String(n),
+              "aria-pressed": String(state.batchCount === n), text: `${n}`,
+              onclick: () => setBatchCount(n),
+            })
+          ),
+          batchInput,
+        ]),
+        el("details", { class: "sim-seed-details" }, [
+          el("summary", { text: isZh ? "⚙️ 复现编号" : "⚙️ Match Code" }),
+          el("div", { class: "sim-seed-pop" }, [
+            seedInput,
+            el("button", {
+              type: "button", class: "mini-lv-btn", text: "🎲",
+              title: isZh ? "随机生成新编号" : "Randomize Match Code",
+              onclick: () => {
+                state.seed = Math.floor(Math.random() * 900000) + 10000;
+                seedInput.value = String(state.seed);
+              },
+            }),
+          ]),
+        ]),
       ]),
-      el("div", { class: "sim-group" }, [
-        el("span", {
-          class: "filter-label",
-          text: isZh ? "对局编号" : "Match Code",
-          title: isZh ? "相同编号可复现完全一致的战斗结果" : "Same code replays the exact same battle",
-        }),
-        seedInput,
-        el("button", {
-          type: "button", class: "mini-lv-btn", text: "🎲",
-          title: isZh ? "随机生成新编号" : "Randomize Match Code",
-          onclick: () => {
-            state.seed = Math.floor(Math.random() * 900000) + 10000;
-            seedInput.value = String(state.seed);
-          },
-        }),
-      ]),
+      el("div", { id: "sim-expectimax-hint", class: "alert-banner info", style: "margin:.45rem 0 0;padding:.55rem .8rem;font-size:.86rem", hidden: true }),
     ]),
-    el("div", { id: "sim-expectimax-hint", class: "alert-banner info", style: "margin:.6rem 0 0;padding:.55rem .8rem;font-size:.86rem", hidden: true }),
   ]);
 
   function maxBatchLimit() {
@@ -523,25 +569,31 @@
     if (Number.isFinite(v)) state.seed = v;
   });
 
-  fmt3Btn.addEventListener("click", () => setFormat("3v3"));
-  fmt5Btn.addEventListener("click", () => setFormat("5v5"));
-  fmtWbBtn.addEventListener("click", () => setFormat("world_boss"));
+  fmt3Btn.addEventListener("click", () => setBattleType("3v3"));
+  fmtHeistBtn.addEventListener("click", () => setBattleType("heist"));
+  fmt5Btn.addEventListener("click", () => setBattleType("5v5"));
+  fmtWbBtn.addEventListener("click", () => setBattleType("world_boss"));
 
   function syncFormatVisibility() {
-    const isWb = state.format === "world_boss";
-    fmt3Btn.setAttribute("aria-pressed", String(state.format === "3v3"));
-    fmt5Btn.setAttribute("aria-pressed", String(state.format === "5v5"));
+    const curType = getActiveBattleType();
+    const isWb = curType === "world_boss";
+    fmt3Btn.setAttribute("aria-pressed", String(curType === "3v3"));
+    fmtHeistBtn.setAttribute("aria-pressed", String(curType === "heist"));
+    fmt5Btn.setAttribute("aria-pressed", String(curType === "5v5"));
     fmtWbBtn.setAttribute("aria-pressed", String(isWb));
-    pvpRulesGroup.hidden = isWb;
-    pvpTieGroup.hidden = isWb;
     wbControlsGroup.hidden = !isWb;
-    copyABBtn.hidden = isWb;
-    swapSidesBtn.hidden = isWb;
+    pvpQuickBtns.hidden = isWb;
+    step2HintEl.textContent = curType === "heist"
+      ? (isZh ? "已自动开启 B 队守军 +20% 全属性加成" : "Team B +20% Heist Defender bonus enabled automatically")
+      : isWb
+        ? (isZh ? "自由选择 1–5 宠车轮战与零回合换宠策略" : "Configure 1–5 Zee relay size, swap policy & Taming")
+        : (isZh ? "先选现成模板最快，也可直接在下方逐件调整装备与词条" : "Pick a preset to start fast, or customize gear & traits below");
     for (const b of wbSizeBtns) {
       b.setAttribute("aria-pressed", String(Number(b.dataset.wbsize) === state.wbTeamSize));
     }
     wbSwapSel.value = state.wbSwapPolicy;
     wbTamingSel.value = String(state.tamingPct);
+    rebuildPresetOptions();
   }
 
   function setWbTeamSize(cnt) {
@@ -552,12 +604,13 @@
     markConfigChanged();
   }
 
-  function setFormat(f) {
+  function setBattleType(bt) {
     const wasWb = state.format === "world_boss";
-    state.format = f;
-    if (f === "world_boss") {
+    state.speedTie = "random";
+    if (bt === "world_boss") {
+      state.format = "world_boss";
+      state.defenderBonus = false;
       if (!wasWb && wbPresets.length) {
-        // Default to the curated endgame World Boss team on first switch so users get a realistic starting point
         const p0 = wbPresets[0];
         state.wbTeamSize = p0.team.length;
         state.wbSwapPolicy = p0.swap_policy || "flatten_shield";
@@ -574,40 +627,34 @@
       }
       state.calc.atkKey = "A-0";
       state.calc.defKey = "B-0";
+    } else if (bt === "heist") {
+      state.format = "3v3";
+      state.defenderBonus = true;
+      state.sideA.team = ensureTeamSize(state.sideA.team, 3);
+      state.sideB.team = ensureTeamSize(state.sideB.team, 3);
+      presetSelect.value = "";
+    } else if (bt === "5v5") {
+      state.format = "5v5";
+      state.defenderBonus = false;
+      state.sideA.team = ensureTeamSize(state.sideA.team, 5);
+      state.sideB.team = ensureTeamSize(state.sideB.team, 5);
+      presetSelect.value = "";
     } else {
-      const size = f === "5v5" ? 5 : 3;
-      state.sideA.team = ensureTeamSize(state.sideA.team, size);
-      state.sideB.team = ensureTeamSize(state.sideB.team, size);
+      state.format = "3v3";
+      state.defenderBonus = false;
+      state.sideA.team = ensureTeamSize(state.sideA.team, 3);
+      state.sideB.team = ensureTeamSize(state.sideB.team, 3);
+      presetSelect.value = "";
     }
     syncFormatVisibility();
-    markConfigChanged();
-  }
-
-  modeSymBtn.addEventListener("click", () => setMode(false));
-  modeHeistBtn.addEventListener("click", () => setMode(true));
-  function setMode(defBonus) {
-    state.defenderBonus = defBonus;
-    modeSymBtn.setAttribute("aria-pressed", String(!defBonus));
-    modeHeistBtn.setAttribute("aria-pressed", String(defBonus));
-    markConfigChanged();
-  }
-
-  tieRandBtn.addEventListener("click", () => setSpeedTie("random"));
-  tieABtn.addEventListener("click", () => setSpeedTie("sideA"));
-  tieBBtn.addEventListener("click", () => setSpeedTie("sideB"));
-  function setSpeedTie(mode) {
-    state.speedTie = mode;
-    tieRandBtn.setAttribute("aria-pressed", String(mode === "random"));
-    tieABtn.setAttribute("aria-pressed", String(mode === "sideA"));
-    tieBBtn.setAttribute("aria-pressed", String(mode === "sideB"));
     markConfigChanged();
   }
 
   function applyMatchPreset(pid, shouldRender = true) {
     const wbP = wbPresets.find((x) => x.id === pid);
     if (wbP) {
-      presetSelect.value = pid;
       state.format = "world_boss";
+      state.defenderBonus = false;
       state.wbTeamSize = Math.max(1, Math.min(5, wbP.team.length));
       state.wbSwapPolicy = wbP.swap_policy || "pacha_80";
       state.tamingPct = wbP.taming_pct != null ? wbP.taming_pct : 0.1;
@@ -620,16 +667,14 @@
       state.calc.atkKey = "A-0";
       state.calc.defKey = "B-0";
       syncFormatVisibility();
+      presetSelect.value = pid;
       if (shouldRender) markConfigChanged();
       return true;
     }
     const p = SIM.match_presets.find((x) => x.id === pid);
     if (!p) return false;
-    presetSelect.value = pid;
     state.format = p.format;
     state.defenderBonus = Boolean(p.defender_bonus);
-    modeSymBtn.setAttribute("aria-pressed", String(!state.defenderBonus));
-    modeHeistBtn.setAttribute("aria-pressed", String(state.defenderBonus));
     const size = state.format === "5v5" ? 5 : 3;
     state.sideA = {
       ai: p.sideA.ai || "auto",
@@ -644,6 +689,7 @@
       team: ensureTeamSize(p.sideB.team, size),
     };
     syncFormatVisibility();
+    presetSelect.value = pid;
     if (shouldRender) markConfigChanged();
     return true;
   }
@@ -2839,12 +2885,12 @@
     feed.replaceChildren(...nodes);
   }
 
-  // Initial mount (auto-apply ?preset=<id> or ?mode=world_boss deep-link when present)
+  // Initial mount (auto-apply ?preset=<id> or ?mode=world_boss|heist|5v5 deep-link when present)
   const urlParams = new URLSearchParams(location.search);
   const urlPreset = urlParams.get("preset");
   const urlMode = urlParams.get("mode");
   if (urlPreset) applyMatchPreset(urlPreset, false);
-  else if (urlMode === "world_boss") setFormat("world_boss");
+  else if (urlMode === "world_boss" || urlMode === "heist" || urlMode === "5v5") setBattleType(urlMode);
   syncFormatVisibility();
   syncBatchLimitUI();
   renderFormulaCard();
