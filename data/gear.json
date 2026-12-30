@@ -263,8 +263,8 @@
       "slot": "Main Hand",
       "slot_zh": "主手",
       "patch": "1.21.0",
-      "effect_en": "Increases dungeon currency gains by +20% (farming focus).",
-      "effect_zh": "提升地牢货币收益 +20%，偏日常刷图配置。",
+      "effect_en": "Increases direct dungeon Spirit/VEE drops by +20% (does not boost selling relics at The Hoarder; farming focus).",
+      "effect_zh": "提升地牢直接掉落的 Spirit 收益 +20%（不叠加 The Hoarder 卖遗物价格；偏日常刷图配置）。",
       "id": "gear-klein-staff"
     },
     {

@@ -7,7 +7,7 @@ status: disabled
 status_label: 1.21.0 已禁用
 order: 10
 verified_patch: 1.21.2
-verified_date: 2026-12-27
+verified_date: 2026-12-30
 req: 当前不可接取（历史上曾需通关经典 60 层与青苔 60 层 + 链下打火石 Flint ×1）
 npcs: Mysterious Stranger、Nightshade、HotFlame、BigLetterG（均属已暂停历史节点）
 regions: 已暂停（当前 1.21.2 版本无有效入口）
@@ -35,7 +35,7 @@ summary: 明确提示新玩家不要被 2025 年旧视频误导跑图，同时�
 *(以下内容为 `v1.21.0` 禁用前的原版跑图流程留档，方便未来重开时快速核对：)*
 
 - **历史前置条件**：通关经典地下城（60 层）与青苔地下城（60 层），并携带 **链下打火石（`Flint`）×1**。
-- **历史奖励**：`3,000 Taming XP` + `Drinking Horn`（卖 The Hoarder 值 `1,000 Spirit`）。
+- **历史奖励**：`3,000 Taming XP` + `Drinking Horn`（`v1.21.2` 实测找 The Hoarder 卖 0 阶基础价 **`5,000 Spirit`**，受萨满收藏家段位加成；旧版文档曾标 `1,000`）。
 - **历史步骤**：
   1. 前往原币安门附近寻找外观极像普通玩家的 **`Mysterious Stranger`** 对话接取任务；
   2. 前往丛林 **`Curve Temple`** 旁找到 **`Nightshade`** 讨论旧烟斗；

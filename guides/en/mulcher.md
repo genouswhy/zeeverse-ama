@@ -6,7 +6,7 @@ category: Combat & Dungeons
 icon: 🌿
 order: 3
 verified_patch: 1.21.2
-verified_date: 2026-12-29
+verified_date: 2026-12-30
 confidence: official
 summary: Zero-Legendary budget 2-wave solo tactics (~$2 Rare armor + Chakari/Hotpot swaps), craftable Umbra 88% 1-shot solos, cheap potions & speed sniping, the full 12-item 100% drop table, plus optional scarce-Legendary endgame math.
 ---
@@ -74,7 +74,7 @@ You do **not** need top-tier legendary gear to solo Mulcher. Understanding the *
 - **Ultra-Scarce Genesis Legendary Ceiling (For Veterans Racing Top Damage)**:
   - **`Celestial Mask`** (only 23 supply, flat 20% Lifesteal) effortlessly tops off `Fall Season` chip damage for competitive speed-races, though it is rarely listed on secondary markets;
   - **Pacha > 80% HP Rule & Zero-Turn Swaps**: Legacy Fire Pacha (only 20–28 supply per piece, Epic rarity yet priced near Legendaries at ~`$310`/pc) grants `+40% Fire DMG` (2pc Top+Bottom) only while **`HP > 80%`**. Swap to a full-HP Fire reserve right after taking a heavy hit—or soak Turn-3 `Flatten` with a spare Zee per Section 3—to keep `+40%` up.
-- **Damage Benchmarks**: Max-level Fire squads take roughly `350–420` from `Fall Season` and `2,200–2,500` from `Flatten` (never crits); lower-level or lower-DEF teams take noticeably more, making Turn-3 swap soaking and `Potion of Guarding` even more valuable.
+- **Damage Benchmarks**: Max-level high-DEF Fire squads (including Lv.99 Taming `+10%` PvE DEF passive and high-tier gear) take roughly `350–420` from `Fall Season` and `2,200–2,500` from `Flatten` (never crits); lower-level, lower-Taming, or budget-DEF teams take noticeably more, making Turn-3 swap soaking and `Potion of Guarding` even more valuable.
 - **Main-Hand Choice (`The Mace of Souls` vs. `Fox Staff`)**:
   - Against single-target Mulcher, `Blossoming Wand of Huli Jing` (`Fox Staff`) has no second target to bounce onto;
   - The v1.21.0 **`The Mace of Souls`** (`+60% DMG` below 50% boss HP, boosting Burn too) speeds up solo kills by **~+16.7%** and beats Fox Staff by **~+9%–11%** in equal-stat 1v1 races. Save Fox Staff for multi-target dungeons and PvP.
