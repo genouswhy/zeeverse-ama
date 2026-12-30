@@ -1,6 +1,20 @@
 {
   "verified_patch": "1.21.2",
-  "verified_date": "2026-12-27",
+  "verified_date": "2026-12-30",
+  "xp_baseline_note": "All dungeon XP values below are Rank 0 (0% Shaman Collector Bonus) base XP per surviving Zee. Actual runs scale by 1 + Shaman Collector Rank bonus + Curve Llama Mask (+50%), with ±1-2 XP rounding variance per monster.",
+  "shaman_ranks": [
+    { "rank": 0, "roman": "0", "name": "Unranked", "zh": "无段位", "points": 0, "bonus_pct": 0 },
+    { "rank": 1, "roman": "I", "name": "Clay", "zh": "I · Clay", "points": 500, "bonus_pct": 10 },
+    { "rank": 2, "roman": "II", "name": "Bone", "zh": "II · Bone", "points": 1000, "bonus_pct": 20 },
+    { "rank": 3, "roman": "III", "name": "Shell", "zh": "III · Shell", "points": 2500, "bonus_pct": 30 },
+    { "rank": 4, "roman": "IV", "name": "Copper", "zh": "IV · Copper", "points": 5000, "bonus_pct": 40 },
+    { "rank": 5, "roman": "V", "name": "Silver", "zh": "V · Silver", "points": 10000, "bonus_pct": 50 },
+    { "rank": 6, "roman": "VI", "name": "Gold", "zh": "VI · Gold", "points": 15000, "bonus_pct": 60 },
+    { "rank": 7, "roman": "VII", "name": "Amber", "zh": "VII · Amber", "points": 20000, "bonus_pct": 70 },
+    { "rank": 8, "roman": "VIII", "name": "Turquoise", "zh": "VIII · Turquoise", "points": 40000, "bonus_pct": 80 },
+    { "rank": 9, "roman": "IX", "name": "Jade", "zh": "IX · Jade", "points": 100000, "bonus_pct": 90 },
+    { "rank": 10, "roman": "X", "name": "Obsidian", "zh": "X · Obsidian", "points": 150000, "bonus_pct": 100 }
+  ],
   "exact_levels": {
     "5": 1083,
     "6": 1380,
@@ -57,57 +71,57 @@
   "dungeons": [
     {
       "id": "wicker_14",
-      "en": "The Wicker · F14 (Best · 1,120 XP)",
-      "zh": "The Wicker · 14 层（推荐 · 1120 XP）",
-      "xp": 1120,
+      "en": "The Wicker · F14 (Best · 590 Base XP)",
+      "zh": "The Wicker · 14 层（推荐 · 590 基础 XP）",
+      "xp": 590,
       "sec": 18,
       "max_floor": 14
     },
     {
       "id": "ship_12",
-      "en": "The Ship · F12 (Mid · 816 XP)",
-      "zh": "The Ship · 12 层（816 XP）",
-      "xp": 816,
+      "en": "The Ship · F12 (Mid · ~430 Base XP)",
+      "zh": "The Ship · 12 层（~430 基础 XP）",
+      "xp": 430,
       "sec": 18,
       "max_floor": 12
     },
     {
       "id": "slumber_60",
-      "en": "Eternal Slumber · F60 (1,224 XP)",
-      "zh": "经典地牢 · 60 层（1224 XP）",
-      "xp": 1224,
+      "en": "Eternal Slumber · F60 (~644 Base XP)",
+      "zh": "经典地牢 · 60 层（~644 基础 XP）",
+      "xp": 644,
       "sec": 95,
       "max_floor": 60
     },
     {
       "id": "umbra_18",
-      "en": "Umbra 5v5 · F18 (1,110 XP)",
-      "zh": "暗影 5v5 · 18 层（1110 XP）",
-      "xp": 1110,
+      "en": "Umbra 5v5 · F18 (~584 Base XP)",
+      "zh": "暗影 5v5 · 18 层（~584 基础 XP）",
+      "xp": 584,
       "sec": 120,
       "max_floor": 30
     },
     {
       "id": "umbra_22",
-      "en": "Umbra 5v5 · F22 (1,280 XP)",
-      "zh": "暗影 5v5 · 22 层（1280 XP）",
-      "xp": 1280,
+      "en": "Umbra 5v5 · F22 (~674 Base XP)",
+      "zh": "暗影 5v5 · 22 层（~674 基础 XP）",
+      "xp": 674,
       "sec": 125,
       "max_floor": 30
     },
     {
       "id": "umbra_27",
-      "en": "Umbra 5v5 · F27 (1,590 XP)",
-      "zh": "暗影 5v5 · 27 层（1590 XP）",
-      "xp": 1590,
+      "en": "Umbra 5v5 · F27 (~837 Base XP)",
+      "zh": "暗影 5v5 · 27 层（~837 基础 XP）",
+      "xp": 837,
       "sec": 360,
       "max_floor": 30
     },
     {
       "id": "umbra_30",
-      "en": "Umbra 5v5 · F30 (1,890 XP)",
-      "zh": "暗影 5v5 · 30 层（1890 XP）",
-      "xp": 1890,
+      "en": "Umbra 5v5 · F30 (~995 Base XP)",
+      "zh": "暗影 5v5 · 30 层（~995 基础 XP）",
+      "xp": 995,
       "sec": 540,
       "max_floor": 30
     }

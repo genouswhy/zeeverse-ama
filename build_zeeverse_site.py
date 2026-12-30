@@ -1525,8 +1525,11 @@ def xp_calculator_page(locale: str, xp_data: dict) -> str:
     <div class="field"><label for="xp-dungeon">{"刷经验地牢" if is_zh else "Farming Dungeon"}</label><select id="xp-dungeon">{dung_opts}</select></div>
     <label class="check-field"><input id="xp-llama" type="checkbox"><span>{"佩戴 Curve Llama Mask (+50% 战斗 XP · 限量可选)" if is_zh else "Equip Curve Llama Mask (+50% XP · optional NFT)"}</span></label>
     <div class="field">
-      <label for="xp-rank"><span>{"萨满收藏家加成（0% 为无收藏加成）" if is_zh else "Shaman Collector Bonus (0% = No Bonus)"}</span><strong id="xp-rank-val">+0%</strong></label>
-      <input id="xp-rank" type="range" min="0" max="100" step="5" value="0">
+      <label for="xp-rank"><span>{"萨满收藏家段位（I Clay +10% ～ X Obsidian +100%）" if is_zh else "Shaman Collector Rank (I Clay +10% – X Obsidian +100%)"}</span><strong id="xp-rank-val">{"0 阶 · 无加成 (+0%)" if is_zh else "Rank 0 · Unranked (+0%)"}</strong></label>
+      <input id="xp-rank" type="range" min="0" max="100" step="10" value="0">
+    </div>
+    <div class="alert-banner info" style="margin-bottom:.7rem">
+      {"📊 所有地牢默认按 0 阶无加成基础 XP 测算（例如 The Wicker 14F 基础 590 XP；II 阶 +20% 实测 708；IX 阶 Jade +90% 实测 1,120；单怪逐个取整可能存在 ±1–2 XP 浮动）。" if is_zh else "📊 All dungeon numbers use Rank 0 (0% bonus) Base XP (e.g., The Wicker F14 = 590 base; II Bone +20% = 708; IX Jade +90% = 1,120; per-monster rounding adds ±1–2 XP variance)."}
     </div>
     <div class="alert-banner" style="margin-bottom:0">
       {"⚠️ 升级会直接把溢出经验清零！请每升一级立刻点升级，切勿囤积大量 XP。" if is_zh else "⚠️ Leveling up resets overflow XP to 0! Upgrade immediately at each level threshold."}

@@ -7,7 +7,7 @@ status: active
 status_label: 主线必推
 order: 0
 verified_patch: 1.21.2
-verified_date: 2026-12-27
+verified_date: 2026-12-30
 req: 新建账号完成 Rocky Landing 出村即可逐步推进
 npcs: 主线向导 NPC、各章图腾修复点与地牢守卫
 regions: WAKATLAN → WOODS / PEAK → JUNGLE / WILDS / MEADOW
@@ -23,7 +23,7 @@ summary: 拆解 Zeeverse 三章主线战役与对应解锁的 5 座主线地牢�
 很多新人出村后会一头扎进老攻略提到的「经典地牢（Dungeon of Eternal Slumber）」硬磨 60 层，或者直接去打高压的 5v5 暗影本——**在当前 1.21.2 版本里，这会浪费大量时间与体力**。
 
 主线三段战役直接掌控了游戏最重要的两大进度红利：
-1. **解锁全游戏综合刷级效率第一的 `The Wicker · 14 层`（1,120 XP/场、15–20 秒速通、可带 1–2 只后排宠白嫖全额经验）** 以及绝佳中期过渡本 `The Ship · 12 层`（816 XP/场）。
+1. **解锁全游戏综合刷级效率第一的 `The Wicker · 14 层`（0 阶基础 590 XP/场，随萨满收藏家段位最高至 1,180；15–20 秒速通、可带 1–2 只后排宠白嫖全额经验）** 以及绝佳中期过渡本 `The Ship · 12 层`（0 阶基础 ~430 XP/场）。
 2. **打通大世界三座互通快速传送图腾**（`Village totem` ⇄ `Woods totem` ⇄ `Forest totem`），往后跑 **Mulcher 世界 Boss**、去 **RUINS 熔炉**或 **WILDS 锯木厂**都不必再徒步穿越整张地图。
 
 ## 出发前准备与通用技巧
@@ -82,14 +82,14 @@ summary: 拆解 Zeeverse 三章主线战役与对应解锁的 5 座主线地牢�
 ## 第三章（Part 3）：Third Time's the Charm {#part-3}
 
 - **核心解锁**：
-  - **`The Ship`（最高 12 层 · 关底首领 Dredger，816 XP/场）**
-  - **`The Wicker`（最高 14 层 · 关底双首领 Thatch & Thresh，1,120 XP/场）**
+  - **`The Ship`（最高 12 层 · 关底首领 Dredger，0 阶基础 ~430 XP/场）**
+  - **`The Wicker`（最高 14 层 · 关底双首领 Thatch & Thresh，0 阶基础 590 XP/场）**
   - 修复第三座图腾，完整打通 `Village / Woods / Forest` 三图腾快传网络，并开放藏宝图（`Treasure Map`）与项链等首饰掉落。
 - **关底首领机制与平民通关打法**：
   1. **`The Ship` 第 12 层首领 `Dredger`（沉船首领）**：
      - 技能 `Rough Seas` 为全体伤害，且**每第 3 次攻击**召唤 1 条触手；血量跌破 **50% HP** 时会施放 `All Hands` 一次性召唤 **3 条触手**。
      - **触手取舍**：触手被击杀时会对全队造成伤害并挂 `Rising Tide` 减益，若不管则会在 3 回合后自行沉没。平民队伍若战力充裕可点杀防叠加，若奶量吃紧则优先用 Zoomba 净化保血、直接集火压本体血线。
-     - **中期价值**：刚进第三章还打不过 The Wicker 14 层时，**`The Ship · 12 层`（816 XP/场、约 18 秒）** 是极佳的过渡练级点，且同样掉落藏宝图。
+     - **中期价值**：刚进第三章还打不过 The Wicker 14 层时，**`The Ship · 12 层`（0 阶基础 ~430 XP/场、约 18 秒）** 是极佳的过渡练级点，且同样掉落藏宝图。
   2. **`The Wicker` 第 14 层双首领 `Thatch & Thresh`（柳条双首领）**：
      - **`Thatch`**：全体递增伤害，**每第 3 回合**会给双 Boss 各套一层 **10% 最大血量** 护盾（若 1 回合内未打破会触发引爆伤害）；
      - **`Thresh`**：单体递增伤害，**每第 3 击**附带眩晕控制。
@@ -104,8 +104,8 @@ summary: 拆解 Zeeverse 三章主线战役与对应解锁的 5 座主线地牢�
 | Part 1 | `The Mountainside` | 5 | 1,200 HP 草系巨怪 | 新手起步试炼（Stage 4 掉 Drax 蛋） |
 | Part 2 | `The Overgrowth` | 8 | — | 前中期过渡 |
 | Part 2 | `The Well` | 10 | `Cragoth` + `Crog` | 破 80% 分摊蛇头机制教学 |
-| Part 3 | `The Ship` | 12 | `Dredger` | 中期速刷过渡（816 XP / 掉藏宝图） |
-| Part 3 | `The Wicker` | 14 | `Thatch & Thresh` | **全版本综合最优练级与刷资地牢（1,120 XP）** |
+| Part 3 | `The Ship` | 12 | `Dredger` | 中期速刷过渡（0 阶基础 ~430 XP / 掉藏宝图） |
+| Part 3 | `The Wicker` | 14 | `Thatch & Thresh` | **全版本综合最优练级与刷资地牢（0 阶基础 590 XP，9 阶实测 1,120）** |
 
 ## 1.21.x 版本变化与防卡关问答
 

@@ -21,7 +21,7 @@ summary: 梳理 Zeeverse 经典 3v3 地牢与主线 5 座洞窟的解锁顺序�
 | --- | :---: | :---: | --- | --- |
 | **Dungeon of Eternal Slumber**（经典地牢） | 3v3 | 1 体力 / 场 | 主城早期解锁（常见 60 层） | 早期过渡与 `A Cut Made` 前置；后期效率低于 `The Wicker` |
 | **主线洞窟：`The Mountainside` / `The Overgrowth` / `The Well`** | 3v3 → 5v5 | 1 体力 / 场 | [主线 Part 1–2](quests:main-campaign)（5F / 8F / 10F） | 新手成长与机制教学（`The Well` 10F 关底为 `Cragoth`） |
-| **主线洞窟：`The Ship` / `The Wicker`** | 5v5 | 1 体力 / 场 | [主线 Part 3](quests:main-campaign#part-3)（12F / 14F） | **`The Wicker` 14F 为当前版本综合最优刷级点**（1,120 XP/场 + 遗物/鱼/蛋/藏宝图） |
+| **主线洞窟：`The Ship` / `The Wicker`** | 5v5 | 1 体力 / 场 | [主线 Part 3](quests:main-campaign#part-3)（12F / 14F） | **`The Wicker` 14F 为当前版本综合最优刷级点**（0 阶基础 590 XP/场，随收藏家段位最高至 1,180 + 遗物/鱼/蛋/藏宝图） |
 | **Stronghold of Umbra**（暗影 5v5） | 5v5 | 1 体力 / 场 | [A Cut Made](quests:a-cut-made)（每 3 层 Boss） | 暗影套图纸、`Frost`/`Coral Wood` 与传送石板 → [查看暗影 5v5 专题](guide:umbra) |
 | **Hollow Trials**（无尽试炼） | 5v5 | **0 体力 · 每 12h 一次** | [The Oath](quests:the-oath)（无尽爬层） | 战败结 XP + 大厅台子 `20/40/60/80` 档遗物 → [查看无尽试炼专题](guide:hollow-trials) |
 
@@ -35,8 +35,8 @@ summary: 梳理 Zeeverse 经典 3v3 地牢与主线 5 座洞窟的解锁顺序�
    - **Part 1 — `The Mountainside`（5F）**：早期起步试炼，通关奖励与 Stage 4 常规蛋（如 `Drax Egg`）帮新手快速成型。
    - **Part 2 — `The Overgrowth`（8F）与 `The Well`（10F）**：进入 5v5 编队节奏，`The Well` 10F 关底 `Cragoth` 是第一道机制考题。
    - **Part 3 — `The Ship`（12F）与 `The Wicker`（14F）**：打通第三章即解锁当前版本最舒服的日常刷图双核：
-     - **`The Ship` 12 层（816 XP / 场，约 15–20 秒）**：刚通第三章还打不过 `The Wicker` 14 层时的最佳过渡刷点，同时掉落藏宝图；
-     - **`The Wicker` 14 层（1,120 XP / 场，约 15–20 秒）**：**全版本综合最优练级与攒资副本**——5 只存活宠物各自拿满全额 `1,120 XP`（队友不平分经验），后排低级宠存活率极高，且同步稳定产出 `Ornate Bottle`、`Ancient Jug`（卖给 The Hoarder 换 `Spirit`）、`Raw Snork`、常规蛋（`Zoomba` / `Hotpot` / `Chaka`）、`Spiral Gold Necklace` 与藏宝图。
+     - **`The Ship` 12 层（0 阶基础 ~430 XP / 场，9 阶 Jade 实测 816 XP，约 15–20 秒）**：刚通第三章还打不过 `The Wicker` 14 层时的最佳过渡刷点，同时掉落藏宝图；
+     - **`The Wicker` 14 层（0 阶基础 590 XP / 场，2 阶 708 / 9 阶 1,120 XP，约 15–20 秒）**：**全版本综合最优练级与攒资副本**——5 只存活宠物各自拿满全额经验（队友不平分，且按萨满收藏家段位 I–X 等比加成），后排低级宠存活率极高，且同步稳定产出 `Ornate Bottle`、`Ancient Jug`（卖给 The Hoarder 换 `Spirit`）、`Raw Snork`、常规蛋（`Zoomba` / `Hotpot` / `Chaka`）、`Spiral Gold Necklace` 与藏宝图。
 3. **三条刷本小细节**：
    - **每级达线立刻点升级**：升级时会把当前溢出经验直接清零，切忌攒一大堆经验连升（详查 [快速升级与经验表](guide:leveling)）。
    - **藏宝图上限 1 张**：`The Ship`、`The Wicker` 与暗影 Boss 掉落的 `Treasure Map` 同时最多持有 **1 张**，出了记得立刻去挖（看 [藏宝图实拍点位](tool:treasure-maps)）才会再掉下一张。

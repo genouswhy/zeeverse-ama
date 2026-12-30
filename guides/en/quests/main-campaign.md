@@ -7,7 +7,7 @@ status: active
 status_label: Main Story
 order: 0
 verified_patch: 1.21.2
-verified_date: 2026-12-27
+verified_date: 2026-12-30
 req: Complete Rocky Landing tutorial to begin
 npcs: Main story guides, Totem restoration shrines & campaign dungeon bosses
 regions: WAKATLAN → WOODS / PEAK → JUNGLE / WILDS / MEADOW
@@ -22,7 +22,7 @@ summary: Complete guide to Main Campaign Parts 1–3 and all 5 unlocked dungeons
 
 Many returning or new players follow older 2024–2025 guides straight into **Dungeon of Eternal Slumber (60F)** or rush into slow 5v5 Umbra floors. In **v1.21.2**, pushing the 3-part Main Campaign first unlocks two massive advantages:
 
-1. **Unlocks `The Wicker · F14` (1,120 XP/run, ~15–20s clear, seats 1–2 back-row trainees for full XP)** — the #1 overall XP farm in the game — plus the smooth mid-game stepping stone **`The Ship · F12`** (816 XP/run).
+1. **Unlocks `The Wicker · F14` (590 Rank 0 base XP/run, up to 1,180 at X Obsidian; ~15–20s clear, seats 1–2 back-row trainees for full XP)** — the #1 overall XP farm in the game — plus the smooth mid-game stepping stone **`The Ship · F12`** (~430 Rank 0 base XP/run).
 2. **Activates the 3-Totem Fast-Travel Network** (`Village totem` ⇄ `Woods totem` ⇄ `Forest totem`), cutting run times to **World Boss Mulcher**, the **RUINS Furnace**, and the **WILDS Sawmill** to seconds.
 
 ## Pre-Trip Preparation & General Tips
@@ -80,14 +80,14 @@ Many returning or new players follow older 2024–2025 guides straight into **Du
 ## Part 3: Third Time's the Charm {#part-3}
 
 - **Key Unlocks**:
-  - **`The Ship` (12 floors · Boss: Dredger · 816 XP/run)**
-  - **`The Wicker` (14 floors · Dual Bosses: Thatch & Thresh · 1,120 XP/run)**
+  - **`The Ship` (12 floors · Boss: Dredger · ~430 Rank 0 base XP/run)**
+  - **`The Wicker` (14 floors · Dual Bosses: Thatch & Thresh · 590 Rank 0 base XP/run)**
   - Restores the 3rd fast-travel totem (`Forest totem`) and unlocks **Treasure Maps** & jewelry drops.
 - **Boss Strategies**:
   1. **`The Ship` F12 — `Dredger`**:
      - Casts AoE `Rough Seas`, summoning **1 Tentacle every 3rd attack**; at **50% HP**, triggers `All Hands` to summon **3 Tentacles at once**.
      - Defeating a Tentacle damages your team and applies `Rising Tide`; ignored Tentacles submerge on their own after 3 turns. With a steady Zoomba heal/cleanse, you can either pick off Tentacles safely or race `Dredger` down directly.
-     - **`The Ship · F12`** (816 XP/run, ~18s) is the ideal stepping stone before you can comfortably farm `The Wicker F14`.
+     - **`The Ship · F12`** (~430 Rank 0 base XP/run, ~18s) is the ideal stepping stone before you can comfortably farm `The Wicker F14`.
   2. **`The Wicker` F14 — `Thatch & Thresh`**:
      - **`Thatch`** deals escalating AoE damage and shields both bosses for **10% max HP every 3rd turn** (unbroken shields explode after 1 turn);
      - **`Thresh`** deals escalating single-target hits and **stuns on every 3rd strike**.
@@ -102,8 +102,8 @@ Many returning or new players follow older 2024–2025 guides straight into **Du
 | Part 1 | `The Mountainside` | 5 | 1,200 HP Grass boss | Early starter check (Stage 4 drops Drax egg) |
 | Part 2 | `The Overgrowth` | 8 | — | Early-mid bridge |
 | Part 2 | `The Well` | 10 | `Cragoth` + `Crog` | 80% damage-share window boss |
-| Part 3 | `The Ship` | 12 | `Dredger` | Smooth mid-game farm (816 XP + Treasure Maps) |
-| Part 3 | `The Wicker` | 14 | `Thatch & Thresh` | **Best all-around XP & relic farm (1,120 XP)** |
+| Part 3 | `The Ship` | 12 | `Dredger` | Smooth mid-game farm (~430 base XP + Treasure Maps) |
+| Part 3 | `The Wicker` | 14 | `Thatch & Thresh` | **Best all-around XP & relic farm (590 base XP; 1,120 at IX Jade)** |
 
 ## v1.21.x Updates & Anti-Softlock FAQ
 

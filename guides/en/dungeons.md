@@ -21,7 +21,7 @@ Before spending your daily Energy, map out where each dungeon fits: spend Energy
 | --- | :---: | :---: | --- | --- |
 | **Dungeon of Eternal Slumber** (Classic) | 3v3 | 1 Energy / run | Early town unlock (60F common) | Early stepping stone & `A Cut Made` prereq; slower XP/min than `The Wicker` |
 | **Campaign: `The Mountainside` / `The Overgrowth` / `The Well`** | 3v3 → 5v5 | 1 Energy / run | [Campaign Pts 1–2](quests:main-campaign) (5F / 8F / 10F) | Onboarding & boss mechanic checks (`The Well` F10 boss: `Cragoth`) |
-| **Campaign: `The Ship` / `The Wicker`** | 5v5 | 1 Energy / run | [Campaign Pt 3](quests:main-campaign#part-3) (12F / 14F) | **`The Wicker` F14 is the best all-around XP & side-drop farm** (1,120 XP/run + relics, fish, eggs & Treasure Maps) |
+| **Campaign: `The Ship` / `The Wicker`** | 5v5 | 1 Energy / run | [Campaign Pt 3](quests:main-campaign#part-3) (12F / 14F) | **`The Wicker` F14 is the best all-around XP & side-drop farm** (590 Rank 0 base XP/run, up to 1,180 at X Obsidian + relics, fish, eggs & Treasure Maps) |
 | **Stronghold of Umbra** | 5v5 | 1 Energy / run | [A Cut Made](quests:a-cut-made) (Boss every 3F) | Umbra set recipes, `Frost`/`Coral Wood` & Teleport Tablet → [Read 5v5 Umbra Guide](guide:umbra) |
 | **Hollow Trials** (Endless) | 5v5 | **0 Energy · 12h cooldown** | [The Oath](quests:the-oath) (Endless climb) | Defeat XP + `20/40/60/80` pedestal relics → [Read Hollow Trials Guide](guide:hollow-trials) |
 
@@ -35,8 +35,8 @@ Before spending your daily Energy, map out where each dungeon fits: spend Energy
    - **Part 1 — `The Mountainside` (5F)**: Starter progression cave (Stage 4 drops `Drax Egg`).
    - **Part 2 — `The Overgrowth` (8F) & `The Well` (10F)**: Introduces 5v5 pacing and the `Cragoth` damage-share boss fight.
    - **Part 3 — `The Ship` (12F) & `The Wicker` (14F)**: Unlocks the best daily farming pair in the game:
-     - **`The Ship` F12 (816 XP/run, ~15–20s)**: Smooth stepping stone right after Part 3 until your squad farms `The Wicker` F14 cleanly; drops Treasure Maps.
-     - **`The Wicker` F14 (1,120 XP/run, ~15–20s)**: **Best all-around XP & resource farm in v1.21.2**—every surviving Zee receives full `1,120 XP` (no XP split), back-row trainees stay safe, and runs steadily drop `Ornate Bottle`, `Ancient Jug` (sell to The Hoarder for `Spirit`), `Raw Snork`, standard eggs (`Zoomba` / `Hotpot` / `Chaka`), `Spiral Gold Necklace`, and Treasure Maps.
+     - **`The Ship` F12 (~430 Rank 0 base XP/run, 816 at IX Jade, ~15–20s)**: Smooth stepping stone right after Part 3 until your squad farms `The Wicker` F14 cleanly; drops Treasure Maps.
+     - **`The Wicker` F14 (590 Rank 0 base XP/run, 708 at II Bone / 1,120 at IX Jade, ~15–20s)**: **Best all-around XP & resource farm in v1.21.2**—every surviving Zee receives full XP (no XP split; scales with Shaman Collector Ranks I–X), back-row trainees stay safe, and runs steadily drop `Ornate Bottle`, `Ancient Jug` (sell to The Hoarder for `Spirit`), `Raw Snork`, standard eggs (`Zoomba` / `Hotpot` / `Chaka`), `Spiral Gold Necklace`, and Treasure Maps.
 3. **Three Daily Farming Habits**:
    - **Level up immediately at each threshold**: Leveling up resets any overflow XP to `0`—never stockpile excess XP before upgrading (see [Fast Leveling & XP Table](guide:leveling)).
    - **Dig Treasure Maps right away**: You can hold at most **1 `Treasure Map` at a time**; dig it using [Treasure Map Dig Spots](tool:treasure-maps) so the next one can drop.

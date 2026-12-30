@@ -998,11 +998,23 @@
       recalc();
     });
 
+    function formatRankLabel(pct) {
+      const ranks = Array.isArray(DATA.shaman_ranks) ? DATA.shaman_ranks : [];
+      const found = ranks.find((r) => Number(r.bonus_pct) === pct);
+      if (!found) return `+${pct}%`;
+      if (pct === 0) return isZh ? "0 阶 · 无加成 (+0%)" : "Rank 0 · Unranked (+0%)";
+      const pts = found.points >= 1000 ? `${found.points / 1000}k PTS` : `${found.points} PTS`;
+      return isZh
+        ? `${found.zh} (+${pct}% · ${pts})`
+        : `${found.roman} ${found.name} (+${pct}% · ${pts})`;
+    }
+
     function recalc() {
       const dungeon = DATA.dungeons.find((d) => d.id === dungEl.value) || DATA.dungeons[0];
       const llamaBonus = llamaEl.checked ? 0.5 : 0;
-      const rankBonus = (Number(rankEl.value) || 0) / 100;
-      rankOut.textContent = `+${Math.round(rankBonus * 100)}%`;
+      const rankPct = Math.round(Number(rankEl.value) || 0);
+      const rankBonus = rankPct / 100;
+      rankOut.textContent = formatRankLabel(rankPct);
 
       const mult = 1 + llamaBonus + rankBonus;
       const xpPerRun = Math.round(dungeon.xp * mult);

@@ -6,7 +6,7 @@ category: New Players & Quests
 icon: 🧭
 order: 1
 verified_patch: 1.21.2
-verified_date: 2026-12-27
+verified_date: 2026-12-30
 confidence: official
 summary: Everything a new Shaman needs: wallet setup, Energy regen, accessible starter Zees, 10 costly traps to avoid, and Main Campaign + quest walkthroughs.
 ---
@@ -49,7 +49,7 @@ summary: Everything a new Shaman needs: wallet setup, Energy regen, accessible s
    - Spend natural Energy (24/day) pushing [Main Campaign Part 2 (The Well)](quests:main-campaign#part-2) while reaching `Woodcutting Lv.10` to finish [Mask of Roots](quests:mask-of-roots) (100% guaranteed `Empty Soul` from any wild Zee!).
    - Level your standard-pool core (**Zoomba / Chomp / Taka / Drax**), clicking Level Up immediately at each threshold; wear zero-Taming Common Bronze/Iron/Steel gear or work toward **Bird Person Set**.
 3. **Week 1 (Unlock Endgame XP Farm & Shamanism)**:
-   - Complete [Main Campaign Part 3](quests:main-campaign#part-3) to unlock **`The Ship` (12F)**, **`The Wicker` (14F · 1,120 XP/run)**, and the full 3-totem fast-travel network.
+   - Complete [Main Campaign Part 3](quests:main-campaign#part-3) to unlock **`The Ship` (12F)**, **`The Wicker` (14F · 590 Rank 0 base XP/run, up to 1,180 at X Obsidian)**, and the full 3-totem fast-travel network.
    - At `Woodcutting Lv.20`, clear [Soul Searching](quests:soul-searching) to unlock Soulcrafting & Shamanism, then drag spells into **Spell Auto-Cast** slots to train Shamanism passively in dungeons.
 4. **Mid-to-Late Game Unlocks**:
    - Complete [The Oath](quests:the-oath) (12h Hollow Trials + 25k Spirit Totem Flask) and [A Cut Made](quests:a-cut-made) (5v5 Stronghold of Umbra), and join the 30-minute [World Boss Mulcher](guide:mulcher) rotation.

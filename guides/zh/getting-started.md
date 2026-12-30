@@ -6,7 +6,7 @@ category: 新手与任务
 icon: 🧭
 order: 1
 verified_patch: 1.21.2
-verified_date: 2026-12-27
+verified_date: 2026-12-30
 confidence: official
 summary: 从注册绑钱包、能量恢复到平民起手阵容、10 大避坑红线与主线战役及全部支线任务卡关解法。
 ---
@@ -51,7 +51,7 @@ summary: 从注册绑钱包、能量恢复到平民起手阵容、10 大避坑�
    - 顺着自然回体（24 点/天）推进 [主线 Part 2（The Well）](quests:main-campaign#part-2)，同步将伐木练到 Lv.10 完成 [Mask of Roots](quests:mask-of-roots)（戴面具打任意野生 Zee 必掉 `Empty Soul`！）。
    - 用常规蛋池把 **Zoomba / Chomp / Taka / Drax** 拉起来，每级达线立刻点升级；穿无 Taming 门槛的青铜/铁/钢 Common 装或逐步凑一套 **Bird Person（鸟人套）**。
 3. **Week 1（解锁刷级终局与萨满法术）**：
-   - 推完 [主线 Part 3](quests:main-campaign#part-3) 解锁 **`The Ship`（12F）** 与 **`The Wicker`（14F，1,120 XP/场）**，打通三图腾快传网。
+   - 推完 [主线 Part 3](quests:main-campaign#part-3) 解锁 **`The Ship`（12F）** 与 **`The Wicker`（14F，0 阶基础 590 XP/场，随收藏家段位最高至 1,180）**，打通三图腾快传网。
    - 伐木 Lv.20 后完成 [Soul Searching](quests:soul-searching) 解锁制魂与萨满法术，并在 Spell Book 拖入 **Spell Auto-Cast** 槽位边刷本边涨萨满经验。
 4. **中后期解锁**：
    - 达标生活等级后完成 [The Oath](quests:the-oath)（解锁 12h 一次的 Hollow Trials 与 25k Spirit 文物）和 [A Cut Made](quests:a-cut-made)（解锁 5v5 Stronghold of Umbra），并按 [Mulcher 世界 Boss 指南](guide:mulcher) 参与 30 分钟一轮的开放世界 Boss 战。

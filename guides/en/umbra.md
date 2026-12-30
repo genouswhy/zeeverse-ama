@@ -31,12 +31,12 @@ summary: Dedicated endgame guide to 5v5 Stronghold of Umbra: unlock & fast trave
 2. **Boss Floor Every 3 Levels**: Floors `18`, `27`, `30`, etc. (multiples of 3) are Boss floors where core recipes, tool wood, and teleport tablets drop. Non-boss floors serve as progression bridges to reach higher boss tiers.
 3. **Why Not to Level Trainees Here**:
 
-| Benchmark Floor | Type | Full XP / Energy (per alive Zee) | Geared Clear Time | Practical Role |
-| --- | :---: | ---: | ---: | --- |
-| **Umbra F18** | Boss Floor | `1,110` | ~2 min | Entry recipe farming; lower XP than `The Wicker` F14 |
-| **Umbra F22** | Normal Floor | `1,280` | ~1.5–2.5 min | Progression stepping stone; far lower XP/min than `The Wicker` |
-| **Umbra F27** | Boss Floor | `1,590` | ~6 min | Mid-high material farm; trainees die easily |
-| **Umbra F30+** | Endgame Boss | `1,890+` | ~9 min+ | Endgame loot push; unsuitable for leveling |
+| Benchmark Floor | Type | Rank 0 Base XP / Run (per alive Zee) | IX Jade (+90%) Ref | Geared Clear Time | Practical Role |
+| --- | :---: | ---: | ---: | ---: | --- |
+| **Umbra F18** | Boss Floor | `~584` | `1,110` | ~2 min | Entry recipe farming; lower XP than `The Wicker` F14 |
+| **Umbra F22** | Normal Floor | `~674` | `1,280` | ~1.5–2.5 min | Progression stepping stone; far lower XP/min than `The Wicker` |
+| **Umbra F27** | Boss Floor | `~837` | `1,590` | ~6 min | Mid-high material farm; trainees die easily |
+| **Umbra F30+** | Endgame Boss | `~995+` | `1,890+` | ~9 min+ | Endgame loot push; unsuitable for leveling |
 
 *(Keep XP grinding in [Campaign Caves — The Wicker F14](guide:dungeons) and [Fast Leveling Guide](guide:leveling).)*
 
