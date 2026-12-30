@@ -4,7 +4,7 @@ title: 1.21 大世界地图、快速传送网与高频 FAQ
 subtitle: 7 大重做区域方位、唯一设施位置、3 图腾 + 2 码头 + 2 传送法术交通网及社区冷门答疑
 category: 世界与FAQ
 icon: 🗺️
-order: 6
+order: 8
 verified_patch: 1.21.2
 verified_date: 2026-12-29
 confidence: official
@@ -47,7 +47,7 @@ summary: 1.21.0 手工重做世界地图完整指路手册、所有地牢/传送
 - **三套高速交通网**：
   1. **三座互通图腾（Totem Fast Travel）**：`Village totem`（主城东南）⇄ `Woods totem`（西部林地北侧）⇄ `Forest totem`（丛林东南角，去 Mulcher 必用）。
   2. **水路坐船往返（Boat Travel）**：南岸码头 `Village`（主城北岸）⇄ 北岸码头 `Jungle`（`PEAK` 北缘与 `JUNGLE` 西南交界）。
-  3. **萨满传送法术**：`Village Teleport`（Lv.25，直回主城仓库）与 `Ritual Site Teleport`（Lv.35，需石板解锁，直传西北 `Stronghold of Umbra`）。
+  3. **萨满传送法术**：`Village Teleport`（Lv.25，直回主城仓库）与 `Ritual Site Teleport`（Lv.35，需石板解锁，直传西北 `Stronghold of Umbra`），完整灵魂消耗与自动施法配置见 [🔮 萨满技能指南](guide:shaman-skills)；各工作站对应的生活配方与等级表见 [🎣 生活技能全指南](guide:life-skills)。
 
 ## 三、近期核心版本速览（v1.21.0 → v1.21.2）
 

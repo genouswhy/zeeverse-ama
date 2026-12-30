@@ -1,17 +1,19 @@
 ---
 slug: economy
-title: Economy, Currencies & Life Skills
-subtitle: Exact 1:1 $VEE / Gold / Spirit matrix, trading venues, and v1.21.2 verified Farming, Herbalism & Shamanism tables
-category: Economy & Skills
+title: Token Economy, Currencies & Markets
+subtitle: Exact 1:1 $VEE / Gold / Spirit matrix, selling venues, Mint/Deposit rules & official contracts
+category: Economy & Markets
 icon: 💰
 order: 4
 verified_patch: 1.21.2
-verified_date: 2026-12-27
+verified_date: 2026-12-30
 confidence: official
-summary: Authoritative currency conversion matrix (watch the one-way Spirit rule!), where to sell every asset type, and live-verified life skill recipes.
+summary: Authoritative currency conversion matrix (watch the one-way Spirit rule!), where to sell every asset type, Mint/Deposit steps, and official contract addresses.
 ---
 
-> Need a quick answer for "How do I turn Asset A into B and what are the fees?" Use the [Token Economy · Currency Pathfinder](economy:#currency-helper).
+> - Need a quick answer for "How do I turn Asset A into B and what are the fees?" Use the [Token Economy · Currency Pathfinder](economy:#currency-helper).
+> - Looking for **Fishing, Woodcutting, Mining, Farming, Cooking, Firemaking, Crafting & Herbalism**? Now dedicated in our [🎣 Complete Life Skills Guide](guide:life-skills).
+> - Looking for **Shamanism Spells, Soulcrafting, Auto-Cast & Taming Phase 2**? Now dedicated in our [🔮 Shamanism, Soulcrafting & Taming Guide](guide:shaman-skills).
 
 ## 1. The Three Currencies & Exact Conversion Matrix
 
@@ -30,7 +32,7 @@ Since the `v1.9.0` rename, older guides mix up `Coins`, `Gold`, and `$VEE`. Here
 | **`Spirit → $VEE`** | ❌ **No** | — | No `Spirit` option on Withdraw; strictly one-way |
 | **`Spirit → Gold`** | ❌ **No** | — | Spend Spirit to power up Zees, then farm tradable drops for GEX/Marketplace |
 
-## 2. Three Selling Channels & Earning Paths
+## 2. Three Selling Channels & Life-Skill Monetization
 
 1. **In-Game `The Hoarder` (pays `Spirit`)**: Available in `WAKATLAN`, `RUINS`, and `WILDS`. Buys off-chain drops, life-skill outputs, and Relics (move from Stash to Backpack first). Even at **0% Collector Rank (F2P)**, selling Relics here is your main steady `Spirit` engine; Masks/Lands simply add an optional bonus up to `+100%` at Obsidian.
 2. **In-Game `GEX` & `Marketplace` / Web Market (pays `Gold` / `$VEE`)**:
@@ -38,58 +40,18 @@ Since the `v1.9.0` rename, older guides mix up `Coins`, `Gold`, and `$VEE`. Here
    - **`GEX`**: Liquidity pool for stackable materials & consumables (ores, wood, fish, bait, potions, seeds) with a **5% fee**.
    - **`Marketplace`**: Fixed-price listings for non-stackable Equipment & Zees (excludes Genesis Masks and Lands).
 3. **OpenSea (on-chain NFTs)**: For minted NFTs (`zeeverse-items`, `zeeverse-masks`, `zeeverse-lands`, `curve-4th-dimension`). **Genesis Masks & Lands trade on-chain only.**
-4. **Life-Skill Monetization**: Shaman Lv.30 `Lesser Transmutation` turns spare items into `Spirit`; `The Mudman` quest unlocks `Clay Masks` for steady `Spirit`; Steel Bars, Energy Potions, herbs, and high-tier ores stay liquid on GEX.
+4. **Life-Skill & Shamanism Income Paths**:
+   - **Shaman Lv.30 `Lesser Transmutation`**: Converts spare bag gear/items directly into `Spirit` (see [Shamanism Guide](guide:shaman-skills));
+   - **`Clay Masks`**: Gather clay and craft masks at Wakatlan's Throwing Wheel to sell for `Spirit`;
+   - **Liquid `GEX` Staples**: `Steel Bars`, high-tier fish, potions (including `v1.21.2` +30% Gathering XP potions), `Elder` logs, and herbs stay in steady demand (full recipes & follower pairings in [Life Skills Guide](guide:life-skills)).
 
-## 3. Core Life Skills Quick Reference
+## 3. Asset Mint / Deposit & Loot Rules
 
-### Fishing & Cooking
-- Use real fishing rods (`Fishing Stick`, `Bamboo/Bronze/Iron/Steel/Enchanted Fishing Pole`) + `Fishing Bait`—never buy `Wood Rods` for fishing.
-- Cook raw fish at campfires (`WAKATLAN` or `WILDS`) for Cooking XP and in-battle healing (1 per turn via Travel Bag). **Since v1.16.0, cooked fish cannot make Energy Potions.**
+- **On-Chain Flow Prerequisite**: Items must be placed in your **Stash** before executing **Mint** (off-chain → on-chain) or **Deposit** (on-chain → in-game). To transfer on-chain items out to a self-custody wallet, move to Backpack → long-click/right-click `Transfer`. Mobile clients omit Web3 portals; use Desktop Web or Epic Games for greyed-out on-chain items.
+- **Loot & Treasure Caps**: Ground loot boxes dropped by others have a **2-minute protection timer**; open **`Sunken Treasure Chest`** by moving it to your Backpack and **long-clicking**; hold max **1 Treasure Map** at a time (dig immediately so new maps can drop).
+- **No Cooked-Fish Energy Exchange**: Removed in `v1.16.0` (along with `$HRT` exchange)—do not follow pre-1.16 fish-trading videos.
 
-### Farming & Compost
-- **Tools**: `Garden Rake` (weeds), `Bucket of Water` (fill at water), `Garden Scissors` (+10% bonus harvest chance, or clear diseased plots).
-- **Disease & Compost**: Crops have a **10%** sickness chance (heal with `Cure Sickness Potion` or cut with scissors). Make Compost from 10 seeds or 5 crops and apply **after planting, before watering** for multi-harvest odds (up to 5% quadruple harvest at +15 levels above unlock).
-
-| Seed | Unlock Lv | Growth (4 Stages) | Harvest XP |
-| --- | ---: | --- | ---: |
-| `Sunflare Seed` | Lv.1 | `15m × 4` (1 hr) | `30 XP` |
-| `Moonbloom Seed` | Lv.10 | `30m × 4` (2 hr) | `75 XP` |
-| `Crimsoncap Spore` | Lv.25 | `1h × 4` (4 hr) | `180 XP` |
-| `Tentaflora Seed` | Lv.50 | `2h × 4` (8 hr) | `600 XP` |
-
-### Herbalism & Potions
-- Drag an `Empty Vial` (GEX or wild high-level Lapsa/Fipsa drops) onto **any water** to fill `Vial of Water` → combine with a crop into Potion Mix → add secondary ingredient (boss dungeon floors, Mulcher, or GEX).
-- **New in v1.21.2**: Three gathering XP potions granting **+30% Fishing / Woodcutting / Mining XP for 30 minutes**, crafted from rare gathering Spirit drops; **all three can be active at once**.
-- **Verified In-Game Recipes**: `Cure Sickness Potion` (Lv.1: `Sunflare Mix` + `Stray Teeth`), `Unfinished Pink Dye` (Lv.1: `Sunflare Mix` + `Glooper`), `Potion of Guarding` (Lv.4: `Sunflare Mix` + `Frozen Scales`), `Potion of Fortuity` (Lv.8: `Moonbloom Mix` + `Strange Cake`), `Potion of Swiftness` (Lv.20: `Crimsoncap Mix` + `Tickly Feather`), `Potion of Truth` (Lv.25 quest: `Vial of Water` + Tuno's purple powder), `Potion of Power` (Lv.36). Standard stat potions give **12%** per the current catalog (legacy docs listed outdated numbers). **Budget tip**: `Potion of Power` is pricey for routine runs—use **`Potion of Fortuity`** (CRT) and **`Potion of Guarding`** (DEF) for everyday farming and solo Mulcher!
-
-### Woodworker Rework (1.21.2) & Complete Shamanism Spells (Lv.1–35)
-- **Instant Woodworker**: Pay an additional coin fee to craft rods, planks, and trunks **instantly** straight into your Backpack—no animation or waiting.
-- **Shamanism**: Unlocked via [Soul Searching](quests:soul-searching). Since `v1.21.2`, all 6 damage spells are named **`Spear`** (breaks a single enemy's matching-element shield) and **`Roar`** (breaks all enemies' matching shields); high-tier scrolls (`Bloodthirst`, `Ritual Site Teleport`) drop from 5v5 Umbra bosses.
-
-| Level | Spell (Legacy Name) | Soul Cost | Effect |
-| ---: | --- | --- | --- |
-| Lv.1 | **Grass Single `Spear`** (ex-`Stone Lance`) | 1 Dark + 1 Green | 30 Grass DMG; breaks single Earth/Grass shield |
-| Lv.6 | **Fire Single `Spear`** (ex-`Magma Strike`) | 1 Dark + 1 Red | 30 Fire DMG; breaks single Fire shield |
-| Lv.10 | **Water Single `Spear`** (ex-`Aqua Bolt`) | 1 Dark + 1 Blue | 30 Water DMG; breaks single Water shield |
-| Lv.13 | **Grass AoE `Roar`** (ex-`Quake Wave`) | 1 Dark + 2 Green | 10 AoE Grass DMG; breaks all Earth/Grass shields |
-| Lv.17 | **Fire AoE `Roar`** (ex-`Inferno Burst`) | 1 Dark + 2 Red | 10 AoE Fire DMG; breaks all Fire shields |
-| Lv.21 | **Water AoE `Roar`** (ex-`Tidal Surge`) | 1 Dark + 2 Blue | 10 AoE Water DMG; breaks all Water shields |
-| Lv.25 | **`Village Teleport`** | 2 Green + 2 Blue + 1 Purple | Instant teleport back to **WAKATLAN** Stash |
-| Lv.30 | **`Lesser Transmutation`** | 2 Green + 2 Red + 1 Yellow | Converts spare gear/items in bag into **Spirit** |
-| Lv.31 | **`Bloodthirst`** (5v5 scroll) | 2 Blue + 2 Red + 1 Yellow | Lifesteal Shaman attack |
-| Lv.35 | **`Ritual Site Teleport`** (5v5 tablet) | 2 Green + 2 Red + 1 Purple | Instant teleport to northwest **RUINS** Umbra entrance |
-
-## 4. Taming Phase 2 Bonuses, Mint/Deposit Rules & Official Contracts
-
-- **Taming Phase 2 Gear Tiers & Free PvE Bonus (since v1.20.1)**:
-  - Higher-tier gear requires a Taming level to equip (Genesis Rare from Lv.15 up to top sets at Lv.70; **Common Bronze/Iron/Steel gear, rings, necklaces, holiday sets, tools, stat-less cosmetics, and Zees/evolutions have NO Taming requirement**; already-worn gear stays active unless unequipped).
-  - Raising Taming permanently grants your squad **`+1% HP / DMG / DEF`** at Lv.10, 30, 50, 75, 80, 85, 90, 95 and **`+2%`** at Lv.99 (up to **`+10%`** total in Dungeons, Umbra, Hollow Trials & Wild battles; excluded from PvP & Heist).
-  - **Spell Auto-Cast**: Drag combat spells into Spell Book Auto-Cast slots to cast automatically during dungeon/wild Auto-Play while earning Shamanism XP.
-- **Asset Mint / Deposit & Loot Rules**:
-  - Items must be placed in your **Stash** before executing **Mint** (off-chain → on-chain) or **Deposit** (on-chain → in-game). To transfer on-chain items out to a self-custody wallet, move to Backpack → long-click/right-click `Transfer`. Mobile clients omit Web3 portals; use Desktop Web or Epic Games for greyed-out on-chain items.
-  - **Loot & Treasure Caps**: Ground loot boxes dropped by others have a **2-minute protection timer**; open **`Sunken Treasure Chest`** by moving it to your Backpack and **long-clicking**; hold max **1 Treasure Map** at a time (dig immediately so new maps can drop).
-
-### Official Token & NFT Contracts Quick Reference
+## 4. Official Token & NFT Contracts Quick Reference
 
 | Asset / Token | Network & Standard | Official Contract Address |
 | --- | --- | --- |
@@ -104,4 +66,4 @@ Since the `v1.9.0` rename, older guides mix up `Coins`, `Gold`, and `$VEE`. Here
 
 ---
 
-**References & Credits**: Standalone guide verified against [Official Market](https://zeeverse.com/app/account?tab=market), [Farming & Herbalism Docs](https://gamedocs.zeeverse.com/gameplay/skills/farming), and [v1.20.1 / v1.21.2 Patch Notes](https://zeeverse.com/news/1-21-2-release-notes); spell tables, contract addresses & wallet workflows credited to [GuanGuan's Notion Guide](https://guanguangjo.notion.site/Zeeverse-94424c0cd9c24a6d9c23f0afba1bb48b).
+**References & Credits**: Verified against [Official Market](https://zeeverse.com/app/account?tab=market) and [Official News](https://zeeverse.com/news/); contract addresses & wallet workflows credited to [GuanGuan's Notion Guide](https://guanguangjo.notion.site/Zeeverse-94424c0cd9c24a6d9c23f0afba1bb48b).

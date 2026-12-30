@@ -62,6 +62,7 @@ summary: Everything a new Shaman needs: wallet setup, Energy regen, accessible s
 | **Ready-to-use Dungeon, Mulcher & Heist Attack/Defense teams** | [⚔️ Recommended Builds (Budget & Endgame)](builds:) |
 | **Browse all 27 Zees with Lv.1–99 stat sliders, compare & 7-Element Wheel** | [🐉 Zeedex & Element Matchups](db:zees) |
 | **Browse 9 Sets, Key Weapons/Masks/Shields, 408 items & `$VEE / Gold / Spirit`** | [🛡️ Items & Gear DB](db:items) · [💰 Token Economy Hub](economy:) |
+| **Master all 8 Life Skills (Fishing/Woodcutting/Mining/Farming) & Shamanism/Taming** | [🎣 Life Skills Guide](guide:life-skills) · [🔮 Shamanism & Taming Guide](guide:shaman-skills) |
 | **Plan Lv.1→50 / Lv.51→99 dungeon runs & Energy budgets** | [⚡ XP & Energy Calculator](tool:xp-calculator) · [Fast Leveling Guide](guide:leveling) |
 
 ---

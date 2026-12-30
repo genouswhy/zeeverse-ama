@@ -4,7 +4,7 @@ title: 1.21 World Map, Fast Travel & Community FAQ
 subtitle: All 7 reworked regions, unique crafting stations, 3 Totems + 2 Docks + 2 Spells, and confidence-tagged troubleshooting
 category: World & FAQ
 icon: 🗺️
-order: 6
+order: 8
 verified_patch: 1.21.2
 verified_date: 2026-12-29
 confidence: official
@@ -47,7 +47,7 @@ Version `1.21.0` rebuilt Zeme completely by hand; pre-1.21.0 landmark maps are o
 - **Three Fast-Travel Layers**:
   1. **Totem Network (all 3 interconnected)**: `Village totem` (SE Wakatlan) ⇄ `Woods totem` (North Woods) ⇄ `Forest totem` (SE Jungle—best shortcut to Mulcher).
   2. **Boat Route**: South dock `Village` (Wakatlan north shore) ⇄ North dock `Jungle` (SW Jungle border).
-  3. **Shaman Teleport Spells**: `Village Teleport` (Lv.25, straight to Wakatlan Stash) and `Ritual Site Teleport` (Lv.35, tablet-unlocked, straight to `Stronghold of Umbra`).
+  3. **Shaman Teleport Spells**: `Village Teleport` (Lv.25, straight to Wakatlan Stash) and `Ritual Site Teleport` (Lv.35, tablet-unlocked, straight to `Stronghold of Umbra`)—see the [🔮 Shamanism & Taming Guide](guide:shaman-skills) for soul costs & Auto-Cast, and the [🎣 Life Skills Guide](guide:life-skills) for workstation recipes.
 
 ## 3. Recent Patch Highlights (`v1.21.0 → v1.21.2`)
 

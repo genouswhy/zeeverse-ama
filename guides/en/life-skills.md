@@ -1,0 +1,159 @@
+---
+slug: life-skills
+title: Complete Life Skills Guide: Fishing, Woodcutting, Mining, Farming & Crafting
+subtitle: All 8 gathering & crafting skills—level/XP tables, quest gates, v1.21.2 +30% XP potions, instant Woodworker, stations & follower perks
+category: Life Skills
+icon: 🎣
+order: 6
+verified_patch: 1.21.2
+verified_date: 2026-12-30
+confidence: official
+summary: Complete v1.21.2 handbook for Fishing, Cooking, Woodcutting, Firemaking, Mining, Crafting, Farming & Herbalism—with XP tables, quest milestones, workstations, and best follower Zees.
+---
+
+> **In-Game `SKILLS` Panel & Related Guides**: Tap the bottom-right crossed-tools medallion to open **`SKILLS`** (all 11 skills cap at **Lv.99**, summed into **Total Level**). Use the **`ALL / LOCKED`** toggle inside each skill tab to inspect locked thresholds—if your list looks unusually short, check whether `LOCKED` is active!
+>
+> - Looking for **Shamanism Spells, Soulcrafting, Auto-Cast & Taming Phase 2**? Open the [🔮 Shamanism, Soulcrafting & Taming Guide](guide:shaman-skills).
+> - Want to filter **which Follower Zee boosts Fishing, Mining, Woodcutting, or Herbalism**? Open [🐉 Zeedex · 10 Follower Perks](db:zees#perks).
+> - Need locations for all **41 trees, 37 ore rocks, and the unique Furnace & Sawmill**? Open the [🗺️ 1.21 World Map Guide](guide:world-map).
+
+## 1. Quest Skill Gates & v1.21.2 Speed Upgrades
+
+Instead of leveling every skill blindly, hit these exact quest milestones first to unlock core endgame content:
+
+| Quest | Required Life-Skill Levels | Extra Prereq / Tools | Major Unlock |
+| --- | --- | --- | --- |
+| [Mask of Roots](quests:mask-of-roots) | **Woodcutting Lv.10** | Axe, Pickaxe, Hammer | Wearing the mask guarantees **1× `Empty Soul`** from any wild Zee (`v1.21.2`) |
+| [Soul Searching](quests:soul-searching) | **Woodcutting Lv.20** | Clear `Mask of Roots` | Unlocks **Soulcrafting & the Shamanism Spell Book** |
+| [Ore You Kidding Me?](quests:ore-you-kidding-me) | **Fishing Lv.15**, **Cooking Lv.15** | Bamboo+ Fishing Pole | Mining & Cooking progression quest |
+| [The Oath](quests:the-oath) | **Fishing / Crafting / Mining Lv.25**, **Cooking Lv.30** (**Mining Lv.30** to open gate) | Hammer + `Chaka` follower | Unlocks 12h **Hollow Trials** & 25k Spirit Relic |
+| [A Cut Made](quests:a-cut-made) | **Herbalism Lv.25**, **Mining Lv.30**, **Firemaking Lv.30** (+ Shamanism Lv.25) | Eternal Slumber + 1 off-chain Zee | Unlocks endgame **5v5 `Stronghold of Umbra`** |
+
+**Two Major `v1.21.2` Life-Skill Boosts**:
+- **3 Gathering XP Potions (Herbalism)**: Crafted from rare Spirit materials dropped while gathering; grant **+30% Fishing, Woodcutting, or Mining XP for 30 minutes**, and **all three can be active simultaneously**.
+- **Instant Woodworker Rework**: Pay an extra coin fee at the Woodworker to craft rods, planks, and trunks **instantly** straight into your Backpack with zero animation or waiting.
+
+## 2. Fishing & Cooking
+
+### Core Rules, Speed Scaling & Pitfalls
+- **Use Real Fishing Rods**: Grab your starter pole & bait free from [Crooked, But Standing](quests:crooked-but-standing). Valid rods are `Fishing Stick` and `Bamboo / Bronze / Iron / Steel / Rugged / Enchanted Fishing Pole`. **Never buy `Wood Rods`** (e.g., `Spirit Wood Rod`) for fishing—they are crafting components! `Fishing Bait` drops from Dungeons / Umbra or trades on `GEX`.
+- **Catch Speed & Spot Cooldowns**: Every **5 Fishing levels** above a fish's unlock level reduces catch time by **1 second** (up to **5 seconds faster**). Each spot holds a capped number of fish before entering cooldown—rarer fish trigger longer cooldowns.
+- **Sunken Treasure Chests**: Epic & Legendary Corn Collection rods have a small chance to reel in `Sunken Treasure Chests` (containing Energy Potions or Relics). Move the chest to your **Backpack and long-click** to `Open`.
+- **Cooking & the v1.16.0 Trap**: Cook raw fish at campfires (`WAKATLAN`, `WILDS`, or portable Firemaking fires). Burn rate drops steadily toward 0% as Cooking levels up. Put cooked fish in your **Travel Bag** to heal injured Zees once per battle turn. ⚠️ **Outdated-Doc Warning**: Older official docs list trading cooked fish for Energy Potions (`50/45/40/35`)—that exchange was **removed in `v1.16.0`**!
+
+### Complete Fish Level, XP & Combat Heal Table
+
+| Fish | Rarity | Fishing Lv | Fishing XP | Cooking Lv | Cooking XP | Battle Heal | Notes |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| **Gloop** | Common | Lv.1 | `7` | Lv.1 | `20` | `+50 HP` | Fastest starter fish |
+| **Glooper** | Rare | Lv.15 | `15` | Lv.12 | `30` | `+100 HP` | Used in `Pink Dye` quest recipe |
+| **Snork** / **Radiant Snork** | Common | Lv.20 | `7` | Lv.15 | `20` | `+100 HP` | Also drops steadily in `The Wicker` |
+| **Lumigloop** | Epic | Lv.35 | `25` | Lv.20 | `40` | `+200 HP` | Requires higher-tier rod |
+| **Snorker** / **Radiant Snorker** | Rare | Lv.35 | `15` | Lv.30 | `30` | `+150 HP` | Great for pushing `The Oath` Lv.30 |
+| **Luminara Surge** | Legendary | Lv.45 | `40` | Lv.40 | `70` | `+400 HP` | Requires top-tier rod |
+| **Snorklum** / **Radiant Snorklum** | Epic | Lv.50 | `25` | Lv.45 | `40` | `+300 HP` | Requires higher-tier rod |
+| **Snorkara Spark** / **Radiant Snorkara Spark** | Legendary | Lv.70 | `40` | Lv.65 | `70` | `+700 HP` | Requires top-tier rod |
+
+*Tip: Check the **`Quest`** sub-section inside `SKILLS → Fishing / Cooking` for quest items like `Well Key` (Fishing Lv.1) and `Pink Dye` (Cooking Lv.15).*
+
+- **Best Followers**: Fishing → **`Chomp`**, **`Trumpy`**, **`Squill`**, **`Wapsa`** (up to 25% extra fish + XP); Cooking → **`Hotpot`**, **`Fipsa`**, or EVO2 **`Chomp → Crunch`** / **`Chaka → Chakari`** (up to 25% double-cook).
+
+## 3. Woodcutting, Firemaking & Sawmill
+
+- **Axe Progression**: Start with the free `Common Axe` from [Crooked, But Standing](quests:crooked-but-standing), then upgrade `Bronze → Iron → Steel → Mithril (Crafting Lv.30) → Adamantite (Lv.40) → Oceanite (Lv.50)`. Zeme has **41 marked trees** (densest in `WOODS`); higher Woodcutting raises per-chop success chance.
+- **Firemaking Anywhere**: Drag a **`Fire Starter`** onto any log in your Backpack to ignite a portable campfire (**60s** burn duration). Failed attempts retry immediately and improve with level. Since `v1.18.3`, **fires can be lit anywhere, including inside the Village**—making the Lv.30 push for `A Cut Made` effortless.
+- **Unique Sawmill**: Located on the **mid-west edge of `WILDS`** (near `JUNGLE`), converting logs into `Rods`, `Planks`, and `Trunks`—now with `v1.21.2` instant crafting for an extra coin fee.
+
+### Complete Logs Table (Woodcutting & Firemaking)
+
+| Log Type | Woodcutting Lv | WC XP | Tree Capacity | Respawn | Firemaking Lv | FM XP | Notes |
+| --- | ---: | ---: | :---: | ---: | ---: | ---: | --- |
+| **Spirit Logs** | Lv.1 | `15` | `1` | `60s` | Lv.1 | `20` | Starter loop with Firemaking |
+| **Spirit Logs (Prime)** | Lv.15 | `40` | `1–3` | `180s` | Lv.15 | `35` | Road to Lv.20 `Soul Searching` |
+| **Spirit Logs (Noble)** | Lv.30 | `70` | `2–6` | `300s` | Lv.30 | `55` | Road to Lv.30 `A Cut Made` |
+| **Spirit Logs (Elder)** | Lv.50 | `105` | `3–7` | `360s` | Lv.50 | `80` | Required for `Mithril` tools |
+| **Frost Log** / **Coral Log** | Boss Drop | — | — | — | — | — | Drop from **5v5 Umbra Bosses**; needed for `Adamantite` (Lv.40) & `Oceanite` (Lv.50) tools |
+
+> **Same-Log Level Trap**: Quest logs like `Weeping Logs` show **Lv.10** under **Woodcutting → Quest** but **Lv.1** under **Firemaking**—always verify which skill tab you are reading.
+
+- **Best Followers**: Woodcutting → **`Taka`**, **`Drax`**, **`Inaji`** (plus EVO2 `Trumpy → Gajara`, up to 25% extra log); Firemaking → **`Chaka`** (plus EVO2 `Drax → Draxotl` / `Moku → Molko`, up to 20% save log).
+
+## 4. Mining & Crafting
+
+### Mining Ores & World Nodes
+Keep any Pickaxe in your inventory to mine ore rocks (better pickaxes boost success rate). If another player depletes the rock first, your attempt stops until the rock respawns.
+
+| Ore | Mining Lv | XP | v1.21 Map Nodes | Primary Use |
+| --- | ---: | ---: | ---: | --- |
+| **Tin Ore** | Lv.1 | `5` | `6` (`WOODS` / `WILDS`) | Smelt Bronze Bars with Copper |
+| **Copper Ore** | Lv.1 | `5` | `7` (`WOODS` / `WILDS`) | Smelt Bronze Bars with Tin |
+| **Iron Ore** | Lv.20 | `8` | `13` (`PEAK` / `MEADOW` / `WILDS`) | Smelt Iron Bars & Steel Bars |
+| **Coal Ore** | Lv.30 | `11` | `7` (`PEAK` / `MEADOW`, etc.) | Smelt Steel & high-tier bars |
+| **Mine Clay** | Quest / Daily | — | `4` | Craft `Clay Masks` at Throwing Wheel for `Spirit` |
+| **Mithril / Adamantite / Oceanite Ore** | High-Tier / Drops | — | High-tier / GEX | Craft Lv.30 / Lv.40 / Lv.50 endgame tools |
+
+*Verification Note: Legacy Game Docs intro text had an old typo ("Iron 10 / Coal 20"); the item cards and live `v1.21.2` `SKILLS → Mining` panel confirm **Iron Lv.20** and **Coal Lv.30**.*
+
+### Crafting Workstations & Endgame Tools
+Crafting spans smelting, woodworking, smithing, and pottery—use the exact workstation for each step:
+
+| Workstation | v1.21 Map Location | Required Tool | What You Craft |
+| --- | --- | --- | --- |
+| **Furnace (Unique)** | Northwest **`RUINS`** | None | Smelt ores into bars (`Bronze`, `Iron`, `Steel`, high-tier bars) |
+| **Anvil (2 total)** | **`WAKATLAN`**, **`WOODS`** | **`Hammer`** in bag or equipped | Zero-Taming Common armor/weapons, gathering tools, and quest items (`Mask of Roots`, `Bronze Key`, `Spirit Totem` Lv.25) |
+| **Sawmill (Unique)** | West edge of **`WILDS`** | None (instant option in `v1.21.2`) | Turn logs into `Rods`, `Planks`, `Trunks` |
+| **Throwing Wheel** | **`WAKATLAN`** | None | Clay + Water → `Clay Masks` for steady `Spirit` via `The Hoarder` |
+
+- **Top Gathering Tools (`v1.18.3+`)**: Craft `Mithril` Pickaxe/Axe at **Crafting Lv.30** (Elder Spirit Logs), `Adamantite` at **Lv.40** (Frost Wood from Umbra), and `Oceanite` at **Lv.50** (Coral Wood from Umbra). Click any tool inside `SKILLS → Crafting` to preview its exact two-slot materials.
+- **Best Followers**: Mining → **`Inaji`**, **`Karu`**, or EVO2 **`Zoomba → Zuulu`** / **`Hotpot → Maocai`** (up to 25% extra ore); Crafting → **`Lapsa` & all 6 evolved Foxes**, or **`Yutu`** (up to 20% keep secondary materials).
+
+## 5. Farming, Compost & Herbalism
+
+### Farming & Compost
+- **3 Farm & Compost Locations**: **`WAKATLAN`**, **`MEADOW`**, and **`WILDS`**.
+- **Tools & QOL Upgrade**: Carry `Garden Rake` (weeds), `Bucket of Water` (fill at water), and `Garden Scissors` (**+10% bonus harvest** or clear diseased crops). Equipping **`Watcher's Fang`** replaces both Rake and Scissors and **auto-replants matching seeds from your Backpack** on harvest!
+- **Disease & Compost Rules**: Every crop has a **10%** disease chance (cure with `Cure Sickness Potion` or cut cheap seeds with scissors). Fill a Compost Bin with **10 seeds or 5 crops** (berries/mushrooms also work) and apply Compost **after planting, before watering**. Every 5 Farming levels above unlock (up to +15) raises multi-harvest odds (up to **5% quadruple harvest**), and **every bonus crop awards full Farming XP**.
+
+| Seed | Unlock Lv | Growth (4 Stages) | XP per Harvest | Disease Chance |
+| --- | ---: | --- | ---: | :---: |
+| **Sunflare Seed** | Lv.1 | `15m × 4` (1 hr) | `30 XP` | `10%` |
+| **Moonbloom Seed** | Lv.10 | `30m × 4` (2 hr) | `75 XP` | `10%` |
+| **Crimsoncap Spore** | Lv.25 | `1h × 4` (4 hr) | `180 XP` | `10%` |
+| **Tentaflora Seed** | Lv.50 | `2h × 4` (8 hr) | `600 XP` | `10%` |
+
+### Herbalism & Verified Potion Recipes
+- **3-Step Brewing Loop**: Get `Empty Vial` (wild `Lapsa / Fipsa` drops or `GEX`) → drag onto **any water** for `Vial of Water` → combine with a crop into `Potion Mix` → combine with a secondary ingredient (**dungeon Boss floors**, **Mulcher**, or `GEX`). Hover material icons inside `SKILLS → Herbalism` cards to verify exact names.
+
+| Potion | Lv | XP | Verified Recipe | Live Effect & Practical Advice |
+| --- | ---: | ---: | --- | --- |
+| **Cure Sickness Potion** | Lv.1 | `20` | `Sunflare Mix` + `Stray Teeth` | Heals diseased crops; cheapest early Herbalism XP |
+| **Unfinished Pink Dye** | Lv.1 | — | `Sunflare Mix` + `Glooper` | Quest item (cook at Lv.15 Cooking) |
+| **Potion of Guarding** | Lv.4 | `29` | `Sunflare Mix` + `Frozen Scales` | **+12% DEF** (decays over time); budget PvE / Mulcher staple |
+| **Potion of Fortuity** | Lv.8 | `40` | `Moonbloom Mix` + `Strange Cake` | **+12% CRT** (decays over time); great value for Mulcher |
+| **Potion of Swiftness** | Lv.20 | `74` | `Crimsoncap Mix` + `Tickly Feather` | **+12% SPD** (decays over time); helps push Lv.25 `A Cut Made` |
+| **Potion of Truth** | Lv.25 | Quest | `Vial of Water` + `Tuno` purple powder | Required for `A Cut Made` |
+| **Potion of Power** | Lv.36 | `120` | `Tentaflora Mix` + `Vulcan's Coal` | **+12% DMG** (decays over time); pricey for routine farming |
+| **3 Gathering XP Potions (`v1.21.2`)** | Utility | — | Rare gathering Spirit materials | **+30% Fishing / Woodcutting / Mining XP (30m)**, all stackable |
+
+*Catalog Correction: Legacy GitBook pages still print outdated `100% / 30%` numbers; live stat potions follow the current **12%** catalog values.*
+
+- **Best Followers**: Farming → **`Gongo`**, **`Moku`**, **`Grapsa`**, **`Inti`**, or EVO2 **`Taka → Tonka`** (up to 20% keep seed); Herbalism → **`Zoomba`**, **`Gaisma`**, or EVO2 **`Gongo → Tango`** / **`Squill → Squillani`** (up to 20% keep secondary ingredient).
+
+## 6. All 8 Life Skills Quick Cheat Sheet
+
+| Skill | Accessible Starter Followers (EVO1) | Lv.99 Perk Cap | Main Market / Progression Output |
+| --- | --- | :---: | --- |
+| **Fishing** | `Chomp`, `Trumpy`, `Squill` | 25% extra fish | High-tier fish on `GEX`, Sunken Chests via Epic/Leg rods |
+| **Cooking** | `Hotpot` (EVO2: `Crunch`, `Chakari`) | 25% double-cook | Battle healing food + steady `GEX` demand |
+| **Woodcutting** | `Taka`, `Drax`, `Inaji` | 25% extra log | `Elder` logs/planks on `GEX`; Lv.20 unlocks Shamanism |
+| **Firemaking** | `Chaka` (EVO2: `Draxotl`, `Molko`) | 20% save log | Portable campfires anywhere; Lv.30 required for Umbra |
+| **Mining** | `Inaji`, `Karu` (EVO2: `Zuulu`) | 25% extra ore | Iron/Coal & Steel Bars on `GEX`; Clay Masks for `Spirit` |
+| **Crafting** | `Lapsa` / Foxes, `Yutu` | 20% keep sec. mat | Steel Bars, tools, `Clay Masks`, quest items |
+| **Farming** | `Gongo`, `Moku` (EVO2: `Tonka`) | 20% keep seed | `Crimsoncap / Tentaflora` for Herbalism or `GEX` |
+| **Herbalism** | `Zoomba` (EVO2: `Tango`, `Squillani`) | 20% keep sec. mat | Combat buffs & `v1.21.2` +30% Gathering XP potions |
+
+> Need exact `$VEE / Gold / Spirit` conversion paths, `GEX` 5% fee rules, or `The Hoarder` selling tips? Visit the [💰 Token Economy Hub](economy:).
+
+---
+
+**References & Credits**: Verified against [Official Zeeverse Skills Docs](https://gamedocs.zeeverse.com/gameplay/skills), [v1.18.3 / v1.21.0 / v1.21.2 Patch Notes](https://zeeverse.com/news/), and live `v1.21.2` panels; community workflows credited to [GuanGuan's Notion Guide](https://guanguangjo.notion.site/Zeeverse-94424c0cd9c24a6d9c23f0afba1bb48b) and [@jaydenyapTV's Complete Skill Guide](https://www.youtube.com/watch?v=nYlwO0WLAzM).
