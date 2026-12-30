@@ -960,46 +960,41 @@
         }),
       ]),
       el("div", { class: "sim-formula-body" }, [
-        // 1. Core Expected Damage Formulas
+        // 1. Unified Core Expected Damage Formula (Single Full-Width Equation)
         el("div", { class: "sim-formula-sec" }, [
-          el("h3", { text: isZh ? "1. 核心单手期望伤害公式（已融合暴击与闪避）" : "1. Expected Damage Per Action (Crit + Dodge Fused)" }),
-          el("div", { class: "sim-formula-eq-grid" }, [
-            el("div", { class: "sim-formula-eq" }, [
-              el("div", { class: "sim-eq-tag", text: isZh ? "普攻单手期望（威力 95 → 倍率 1.9 · 可暴击）" : "Basic Attack Expected (Power 95 → ×1.9 · Can Crit)" }),
-              el("code", {
-                class: "sim-eq-code",
-                text: isZh
-                  ? "普攻期望 = A × [ A / (A + B) ] × 1.9 × 属性克制 × (1 + C攻) × (1 - D普闪)"
-                  : "Basic EV = A × [ A / (A + B) ] × 1.9 × Element × (1 + CRIT_atk) × (1 - Dodge_basic)",
-              }),
-              el("p", {
-                class: "sim-eq-note",
-                text: isZh
-                  ? "暴击固定 2 倍，故期望乘 (1 + 攻方面板暴击率 C攻)；目标普攻闪避 D普闪 = 敌方面板 CRIT（佩戴「灵魂之盾 NoDodge」时 D普闪 = 0 必中）。"
-                  : "Crits deal exact 2× damage → ×(1 + attacker CRIT). Basic dodge = defender CRIT (reduced to 0 by Shield of Souls NoDodge).",
-              }),
-            ]),
-            el("div", { class: "sim-formula-eq" }, [
-              el("div", { class: "sim-eq-tag", text: isZh ? "主动技能单手期望（常规技能直伤不暴击）" : "Active Skill Expected (Direct Skills Do Not Crit)" }),
-              el("code", {
-                class: "sim-eq-code",
-                text: isZh
-                  ? "技能期望 = A × [ A / (A + B) ] × (技能威力 / 50) × 属性克制 × (1 - D技闪)"
-                  : "Skill EV = A × [ A / (A + B) ] × (Power / 50) × Element × (1 - Dodge_skill)",
-              }),
-              el("p", {
-                class: "sim-eq-note",
-                text: isZh
-                  ? "常规技能无自然闪避（D技闪 = 0）；仅目标穿「狐花套」时 D技闪 = 10%（灵魂之盾同样可消除）。极少数特殊段如 Moku「落叶伏击」可触发 2× 暴击。"
-                  : "Skills bypass natural dodge (0%), except Foxblossom set (10% ability dodge, also bypassed by NoDodge). Special hits like Moku Fall Back rise can still 2× crit.",
-              }),
+          el("h3", { text: isZh ? "1. 核心单手期望伤害公式（已融合暴击与闪避）" : "1. Unified Expected Damage Formula (Crit + Dodge Fused)" }),
+          el("div", { class: "sim-formula-eq sim-formula-single" }, [
+            el("code", {
+              class: "sim-eq-code unified",
+              id: "sim-unified-eq",
+              text: isZh
+                ? "单手期望伤害 = A × [ A / (A + B) ] × (威力 / 50) × 属性克制 × (1 + 暴击率) × (1 - 闪避率)"
+                : "Expected DMG = A × [ A / (A + B) ] × (Power / 50) × Element × (1 + CritRate) × (1 - DodgeRate)",
+            }),
+            el("div", { class: "sim-eq-cases" }, [
+              el("div", { class: "sim-eq-case" }, [
+                el("strong", { class: "sim-eq-tag", text: isZh ? "普攻（Direct Attack）" : "Basic Attack" }),
+                el("span", {
+                  text: isZh
+                    ? "威力 = 95（×1.9） · 暴击率 = 攻方面板 CRIT（暴击固定 2×） · 闪避率 = 目标面板 CRIT（戴「灵魂之盾 NoDodge」归 0）"
+                    : "Power = 95 (×1.9) · CritRate = Attacker CRIT (exact 2×) · DodgeRate = Target CRIT (0% with Shield of Souls NoDodge)",
+                }),
+              ]),
+              el("div", { class: "sim-eq-case" }, [
+                el("strong", { class: "sim-eq-tag", text: isZh ? "主动技能（Active Skills）" : "Active Skills" }),
+                el("span", {
+                  text: isZh
+                    ? "威力 = 技能威力 · 暴击率 = 0（常规技能直伤不暴击，仅 Moku 落叶伏击等极少数特例可 2× 暴击） · 闪避率 = 0（目标穿「狐花套」时 10%，灵魂之盾同样归 0）"
+                    : "Power = Skill Power · CritRate = 0% (direct skills don't crit; rare hits like Moku Fall Back rise can 2× crit) · DodgeRate = 0% (10% vs Foxblossom set, bypassed by NoDodge)",
+                }),
+              ]),
             ]),
           ]),
           el("p", {
             class: "sim-formula-micro",
             text: isZh
-              ? "※ 单发实际跳字只会是 0（闪避）、⌈基础伤害⌉（普通 1×）或 2×⌈基础伤害⌉（暴击 2×），以上公式代表长期场均期望。攻击方中「致盲」时命中率临时覆盖为 50%；后置结算依次经过减伤 → 反伤分摊 → 单手 40% 血封顶 → 护盾/扣血（羊驼盒爆、Trumpy 储伤、爆盾与破盾溅射走各自机制）。"
-              : "※ Actual hits show 0 (dodge), ⌈base⌉ (1×), or 2×⌈base⌉ (2× crit); the formulas above show long-run expected value. Blind overrides hit rate to 50%. Post-hit pipeline: DMG Reduce → Reflect split → 40% max-hit cap → Shield/HP.",
+              ? "※ 单发实际跳字只会是 0（闪避）、⌈基础伤害⌉（普通 1×）或 2×⌈基础伤害⌉（暴击 2×），上述公式代表长期场均期望。攻击方中「致盲」时命中率临时覆盖为 50%；后置结算依次经过减伤 → 反伤分摊 → 单手 40% 血封顶 → 护盾/扣血（羊驼盒爆、Trumpy 储伤、爆盾与破盾溅射走各自机制）。"
+              : "※ Actual hits show 0 (dodge), ⌈base⌉ (1×), or 2×⌈base⌉ (2× crit); the formula above shows long-run expected value. Blind overrides hit rate to 50%. Post-hit pipeline: DMG Reduce → Reflect split → 40% max-hit cap → Shield/HP.",
           }),
         ]),
 
