@@ -934,11 +934,11 @@
 
     const hasMace = Boolean(atkEntry.gearEval.flags.lowHpExecute);
     const traceLine1 = isZh
-      ? `有效攻击 A = (${Math.round(calcRes.atkBaseFlat)} 基础+固定) × ${calcRes.atkMult.toFixed(3)} = ${calcRes.A.toFixed(1)} ｜ 有效防御 B = (${Math.round(calcRes.defBaseFlat)} 基础+固定) × ${calcRes.defMult.toFixed(3)}${calcRes.pierce > 0 ? ` × (1 - ${Math.round(calcRes.pierce * 100)}% 穿防)` : ""} = ${calcRes.B.toFixed(1)}`
+      ? `有效攻 A = (${Math.round(calcRes.atkBaseFlat)} 裸面板+固定装) × ${calcRes.atkMult.toFixed(3)} = ${calcRes.A.toFixed(1)} ｜ 有效防 B = (${Math.round(calcRes.defBaseFlat)} 裸面板+固定装) × ${calcRes.defMult.toFixed(3)}${calcRes.pierce > 0 ? ` × (1 - ${Math.round(calcRes.pierce * 100)}% 穿防)` : ""} = ${calcRes.B.toFixed(1)}`
       : `Effective ATK A = (${Math.round(calcRes.atkBaseFlat)} base+flat) × ${calcRes.atkMult.toFixed(3)} = ${calcRes.A.toFixed(1)} | Effective DEF B = (${Math.round(calcRes.defBaseFlat)} base+flat) × ${calcRes.defMult.toFixed(3)}${calcRes.pierce > 0 ? ` × (1 - ${Math.round(calcRes.pierce * 100)}% pierce)` : ""} = ${calcRes.B.toFixed(1)}`;
     const traceLine2 = isZh
-      ? `代入：${calcRes.A.toFixed(1)} × (${calcRes.A.toFixed(1)} / ${(calcRes.A + calcRes.B).toFixed(1)}) × ${(calcRes.power / 50).toFixed(2)} [威力${calcRes.power}] × ${calcRes.factor.toFixed(4)} [${matchLabel.split(" ")[0]}] = ⌈${calcRes.raw.toFixed(1)}⌉ → ${fmt(calcRes.normal)}；融合暴击 (×${(1 + calcRes.critRate).toFixed(3)}) 与命中 (×${calcRes.hitRate.toFixed(3)}) = ${calcRes.expectedPerTurn.toFixed(1)} / 单段`
-      : `Plug-in: ${calcRes.A.toFixed(1)} × (${calcRes.A.toFixed(1)} / ${(calcRes.A + calcRes.B).toFixed(1)}) × ${(calcRes.power / 50).toFixed(2)} [Pwr ${calcRes.power}] × ${calcRes.factor.toFixed(4)} = ⌈${calcRes.raw.toFixed(1)}⌉ → ${fmt(calcRes.normal)}; × (1+${fmtPct(calcRes.critRate, 1)}) crit × ${fmtPct(calcRes.hitRate, 1)} hit = ${calcRes.expectedPerTurn.toFixed(1)} / hit`;
+      ? `代入：${calcRes.A.toFixed(1)} × (${calcRes.A.toFixed(1)} / ${(calcRes.A + calcRes.B).toFixed(1)}) × ${(calcRes.power / 50).toFixed(2)} [威力${calcRes.power}] × ${calcRes.factor.toFixed(4)} [${matchLabel.split(" ")[0]}] = ${calcRes.raw.toFixed(1)}（向上取整 → ${fmt(calcRes.normal)}）；再乘暴击 (×${(1 + calcRes.critRate).toFixed(3)}) 与命中 (×${calcRes.hitRate.toFixed(3)}) = ${calcRes.expectedPerTurn.toFixed(1)} / 单段`
+      : `Plug-in: ${calcRes.A.toFixed(1)} × (${calcRes.A.toFixed(1)} / ${(calcRes.A + calcRes.B).toFixed(1)}) × ${(calcRes.power / 50).toFixed(2)} [Pwr ${calcRes.power}] × ${calcRes.factor.toFixed(4)} = ${calcRes.raw.toFixed(1)} (ceil → ${fmt(calcRes.normal)}); × (1+${fmtPct(calcRes.critRate, 1)}) crit × ${fmtPct(calcRes.hitRate, 1)} hit = ${calcRes.expectedPerTurn.toFixed(1)} / hit`;
 
     const detailsNode = el("details", {
       class: "sim-formula-card",
@@ -976,16 +976,16 @@
                 el("strong", { class: "sim-eq-tag", text: isZh ? "普攻（Direct Attack）" : "Basic Attack" }),
                 el("span", {
                   text: isZh
-                    ? "威力 = 95（×1.9） · 暴击率 = 攻方面板 CRIT（暴击固定 2×） · 闪避率 = 目标面板 CRIT（戴「灵魂之盾 NoDodge」归 0）"
-                    : "Power = 95 (×1.9) · CritRate = Attacker CRIT (exact 2×) · DodgeRate = Target CRIT (0% with Shield of Souls NoDodge)",
+                    ? "威力 = 95（倍率 1.9） · 暴击率 = 攻方面板 CRIT（暴击固定 2 倍伤害） · 闪避率 = 目标面板 CRIT（攻方戴「灵魂之盾」必中，闪避归 0）"
+                    : "Power = 95 (×1.9) · CritRate = Attacker CRIT (exact 2×) · DodgeRate = Target CRIT (0% if attacker wears Shield of Souls / NoDodge)",
                 }),
               ]),
               el("div", { class: "sim-eq-case" }, [
                 el("strong", { class: "sim-eq-tag", text: isZh ? "主动技能（Active Skills）" : "Active Skills" }),
                 el("span", {
                   text: isZh
-                    ? "威力 = 技能威力 · 暴击率 = 0（常规技能直伤不暴击，仅 Moku 落叶伏击等极少数特例可 2× 暴击） · 闪避率 = 0（目标穿「狐花套」时 10%，灵魂之盾同样归 0）"
-                    : "Power = Skill Power · CritRate = 0% (direct skills don't crit; rare hits like Moku Fall Back rise can 2× crit) · DodgeRate = 0% (10% vs Foxblossom set, bypassed by NoDodge)",
+                    ? "威力 = 技能自带威力 · 暴击率 = 0（常规技能不暴击；极少数特例如 Moku 落叶伏击可 2 倍暴击） · 闪避率 = 0（仅目标穿「狐花套」时 10%，灵魂之盾同样归 0）"
+                    : "Power = Skill Power · CritRate = 0% (standard skills don't crit; rare exceptions like Moku Fall Back rise can 2× crit) · DodgeRate = 0% (10% vs Foxblossom set, bypassed by Shield of Souls)",
                 }),
               ]),
             ]),
@@ -993,8 +993,8 @@
           el("p", {
             class: "sim-formula-micro",
             text: isZh
-              ? "※ 单发实际跳字只会是 0（闪避）、⌈基础伤害⌉（普通 1×）或 2×⌈基础伤害⌉（暴击 2×），上述公式代表长期场均期望。攻击方中「致盲」时命中率临时覆盖为 50%；后置结算依次经过减伤 → 反伤分摊 → 单手 40% 血封顶 → 护盾/扣血（羊驼盒爆、Trumpy 储伤、爆盾与破盾溅射走各自机制）。"
-              : "※ Actual hits show 0 (dodge), ⌈base⌉ (1×), or 2×⌈base⌉ (2× crit); the formula above shows long-run expected value. Blind overrides hit rate to 50%. Post-hit pipeline: DMG Reduce → Reflect split → 40% max-hit cap → Shield/HP.",
+              ? "※ 其中 A / (A + B) 是攻防折算系数（攻防相等时正好 50%，攻击远高于防御时趋近 100%）。实战单发跳字只会跳「0（闪避）」「基础伤害（向上取整，1 倍）」或「暴击 2 倍」，上述公式算的是长期场均期望。若攻击方中了「致盲」，命中率临时变成 50%；命中后再依次结算减伤、反伤分摊、阿努纳奇面具单手 40% 血封顶与护盾吸收（羊驼盒爆、Trumpy 储伤、爆盾、大脚怪破盾溅射走各自机制）。"
+              : "※ A / (A + B) is the ATK-vs-DEF scaling factor (exactly 50% when A = B, approaching 100% when A >> B). Actual hits show 0 (dodge), rounded-up base (1×), or 2× crit; the formula gives long-run average damage. Blind temporarily overrides hit rate to 50%. Post-hit order: DMG Reduce → Reflect split → Anunnaki Mask 40% single-turn cap → Shield/HP.",
           }),
         ]),
 
@@ -1007,8 +1007,8 @@
               el("code", {
                 class: "sim-eq-code inline",
                 text: isZh
-                  ? "(基础攻 + 装备固定攻) × (1 + 词条攻% + 装备攻% + 守军20% + 所有套装/技能/破盾/低血斩杀等临时攻%)"
-                  : "(Base ATK + Flat Gear ATK) × (1 + Trait ATK% + Gear ATK% + Defender 20% + Set / Buff / Shatter / Execute ATK%)",
+                  ? "(宠裸攻 + 装备固定攻) × (1 + 词条攻% + 装备攻% + 玩法加成% + 套装/被动/战中加减攻%)"
+                  : "(Base Zee ATK + Flat Gear ATK) × (1 + Trait ATK% + Gear ATK% + Mode Bonus% + Set / Passive / Buff ATK%)",
               }),
             ]),
             el("div", { class: "sim-ab-row" }, [
@@ -1016,26 +1016,31 @@
               el("code", {
                 class: "sim-eq-code inline",
                 text: isZh
-                  ? "(基础防 + 装备固定防) × (1 + 词条防% + 装备防% + 守军20% + 号角防态/减防等临时防%) × (1 - 穿防率)"
-                  : "(Base DEF + Flat Gear DEF) × (1 + Trait DEF% + Gear DEF% + Defender 20% + Stance / DEF-Down%) × (1 - Pierce)",
+                  ? "(宠裸防 + 装备固定防) × (1 + 词条防% + 装备防% + 玩法加成% + 号角防态/战中减防%) × (1 - 穿防率)"
+                  : "(Base Zee DEF + Flat Gear DEF) × (1 + Trait DEF% + Gear DEF% + Mode Bonus% + Stance / DEF-Down%) × (1 - Pierce)",
               }),
             ]),
           ]),
           el("ul", { class: "sim-takeaway-list" }, [
             el("li", {
               text: isZh
-                ? "【同池加算会稀释】灵魂锤 (<50% 血 +60% 攻)、属性套 (>80% 血 +40% 攻)、号角攻态 (+25% 攻)、鸟人套 (+10% 攻)、大脚怪破盾 (+20%/层) 全都加算进 A 的同一个百分比池（最低倍率 0.05）；而宝藏武器普攻穿防 25%、暴击 (1+C)、必中 (1-D) 与属性克制都是独立乘区。"
-                : "[Additive Dilution vs Independent Multipliers] Mace (+60%), Element Set (+40%), Nina (+25%), Bird Set (+10%), and Shatter (+20%/stack) all add into A's single % pool (min 0.05×). Treasure 25% basic pierce, Crit (1+C), NoDodge (1-D), and Element are separate multipliers.",
+                ? "【各项来源说明】「宠裸攻/防」由物种、等级与二阶进化（Lv.51+）决定；「词条%」来自 4 词条 Power Up；「玩法加成%」仅在对应模式生效——Heist 攻防中 B 队防守方自带 +20% 全属性，大世界 PvE（如世界 BOSS）中驯兽技能最高 +10% 血攻防，普通公平 PvP 为 0%。"
+                : "[Where Each Term Comes From] Base Zee stats scale by species, level & EVO2 (Lv.51+); Trait% is from 4-Trait Power Ups; Mode Bonus% applies only where relevant (+20% Heist Defender bonus for Team B, or up to +10% PvE Taming in open-world/World Boss; 0% in symmetric PvP).",
             }),
             el("li", {
               text: isZh
-                ? "【攻防收益直觉 & 速算例】因分子是 A²、分母是 A+B，攻防相等时 +10% 有效攻约多打 +15.2% 伤害，+10% 有效防约少受 4.8% 伤害。例：攻防各 1,000、攻方 20% 暴击、敌方 15% 闪避 → 无必中时普攻期望 969（跳 0 / 950 / 1,900），戴灵魂之盾后跳升至 1,140（独立 +17.6%）。"
-                : "[Quick Mental Rule] Because the numerator is A² and denominator is A+B, at A=B, +10% ATK yields ~+15.2% damage while +10% DEF cuts damage by ~4.8%. Example: A=B=1,000, 20% ATK CRIT, 15% DEF dodge → 969 EV (1,140 with Shield of Souls, +17.6% pure gain).",
+                ? "【同池加算会稀释 vs 独立乘区】灵魂钉头锤（目标 <50% 血 +60% 攻）、三属性套（帕查火/乌瓦齐水/乌鲁米草，自身 >80% 血 +40% 攻）、号角 Nina Wach'a（攻防交替 +25%）、鸟人套（+10% 攻）、大脚怪面具破盾（全队 +20%/层）全部加算进同一个百分比池（减攻/减防再多也不会低于原属性 5%）；而宝藏武器普攻穿防 25%、暴击 (1 + 暴击率)、灵魂之盾必中 (1 - 闪避率) 与属性克制都是独立乘区，不会被高攻百分比稀释。"
+                : "[Additive Dilution vs Independent Multipliers] Mace of Souls (<50% target +60%), Element Sets (Pacha/Uwatsi/Ullumi >80% HP +40%), Nina Wach'a (±25% stance), Bird Set (+10%), and Sasquatch Shatter (+20%/stack) all add into one % pool (debuffs floor at 5%). Treasure 25% basic pierce, Crit (1+CritRate), Shield of Souls (1-DodgeRate), and Element are separate multipliers.",
             }),
             el("li", {
               text: isZh
-                ? "【实测校准口径】主干攻防公式与固定 2× 暴击由满级 Heist 实战录像反推验证（留出测试 27/28 击绝对误差 ≤ 1 点，平均误差 0.25%）；属性克制倍率（克制 ×1.1435 / 中性 ×1.0 / 被克 ×0.8819）为地牢实战均值估算，非官方公开源码。"
-                : "[Calibration Transparency] Core A²/(A+B) scaling and 2× crit are reverse-validated from live Lv.99 Heist replays (27/28 holdout hits within ±1 HP, 0.25% MAPE). Element multipliers (1.1435× / 1.0× / 0.8819×) are empirical dungeon averages, not published server source.",
+                ? "【攻防收益直觉 & 速算例】因分子是 A²、分母是 A+B，攻防相等时 +10% 有效攻约多打 +15.2% 伤害，+10% 有效防约少受 4.8% 伤害。例：攻防各 1,000、攻方 20% 暴击、目标 15% 闪避 → 普攻单发跳 0 / 950 / 1,900，场均期望 969；戴灵魂之盾消闪避后跳升至 1,140（净增 +17.6%）。"
+                : "[Quick Mental Rule] Because damage scales as A²/(A+B), at A=B, +10% ATK yields ~+15.2% damage while +10% DEF cuts damage by ~4.8%. Example: A=B=1,000, 20% ATK CRIT, 15% Target CRIT → basic hits 0 / 950 / 1,900 (969 EV), jumping to 1,140 (+17.6%) with Shield of Souls.",
+            }),
+            el("li", {
+              text: isZh
+                ? "【实测核验说明】主干公式与固定 2 倍暴击由满级 Heist 与世界 BOSS 实盘录像反推验证（中性命中误差普遍 ≤ 1 点血）；属性克制（克制 ×1.14 / 中性 ×1.0 / 被克 ×0.88）为地牢实测均值，非官方公开源码。"
+                : "[Verification Note] Core A²/(A+B) scaling and 2× crit are reverse-validated from live Lv.99 Heist & World Boss replays (typical error ≤ 1 HP on neutral hits); element factors (1.14× / 1.0× / 0.88×) are empirical dungeon averages, not published game source.",
             }),
           ]),
         ]),
@@ -1043,7 +1048,7 @@
         // 3. Live Interactive Single-Hit Expected Damage Calculator
         el("div", { class: "sim-formula-sec sim-calc-box", id: "sim-live-calc" }, [
           el("div", { class: "sim-calc-head" }, [
-            el("h3", { style: "margin:0", text: isZh ? "3. 实时单发伤害 & 期望试算器（自动读取下方 A / B 队当前配装与面板）" : "3. Live Single-Hit & Expected Damage Calculator (Synced with Team A / B Below)" }),
+            el("h3", { style: "margin:0", text: isZh ? "3. 实时单发伤害 & 期望试算器（自动读取下方当前配装与面板）" : "3. Live Single-Hit & Expected Damage Calculator (Synced with Lineups Below)" }),
             el("span", { class: "badge badge-official", text: matchLabel }),
           ]),
           el("div", { class: "sim-calc-controls" }, [
@@ -1071,7 +1076,7 @@
             el("div", { class: "sim-calc-kpi" }, [
               el("span", { class: "sim-calc-kpi-k", text: isZh ? "普通命中跳字 (1×)" : "Normal Hit (1×)" }),
               el("strong", { class: "sim-calc-kpi-v mono", id: "sim-calc-out-normal", text: fmt(calcRes.normal) }),
-              el("small", { class: "sim-calc-kpi-sub", text: isZh ? `破防占比 ${(calcRes.A / Math.max(1, calcRes.A + calcRes.B) * 100).toFixed(1)}%` : `Penetration ${(calcRes.A / Math.max(1, calcRes.A + calcRes.B) * 100).toFixed(1)}%` }),
+              el("small", { class: "sim-calc-kpi-sub", text: isZh ? `攻防系数 A/(A+B) = ${(calcRes.A / Math.max(1, calcRes.A + calcRes.B) * 100).toFixed(1)}%` : `A/(A+B) = ${(calcRes.A / Math.max(1, calcRes.A + calcRes.B) * 100).toFixed(1)}%` }),
             ]),
             el("div", { class: "sim-calc-kpi" }, [
               el("span", { class: "sim-calc-kpi-k", text: isZh ? "暴击命中跳字 (2×)" : "Crit Hit (2×)" }),
