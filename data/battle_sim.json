@@ -5830,5 +5830,135 @@
         ]
       }
     }
-  ]
+  ],
+  "world_boss": {
+    "id": "mulcher",
+    "name_en": "Mulcher (World Boss)",
+    "name_zh": "莫彻尔 Mulcher（世界 BOSS）",
+    "level": 70,
+    "element": "Grass",
+    "hp": 120000,
+    "atk": 850,
+    "def": 300,
+    "basic_dodge": 0.15,
+    "crit_rate": 0.0,
+    "immune_stun": true,
+    "immune_silence": true,
+    "moves": {
+      "fall_season": {
+        "id": "fall_season",
+        "name_en": "Fall Season",
+        "name_zh": "落叶季 (Fall Season)",
+        "power": 50,
+        "telegraphed": false,
+        "cadence_zh": "第 1、2 回合（r % 3 ≠ 0）轻伤全体",
+        "cadence_en": "Rounds 1 & 2 (r % 3 != 0) light AoE"
+      },
+      "flatten": {
+        "id": "flatten",
+        "name_en": "Flatten",
+        "name_zh": "泰山压顶 (Flatten)",
+        "power": 300,
+        "telegraphed": true,
+        "cadence_zh": "每第 3 回合（r % 3 == 0）提前 1 回合红圈预告重击（6× 威力）",
+        "cadence_en": "Every 3rd round (r % 3 == 0) telegraphed heavy slam (6× power)"
+      }
+    },
+    "presets": [
+      {
+        "id": "wb_pacha_endgame",
+        "label_zh": "世界 BOSS 顶配 5 宠：帕查 + 灵魂锤 + 灵魂盾（3 火核 + Fox Fire + Chaka）",
+        "label_en": "World Boss Endgame (5 Zees): Pacha + Mace + Soul Shield",
+        "taming_pct": 0.1,
+        "swap_policy": "flatten_shield",
+        "ai": "auto",
+        "nina_start": "dmg",
+        "gear": {
+          "mask": "100220061",
+          "shirt": "100220030",
+          "pants": "100220028",
+          "weapon": "100220042",
+          "offhand": "100220041",
+          "ring": "103010009",
+          "necklace": "103010010"
+        },
+        "team": [
+          { "id": "matoka", "level": 99, "traits": [{ "stat": "dmg", "level": 10 }, { "stat": "dmg", "level": 10 }, { "stat": "dmg", "level": 10 }, { "stat": "dmg", "level": 10 }] },
+          { "id": "fipsa", "level": 99, "traits": [{ "stat": "dmg", "level": 10 }, { "stat": "dmg", "level": 10 }, { "stat": "dmg", "level": 10 }, { "stat": "crt", "level": 10 }] },
+          { "id": "matoka", "level": 99, "traits": [{ "stat": "hp", "level": 10 }, { "stat": "hp", "level": 10 }, { "stat": "hp", "level": 10 }, { "stat": "dmg", "level": 10 }] },
+          { "id": "fipsa", "level": 99, "traits": [{ "stat": "dmg", "level": 5 }, { "stat": "dmg", "level": 5 }, { "stat": "dmg", "level": 5 }, { "stat": "crt", "level": 5 }] },
+          { "id": "chaka", "level": 99, "traits": [{ "stat": "crt", "level": 10 }, { "stat": "crt", "level": 10 }, { "stat": "crt", "level": 10 }, { "stat": "crt", "level": 10 }] }
+        ]
+      },
+      {
+        "id": "wb_fox_nina",
+        "label_zh": "世界 BOSS 对照 5 宠：帕查 + 狐狸法杖 + 号角（对比锤 + 盾）",
+        "label_en": "World Boss Compare (5 Zees): Pacha + Fox Staff + Nina",
+        "taming_pct": 0.1,
+        "swap_policy": "pacha_80",
+        "ai": "auto",
+        "nina_start": "dmg",
+        "gear": {
+          "mask": "100220061",
+          "shirt": "100220030",
+          "pants": "100220028",
+          "weapon": "100740004",
+          "offhand": "100620000",
+          "ring": "103010009",
+          "necklace": "103010010"
+        },
+        "team": [
+          { "id": "matoka", "level": 99, "traits": [{ "stat": "dmg", "level": 10 }, { "stat": "dmg", "level": 10 }, { "stat": "dmg", "level": 10 }, { "stat": "dmg", "level": 10 }] },
+          { "id": "fipsa", "level": 99, "traits": [{ "stat": "dmg", "level": 10 }, { "stat": "dmg", "level": 10 }, { "stat": "dmg", "level": 10 }, { "stat": "crt", "level": 10 }] },
+          { "id": "matoka", "level": 99, "traits": [{ "stat": "hp", "level": 10 }, { "stat": "hp", "level": 10 }, { "stat": "hp", "level": 10 }, { "stat": "dmg", "level": 10 }] },
+          { "id": "fipsa", "level": 99, "traits": [{ "stat": "dmg", "level": 5 }, { "stat": "dmg", "level": 5 }, { "stat": "dmg", "level": 5 }, { "stat": "crt", "level": 5 }] },
+          { "id": "chaka", "level": 99, "traits": [{ "stat": "crt", "level": 10 }, { "stat": "crt", "level": 10 }, { "stat": "crt", "level": 10 }, { "stat": "crt", "level": 10 }] }
+        ]
+      },
+      {
+        "id": "wb_budget_3",
+        "label_zh": "世界 BOSS 平民单刷 3 宠：Lv.90 Zoomba + Chomp + Taka（暗影套）",
+        "label_en": "World Boss Budget Solo (3 Zees): Lv.90 Zoomba + Chomp + Taka",
+        "taming_pct": 0.05,
+        "swap_policy": "none",
+        "ai": "auto",
+        "nina_start": "dmg",
+        "gear": {
+          "mask": "100730001",
+          "shirt": "100730002",
+          "pants": "100730003",
+          "weapon": "100420029",
+          "offhand": "100730005",
+          "ring": "103010009",
+          "necklace": "103010010"
+        },
+        "team": [
+          { "id": "zoomba", "level": 90, "traits": [{ "stat": "dmg", "level": 10 }, { "stat": "dmg", "level": 10 }, { "stat": "hp", "level": 10 }, { "stat": "hp", "level": 10 }] },
+          { "id": "chomp", "level": 90, "traits": [{ "stat": "dmg", "level": 10 }, { "stat": "dmg", "level": 10 }, { "stat": "hp", "level": 10 }, { "stat": "hp", "level": 10 }] },
+          { "id": "taka", "level": 90, "traits": [{ "stat": "dmg", "level": 10 }, { "stat": "dmg", "level": 10 }, { "stat": "hp", "level": 10 }, { "stat": "hp", "level": 10 }] }
+        ]
+      },
+      {
+        "id": "wb_solo_1",
+        "label_zh": "世界 BOSS 单宠极限挑战（1 只 Lv.99 Matoka 帕查锤盾）",
+        "label_en": "World Boss 1-Zee Solo Challenge (Lv.99 Matoka)",
+        "taming_pct": 0.1,
+        "swap_policy": "none",
+        "ai": "auto",
+        "nina_start": "dmg",
+        "gear": {
+          "mask": "100220061",
+          "shirt": "100220030",
+          "pants": "100220028",
+          "weapon": "100220042",
+          "offhand": "100220041",
+          "ring": "103010009",
+          "necklace": "103010010"
+        },
+        "team": [
+          { "id": "matoka", "level": 99, "traits": [{ "stat": "dmg", "level": 15 }, { "stat": "dmg", "level": 15 }, { "stat": "dmg", "level": 15 }, { "stat": "dmg", "level": 15 }] }
+        ]
+      }
+    ]
+  }
 }

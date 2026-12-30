@@ -948,6 +948,62 @@ const SearchCore = require(path.join(ROOT, "assets", "battle-sim-search.js"));
   console.log(`  Gate 10 previewExpectedHit verified: A=B=1000 basic EV=${basicDodge.expectedPerTurn} (NoDodge=${basicNoDodge.expectedPerTurn}), Foxblossom skill EV=${skillVsFox.expectedPerTurn}, Blind EV=${blindHit.expectedPerTurn}`);
 }
 
+// 16. Gate 11: Solo World Boss (Mulcher) exact live-calibrated hit parity, 1-5 Zee relay, cadence & loadout ordering
+{
+  const wb = simData.world_boss;
+  assert.strictEqual(wb.hp, 120000);
+  assert.strictEqual(wb.atk, 850);
+  assert.strictEqual(wb.def, 300);
+  assert.strictEqual(wb.moves.fall_season.power, 50);
+  assert.strictEqual(wb.moves.flatten.power, 300);
+
+  // Exact 0-HP parity against 7 independent live neutral World Boss hits (Lv.73/91/99)
+  assert.strictEqual(Engine.calcPowerDamage(1061.3, wb.def, 95, "neutral", simData.element_factors).normal, 1573, "Taka L91 -> Mulcher exact 1573");
+  assert.strictEqual(Engine.calcPowerDamage(2322.2, wb.def, 95, "neutral", simData.element_factors).normal, 3908, "Taka L99 -> Mulcher exact 3908");
+  assert.strictEqual(Engine.calcPowerDamage(wb.atk, 582.8, 50, "neutral", simData.element_factors).normal, 505, "Mulcher Fall Season -> B=582.8 exact 505");
+  assert.strictEqual(Engine.calcPowerDamage(wb.atk, 761.5, 50, "neutral", simData.element_factors).normal, 449, "Mulcher Fall Season -> B=761.5 exact 449");
+  assert.strictEqual(Engine.calcPowerDamage(wb.atk, 851.4, 50, "neutral", simData.element_factors).normal, 425, "Mulcher Fall Season -> B=851.4 exact 425");
+  assert.strictEqual(Engine.calcPowerDamage(wb.atk, 761.5, 300, "neutral", simData.element_factors).normal, 2691, "Mulcher Flatten -> B=761.5 exact 2691");
+  assert.strictEqual(Engine.calcPowerDamage(wb.atk, 851.4, 300, "neutral", simData.element_factors).normal, 2548, "Mulcher Flatten -> B=851.4 exact 2548");
+
+  // Verify 1..5 team sizes, deterministic round % 3 cadence, 0 boss crits, and endgame > compare ordering
+  const pEnd = wb.presets.find((p) => p.id === "wb_pacha_endgame");
+  const pCmp = wb.presets.find((p) => p.id === "wb_fox_nina");
+  const pOne = wb.presets.find((p) => p.id === "wb_solo_1");
+  for (const [sz, p] of [[1, pOne], [3, wb.presets.find((x) => x.id === "wb_budget_3")], [5, pEnd]]) {
+    const rep = Engine.simulateWorldBossMatch({
+      format: "world_boss", tamingPct: p.taming_pct, wbSwapPolicy: p.swap_policy,
+      sideA: { ai: p.ai, ninaStart: p.nina_start, gear: p.gear, team: p.team },
+    }, zeesData, simData, elementsData, { seed: 2026, recordLog: true });
+    assert.strictEqual(rep.teamSize, sz, `Expected teamSize ${sz}`);
+    assert(rep.log.length > 1, "World Boss replay must record turns");
+    for (const entry of rep.log) {
+      if (entry.kind !== "turn") continue;
+      if (entry.bossMove) {
+        const expectedMove = entry.round % 3 === 0 ? "flatten" : "fall_season";
+        assert.strictEqual(entry.bossMove, expectedMove, `Cadence violation at R${entry.round}`);
+      }
+      for (const ev of entry.events || []) {
+        if (ev.type === "hit" && ev.attacker === sz) {
+          assert.strictEqual(ev.crit, false, "Mulcher must never crit");
+        }
+      }
+    }
+  }
+
+  const bEnd = Engine.runWorldBossBatch({
+    format: "world_boss", tamingPct: pEnd.taming_pct, wbSwapPolicy: pEnd.swap_policy,
+    sideA: { ai: pEnd.ai, ninaStart: pEnd.nina_start, gear: pEnd.gear, team: pEnd.team },
+  }, zeesData, simData, elementsData, 50, 3000);
+  const bCmp = Engine.runWorldBossBatch({
+    format: "world_boss", tamingPct: pCmp.taming_pct, wbSwapPolicy: pCmp.swap_policy,
+    sideA: { ai: pCmp.ai, ninaStart: pCmp.nina_start, gear: pCmp.gear, team: pCmp.team },
+  }, zeesData, simData, elementsData, 50, 3000);
+  assert(bEnd.clearRate >= 0.95, `Endgame Pacha+Mace+SoulShield should clear >=95%, got ${(bEnd.clearRate * 100).toFixed(1)}%`);
+  assert(bEnd.avgDpsPerRound > bCmp.avgDpsPerRound, `Endgame DPS (${bEnd.avgDpsPerRound}) must beat Fox+Nina (${bCmp.avgDpsPerRound})`);
+  console.log(`  Gate 11 World Boss Mulcher verified: 7/7 live hits exact 0-HP error | Endgame clear=${(bEnd.clearRate * 100).toFixed(0)}% (${bEnd.avgClearRounds.toFixed(1)}R, ${bEnd.avgDpsPerRound}/R) vs Fox+Nina (${(bCmp.clearRate * 100).toFixed(0)}%, ${bCmp.avgDpsPerRound}/R)`);
+}
+
 console.log(`ALL BATTLE SIMULATOR REGRESSION TESTS PASSED!`);
 console.log(`  Verified ${totalSteps} logged turns & ${totalKOs} victim-matched KOs across 250 full matches (0 P0-1/P0-2/P0-4/P0-5 violations)`);
 console.log(`  Production Engine Heist Lv.99 refs: ${heistPassed}/${heistCases.length} within ±1 | Karu->Sacred Inaji Devour=${karuDevour}`);

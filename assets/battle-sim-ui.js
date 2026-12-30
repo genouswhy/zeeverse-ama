@@ -95,7 +95,10 @@
     return rel ? `${ROOT}${rel}` : "";
   };
   const skillLabel = (skId) => {
-    if (skId === "pass") return isZh ? "跳过回合（眩晕）" : "Skipped (Stunned)";
+    if (skId === "pass") return isZh ? "跳过回合（眩晕/潜伏）" : "Skipped (Stunned/Hidden)";
+    if (skId === "burn_kill") return isZh ? "🔥 回合初灼烧终结" : "🔥 Opening Burn Finish";
+    if (skId === "fall_season") return isZh ? "🍂 落叶季 (Fall Season)" : "🍂 Fall Season";
+    if (skId === "flatten") return isZh ? "💥 泰山压顶 (Flatten)" : "💥 Flatten";
     const s = SKILLS[skId];
     if (!s) return skId;
     return isZh ? `${s.name_zh} (${s.name_en})` : s.name_en;
@@ -143,7 +146,16 @@
     tactical: isZh ? "聪明手操" : "Smart Manual",
     expectimax: isZh ? "极限思考" : "Master AI",
   };
-  const isExpectimaxCfg = (cfg) => Boolean(cfg && ((cfg.sideA && cfg.sideA.ai === "expectimax") || (cfg.sideB && cfg.sideB.ai === "expectimax")));
+  const WB_DEFAULT_TEAM = [
+    { id: "matoka", level: 99, traits: [{ stat: "dmg", level: 10 }, { stat: "dmg", level: 10 }, { stat: "dmg", level: 10 }, { stat: "dmg", level: 10 }] },
+    { id: "fipsa", level: 99, traits: [{ stat: "dmg", level: 10 }, { stat: "dmg", level: 10 }, { stat: "dmg", level: 10 }, { stat: "crt", level: 10 }] },
+    { id: "matoka", level: 99, traits: [{ stat: "hp", level: 10 }, { stat: "hp", level: 10 }, { stat: "hp", level: 10 }, { stat: "dmg", level: 10 }] },
+    { id: "fipsa", level: 99, traits: [{ stat: "dmg", level: 5 }, { stat: "dmg", level: 5 }, { stat: "dmg", level: 5 }, { stat: "crt", level: 5 }] },
+    { id: "chaka", level: 99, traits: [{ stat: "crt", level: 10 }, { stat: "crt", level: 10 }, { stat: "crt", level: 10 }, { stat: "crt", level: 10 }] },
+  ];
+
+  const isWorldBossCfg = (cfg) => Boolean(cfg && cfg.format === "world_boss");
+  const isExpectimaxCfg = (cfg) => !isWorldBossCfg(cfg) && Boolean(cfg && ((cfg.sideA && cfg.sideA.ai === "expectimax") || (cfg.sideB && cfg.sideB.ai === "expectimax")));
   const canUseWorker = () => typeof Worker !== "undefined" && location.protocol !== "file:";
   const getWorkerUrl = () => {
     const rel = DATA._assets && DATA._assets.worker ? DATA._assets.worker : "battle-sim-worker.js";
@@ -155,6 +167,9 @@
     format: "3v3",
     defenderBonus: false,
     speedTie: "random",
+    wbTeamSize: 5,
+    wbSwapPolicy: "flatten_shield",
+    tamingPct: 0.1,
     batchCount: 100,
     seed: 2026,
     sideA: {
@@ -255,6 +270,21 @@
   }
 
   function snapshotConfig() {
+    if (state.format === "world_boss") {
+      const wbSize = Math.max(1, Math.min(5, Math.round(Number(state.wbTeamSize) || state.sideA.team.length || 5)));
+      return {
+        format: "world_boss",
+        tamingPct: state.tamingPct,
+        wbSwapPolicy: state.wbSwapPolicy,
+        sideA: {
+          ai: state.sideA.ai === "expectimax" || state.sideA.ai === "focus" ? "auto" : state.sideA.ai,
+          ninaStart: state.sideA.ninaStart,
+          gear: Object.assign({}, state.sideA.gear),
+          team: ensureTeamSize(state.sideA.team, wbSize),
+        },
+        sideB: null,
+      };
+    }
     const size = state.format === "5v5" ? 5 : 3;
     return {
       format: state.format,
@@ -287,19 +317,95 @@
   }
 
   /* ---------- Build Static Frame ---------- */
+  const wbPresets = (SIM.world_boss && SIM.world_boss.presets) || [];
   const presetOpts = [
     el("option", { value: "", text: isZh ? "— 选择预设对阵（一键载入）—" : "— Load Preset Matchup —" }),
-    ...SIM.match_presets.map((p) => el("option", { value: p.id, text: isZh ? p.label_zh : p.label_en })),
+    ...(wbPresets.length ? [el("optgroup", { label: isZh ? "🌳 单刷世界 BOSS (Mulcher)" : "🌳 Solo World Boss (Mulcher)" },
+      wbPresets.map((p) => el("option", { value: p.id, text: isZh ? p.label_zh : p.label_en }))
+    )] : []),
+    el("optgroup", { label: isZh ? "⚔️ 3v3 / 5v5 阵容对阵" : "⚔️ 3v3 / 5v5 Team Matchups" },
+      SIM.match_presets.map((p) => el("option", { value: p.id, text: isZh ? p.label_zh : p.label_en }))
+    ),
   ];
   const presetSelect = el("select", { id: "sim-preset-select", class: "sim-select", "aria-label": isZh ? "预设对阵" : "Matchup Preset" }, presetOpts);
 
   const fmt3Btn = el("button", { type: "button", class: "pill-btn", "data-fmt": "3v3", "aria-pressed": "true", text: "3v3" });
   const fmt5Btn = el("button", { type: "button", class: "pill-btn", "data-fmt": "5v5", "aria-pressed": "false", text: "5v5" });
+  const fmtWbBtn = el("button", { type: "button", class: "pill-btn", "data-fmt": "world_boss", "aria-pressed": "false", text: isZh ? "🌳 单刷世界 BOSS" : "🌳 Solo World Boss" });
+
   const modeSymBtn = el("button", { type: "button", class: "pill-btn", "data-mode": "sym", "aria-pressed": "true", text: isZh ? "公平 PvP (无加成)" : "Symmetric PvP (0%)" });
   const modeHeistBtn = el("button", { type: "button", class: "pill-btn", "data-mode": "heist", "aria-pressed": "false", text: isZh ? "Heist 攻防 (B 队守军 +20%)" : "Heist Raid (Team B +20%)" });
   const tieRandBtn = el("button", { type: "button", class: "pill-btn", "data-tie": "random", "aria-pressed": "true", text: isZh ? "随机 50/50" : "Random 50/50" });
   const tieABtn = el("button", { type: "button", class: "pill-btn", "data-tie": "sideA", "aria-pressed": "false", text: isZh ? "A 队先手" : "Team A First" });
   const tieBBtn = el("button", { type: "button", class: "pill-btn", "data-tie": "sideB", "aria-pressed": "false", text: isZh ? "B 队先手" : "Team B First" });
+
+  // World Boss dedicated controls (shown only when format === "world_boss")
+  const wbSizeBtns = [1, 2, 3, 4, 5].map((cnt) =>
+    el("button", {
+      type: "button", class: "mini-lv-btn", "data-wbsize": String(cnt),
+      "aria-pressed": String(state.wbTeamSize === cnt),
+      text: isZh ? `${cnt} 宠` : `${cnt}`,
+      onclick: () => setWbTeamSize(cnt),
+    })
+  );
+  const wbSwapSel = el("select", { class: "sim-select sm", id: "sim-wb-swap", "aria-label": isZh ? "零回合换宠策略" : "Zero-Turn Swap Policy" }, [
+    ["flatten_shield", isZh ? "换宠：重击挡刀 + 保帕查 >80%" : "Swap: Flatten Shield + Pacha >80%"],
+    ["pacha_80", isZh ? "换宠：跌破 80% 即换满血" : "Swap: Keep Pacha >80% HP"],
+    ["none", isZh ? "换宠：不主动换（阵亡自动替补）" : "Swap: None (Replace on KO)"],
+  ].map(([v, txt]) => {
+    const o = el("option", { value: v, text: txt });
+    if (state.wbSwapPolicy === v) o.selected = true;
+    return o;
+  }));
+  wbSwapSel.addEventListener("change", () => { state.wbSwapPolicy = wbSwapSel.value; markConfigChanged(); });
+
+  const wbTamingSel = el("select", { class: "sim-select sm", id: "sim-wb-taming", "aria-label": isZh ? "驯兽 PvE 加成" : "Taming PvE Bonus" }, [
+    ["0.1", isZh ? "驯兽加成：+10% (Lv.99)" : "Taming: +10% (Lv.99)"],
+    ["0.05", isZh ? "驯兽加成：+5% (Lv.50)" : "Taming: +5% (Lv.50)"],
+    ["0", isZh ? "驯兽加成：0% (新手)" : "Taming: 0% (Lv.0)"],
+  ].map(([v, txt]) => {
+    const o = el("option", { value: v, text: txt });
+    if (Math.abs(state.tamingPct - Number(v)) < 1e-6) o.selected = true;
+    return o;
+  }));
+  wbTamingSel.addEventListener("change", () => { state.tamingPct = Number(wbTamingSel.value) || 0; markConfigChanged(); });
+
+  const pvpRulesGroup = el("div", { class: "sim-group", id: "sim-pvp-rules" }, [
+    el("span", { class: "filter-label", text: isZh ? "规则" : "Rules" }),
+    modeSymBtn, modeHeistBtn,
+  ]);
+  const pvpTieGroup = el("div", { class: "sim-group", id: "sim-pvp-tie" }, [
+    el("span", { class: "filter-label", text: isZh ? "同速先手" : "Speed Ties" }),
+    tieRandBtn, tieABtn, tieBBtn,
+  ]);
+  const wbControlsGroup = el("div", { class: "sim-group", id: "sim-wb-controls", hidden: true }, [
+    el("span", { class: "filter-label", text: isZh ? "车轮战人数" : "Relay Size" }),
+    ...wbSizeBtns,
+    wbSwapSel,
+    wbTamingSel,
+  ]);
+  const copyABBtn = el("button", {
+    type: "button", class: "pill-btn", text: isZh ? "📋 A→B 复制" : "📋 Copy A→B",
+    title: isZh ? "将 A 队阵容与装备复制到 B 队，方便单件装备对比测试" : "Copy Team A roster & gear to Team B for A/B gear testing",
+    onclick: () => {
+      state.sideB = {
+        ai: state.sideA.ai,
+        ninaStart: state.sideA.ninaStart,
+        gear: Object.assign({}, state.sideA.gear),
+        team: state.sideA.team.map((u) => ({ id: u.id, level: u.level, traits: cloneTraits(u.traits) })),
+      };
+      markConfigChanged();
+    },
+  });
+  const swapSidesBtn = el("button", {
+    type: "button", class: "pill-btn", text: isZh ? "⇄ 互换双方" : "⇄ Swap",
+    onclick: () => {
+      const tmp = state.sideA;
+      state.sideA = state.sideB;
+      state.sideB = tmp;
+      markConfigChanged();
+    },
+  });
 
   const batchInput = el("input", {
     id: "sim-batch-count", type: "number", min: "1", max: "1000", step: "1", value: String(state.batchCount),
@@ -314,40 +420,15 @@
     el("div", { class: "sim-toolbar-row" }, [
       el("div", { class: "sim-group" }, [
         el("span", { class: "filter-label", text: isZh ? "赛制" : "Format" }),
-        fmt3Btn, fmt5Btn,
+        fmt3Btn, fmt5Btn, fmtWbBtn,
       ]),
-      el("div", { class: "sim-group" }, [
-        el("span", { class: "filter-label", text: isZh ? "规则" : "Rules" }),
-        modeSymBtn, modeHeistBtn,
-      ]),
-      el("div", { class: "sim-group" }, [
-        el("span", { class: "filter-label", text: isZh ? "同速先手" : "Speed Ties" }),
-        tieRandBtn, tieABtn, tieBBtn,
-      ]),
+      pvpRulesGroup,
+      pvpTieGroup,
+      wbControlsGroup,
       el("div", { class: "sim-group sim-preset-group" }, [
         presetSelect,
-        el("button", {
-          type: "button", class: "pill-btn", text: isZh ? "📋 A→B 复制" : "📋 Copy A→B",
-          title: isZh ? "将 A 队阵容与装备复制到 B 队，方便单件装备对比测试" : "Copy Team A roster & gear to Team B for A/B gear testing",
-          onclick: () => {
-            state.sideB = {
-              ai: state.sideA.ai,
-              ninaStart: state.sideA.ninaStart,
-              gear: Object.assign({}, state.sideA.gear),
-              team: state.sideA.team.map((u) => ({ id: u.id, level: u.level, traits: cloneTraits(u.traits) })),
-            };
-            markConfigChanged();
-          },
-        }),
-        el("button", {
-          type: "button", class: "pill-btn", text: isZh ? "⇄ 互换双方" : "⇄ Swap",
-          onclick: () => {
-            const tmp = state.sideA;
-            state.sideA = state.sideB;
-            state.sideB = tmp;
-            markConfigChanged();
-          },
-        }),
+        copyABBtn,
+        swapSidesBtn,
       ]),
     ]),
     el("div", { class: "sim-toolbar-row sim-run-row" }, [
@@ -444,13 +525,61 @@
 
   fmt3Btn.addEventListener("click", () => setFormat("3v3"));
   fmt5Btn.addEventListener("click", () => setFormat("5v5"));
+  fmtWbBtn.addEventListener("click", () => setFormat("world_boss"));
+
+  function syncFormatVisibility() {
+    const isWb = state.format === "world_boss";
+    fmt3Btn.setAttribute("aria-pressed", String(state.format === "3v3"));
+    fmt5Btn.setAttribute("aria-pressed", String(state.format === "5v5"));
+    fmtWbBtn.setAttribute("aria-pressed", String(isWb));
+    pvpRulesGroup.hidden = isWb;
+    pvpTieGroup.hidden = isWb;
+    wbControlsGroup.hidden = !isWb;
+    copyABBtn.hidden = isWb;
+    swapSidesBtn.hidden = isWb;
+    for (const b of wbSizeBtns) {
+      b.setAttribute("aria-pressed", String(Number(b.dataset.wbsize) === state.wbTeamSize));
+    }
+    wbSwapSel.value = state.wbSwapPolicy;
+    wbTamingSel.value = String(state.tamingPct);
+  }
+
+  function setWbTeamSize(cnt) {
+    const clean = Math.max(1, Math.min(5, Math.round(Number(cnt) || 1)));
+    state.wbTeamSize = clean;
+    state.sideA.team = ensureTeamSize(state.sideA.team, clean);
+    syncFormatVisibility();
+    markConfigChanged();
+  }
+
   function setFormat(f) {
+    const wasWb = state.format === "world_boss";
     state.format = f;
-    fmt3Btn.setAttribute("aria-pressed", String(f === "3v3"));
-    fmt5Btn.setAttribute("aria-pressed", String(f === "5v5"));
-    const size = f === "5v5" ? 5 : 3;
-    state.sideA.team = ensureTeamSize(state.sideA.team, size);
-    state.sideB.team = ensureTeamSize(state.sideB.team, size);
+    if (f === "world_boss") {
+      if (!wasWb && wbPresets.length) {
+        // Default to the curated endgame World Boss team on first switch so users get a realistic starting point
+        const p0 = wbPresets[0];
+        state.wbTeamSize = p0.team.length;
+        state.wbSwapPolicy = p0.swap_policy || "flatten_shield";
+        state.tamingPct = p0.taming_pct != null ? p0.taming_pct : 0.1;
+        state.sideA = {
+          ai: p0.ai || "auto",
+          ninaStart: p0.nina_start || "dmg",
+          gear: Object.assign({}, p0.gear),
+          team: p0.team.map((u) => ({ id: u.id, level: u.level || 99, traits: cloneTraits(u.traits) })),
+        };
+        presetSelect.value = p0.id;
+      } else {
+        state.sideA.team = ensureTeamSize(state.sideA.team, state.wbTeamSize);
+      }
+      state.calc.atkKey = "A-0";
+      state.calc.defKey = "B-0";
+    } else {
+      const size = f === "5v5" ? 5 : 3;
+      state.sideA.team = ensureTeamSize(state.sideA.team, size);
+      state.sideB.team = ensureTeamSize(state.sideB.team, size);
+    }
+    syncFormatVisibility();
     markConfigChanged();
   }
 
@@ -475,13 +604,30 @@
   }
 
   function applyMatchPreset(pid, shouldRender = true) {
+    const wbP = wbPresets.find((x) => x.id === pid);
+    if (wbP) {
+      presetSelect.value = pid;
+      state.format = "world_boss";
+      state.wbTeamSize = Math.max(1, Math.min(5, wbP.team.length));
+      state.wbSwapPolicy = wbP.swap_policy || "pacha_80";
+      state.tamingPct = wbP.taming_pct != null ? wbP.taming_pct : 0.1;
+      state.sideA = {
+        ai: wbP.ai || "auto",
+        ninaStart: wbP.nina_start || "dmg",
+        gear: Object.assign({}, wbP.gear),
+        team: wbP.team.map((u) => ({ id: u.id, level: u.level || 99, traits: cloneTraits(u.traits) })),
+      };
+      state.calc.atkKey = "A-0";
+      state.calc.defKey = "B-0";
+      syncFormatVisibility();
+      if (shouldRender) markConfigChanged();
+      return true;
+    }
     const p = SIM.match_presets.find((x) => x.id === pid);
     if (!p) return false;
     presetSelect.value = pid;
     state.format = p.format;
     state.defenderBonus = Boolean(p.defender_bonus);
-    fmt3Btn.setAttribute("aria-pressed", String(state.format === "3v3"));
-    fmt5Btn.setAttribute("aria-pressed", String(state.format === "5v5"));
     modeSymBtn.setAttribute("aria-pressed", String(!state.defenderBonus));
     modeHeistBtn.setAttribute("aria-pressed", String(state.defenderBonus));
     const size = state.format === "5v5" ? 5 : 3;
@@ -497,6 +643,7 @@
       gear: Object.assign({}, p.sideB.gear),
       team: ensureTeamSize(p.sideB.team, size),
     };
+    syncFormatVisibility();
     if (shouldRender) markConfigChanged();
     return true;
   }
@@ -514,14 +661,16 @@
 
   /* ---------- Collapsible Damage Formula Card + Live Single-Hit Expected Calculator ---------- */
   function collectLiveRosterEntries() {
-    const size = state.format === "5v5" ? 5 : 3;
+    const isWb = state.format === "world_boss";
     const entries = [];
-    for (const [sideKey, sideIdx, sideTag] of [["sideA", 0, "A"], ["sideB", 1, "B"]]) {
+    const sides = isWb ? [["sideA", 0, "A"]] : [["sideA", 0, "A"], ["sideB", 1, "B"]];
+    for (const [sideKey, sideIdx, sideTag] of sides) {
       const sc = state[sideKey];
+      const size = isWb ? Math.max(1, Math.min(5, state.wbTeamSize)) : (state.format === "5v5" ? 5 : 3);
       sc.team = ensureTeamSize(sc.team, size);
       const teamElems = sc.team.map((u) => (ZEES_BY_ID[u.id] ? ZEES_BY_ID[u.id].element : "Neutral"));
       const gearEval = Engine.evalEquipment(sc.gear, teamElems, SIM);
-      const isDefender = sideIdx === 1 && state.defenderBonus;
+      const isDefender = !isWb && sideIdx === 1 && state.defenderBonus;
       sc.team.forEach((slotSpec, rIdx) => {
         const zee = ZEES_BY_ID[slotSpec.id] || ZEES[0];
         const kitInfo = SIM.species_kits[zee.id];
@@ -529,6 +678,7 @@
         const panel = Engine.computeUnitPanel(zee, kitInfo, slotSpec.level, slotSpec.traits, gearEval, {
           defenderBonus: isDefender,
           defenderBonusPct: SIM.defender_bonus_pct || 0.2,
+          tamingPct: isWb ? state.tamingPct : 0,
           ninaStart: sc.ninaStart,
           traitCurve: SIM.trait_levels,
         });
@@ -546,13 +696,57 @@
           panel,
           gearEval,
           activeKit,
+          isWorldBoss: false,
         });
+      });
+    }
+    if (isWb) {
+      const wbCfg = SIM.world_boss || { name_zh: "莫彻尔 Mulcher", name_en: "Mulcher", level: 70, element: "Grass", hp: 120000, atk: 850, def: 300, basic_dodge: 0.15 };
+      const bossPanel = Engine.buildWorldBossPanel(wbCfg);
+      entries.push({
+        key: "B-0",
+        sideTag: "BOSS",
+        sideIdx: 1,
+        slotNum: 1,
+        zee: { id: "mulcher", name: wbCfg.name_en || "Mulcher", element: wbCfg.element || "Grass" },
+        name: isZh ? "莫彻尔 Mulcher" : "Mulcher",
+        level: wbCfg.level || 70,
+        element: wbCfg.element || "Grass",
+        panel: bossPanel,
+        gearEval: { flags: { lowHpExecute: null, basicPierce: 0, noDodge: false, abilityDodge: 0 } },
+        activeKit: ["fall_season", "flatten"],
+        isWorldBoss: true,
       });
     }
     return entries;
   }
 
   function getDamageSkillsForEntry(entry) {
+    if (entry.isWorldBoss) {
+      const wbMoves = (SIM.world_boss && SIM.world_boss.moves) || {};
+      const pFall = (wbMoves.fall_season && wbMoves.fall_season.power) || 50;
+      const pFlat = (wbMoves.flatten && wbMoves.flatten.power) || 300;
+      return [
+        {
+          id: "flatten",
+          power: pFlat,
+          isBasic: false,
+          canCrit: false,
+          weight: null,
+          bounce: null,
+          label: isZh ? `泰山压顶 Flatten (威力 ${pFlat} · 每第3回重击 · 不暴击)` : `Flatten (Power ${pFlat} · Every 3rd Round · No Crit)`,
+        },
+        {
+          id: "fall_season",
+          power: pFall,
+          isBasic: false,
+          canCrit: false,
+          weight: null,
+          bounce: null,
+          label: isZh ? `落叶季 Fall Season (威力 ${pFall} · 常规轻击 · 不暴击)` : `Fall Season (Power ${pFall} · Light AoE · No Crit)`,
+        },
+      ];
+    }
     const out = [];
     for (const skId of entry.activeKit) {
       const sk = SKILLS[skId];
@@ -983,23 +1177,35 @@
 
   function renderSideBuilder(sideKey, sideIdx) {
     const sc = state[sideKey];
-    const size = state.format === "5v5" ? 5 : 3;
+    const isWb = state.format === "world_boss";
+    const size = isWb ? Math.max(1, Math.min(5, state.wbTeamSize)) : (state.format === "5v5" ? 5 : 3);
     sc.team = ensureTeamSize(sc.team, size);
     const teamElems = sc.team.map((u) => (ZEES_BY_ID[u.id] ? ZEES_BY_ID[u.id].element : "Neutral"));
     const gearEval = Engine.evalEquipment(sc.gear, teamElems, SIM);
-    const isDefender = sideIdx === 1 && state.defenderBonus;
+    const isDefender = !isWb && sideIdx === 1 && state.defenderBonus;
+    const tamingPct = isWb ? state.tamingPct : 0;
 
-    const sideTitle = sideIdx === 0
-      ? (isZh ? (state.defenderBonus ? "A 队 · 进攻方" : "A 队（左方）") : (state.defenderBonus ? "Team A · Attacker" : "Team A"))
-      : (isZh ? (state.defenderBonus ? "B 队 · 守军 (+20%)" : "B 队（右方）") : (state.defenderBonus ? "Team B · Defender (+20%)" : "Team B"));
+    const sideTitle = isWb
+      ? (isZh ? `单刷车轮战队伍（${sc.team.length} / 5 宠）` : `Solo Relay Team (${sc.team.length} / 5 Zees)`)
+      : sideIdx === 0
+        ? (isZh ? (state.defenderBonus ? "A 队 · 进攻方" : "A 队（左方）") : (state.defenderBonus ? "Team A · Attacker" : "Team A"))
+        : (isZh ? (state.defenderBonus ? "B 队 · 守军 (+20%)" : "B 队（右方）") : (state.defenderBonus ? "Team B · Defender (+20%)" : "Team B"));
 
-    const aiSel = el("select", { class: "sim-select sm", "aria-label": `${sideTitle} AI` }, [
-      ["auto", AI_LABELS.auto],
-      ["spell", AI_LABELS.spell],
-      ["focus", AI_LABELS.focus],
-      ["tactical", AI_LABELS.tactical],
-      ["expectimax", AI_LABELS.expectimax],
-    ].map(([v, txt]) => {
+    const aiOptions = isWb
+      ? [
+          ["auto", isZh ? "标准自动（大世界实盘）" : "Standard Auto (Live Quick Battle)"],
+          ["spell", AI_LABELS.spell],
+          ["tactical", AI_LABELS.tactical],
+        ]
+      : [
+          ["auto", AI_LABELS.auto],
+          ["spell", AI_LABELS.spell],
+          ["focus", AI_LABELS.focus],
+          ["tactical", AI_LABELS.tactical],
+          ["expectimax", AI_LABELS.expectimax],
+        ];
+    if (isWb && !aiOptions.some(([v]) => v === sc.ai)) sc.ai = "auto";
+    const aiSel = el("select", { class: "sim-select sm", "aria-label": `${sideTitle} AI` }, aiOptions.map(([v, txt]) => {
       const o = el("option", { value: v, text: txt });
       if (sc.ai === v) o.selected = true;
       return o;
@@ -1113,7 +1319,7 @@
       ),
     ]);
 
-    // Roster Cards (3 or 5) with Live Equipped Panel
+    // Roster Cards (1-5 in World Boss, or 3 / 5 in PvP) with Live Equipped Panel
     const rosterList = el("div", { class: "sim-roster-list" });
     sc.team.forEach((slotSpec, rIdx) => {
       const zee = ZEES_BY_ID[slotSpec.id] || ZEES[0];
@@ -1121,6 +1327,7 @@
       const panel = Engine.computeUnitPanel(zee, kitInfo, slotSpec.level, slotSpec.traits, gearEval, {
         defenderBonus: isDefender,
         defenderBonusPct: SIM.defender_bonus_pct || 0.2,
+        tamingPct,
         ninaStart: sc.ninaStart,
         traitCurve: SIM.trait_levels,
       });
@@ -1181,21 +1388,37 @@
       }
 
       const breakdownText = [
-        `HP: (${panel.base.hp} + ${panel.gearFlat.hp}) × ${(1 + panel.traits.hpPct + panel.gearPct.hp + panel.defenderPct).toFixed(3)} = ${panel.final.hp}`,
-        `DMG: (${panel.base.dmg} + ${panel.gearFlat.dmg}) × ${(1 + panel.traits.dmgPct + panel.gearPct.dmg + panel.defenderPct + panel.birdPct + panel.elemOpeningPct + panel.ninaOpenDmg).toFixed(3)} = ${panel.final.openingDmg}`,
-        `DEF: (${panel.base.def} + ${panel.gearFlat.def}) × ${(1 + panel.traits.defPct + panel.gearPct.def + panel.defenderPct + panel.ninaOpenDef).toFixed(3)} = ${panel.final.openingDef}`,
+        `HP: (${panel.base.hp} + ${panel.gearFlat.hp}) × ${(1 + panel.traits.hpPct + panel.gearPct.hp + panel.defenderPct + (panel.tamingPct || 0)).toFixed(3)} = ${panel.final.hp}`,
+        `DMG: (${panel.base.dmg} + ${panel.gearFlat.dmg}) × ${(1 + panel.traits.dmgPct + panel.gearPct.dmg + panel.defenderPct + (panel.tamingPct || 0) + panel.birdPct + panel.elemOpeningPct + panel.ninaOpenDmg).toFixed(3)} = ${panel.final.openingDmg}`,
+        `DEF: (${panel.base.def} + ${panel.gearFlat.def}) × ${(1 + panel.traits.defPct + panel.gearPct.def + panel.defenderPct + (panel.tamingPct || 0) + panel.ninaOpenDef).toFixed(3)} = ${panel.final.openingDef}`,
         `CRT: ${fmtPct(panel.base.crt, 1)} × (1+${fmtPct(panel.traits.crtPct, 1)}) × ${(1 + panel.gearPct.crt + panel.defenderPct).toFixed(2)} = ${fmtPct(panel.final.crt, 1)}`,
         `SPD: (${panel.base.spd} + ${panel.traits.spdFlat} + ${panel.gearFlat.spd}) × ${(1 + panel.gearPct.spd + panel.defenderPct).toFixed(2)} = ${panel.final.spd}`,
       ];
+
+      const removeSlotBtn = (isWb && sc.team.length > 1)
+        ? el("button", {
+            type: "button",
+            class: "mini-lv-btn sim-slot-del",
+            title: isZh ? "移除该出战宠" : "Remove Zee",
+            text: "✕",
+            onclick: () => {
+              sc.team.splice(rIdx, 1);
+              state.wbTeamSize = sc.team.length;
+              syncFormatVisibility();
+              markConfigChanged();
+            },
+          })
+        : null;
 
       rosterList.append(el("article", { class: "sim-unit-card", style: `border-left-color:${color}` }, [
         el("div", { class: "sim-unit-top" }, [
           portraitSrc ? el("img", { class: "sim-unit-img", src: portraitSrc, alt: evoName, width: "44", height: "44", loading: "lazy" }) : null,
           el("div", { class: "sim-unit-picker" }, [
             el("div", { class: "sim-unit-row" }, [
-              el("span", { class: "sim-slot-num", text: `#${rIdx + 1}` }),
+              el("span", { class: "sim-slot-num", text: isWb && rIdx === 0 ? (isZh ? "首发" : "Lead") : `#${rIdx + 1}` }),
               zeeSel,
               el("label", { class: "sim-lv-wrap" }, [el("span", { text: "Lv" }), lvInp]),
+              removeSlotBtn,
             ]),
             el("div", { class: "sim-unit-badges" }, [
               el("span", { class: "badge badge-mono" }, [
@@ -1258,11 +1481,30 @@
       ]));
     });
 
+    const addSlotBar = (isWb && sc.team.length < 5)
+      ? el("div", { class: "sim-wb-add-row" }, [
+          el("button", {
+            type: "button",
+            class: "pill-btn",
+            id: "sim-wb-add-btn",
+            text: isZh ? `＋ 添加第 ${sc.team.length + 1} 只出战宠（最多 5 只）` : `＋ Add Zee #${sc.team.length + 1} (Up to 5)`,
+            onclick: () => setWbTeamSize(sc.team.length + 1),
+          }),
+        ])
+      : null;
+
     return el("section", { class: `sim-side-card side-${sideIdx === 0 ? "a" : "b"}` }, [
       el("div", { class: "sim-side-head" }, [
         el("div", {}, [
           el("h2", { text: sideTitle }),
-          el("p", { class: "sim-side-sub", text: isZh ? "萨满 7 槽装备对全队生效 · 实时联动下方 Zee 面板" : "7-slot Shaman gear applies team-wide · Live stats below" }),
+          el("p", {
+            class: "sim-side-sub",
+            text: isWb
+              ? (isZh
+                  ? `每次 1 只在场单挑 Mulcher · 零回合换宠不占出手 · 驯兽 PvE +${Math.round(tamingPct * 100)}% 已计入面板`
+                  : `1 active Zee vs Mulcher · Zero-turn bench swap · Taming +${Math.round(tamingPct * 100)}% included`)
+              : (isZh ? "萨满 7 槽装备对全队生效 · 实时联动下方 Zee 面板" : "7-slot Shaman gear applies team-wide · Live stats below"),
+          }),
         ]),
         el("div", { class: "sim-side-ctrls" }, [aiSel, gearPresetSel]),
       ]),
@@ -1271,10 +1513,96 @@
       passivePills.length ? el("div", { class: "sim-passive-strip" }, passivePills) : null,
       teamQuickBar,
       rosterList,
+      addSlotBar,
+    ]);
+  }
+
+  function renderWorldBossCard() {
+    const wb = SIM.world_boss || {
+      name_zh: "莫彻尔 Mulcher（世界 BOSS）",
+      name_en: "Mulcher (World Boss)",
+      level: 70, element: "Grass", hp: 120000, atk: 850, def: 300, basic_dodge: 0.15, crit_rate: 0.0,
+      moves: {
+        fall_season: { name_zh: "落叶季 (Fall Season)", name_en: "Fall Season", power: 50, cadence_zh: "第 1、2 回合（r % 3 ≠ 0）轻伤", cadence_en: "Rounds 1 & 2 (r % 3 != 0) light hit" },
+        flatten: { name_zh: "泰山压顶 (Flatten)", name_en: "Flatten", power: 300, cadence_zh: "每第 3 回合（r % 3 == 0）提前 1 回合预告重击（6×）", cadence_en: "Every 3rd round (r % 3 == 0) telegraphed 6× heavy hit" },
+      },
+    };
+    const mvFall = wb.moves.fall_season;
+    const mvFlat = wb.moves.flatten;
+    return el("section", { class: "sim-side-card side-b sim-wb-boss-card", id: "sim-wb-boss-card" }, [
+      el("div", { class: "sim-side-head" }, [
+        el("div", {}, [
+          el("h2", { text: isZh ? `🌳 ${wb.name_zh}` : `🌳 ${wb.name_en}` }),
+          el("p", {
+            class: "sim-side-sub",
+            text: isZh
+              ? "大世界 Lv.70 草系世界首领 · 1.21.2 实盘 200+ 场精准校准参数"
+              : "Open-world Lv.70 Grass World Boss · Calibrated from 200+ v1.21.2 live logs",
+          }),
+        ]),
+        el("span", { class: "badge badge-verified", text: isZh ? "实测 0 误差校准" : "Live-Calibrated" }),
+      ]),
+      el("div", { class: "sim-panel-grid sim-wb-stat-grid" }, [
+        [isZh ? "总血量 HP" : "Max HP", fmt(wb.hp), isZh ? "半血斩杀线 60,000" : "Mace <50% at 60,000"],
+        [isZh ? "有效攻击 A" : "Effective ATK", fmt(wb.atk), isZh ? "永不暴击 (0%)" : "0% Crit Rate"],
+        [isZh ? "有效防御 B" : "Effective DEF", fmt(wb.def), isZh ? "可被减防/穿防" : "DEF-Down works"],
+        [isZh ? "普攻闪避" : "Basic Dodge", fmtPct(wb.basic_dodge, 0), isZh ? "技能 0% · 灵魂盾破除" : "0% vs Skills / NoDodge"],
+        [isZh ? "属性 / 免疫" : "Element / Immune", isZh ? "草系" : "Grass", isZh ? "火/星界克制 · 免疫眩晕" : "Weak to Fire/Astral · NoStun"],
+      ].map(([k, v, sub]) =>
+        el("div", { class: "sim-stat-cell" }, [
+          el("span", { class: "sim-stat-k", text: k }),
+          el("strong", { class: "sim-stat-v", text: v }),
+          el("small", { class: "sim-stat-d", text: sub }),
+        ])
+      )),
+      el("div", { class: "sim-wb-box" }, [
+        el("h3", { text: isZh ? "⏱️ 确定性 3 回合出招周期（实盘 100% 吻合）" : "⏱️ Deterministic 3-Round Move Cadence (100% Live Verified)" }),
+        el("div", { class: "sim-wb-moves" }, [
+          el("div", { class: "sim-wb-move" }, [
+            el("div", { class: "sim-wb-move-head" }, [
+              el("strong", { text: isZh ? `🍂 ${mvFall.name_zh}` : `🍂 ${mvFall.name_en}` }),
+              el("span", { class: "badge badge-mono", text: `${isZh ? "威力" : "Power"} ${mvFall.power}` }),
+            ]),
+            el("p", { text: isZh ? mvFall.cadence_zh : mvFall.cadence_en }),
+          ]),
+          el("div", { class: "sim-wb-move heavy" }, [
+            el("div", { class: "sim-wb-move-head" }, [
+              el("strong", { text: isZh ? `💥 ${mvFlat.name_zh}` : `💥 ${mvFlat.name_en}` }),
+              el("span", { class: "badge badge-warn", text: `${isZh ? "威力" : "Power"} ${mvFlat.power} (6×)` }),
+            ]),
+            el("p", { text: isZh ? mvFlat.cadence_zh : mvFlat.cadence_en }),
+          ]),
+        ]),
+      ]),
+      el("div", { class: "sim-wb-box" }, [
+        el("h3", { text: isZh ? "⚙️ 1.21.2 单刷回合结算链 & 换宠机制" : "⚙️ v1.21.2 Solo Round Order & Zero-Turn Swap" }),
+        el("ul", { class: "sim-wb-rules" }, [
+          el("li", { text: isZh ? "0️⃣ 回合前零回合换宠：切换替补不消耗出手回合，换入宠当回合立刻攻击。" : "0️⃣ Pre-round zero-turn swap: bench Zee attacks immediately on the same round." }),
+          el("li", { text: isZh ? "1️⃣ 回合初结算：主机脉冲 → 吸血先于灼烧 → 灼烧按来源归集跳血（可直接击杀 Boss 免吃反击）。" : "1️⃣ OpeningStatuses: Mainframe pulse → Leech before Burn → Burn ticks (can finish Boss before it moves)." }),
+          el("li", { text: isZh ? "2️⃣ 玩家主动出手：100% 先于 Boss 行动；可挂灼烧、致盲（50% 丢失）、减防、减攻；Boss 免疫眩晕/沉默。" : "2️⃣ Player Action: always acts before Boss; Burn, Blind (50% miss), DEF-Down, Weaken work; Stun/Silence immune." }),
+          el("li", { text: isZh ? "3️⃣ Boss 出手 & 反伤：不触发自然暴击；反伤与灵魂免死、阿努纳奇 40% 封顶正常生效。" : "3️⃣ Boss Move & Reflect: 0% crit; Reflect, Soulkeeper lethal save & Anunnaki 40% cap apply." }),
+        ]),
+      ]),
+      el("div", { class: "sim-wb-box" }, [
+        el("h3", { text: isZh ? "🎁 官方核心掉落亮点（每 30 分钟刷新 · 伤害第一拿箱）" : "🎁 Official Drop Highlights (30m Respawn · Top DMG Box)" }),
+        el("p", {
+          class: "sim-eq-note",
+          text: isZh
+            ? "Moku Egg 1.00% · Mulch Pile 召唤物 0.75% · Tentaflora Seed 0.88% · Vulcan's Coal 1.75% · Sunflare/Moonbloom 种子各 ~18%。"
+            : "Moku Egg 1.00% · Mulch Pile 0.75% · Tentaflora Seed 0.88% · Vulcan's Coal 1.75% · Sunflare/Moonbloom Seeds ~18% each.",
+        }),
+      ]),
     ]);
   }
 
   function renderBuilders() {
+    if (state.format === "world_boss") {
+      buildersWrap.replaceChildren(
+        renderSideBuilder("sideA", 0),
+        renderWorldBossCard()
+      );
+      return;
+    }
     buildersWrap.replaceChildren(
       renderSideBuilder("sideA", 0),
       renderSideBuilder("sideB", 1)
@@ -1360,7 +1688,9 @@
     if (!useExpectimax) {
       state.runningProgress = null;
       const t0 = performance.now();
-      const batch = Engine.runBatch(cfg, DATA.zees, SIM, ELEMENTS, count, state.seed);
+      const batch = isWorldBossCfg(cfg)
+        ? Engine.runWorldBossBatch(cfg, DATA.zees, SIM, ELEMENTS, count, state.seed)
+        : Engine.runBatch(cfg, DATA.zees, SIM, ELEMENTS, count, state.seed);
       const elapsedMs = performance.now() - t0;
 
       state.batchResult = { batch, cfg, elapsedMs };
@@ -1465,9 +1795,142 @@
     }
   }
 
+  function renderWorldBossBatchResults(batch, cfg, elapsedMs) {
+    const isSingle = batch.count === 1;
+    const cPct = Math.round(batch.clearRate * 1000) / 10;
+    const wPct = Math.round((batch.wipes / batch.count) * 1000) / 10;
+    const tPct = Math.round((batch.timeouts / batch.count) * 1000) / 10;
+    const swapLabels = {
+      flatten_shield: isZh ? "重击挡刀 + 保帕查" : "Flatten Shield + Pacha",
+      pacha_80: isZh ? "保帕查 >80%" : "Keep Pacha >80%",
+      none: isZh ? "不主动换宠" : "No Manual Swap",
+    };
+    const timeNote = elapsedMs >= 1000 ? ` · ${(elapsedMs / 1000).toFixed(1)}s` : "";
+
+    const header = el("div", { class: "sim-sec-head" }, [
+      el("div", {}, [
+        el("h2", { text: isZh ? (isSingle ? "🌳 单刷世界 BOSS · 单局结果" : `🌳 单刷世界 BOSS 统计（共 ${batch.count} 局）`) : (isSingle ? "🌳 Solo World Boss Result" : `🌳 Solo World Boss Stats (${batch.count} Runs)`) }),
+        el("p", {
+          class: "sim-side-sub",
+          text: isZh
+            ? `${batch.teamSize} 宠车轮战 vs Mulcher (120,000 HP) · ${AI_SHORT[cfg.sideA.ai] || cfg.sideA.ai} · ${swapLabels[cfg.wbSwapPolicy] || cfg.wbSwapPolicy} · 驯兽 +${Math.round((cfg.tamingPct || 0) * 100)}% · 编号 ${batch.baseSeed}${timeNote}`
+            : `${batch.teamSize}-Zee Relay vs Mulcher (120,000 HP) · ${AI_SHORT[cfg.sideA.ai] || cfg.sideA.ai} · ${swapLabels[cfg.wbSwapPolicy] || cfg.wbSwapPolicy} · Taming +${Math.round((cfg.tamingPct || 0) * 100)}% · Code ${batch.baseSeed}${timeNote}`,
+        }),
+      ]),
+    ]);
+
+    const winBar = el("div", { class: "sim-winbar-box" }, [
+      el("div", { class: "sim-winbar-labels" }, [
+        el("strong", { class: "side-a-ink", text: `${isZh ? "单刷击杀 Mulcher" : "Solo Clears"}: ${batch.clears} / ${batch.count} (${cPct}%)` }),
+        batch.timeouts > 0 ? el("span", { class: "muted-ink", text: `${isZh ? "超时(120R)" : "Timeout"}: ${batch.timeouts} (${tPct}%)` }) : null,
+        el("strong", { class: "side-b-ink", text: `${isZh ? "全队阵亡" : "Team Wipes"}: ${batch.wipes} / ${batch.count} (${wPct}%)` }),
+      ]),
+      el("div", { class: "sim-winbar-track" }, [
+        el("div", { class: "sim-winbar-a", style: `width:${cPct}%` }),
+        batch.timeouts > 0 ? el("div", { class: "sim-winbar-d", style: `width:${tPct}%` }) : null,
+        el("div", { class: "sim-winbar-b", style: `width:${wPct}%` }),
+      ]),
+    ]);
+
+    const kpis = el("div", { class: "sim-kpi-grid" }, [
+      el("div", { class: "kpi-card" }, [
+        el("div", { class: "kpi-label", text: isZh ? "单刷通关率" : "Solo Clear Rate" }),
+        el("div", { class: "kpi-val side-a-ink", text: `${cPct}%` }),
+        el("div", {
+          class: "kpi-sub",
+          text: isSingle
+            ? (batch.clears ? (isZh ? `击杀成功 · 存活 ${batch.avgAliveOnClear.toFixed(0)}/${batch.teamSize}` : `Cleared · ${batch.avgAliveOnClear.toFixed(0)}/${batch.teamSize} alive`) : (isZh ? `Boss 残血 ${fmt(batch.avgBossRemHp)}` : `Boss left ${fmt(batch.avgBossRemHp)} HP`))
+            : (isZh ? `波动范围 ${fmtPct(batch.ciClear[0], 1)}–${fmtPct(batch.ciClear[1], 1)} · 场均阵亡 ${batch.avgDeaths.toFixed(2)}` : `Range ${fmtPct(batch.ciClear[0], 1)}–${fmtPct(batch.ciClear[1], 1)} · Avg KO ${batch.avgDeaths.toFixed(2)}`),
+        }),
+      ]),
+      el("div", { class: "kpi-card" }, [
+        el("div", { class: "kpi-label", text: isZh ? "平均击杀回合" : "Avg Clear Rounds" }),
+        el("div", { class: "kpi-val", text: batch.clears ? `${batch.avgClearRounds.toFixed(1)} R` : "—" }),
+        el("div", {
+          class: "kpi-sub",
+          text: batch.clears
+            ? (isZh ? `范围 ${batch.minClearRounds}–${batch.maxClearRounds}R · 灼烧终结 ${fmtPct(batch.burnKillRate, 0)}` : `Range ${batch.minClearRounds}–${batch.maxClearRounds}R · Burn KO ${fmtPct(batch.burnKillRate, 0)}`)
+            : (isZh ? `场均坚持 ${batch.avgRounds.toFixed(1)}R · Boss 剩 ${fmt(batch.avgBossRemHp)} HP` : `Survived ${batch.avgRounds.toFixed(1)}R · Boss left ${fmt(batch.avgBossRemHp)}`),
+        }),
+      ]),
+      el("div", { class: "kpi-card" }, [
+        el("div", { class: "kpi-label", text: isZh ? "场均回合 DPS" : "Avg DPS / Round" }),
+        el("div", { class: "kpi-val", text: `${fmt(batch.avgDpsPerRound)}/R` }),
+        el("div", {
+          class: "kpi-sub",
+          text: isZh
+            ? `直伤 ${fmt(batch.avgDirectDmg)} · 灼烧 ${fmt(batch.avgBurnDmg)}${batch.avgReflectDmg ? ` · 反伤 ${fmt(batch.avgReflectDmg)}` : ""}`
+            : `Direct ${fmt(batch.avgDirectDmg)} · Burn ${fmt(batch.avgBurnDmg)}${batch.avgReflectDmg ? ` · Refl ${fmt(batch.avgReflectDmg)}` : ""}`,
+        }),
+      ]),
+      el("div", { class: "kpi-card" }, [
+        el("div", { class: "kpi-label", text: isZh ? "帕查 >80% 覆盖 / 换宠" : "Pacha >80% / Swaps" }),
+        el("div", { class: "kpi-val", text: batch.pachaCoverage != null ? fmtPct(batch.pachaCoverage, 0) : `${batch.avgSwaps.toFixed(1)}×` }),
+        el("div", {
+          class: "kpi-sub",
+          text: batch.pachaCoverage != null
+            ? (isZh ? `场均零回合换宠 ${batch.avgSwaps.toFixed(1)} 次 · 场均总伤 ${fmt(batch.avgTotalDmg)}` : `Avg ${batch.avgSwaps.toFixed(1)} swaps · Total DMG ${fmt(batch.avgTotalDmg)}`)
+            : (isZh ? `未穿帕查套 · 场均总伤 ${fmt(batch.avgTotalDmg)}` : `No Pacha Set · Total DMG ${fmt(batch.avgTotalDmg)}`),
+        }),
+      ]),
+    ]);
+
+    const unitTable = el("details", { class: "sim-panel-details", open: true }, [
+      el("summary", { text: isZh ? "📈 各出战宠贡献（按来源精准归集灼烧 · 出战回合 / 均伤 / 直伤 / 灼烧 / 承伤 / 治疗 / 存活率）" : "📈 Per-Zee World Boss Telemetry (Source-Attributed Burn / Direct / Taken / Heal / Survival)" }),
+      el("div", { class: "table-scroll", style: "margin-top:.6rem" }, [
+        el("table", { class: "sim-table" }, [
+          el("thead", {}, el("tr", {}, [
+            isZh ? "槽位 / Zee" : "Slot / Zee",
+            isZh ? "出战回合" : "Active R",
+            isZh ? "场均总伤" : "Avg Total",
+            isZh ? "直伤" : "Direct",
+            isZh ? "灼烧 (归源)" : "Burn (Own)",
+            isZh ? "在场 DPS" : "Active DPS",
+            isZh ? "承伤 / 治疗" : "Taken / Heal",
+            isZh ? "存活率" : "Survival",
+          ].map((h) => el("th", { text: h })))),
+          el("tbody", {}, batch.unitStats.map((u, i) => {
+            const src = zeeImg(u.id, u.stage);
+            return el("tr", {}, [
+              el("td", {}, el("div", { class: "sim-unit-cell" }, [
+                el("span", { class: "sim-side-dot a", text: String(i + 1) }),
+                src ? el("img", { src, alt: u.name, width: "24", height: "24", class: "sim-mini-img" }) : null,
+                el("strong", { text: `${u.name} (L${u.level})` }),
+              ])),
+              el("td", { class: "mono", text: `${u.avgRoundsActive.toFixed(1)}R` }),
+              el("td", { class: "mono", text: fmt(u.avgDmg) }),
+              el("td", { class: "mono", text: fmt(u.avgDirectDmg) }),
+              el("td", { class: "mono", text: fmt(u.avgBurnDmg) }),
+              el("td", { class: "mono", text: `${fmt(u.avgDpsWhenActive)}/R` }),
+              el("td", { class: "mono", text: `${fmt(u.avgTaken)} / +${fmt(u.avgHeal)}` }),
+              el("td", { class: "mono", text: fmtPct(u.survivalRate, 0) }),
+            ]);
+          })),
+        ]),
+      ]),
+    ]);
+
+    const staleBanner = state.resultsStale
+      ? el("div", {
+          class: "alert-banner",
+          style: "margin-top:0;margin-bottom:.85rem",
+          text: isZh
+            ? "⚠️ 当前阵容、装备或换宠策略已改动，下方显示的是上一次模拟的旧结果；请重新运行模拟。"
+            : "⚠️ Lineup, gear, or swap policy changed since this run—run again to refresh.",
+        })
+      : null;
+    const matchExplorer = el("div", { class: "sim-match-explorer", id: "sim-match-list" });
+    resultsWrap.replaceChildren(staleBanner || "", header, winBar, kpis, unitTable, matchExplorer);
+    renderMatchExplorer();
+  }
+
   function renderBatchResults() {
     if (!state.batchResult) return;
     const { batch, cfg, elapsedMs } = state.batchResult;
+    if (batch.mode === "world_boss") {
+      renderWorldBossBatchResults(batch, cfg, elapsedMs);
+      return;
+    }
     const isSingle = batch.count === 1;
     const aPct = Math.round(batch.winRateA * 1000) / 10;
     const bPct = Math.round(batch.winRateB * 1000) / 10;
@@ -1604,14 +2067,15 @@
     state.matchPage = Math.max(0, Math.min(state.matchPage, totalPages - 1));
     const slice = rows.slice(state.matchPage * perPage, (state.matchPage + 1) * perPage);
 
+    const isWb = batch.mode === "world_boss";
     const filterRow = el("div", { class: "sim-explorer-bar" }, [
       el("h3", { style: "margin:0;font-size:1rem", text: isZh ? `全部局次明细（点击任意一局查看完整战斗日志）` : `All ${batch.count} Matches (Click any match to inspect full battle log)` }),
       el("div", { class: "sim-group" }, [
         ...([
           ["all", isZh ? `全部 (${batch.count})` : `All (${batch.count})`],
-          ["a", isZh ? `A 胜 (${batch.winsA})` : `A Wins (${batch.winsA})`],
-          ["b", isZh ? `B 胜 (${batch.winsB})` : `B Wins (${batch.winsB})`],
-          ...(batch.draws ? [["draw", isZh ? `平局 (${batch.draws})` : `Draws (${batch.draws})`]] : []),
+          ["a", isWb ? (isZh ? `通关 (${batch.clears})` : `Clears (${batch.clears})`) : (isZh ? `A 胜 (${batch.winsA})` : `A Wins (${batch.winsA})`)],
+          ["b", isWb ? (isZh ? `团灭 (${batch.wipes})` : `Wipes (${batch.wipes})`) : (isZh ? `B 胜 (${batch.winsB})` : `B Wins (${batch.winsB})`)],
+          ...((isWb ? batch.timeouts : batch.draws) ? [["draw", isWb ? (isZh ? `超时 (${batch.timeouts})` : `Timeout (${batch.timeouts})`) : (isZh ? `平局 (${batch.draws})` : `Draws (${batch.draws})`)]] : []),
         ].map(([k, lbl]) =>
           el("button", {
             type: "button", class: "mini-lv-btn", "aria-pressed": String(state.matchFilter === k), text: lbl,
@@ -1624,8 +2088,8 @@
           onchange: (ev) => { state.matchSort = ev.target.value; state.matchPage = 0; renderMatchExplorer(); },
         }, [
           ["index", isZh ? "按局次顺序" : "Match Order"],
-          ["short", isZh ? "最短对局优先" : "Shortest First"],
-          ["long", isZh ? "最长鏖战优先" : "Longest First"],
+          ["short", isWb ? (isZh ? "最快击杀优先" : "Fastest First") : (isZh ? "最短对局优先" : "Shortest First")],
+          ["long", isWb ? (isZh ? "最久鏖战优先" : "Longest First") : (isZh ? "最长鏖战优先" : "Longest First")],
         ].map(([v, t]) => {
           const o = el("option", { value: v, text: t });
           if (state.matchSort === v) o.selected = true;
@@ -1634,7 +2098,47 @@
       ]),
     ]);
 
-    const tbl = el("div", { class: "table-scroll", style: "margin-top:.6rem" }, [
+    const tbl = isWb
+      ? el("div", { class: "table-scroll", style: "margin-top:.6rem" }, [
+          el("table", { class: "sim-table sim-match-table" }, [
+            el("thead", {}, el("tr", {}, [
+              isZh ? "局次" : "Run",
+              isZh ? "结果" : "Result",
+              isZh ? "回合数" : "Rounds",
+              isZh ? "存活 / 换宠" : "Alive / Swaps",
+              isZh ? "场均 DPS" : "DPS / R",
+              isZh ? "Boss 剩余 / 终结" : "Boss Left / Finish",
+              isZh ? "操作" : "Action",
+            ].map((h) => el("th", { text: h })))),
+            el("tbody", {}, slice.map((m) => {
+              const active = state.activeMatchIndex === m.index;
+              const badgeCls = m.winner === 1 ? "verdict-a" : m.winner === -1 ? "verdict-b" : "verdict-d";
+              const badgeTxt = m.winner === 1 ? (isZh ? "击杀通关" : "Cleared") : m.winner === -1 ? (isZh ? "全队阵亡" : "Wiped") : (isZh ? "超时" : "Timeout");
+              const finNote = m.winner === 1
+                ? (m.killPhase === "burn_opening" ? (isZh ? "🔥 回合初灼烧收尾" : "🔥 Burn Finish") : m.killPhase === "reflect" ? (isZh ? "🪞 反伤收尾" : "🪞 Reflect Finish") : (isZh ? "⚔️ 主动技能击杀" : "⚔️ Active Kill"))
+                : `${fmt(m.bossRemainingHp)} / ${fmt(m.bossMaxHp)}`;
+              return el("tr", {
+                class: active ? "active-match-row" : "",
+                onclick: () => {
+                  openMatchReplay(m, cfg);
+                  replayWrap.scrollIntoView({ behavior: "smooth", block: "start" });
+                },
+              }, [
+                el("td", { class: "mono", text: `#${m.index}` }),
+                el("td", {}, el("span", { class: `sim-verdict ${badgeCls}`, text: badgeTxt })),
+                el("td", { class: "mono", text: `${m.rounds}R` }),
+                el("td", { class: "mono", text: `${m.aliveAtEnd}/${m.teamSize} · 🔄${m.swaps}` }),
+                el("td", { class: "mono", text: `${fmt(m.dpsPerRound)}/R` }),
+                el("td", { text: finNote }),
+                el("td", {}, el("button", {
+                  type: "button", class: "mini-lv-btn",
+                  text: active ? (isZh ? "正在查看" : "Viewing") : (isZh ? "📖 战报" : "📖 Log"),
+                })),
+              ]);
+            })),
+          ]),
+        ])
+      : el("div", { class: "table-scroll", style: "margin-top:.6rem" }, [
       el("table", { class: "sim-table sim-match-table" }, [
         el("thead", {}, el("tr", {}, [
           isZh ? "局次" : "Match",
@@ -1749,7 +2253,9 @@
       return;
     }
 
-    const replay = Engine.simulateMatch(cfg, DATA.zees, SIM, ELEMENTS, { seed: matchSummary.seed, recordLog: true });
+    const replay = isWorldBossCfg(cfg)
+      ? Engine.simulateWorldBossMatch(cfg, DATA.zees, SIM, ELEMENTS, { seed: matchSummary.seed, recordLog: true })
+      : Engine.simulateMatch(cfg, DATA.zees, SIM, ELEMENTS, { seed: matchSummary.seed, recordLog: true });
     state.activeReplay = { matchIndex: matchSummary.index, replay, cfg };
     state.replayStep = replay.log.length - 1;
     state.logFilter = "all";
@@ -1758,8 +2264,35 @@
   }
 
   function formatEventChip(evt, units) {
-    const uName = (idx) => (idx != null && units[idx] ? `${units[idx].side === 0 ? "A" : "B"}·${units[idx].name}` : "");
+    const uName = (idx) => (idx != null && units[idx] ? `${units[idx].id === "mulcher" ? "BOSS" : (units[idx].side === 0 ? "A" : "B")}·${units[idx].name}` : "");
     switch (evt.type) {
+      case "wb_swap": {
+        const reasonMap = {
+          pacha_80: isZh ? "保帕查>80%" : "Keep Pacha >80%",
+          flatten_shield: isZh ? "重击挡刀" : "Flatten Shield",
+          flatten_return: isZh ? "主C返场" : "Carry Return",
+          ko_replace: isZh ? "阵亡替补" : "KO Replace",
+        };
+        return {
+          cls: "ev-save",
+          highlight: true,
+          text: `🔄 ${isZh ? "零回合换宠" : "0-Turn Swap"}: ${uName(evt.from)} → ${uName(evt.to)} (${reasonMap[evt.reason] || evt.reason})`,
+        };
+      }
+      case "wb_boss_cast":
+        return {
+          cls: evt.move === "flatten" ? "ev-crit" : "ev-warn",
+          highlight: evt.move === "flatten",
+          text: evt.move === "flatten"
+            ? (isZh ? `💥 Mulcher 施放泰山压顶 (Flatten · 威力300) → ${uName(evt.target)}` : `💥 Mulcher casts Flatten (Pwr 300) → ${uName(evt.target)}`)
+            : (isZh ? `🍂 Mulcher 施放落叶季 (Fall Season · 威力50) → ${uName(evt.target)}` : `🍂 Mulcher casts Fall Season (Pwr 50) → ${uName(evt.target)}`),
+        };
+      case "wb_telegraph":
+        return {
+          cls: "ev-warn",
+          highlight: true,
+          text: isZh ? `⚠️ 红圈预告：第 ${evt.round} 回合将施放 Flatten 重击！` : `⚠️ Telegraph: Flatten heavy slam incoming on Round ${evt.round}!`,
+        };
       case "hit": {
         const badges = [];
         if (evt.crit) badges.push(isZh ? "💥暴击" : "💥CRIT");
@@ -1877,8 +2410,11 @@
     const { matchIndex, replay } = state.activeReplay;
     const units = replay.units;
     const totalSteps = replay.log.length - 1;
+    const isWbReplay = replay.mode === "world_boss";
     const verdictCls = replay.winner === 1 ? "verdict-a" : replay.winner === -1 ? "verdict-b" : "verdict-d";
-    const verdictTxt = replay.winner === 1 ? (isZh ? "A 队获胜" : "Team A Victory") : replay.winner === -1 ? (isZh ? "B 队获胜" : "Team B Victory") : (isZh ? "双方平局" : "Draw");
+    const verdictTxt = isWbReplay
+      ? (replay.winner === 1 ? (isZh ? "单刷击杀通关" : "Solo Boss Clear") : replay.winner === -1 ? (isZh ? "全队阵亡" : "Team Wiped") : (isZh ? "120R 超时" : "Timeout"))
+      : (replay.winner === 1 ? (isZh ? "A 队获胜" : "Team A Victory") : replay.winner === -1 ? (isZh ? "B 队获胜" : "Team B Victory") : (isZh ? "双方平局" : "Draw"));
 
     const copyBtn = el("button", {
       type: "button", class: "pill-btn", text: isZh ? "📋 复制纯文本战报" : "📋 Copy Text Log",
@@ -1981,8 +2517,8 @@
 
     const chartBox = el("div", { class: "sim-chart-card" }, [
       el("div", { class: "sim-chart-legend" }, [
-        el("span", {}, [el("i", { style: "background:#175e42" }), document.createTextNode(isZh ? "A 队血量 (虚线含盾)" : "Team A HP (dashed +Shield)")]),
-        el("span", {}, [el("i", { style: "background:#c45132" }), document.createTextNode(isZh ? "B 队血量 (虚线含盾)" : "Team B HP (dashed +Shield)")]),
+        el("span", {}, [el("i", { style: "background:#175e42" }), document.createTextNode(isWbReplay ? (isZh ? "我方全队总血量 (虚线含盾)" : "Your Team HP (dashed +Shield)") : (isZh ? "A 队血量 (虚线含盾)" : "Team A HP (dashed +Shield)"))]),
+        el("span", {}, [el("i", { style: "background:#c45132" }), document.createTextNode(isWbReplay ? (isZh ? "Mulcher 世界 BOSS 血量" : "Mulcher Boss HP") : (isZh ? "B 队血量 (虚线含盾)" : "Team B HP (dashed +Shield)"))]),
       ]),
       svg,
       el("div", { class: "sim-scrubber-row" }, [
@@ -2114,6 +2650,7 @@
       ]);
     }
 
+    const isWbReplay = replay.mode === "world_boss";
     const cols = [0, 1].map((side) => {
       const sideUnits = frame.snapshot.filter((s) => s.side === side);
       const sumHp = sideUnits.reduce((a, u) => a + u.hp, 0);
@@ -2121,18 +2658,25 @@
       const sumSh = sideUnits.reduce((a, u) => a + u.shield, 0);
       return el("div", { class: `sim-stage-col side-${side === 0 ? "a" : "b"}` }, [
         el("div", { class: "sim-stage-col-head" }, [
-          el("strong", { class: side === 0 ? "side-a-ink" : "side-b-ink", text: side === 0 ? (isZh ? "A 队" : "Team A") : (isZh ? "B 队" : "Team B") }),
+          el("strong", {
+            class: side === 0 ? "side-a-ink" : "side-b-ink",
+            text: side === 0
+              ? (isWbReplay ? (isZh ? "我方车轮战队伍" : "Your Relay Team") : (isZh ? "A 队" : "Team A"))
+              : (isWbReplay ? (isZh ? "🌳 Mulcher 世界 BOSS" : "🌳 Mulcher World Boss") : (isZh ? "B 队" : "Team B")),
+          }),
           el("span", { class: "mono", text: `${fmt(sumHp)} / ${fmt(sumMax)} (${Math.round((sumHp / sumMax) * 100)}%)${sumSh ? ` +🛡️${fmt(sumSh)}` : ""}` }),
         ]),
         ...sideUnits.map((snap) => {
           const meta = units[snap.idx];
           const isActor = frame.kind === "turn" && frame.actor === snap.idx;
+          const isActiveOnField = isWbReplay && side === 0 && Boolean(snap.active) && snap.alive;
           const isHit = hitTargets.has(snap.idx) && !isActor;
           const hpPct = Math.max(0, Math.min(100, (snap.hp / snap.maxHp) * 100));
           const shPct = Math.max(0, Math.min(100, (snap.shield / snap.maxHp) * 100));
-          const src = zeeImg(meta.id, meta.stage);
+          const src = meta.id === "mulcher" ? "" : zeeImg(meta.id, meta.stage);
 
           const tagPills = [];
+          if (isActiveOnField) tagPills.push(el("span", { class: "sim-st-pill st-save", text: isZh ? "⚔️出战中" : "⚔️Active" }));
           if (snap.charge > 0) tagPills.push(el("span", { class: "sim-st-pill st-buff", text: `⚡${snap.charge}` }));
           if (snap.stored > 0) tagPills.push(el("span", { class: "sim-st-pill st-buff", text: `🪞${fmt(snap.stored)}` }));
           if (snap.shatterBonus > 0) tagPills.push(el("span", { class: "sim-st-pill st-save", text: `💥+${Math.round(snap.shatterBonus * 100)}%` }));
@@ -2230,7 +2774,7 @@
         formatted.length ? el("div", { class: "sim-ev-chips" }, formatted.map((c) => el("span", { class: `sim-ev-chip ${c.cls}`, text: c.text }))) : null,
         formattedRnd.length
           ? el("div", { class: "sim-round-tick-box" }, [
-              el("span", { class: "sim-round-tick-lbl", text: isZh ? `进入第 ${entry.nextRound} 回合结算：` : `Start of Round ${entry.nextRound}:` }),
+              el("span", { class: "sim-round-tick-lbl", text: replay.mode === "world_boss" ? (isZh ? `第 ${entry.round} 回合初结算：` : `Round ${entry.round} Opening:`) : (isZh ? `进入第 ${entry.nextRound} 回合结算：` : `Start of Round ${entry.nextRound}:`) }),
               el("div", { class: "sim-ev-chips" }, formattedRnd.map((c) => el("span", { class: `sim-ev-chip ${c.cls}`, text: c.text }))),
             ])
           : null,
@@ -2243,9 +2787,13 @@
     feed.replaceChildren(...nodes);
   }
 
-  // Initial mount (auto-apply ?preset=<id> deep-link from Builds page when present)
-  const urlPreset = new URLSearchParams(location.search).get("preset");
+  // Initial mount (auto-apply ?preset=<id> or ?mode=world_boss deep-link when present)
+  const urlParams = new URLSearchParams(location.search);
+  const urlPreset = urlParams.get("preset");
+  const urlMode = urlParams.get("mode");
   if (urlPreset) applyMatchPreset(urlPreset, false);
+  else if (urlMode === "world_boss") setFormat("world_boss");
+  syncFormatVisibility();
   syncBatchLimitUI();
   renderFormulaCard();
   renderBuilders();

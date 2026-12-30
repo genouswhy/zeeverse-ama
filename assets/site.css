@@ -1845,6 +1845,81 @@ tbody tr:last-child td { border-bottom: 0; }
   .sim-calc-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
+/* ===== Solo World Boss (Mulcher) Card & 1-5 Relay Roster Controls ===== */
+.sim-wb-add-row {
+  margin-top: .65rem;
+  display: flex;
+  justify-content: center;
+}
+.sim-slot-del {
+  padding: .15rem .4rem;
+  color: var(--danger-ink);
+  flex-shrink: 0;
+}
+.sim-wb-boss-card {
+  display: flex;
+  flex-direction: column;
+  gap: .85rem;
+}
+.sim-wb-stat-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .45rem;
+}
+.sim-wb-box {
+  background: var(--paper);
+  border: 1px solid var(--line-soft);
+  border-radius: 10px;
+  padding: .7rem .85rem;
+}
+.sim-wb-box h3 {
+  margin: 0 0 .45rem;
+  font-size: .88rem;
+  color: var(--ink);
+}
+.sim-wb-moves {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .5rem;
+}
+.sim-wb-move {
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  border-radius: 8px;
+  padding: .5rem .65rem;
+}
+.sim-wb-move.heavy {
+  border-color: rgba(196, 81, 50, .45);
+}
+.sim-wb-move-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .35rem;
+  flex-wrap: wrap;
+  margin-bottom: .25rem;
+  font-size: .82rem;
+}
+.sim-wb-move p {
+  margin: 0;
+  font-size: .76rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+.sim-wb-rules {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: .8rem;
+  color: var(--muted);
+  line-height: 1.55;
+  display: flex;
+  flex-direction: column;
+  gap: .25rem;
+}
+@media (max-width: 720px) {
+  .sim-wb-stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sim-wb-moves { grid-template-columns: 1fr; }
+}
+
 .sim-toolbar { display: flex; flex-direction: column; gap: .7rem; }
 .sim-toolbar-row { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; justify-content: space-between; }
 .sim-run-row { padding-top: .6rem; border-top: 1px solid var(--line-soft); }

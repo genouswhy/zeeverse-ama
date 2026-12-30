@@ -1852,11 +1852,11 @@ def battle_simulator_page(
     return f"""<main class="wrap tool-page" id="main">
 <section class="hero">
   <div class="hero-top">
-    <p class="kicker">Zeeverse · {"3v3 / 5v5 战斗模拟器" if is_zh else "3v3 / 5v5 Battle Simulator"}</p>
-    <span class="patch-pill">v{CURRENT_PATCH} · 27 Zees · 7-Slot Gear</span>
+    <p class="kicker">Zeeverse · {"3v3 / 5v5 / 单刷世界 BOSS 模拟器" if is_zh else "3v3 / 5v5 / Solo World Boss Simulator"}</p>
+    <span class="patch-pill">v{CURRENT_PATCH} · 27 Zees · Mulcher Solo · 7-Slot Gear</span>
   </div>
-  <h1>{"Zee 阵容、装备面板与自动战斗模拟器" if is_zh else "Zee Lineup, Equipped Panel & Auto-Battle Simulator"}</h1>
-  <p class="intro">{"自由搭配双方 7 槽萨满装备、3v3 或 5v5 出战阵容及每只 Zee 的等级与 4 词条 Power Up（词条等级 0–20），实时查看叠加装备后的最终面板；支持从普通自动到聪明手操等多档电脑对手单局与批量模拟（最高 1,000 局），任意一局均可回看血量护盾曲线与逐手战斗日志。" if is_zh else "Configure both sides' 7-slot Shaman gear, 3v3 or 5v5 teams, Zee levels, and 4-Trait Power Ups (Trait Lv.0–20) to preview live equipped panels. Run single or batch simulations (up to 1,000 matches) against Auto-Play through Smart Manual or Master AI opponents, and inspect HP curves and turn-by-turn logs."}</p>
+  <h1>{"Zee 阵容、装备面板与战斗模拟器（含单刷世界 BOSS）" if is_zh else "Zee Lineup, Equipped Panel & Battle Simulator (incl. Solo World Boss)"}</h1>
+  <p class="intro">{"自由搭配双方 7 槽萨满装备、3v3 / 5v5 对战或 1–5 宠车轮战单刷世界 BOSS（Mulcher），支持 4 词条 Power Up（Lv.0–20）与实时伤害公式试算；支持零回合换宠策略、多档电脑对手单局与批量模拟（最高 1,000 局），任意一局均可回看血量护盾曲线与逐手战报。" if is_zh else "Configure 7-slot Shaman gear, 3v3 / 5v5 battles or 1–5 Zee solo relay vs World Boss (Mulcher), 4-Trait Power Ups (Lv.0–20), and live damage formula calculations. Test zero-turn swap policies, run up to 1,000 batch matches, and inspect HP curves and turn-by-turn logs."}</p>
   <div class="alert-banner info" style="margin-top:.85rem;margin-bottom:0">
     {"💡 模拟规则说明（v1.21.2）：内置全部 27 种 Zee 的技能与 1.21.0+ 装备/套装机制（灵魂免死 10%、大脚怪 40% 破盾爆、灵魂锤 <50% +60% 攻、宝藏普攻穿防 25%、狐花 10% 技能闪避、审判每轮均血、号角 25% 攻防交替、暗影/帕查/乌瓦齐/乌鲁米/主机/鸟人套等）；所有计算都在你的浏览器里完成，无需登录或连接钱包。" if is_zh else "💡 Battle Rules (v1.21.2): Models all 27 Zee kits and live v1.21.0+ gear/set mechanics (Soulkeeper 10% save, Sasquatch 40% shield shatter, Mace +60% execute, Treasure 25% basic pierce, Foxblossom 10% skill dodge, Judicator HP equalize, Nina ±25% stance swap, Umbra/Pacha/Uwatsi/Ullumi/Mainframe/Bird sets). Runs 100% locally in your browser—no login or wallet needed."}
   </div>
