@@ -1,9 +1,9 @@
 {
   "verified_patch": "1.21.2",
-  "verified_date": "2026-12-29",
+  "verified_date": "2026-12-30",
   "methodology": {
-    "enemy_zh": "敌方为游戏内自动战斗（Heist 守军享 +20% 面板加成）；入门与进阶档零稀缺创世传奇",
-    "enemy_en": "Opponents run Auto-Play (Heist defenders get +20% stats); Entry & Mid use zero scarce Legendaries",
+    "enemy_zh": "敌方为游戏内自动战斗（Heist 守军享 +20% 面板加成）；全页零神话 Zee（不强求市场几乎买不到的 Inti/Yutu/Karu/Sacred Inaji），入门与进阶档另保零稀缺创世传奇装备",
+    "enemy_en": "Opponents run Auto-Play (Heist defenders get +20% stats); zero Mythic Zees across all builds (no virtually unbuyable Inti/Yutu/Karu/Sacred Inaji), and Entry & Mid also use zero scarce Legendaries",
     "player_zh": "每套 3v3 / 5v5 方案均同步对比「手操（有经验玩家思路：集火、控场与奶盾时机）」与「自动」两种模式（各 400–500 场同种子模拟）",
     "player_en": "Every 3v3 / 5v5 build compares Manual (experienced player focus & skill timing) vs Auto side-by-side (400–500 matched runs each)",
     "mulcher_zh": "Mulcher 为强制自动（无法手选技能），按单宠上场与零回合切宠规则每套模拟 300 场",
@@ -14,8 +14,8 @@
       "id": "dungeons",
       "zh": "地牢推图 & 练级",
       "en": "Dungeons & Leveling",
-      "desc_zh": "对比「手操 vs 自动」胜率与回合数：Lv.50 主线白送稳推、蛋池速刷/半自动、Lv.76 零传奇暗影 5v5 与 Lv.86 高阶顶配速推。",
-      "desc_en": "Manual vs Auto win rates & turns: Lv.50 Free Starter 3v3, Fast/Semi-Auto Taka 3v3, Lv.76 Zero-Legendary Umbra 5v5 & Lv.86 Endgame."
+      "desc_zh": "对比「手操 vs 自动」胜率与回合数：Lv.50 主线白送稳推、蛋池速刷/半自动、Lv.76 零传奇暗影 5v5 与 Lv.86 零神话高阶速推。",
+      "desc_en": "Manual vs Auto win rates & turns: Lv.50 Free Starter 3v3, Fast/Semi-Auto Taka 3v3, Lv.76 Zero-Legendary Umbra 5v5 & Lv.86 Zero-Mythic Endgame."
     },
     {
       "id": "mulcher",
@@ -28,15 +28,15 @@
       "id": "heist_attack",
       "zh": "Heist 进攻 (3v3)",
       "en": "Heist Attack (3v3)",
-      "desc_zh": "覆盖稳血控盾、速战清增益、进阶纯蛋池、进阶浪人 84.8% 与高阶顶配——挂自动进攻胜率暴跌 54%–63%，强烈建议手操集火！",
-      "desc_en": "Covers Control Tank, Fast Dispel, Mid Standard-Pool, Mid Ronin (84.8%) & Endgame—Auto raids drop 54%–63% WR, so always play manually!"
+      "desc_zh": "覆盖稳血控盾、速战清增益、进阶纯蛋池、进阶浪人 84.8% 与高阶零神话顶配——挂自动进攻胜率暴跌 54%–63%，强烈建议手操集火！",
+      "desc_en": "Covers Control Tank, Fast Dispel, Mid Standard-Pool, Mid Ronin (84.8%) & Zero-Mythic Endgame—Auto raids drop 54%–63% WR, so always play manually!"
     },
     {
       "id": "heist_defense",
       "zh": "Heist 防守 (3v3)",
       "en": "Heist Defense (3v3)",
-      "desc_zh": "守库在游戏内固定为自动托管 (+20%)，提供平民快攻、进阶纯蛋池 74.8%、进阶浪人反伤、高阶攻守一体续航与极速号角 5 套差异化防阵。",
-      "desc_en": "Vault defense is always Auto (+20%) in-game: 5 distinct setups from Budget Pressure and Mid Standard-Pool (74.8%) to Endgame Sustain & Nina Burst."
+      "desc_zh": "守库在游戏内固定为自动托管 (+20%)，提供平民快攻、进阶纯蛋池 74.8%、进阶浪人反伤、高阶浪人灵魂盾与双 Matoka 极速号角 5 套零神话防阵。",
+      "desc_en": "Vault defense is always Auto (+20%) in-game: 5 zero-Mythic setups from Budget Pressure and Mid Standard-Pool (74.8%) to Endgame Ronin Shield & 2×Matoka Nina Burst."
     }
   ],
   "builds": [
@@ -572,17 +572,17 @@
       "id": "dungeon-endgame",
       "mode": "dungeons",
       "tier": "endgame",
-      "tier_zh": "高阶 · 稀缺传奇 5v5",
-      "tier_en": "Endgame · Scarce Leg 5v5",
-      "title_zh": "暗影高阶极速压制队（圣浪人 + 创世三核 · 稀缺传奇顶配）",
-      "title_en": "Endgame Speed-Clear Squad (Sacred Inaji + Genesis · Scarce Legendaries)",
-      "summary_zh": "顶配竞速上限参考（全套创世传奇，单件全服仅 22–26 件、OpenSea 长期缺货）：单波精英手操仅 10.1 手秒推（自动 17.1 手）。",
-      "summary_en": "Endgame ceiling reference (ultra-scarce Genesis Legendaries, ~22–26 supply each, rarely listed): clears single-wave Lv.92–95 elites in 10.1t Manual / 17.1t Auto.",
+      "tier_zh": "高阶 · 零神话 Zee 5v5",
+      "tier_en": "Endgame · Zero-Mythic 5v5",
+      "title_zh": "暗影高阶极速压制队（普通浪人 + 0.1 ETH 三宠 · 零神话 Zee）",
+      "title_en": "Endgame Speed-Clear Squad (Inaji + 0.1 ETH Trio · Zero Mythics)",
+      "summary_zh": "全队零神话 Zee（无需市场几乎买不到的 Inti/Yutu/Karu/Sacred Inaji）：普通浪人 Inaji + Matoka/Niska/Shukti + Zoomba 配顶配传奇装，单波精英手操 11.2 手秒推（自动 18.4 手）。",
+      "summary_en": "Zero Mythic Zees needed (no virtually unbuyable Inti/Yutu/Karu/Sacred Inaji): regular Inaji + Matoka/Niska/Shukti + Zoomba in Endgame Legendaries clears Lv.92–95 elites in 11.2t Manual / 18.4t Auto.",
       "evidence": {
         "win_rate_zh": "手操 100.0% · 自动 100.0%",
         "win_rate_en": "Manual 100.0% · Auto 100.0%",
-        "metric_zh": "手操 10.1 手 · 自动 17.1 手",
-        "metric_en": "Manual 10.1t · Auto 17.1t",
+        "metric_zh": "手操 11.2 手 · 自动 18.4 手",
+        "metric_en": "Manual 11.2t · Auto 18.4t",
         "modes": [
           {
             "kind": "manual",
@@ -590,8 +590,8 @@
             "label_en": "Manual",
             "value_zh": "100.0% (400/400)",
             "value_en": "100.0% (400/400)",
-            "detail_zh": "10.1 手 · 5.00/5 满员",
-            "detail_en": "10.1t · 5.00/5 alive"
+            "detail_zh": "11.2 手 · 5.00/5 满员",
+            "detail_en": "11.2t · 5.00/5 alive"
           },
           {
             "kind": "auto",
@@ -599,19 +599,19 @@
             "label_en": "Auto",
             "value_zh": "100.0% (400/400)",
             "value_en": "100.0% (400/400)",
-            "detail_zh": "17.1 手 · 5.00/5 满员",
-            "detail_en": "17.1t · 5.00/5 alive"
+            "detail_zh": "18.4 手 · 5.00/5 满员",
+            "detail_en": "18.4t · 5.00/5 alive"
           }
         ],
-        "benchmark_zh": "Lv.86 顶配跨级挑战 4 组 Lv.92–95 5v5 单波精英（各模拟 100 场）",
-        "benchmark_en": "Lv.86 endgame team vs 4× Lv.92–95 5v5 single-wave elites (100 runs each)",
+        "benchmark_zh": "Lv.86 零神话顶配跨级挑战 4 组 Lv.92–95 5v5 单波精英（各模拟 100 场）",
+        "benchmark_en": "Lv.86 zero-Mythic endgame squad vs 4× Lv.92–95 5v5 single-wave elites (100 runs each)",
         "sim_preset": "build_dungeon_endgame"
       },
       "zees": [
         {
-          "id": "sacred-inaji",
-          "role_zh": "半伤嘲讽反伤+充能主坦",
-          "role_en": "Reflect Taunt + Surge Tank",
+          "id": "inaji",
+          "role_zh": "普通浪人·半伤嘲讽反伤+充能主坦",
+          "role_en": "Regular Ronin · Reflect Taunt + Surge",
           "traits": [
             {
               "stat": "hp",
@@ -634,9 +634,9 @@
           "traits_en": "2HP+2DMG L20"
         },
         {
-          "id": "inti",
-          "role_zh": "抢速窃益+群体清增益",
-          "role_en": "Speed Lead + Buff Steal",
+          "id": "matoka",
+          "role_zh": "火系点晕+全队灼烧压血（无此蛋换 Rako）",
+          "role_en": "Fire Stun + AoE Burn (Alt: Rako)",
           "traits": [
             {
               "stat": "dmg",
@@ -659,9 +659,9 @@
           "traits_en": "3DMG+1SPD L20"
         },
         {
-          "id": "yutu",
-          "role_zh": "弹射眩晕+全队灼烧压血",
-          "role_en": "Bounce Stun + Team Burn",
+          "id": "niska",
+          "role_zh": "水系群攻削攻+连击破防（无此蛋换 Chomp）",
+          "role_en": "Water AoE Weaken + Shred (Alt: Chomp)",
           "traits": [
             {
               "stat": "dmg",
@@ -684,9 +684,9 @@
           "traits_en": "3DMG+1SPD L20"
         },
         {
-          "id": "karu",
-          "role_zh": "高额吸血单群收割核",
-          "role_en": "50% Leech Sweeper",
+          "id": "shukti",
+          "role_zh": "草系多段吸血+全体降防（无此蛋换 Taka）",
+          "role_en": "Grass Multi-Hit Leech + AoE Shred (Alt: Taka)",
           "traits": [
             {
               "stat": "dmg",
@@ -710,8 +710,8 @@
         },
         {
           "id": "zoomba",
-          "role_zh": "Zuulu 群奶净化稳盘",
-          "role_en": "Zuulu Cleanse/Heal Anchor",
+          "role_zh": "Zuulu 群奶净化稳盘（多波连战必备）",
+          "role_en": "Zuulu Cleanse/Heal Anchor (Multi-Wave Safety)",
           "traits": [
             {
               "stat": "hp",
@@ -762,14 +762,14 @@
         }
       ],
       "tips_zh": [
-        "门槛提示：本套 5 件创世传奇全服总量均仅约 22–26 件、OpenSea 长期无现货（历史成交单件数百美元起），未凑齐请直接用上方零传奇暗影/狐花史诗套稳刷。",
-        "速度差距体感：手操与自动都能 100% 满员过图，但手操清波只需 10.1 手，比挂自动（17.1 手）快了约 1.7 倍。",
-        "无创世三神（Inti/Yutu/Karu）的顶配替补：Matoka+Niska+Shukti+Zoomba+Sacred Inaji（同样双模式 100% 满员，手操 11.6 手 / 自动 19.4 手）。"
+        "为什么不用神话 Zee？Inti / Yutu / Karu / Sacred Inaji 属全服极稀缺神话资产、公开市场基本买不到；本套全员可实际入手，手操 11.2 手 / 自动 18.4 手双 100% 满员（仅比全神话理论上限 9.7 手慢 1.5 手）。装备栏 5 件创世传奇全服仅约 22–26 件、OpenSea 长期缺货，未凑齐请直接用上方零传奇暗影自制套稳刷。",
+        "零 0.1 ETH 蛋的更亲民平替：只留 1 只普通 Inaji 配常规宠「Inaji + Rako + Chomp + Taka + Zoomba」同样双模式 100% 满员（手操 15.9 手 / 自动 25.7 手）；全常规蛋池「Drax + Rako + Chomp + Taka + Zoomba」也是双 100% 满员（手操 18.0 手 / 自动 27.5 手）。",
+        "极限单波竞速变体：若只看单波爆发可把 Zoomba 换成 Taka（4 群攻一轮 4.5 手清屏 / 自动 15.9 手），但多波连战仍建议保留 Zoomba 稳血驱散。"
       ],
       "tips_en": [
-        "Scarcity note: Each Genesis Legendary here has ~22–26 total supply and is frequently unlisted on OpenSea (hundreds of USD+ last sales). Use the Zero-Legendary Mid Epic build above until you own them.",
-        "Manual vs Auto feel: both clear 100% full-alive, but manual clears in 10.1t vs 17.1t on Auto (~1.7× faster).",
-        "Non-Genesis endgame alt: Matoka+Niska+Shukti+Zoomba+Sacred Inaji clears both modes 100% full-alive (Manual 11.6t / Auto 19.4t)."
+        "Why zero Mythic Zees? Inti, Yutu, Karu, and Sacred Inaji are virtually unbuyable on public markets. This obtainable lineup still clears 100% full-alive in 11.2t Manual / 18.4t Auto (only ~1.5t behind the theoretical full-Mythic ceiling of 9.7t). Each Genesis Legendary here has ~22–26 total supply and is rarely listed—use the Zero-Legendary Mid Epic build above until you own them.",
+        "Zero 0.1 ETH egg alternatives: Inaji + Rako + Chomp + Taka + Zoomba clears 100% full-alive in both modes (Manual 15.9t / Auto 25.7t), and standard-pool Drax + Rako + Chomp + Taka + Zoomba also clears 100% (Manual 18.0t / Auto 27.5t).",
+        "Single-wave speed twist: swapping Zoomba for Taka enables 1-round 4.5t AoE wipes (Auto 15.9t), though keeping Zoomba is safer across multi-wave runs."
       ]
     },
     {
@@ -1887,39 +1887,39 @@
       "id": "heist-atk-endgame",
       "mode": "heist_attack",
       "tier": "endgame",
-      "tier_zh": "高阶 · 稀缺传奇 85.4%",
-      "tier_en": "Endgame · Scarce Leg 85.4%",
-      "title_zh": "顶配 3v3 全能破防王（Zoomba + Yutu + Sacred Inaji · 稀缺传奇）",
-      "title_en": "Endgame Meta Vault Breaker (Zoomba + Yutu + Sacred Inaji · Scarce Leg)",
-      "summary_zh": "面对 5 套主流高阶 +20% 顶配守军，手操高达 85.4%（自动仅 31.0%），哪怕神装满配挂自动也只赢 3 成！",
-      "summary_en": "Breaks 5 meta Lv.99 +20% Legendary vaults at 85.4% Manual vs just 31.0% on Auto—even endgame gear needs manual focus fire.",
+      "tier_zh": "高阶 · 零神话 70.2%",
+      "tier_en": "Endgame · Zero-Mythic 70.2%",
+      "title_zh": "顶配 3v3 全能破防王（Zoomba + Niska + Inaji · 零神话 Zee）",
+      "title_en": "Endgame Meta Vault Breaker (Zoomba + Niska + Inaji · Zero Mythics)",
+      "summary_zh": "全队零神话 Zee（无需买不到的 Yutu / Sacred Inaji）：普通浪人 Inaji + Niska 削攻破防 + Zoomba 群奶，面对 5 套主流高阶 +20% 顶配守军手操高达 70.2%（挂自动仅 13.0%）！",
+      "summary_en": "Zero Mythic Zees (no unbuyable Yutu / Sacred Inaji): regular Inaji + Niska debuff carry + Zoomba clears 5 meta Lv.99 +20% Legendary vaults at 70.2% Manual vs just 13.0% on Auto!",
       "evidence": {
-        "win_rate_zh": "手操 85.4% · 自动 31.0%",
-        "win_rate_en": "Manual 85.4% · Auto 31.0%",
-        "metric_zh": "手操 27.5 手 · 自动 26.7 手",
-        "metric_en": "Manual 27.5t · Auto 26.7t",
+        "win_rate_zh": "手操 70.2% · 自动 13.0%",
+        "win_rate_en": "Manual 70.2% · Auto 13.0%",
+        "metric_zh": "手操 34.6 手 · 自动 29.5 手",
+        "metric_en": "Manual 34.6t · Auto 29.5t",
         "modes": [
           {
             "kind": "manual",
             "label_zh": "手操",
             "label_en": "Manual",
-            "value_zh": "85.4% (427/500)",
-            "value_en": "85.4% (427/500)",
-            "detail_zh": "27.5 手 · 2.84/3 存活",
-            "detail_en": "27.5t · 2.84/3 alive"
+            "value_zh": "70.2% (351/500)",
+            "value_en": "70.2% (351/500)",
+            "detail_zh": "34.6 手 · 2.69/3 存活",
+            "detail_en": "34.6t · 2.69/3 alive"
           },
           {
             "kind": "auto",
             "label_zh": "自动",
             "label_en": "Auto",
-            "value_zh": "31.0% (155/500)",
-            "value_en": "31.0% (155/500)",
-            "detail_zh": "26.7 手 · 2.49/3 存活",
-            "detail_en": "26.7t · 2.49/3 alive"
+            "value_zh": "13.0% (65/500)",
+            "value_en": "13.0% (65/500)",
+            "detail_zh": "29.5 手 · 2.40/3 存活",
+            "detail_en": "29.5t · 2.40/3 alive"
           }
         ],
-        "benchmark_zh": "Lv.99 顶配进攻队 vs 5 套主流高阶 +20% 自动守军（各模拟 100 场）",
-        "benchmark_en": "Lv.99 Scarce-Legendary raiders vs 5× Meta +20% Auto vaults (100 runs each)",
+        "benchmark_zh": "Lv.99 零神话顶配进攻队 vs 5 套主流高阶 +20% 自动守军（各模拟 100 场）",
+        "benchmark_en": "Lv.99 Zero-Mythic Endgame raiders vs 5× Meta +20% Auto vaults (100 runs each)",
         "sim_preset": "build_heist_atk_endgame"
       },
       "zees": [
@@ -1949,9 +1949,9 @@
           "traits_en": "4HP L20"
         },
         {
-          "id": "yutu",
-          "role_zh": "弹射点晕+全队灼烧压血线",
-          "role_en": "Bounce Stun + Team Burn",
+          "id": "niska",
+          "role_zh": "水系群攻降攻+连击破防（无 Niska 换 Inaji/Matoka）",
+          "role_en": "Water AoE Weaken + Shred (Alt: Inaji/Matoka)",
           "traits": [
             {
               "stat": "dmg",
@@ -1974,9 +1974,9 @@
           "traits_en": "3DMG+1SPD L20"
         },
         {
-          "id": "sacred-inaji",
-          "role_zh": "半伤嘲讽反伤+充能爆发核",
-          "role_en": "Reflect Taunt + Surge Carry",
+          "id": "inaji",
+          "role_zh": "普通浪人·半伤嘲讽反伤+充能爆发核",
+          "role_en": "Regular Ronin · Reflect Taunt + Surge Carry",
           "traits": [
             {
               "stat": "hp",
@@ -2027,14 +2027,14 @@
         }
       ],
       "tips_zh": [
-        "稀缺度提醒：本套 5 件创世传奇全服仅约 22–26 件且 OpenSea 长期缺货；日常打普通/中阶金库请优先使用上方零传奇暗影自制续航队。",
-        "对比旧版：旧推荐 Inti+Yutu+Rako（配号角）同池仅手操 36.6% / 自动 14.4%；本套手操高出 +48.8% 至 85.4%。",
-        "追求更短回合可选「Inti + Yutu + Sacred Inaji」（手操 61.2% · 22.9 手 / 自动 25.6%）。"
+        "零神话 Zee + 装备提醒：彻底剔除市场买不到的 Yutu / Sacred Inaji；5 件创世传奇全服仅约 22–26 件且 OpenSea 长期缺货，日常推普通/中阶金库请优先使用上方零传奇暗影浪人队（84.8%）。",
+        "零 0.1 ETH 蛋平替：没有 Niska 时，「双 Inaji + Zoomba」同池手操高达 67.2%（42.5 手 / 自动 17.8%）；只有 1 只普通 Inaji 也可搭 Matoka（65.4%）或免费 Chomp（59.2%）。",
+        "副手优选灵魂之盾：同阵容戴灵魂之盾手操 70.2% 稳压戴号角 Nina（63.4%），且与下方「高阶浪人灵魂盾防阵」完全共用一身装备，免去来回换装。"
       ],
       "tips_en": [
-        "Scarcity note: All 5 Genesis Legendaries here have ~22–26 total supply and are rarely listed; use the Zero-Legendary Umbra Mid build above for everyday raids.",
-        "Big upgrade: old Inti+Yutu+Rako (with Nina) scored only 36.6% Manual / 14.4% Auto vs. the same 5 meta vaults; this lineup reaches 85.4% Manual.",
-        "For faster clears, Inti+Yutu+Sacred Inaji finishes in 22.9t at 61.2% Manual / 25.6% Auto."
+        "Zero Mythic Zees & gear note: drops unbuyable Yutu / Sacred Inaji completely. All 5 Genesis Legendaries here have ~22–26 total supply and are rarely listed; use the Zero-Legendary Umbra Ronin Mid build above (84.8%) for everyday raids.",
+        "Zero 0.1 ETH egg alts: without Niska, 2×Inaji + Zoomba still reaches 67.2% Manual (42.5t / 17.8% Auto); with 1 Inaji, Matoka (65.4%) or free Chomp (59.2%) also work well.",
+        "Shield beats Nina here: Shield of Souls hits 70.2% Manual vs 63.4% with Nina Wach'a and shares the exact same 5-piece loadout as the Endgame Ronin Shield Defense below."
       ]
     },
     {
@@ -2529,48 +2529,48 @@
       "id": "heist-def-endgame-sustain",
       "mode": "heist_defense",
       "tier": "endgame",
-      "tier_zh": "高阶 · 攻守一体 72.8%",
-      "tier_en": "Endgame · Dual-Use 72.8%",
-      "title_zh": "顶配攻守一体反伤续航阵（Sacred Inaji + Yutu + Zoomba · 灵魂之盾）",
-      "title_en": "Endgame Dual-Use Reflect Sustain Vault (Sacred Inaji + Yutu + Zoomba · Shield)",
-      "summary_zh": "8 套高阶广池（含 2 套 Squill 反奶与清增益攻方）守率第一：抗手操高达 72.8%、抗自动 94.9%，且与「Heist 进攻高阶」完全共用一套 3 宠 + 5 装，省掉号角 Nina！",
-      "summary_en": "#1 across a broad 8-raider endgame pool (including 2× Squill anti-heal & dispel teams): holds 72.8% vs Manual and 94.9% vs Auto—sharing the exact same 3 Zees & 5 gear as Endgame Attack!",
+      "tier_zh": "高阶 · 零神话盾阵 53.6%",
+      "tier_en": "Endgame · Ronin Shield 53.6%",
+      "title_zh": "顶配无重复蛋反伤灵魂盾阵（Inaji + Matoka + Niska · 零神话 Zee）",
+      "title_en": "Endgame No-Dupe Ronin Shield Vault (Inaji + Matoka + Niska · Zero Mythics)",
+      "summary_zh": "零神话 Zee + 零重复稀缺蛋：直接复用 5v5 暗影队与进攻队练好的普通 Inaji + Matoka + Niska，全程戴灵魂之盾免换号角，8 套广池（含 2 套 Squill）抗手操 53.6% / 抗自动 94.1%！",
+      "summary_en": "Zero Mythic Zees & zero duplicate rare eggs: reuses regular Inaji + Matoka + Niska from your 5v5 & Attack roster in Shield of Souls (no Nina needed) to hold 53.6% vs 8 elite Manual raiders (incl. 2× Squill) and 94.1% vs Auto!",
       "evidence": {
-        "win_rate_zh": "抗手操 72.8% · 抗自动 94.9%",
-        "win_rate_en": "vs Manual 72.8% · vs Auto 94.9%",
-        "metric_zh": "抗手操 29.1 手 · 抗自动 24.6 手",
-        "metric_en": "vs Manual 29.1t · vs Auto 24.6t",
+        "win_rate_zh": "抗手操 53.6% · 抗自动 94.1%",
+        "win_rate_en": "vs Manual 53.6% · vs Auto 94.1%",
+        "metric_zh": "抗手操 28.5 手 · 抗自动 23.3 手",
+        "metric_en": "vs Manual 28.5t · vs Auto 23.3t",
         "modes": [
           {
             "kind": "manual",
             "label_zh": "抗手操攻方",
             "label_en": "vs Manual Raider",
-            "value_zh": "72.8% (582/800)",
-            "value_en": "72.8% (582/800)",
-            "detail_zh": "29.1 手 · 2.56/3 存活",
-            "detail_en": "29.1t · 2.56/3 alive"
+            "value_zh": "53.6% (429/800)",
+            "value_en": "53.6% (429/800)",
+            "detail_zh": "28.5 手 · 2.40/3 存活",
+            "detail_en": "28.5t · 2.40/3 alive"
           },
           {
             "kind": "auto",
             "label_zh": "抗自动攻方",
             "label_en": "vs Auto Raider",
-            "value_zh": "94.9% (759/800)",
-            "value_en": "94.9% (759/800)",
-            "detail_zh": "24.6 手 · 2.92/3 存活",
-            "detail_en": "24.6t · 2.92/3 alive"
+            "value_zh": "94.1% (753/800)",
+            "value_en": "94.1% (753/800)",
+            "detail_zh": "23.3 手 · 2.88/3 存活",
+            "detail_en": "23.3t · 2.88/3 alive"
           }
         ],
-        "mode_note_zh": "注：游戏内金库防守固定为自动托管（无法手操守库），上述为遭遇 8 套高阶攻方（含 2 套 Squill 反奶与 Taka 清增益队）的广池实测。",
-        "mode_note_en": "Note: Vault defense is always Auto in-game; tested against 8 elite raiders including 2× Squill anti-heal and Taka dispel squads.",
-        "benchmark_zh": "Lv.99 顶配自动守军 (+20%) vs 8 套高阶攻方（含 2 套 Squill 反奶，各 100 场）",
-        "benchmark_en": "Lv.99 Endgame Auto Vault (+20%) vs 8× Elite raiders (incl. 2× Squill, 100 runs each)",
+        "mode_note_zh": "注：游戏内金库防守固定为自动托管（无法手操守库），上述为遭遇 8 套零神话高阶攻方（含 2 套 Squill 反奶与 Taka 清增益队）的广池实测。",
+        "mode_note_en": "Note: Vault defense is always Auto in-game; tested against 8 zero-Mythic elite raiders including 2× Squill anti-heal and Taka dispel squads.",
+        "benchmark_zh": "Lv.99 零神话自动守军 (+20%) vs 8 套高阶攻方（含 2 套 Squill 反奶，各 100 场）",
+        "benchmark_en": "Lv.99 Zero-Mythic Auto Vault (+20%) vs 8× Elite raiders (incl. 2× Squill, 100 runs each)",
         "sim_preset": "build_heist_def_endgame_sustain"
       },
       "zees": [
         {
-          "id": "sacred-inaji",
-          "role_zh": "半伤嘲讽反伤+充能核心",
-          "role_en": "Reflect Taunt + Surge Anchor",
+          "id": "inaji",
+          "role_zh": "普通浪人·半伤嘲讽反伤+充能核心",
+          "role_en": "Regular Ronin · Reflect Taunt + Surge",
           "traits": [
             {
               "stat": "hp",
@@ -2593,9 +2593,9 @@
           "traits_en": "2HP+2DMG L20"
         },
         {
-          "id": "yutu",
-          "role_zh": "弹射点晕+全队灼烧压血",
-          "role_en": "Bounce Stun + Team Burn",
+          "id": "matoka",
+          "role_zh": "火系点晕+全队灼烧压血（有 2 只可换双 Matoka）",
+          "role_en": "Fire Stun + Team Burn (Alt: 2× Matoka)",
           "traits": [
             {
               "stat": "dmg",
@@ -2618,29 +2618,29 @@
           "traits_en": "3DMG+1SPD L20"
         },
         {
-          "id": "zoomba",
-          "role_zh": "Zuulu 群奶净化+盲烧稳盘",
-          "role_en": "Zuulu Cleanse/Heal + Blind/Burn",
+          "id": "niska",
+          "role_zh": "水系群攻削攻+连击破防",
+          "role_en": "Water AoE Weaken + DEF Shred",
           "traits": [
             {
-              "stat": "hp",
+              "stat": "dmg",
               "level": 20
             },
             {
-              "stat": "hp",
+              "stat": "dmg",
               "level": 20
             },
             {
-              "stat": "hp",
+              "stat": "dmg",
               "level": 20
             },
             {
-              "stat": "hp",
+              "stat": "spd",
               "level": 20
             }
           ],
-          "traits_zh": "4血 Lv.20",
-          "traits_en": "4HP L20"
+          "traits_zh": "3攻1速 Lv.20",
+          "traits_en": "3DMG+1SPD L20"
         }
       ],
       "gear": [
@@ -2671,62 +2671,62 @@
         }
       ],
       "tips_zh": [
-        "经受住 Squill 反奶检验：面对 Squill+Yutu+圣浪人（58% 守率）、Squill+Karu+Inti（97%）、双 Niska+Karu（97%）与 Inti+Yutu+Karu（87%）均表现稳健；唯一明显天敌是同阵手操镜像（20%）。",
-        "副手选灵魂之盾而非号角 Nina：同阵容戴灵魂之盾抗手操 72.8% 高于戴号角（69.3%），而且与「Heist 进攻高阶」完全共用一身装备，免去来回换装。",
-        "如果手里没有 Sacred Inaji 或偏爱 20 手极速群攻截杀，直接选下方「极速群攻号角防阵」。"
+        "经受住 Squill 反奶与爆发检验：对双 Niska+Matoka 守率 91%、对 Squill+Niska+Matoka 81%、对双 Matoka+Niska 69%，且无需全服极稀缺神话宠（Sacred Inaji / Yutu）。",
+        "省钱省换装：全程戴灵魂之盾与「Heist 进攻高阶」共用一身装备，免购号角 Nina；如果手里有 2 只 Matoka，换成「双 Matoka + Inaji（灵魂盾）」可把抗手操再抬到 55.4%（抗自动 93.3%）。",
+        "想冲零神话守库最高胜率（60.4% 抗手操）且手里凑齐了双 Matoka + Niska，直接选下方「极速号角防阵」。"
       ],
       "tips_en": [
-        "Squill-tested: holds 58% vs Squill+Yutu+Sacred Inaji, 97% vs Squill+Karu+Inti, 97% vs 2×Niska+Karu, and 87% vs Inti+Yutu+Karu; its only rough matchup is the manual mirror (20%).",
-        "Shield beats Nina here: Shield of Souls hits 72.8% vs Manual (ahead of Nina's 69.3%) and shares the exact same loadout as Endgame Attack—zero gear swapping.",
-        "Don't own Sacred Inaji or prefer fast 20-turn burst kills? Run the Nina Speed-Burst Defense right below."
+        "Squill & burst tested: holds 91% vs 2×Niska+Matoka, 81% vs Squill+Niska+Matoka, and 69% vs 2×Matoka+Niska—with zero unbuyable Mythic Zees (no Sacred Inaji / Yutu).",
+        "Zero gear swapping: shares the exact same Shield of Souls loadout as Endgame Attack (no Nina Wach'a needed). If you own 2× Matoka, 2×Matoka + Inaji (Shield) lifts Manual hold rate further to 55.4% (93.3% vs Auto).",
+        "Chasing peak zero-Mythic vault defense (60.4% vs Manual)? Run the 2×Matoka + Niska Nina Speed-Burst Defense right below."
       ]
     },
     {
       "id": "heist-def-endgame",
       "mode": "heist_defense",
       "tier": "endgame",
-      "tier_zh": "高阶 · 极速号角 65.9%",
-      "tier_en": "Endgame · Nina Burst 65.9%",
-      "title_zh": "顶配高速群攻号角防阵（Inti + Yutu + Karu / 双 Matoka + Niska · 稀缺传奇）",
-      "title_en": "Endgame Speed-Burst Nina Defense (Inti+Yutu+Karu / 2×Matoka+Niska · Scarce Leg)",
-      "summary_zh": "纯高攻速截杀体系（不需要 Sacred Inaji）：全员高速抢先手 + 灵魂锤 + 号角 Nina，面对 8 套高阶广池抗手操 65.9%（仅 21.9 手）、抗自动 92.0%。",
-      "summary_en": "All-offense speed-burst defense (no Sacred Inaji needed): high speed + Mace + Nina Wach'a holds 65.9% vs 8 elite Manual raiders (fast 21.9t) and 92.0% vs Auto.",
+      "tier_zh": "高阶 · 零神话号角 60.4%",
+      "tier_en": "Endgame · Nina Burst 60.4%",
+      "title_zh": "顶配高速群攻号角防阵（双 Matoka + Niska · 零神话 Zee）",
+      "title_en": "Endgame Speed-Burst Nina Defense (2× Matoka + Niska · Zero Mythics)",
+      "summary_zh": "零神话 Zee 守库第一：无需买不到的创世三神（Inti/Yutu/Karu），双 Matoka + Niska 靠高速群灼烧 + 点晕截杀，8 套高阶广池抗手操 60.4%（24.8 手）、抗自动 93.4%！",
+      "summary_en": "#1 zero-Mythic vault defense (no unbuyable Inti/Yutu/Karu): high-speed 2×Matoka + Niska with Mace + Nina Wach'a holds 60.4% vs 8 elite Manual raiders (24.8t) and 93.4% vs Auto!",
       "evidence": {
-        "win_rate_zh": "抗手操 65.9% · 抗自动 92.0%",
-        "win_rate_en": "vs Manual 65.9% · vs Auto 92.0%",
-        "metric_zh": "抗手操 21.9 手 · 抗自动 19.9 手",
-        "metric_en": "vs Manual 21.9t · vs Auto 19.9t",
+        "win_rate_zh": "抗手操 60.4% · 抗自动 93.4%",
+        "win_rate_en": "vs Manual 60.4% · vs Auto 93.4%",
+        "metric_zh": "抗手操 24.8 手 · 抗自动 20.2 手",
+        "metric_en": "vs Manual 24.8t · vs Auto 20.2t",
         "modes": [
           {
             "kind": "manual",
             "label_zh": "抗手操攻方",
             "label_en": "vs Manual Raider",
-            "value_zh": "65.9% (527/800)",
-            "value_en": "65.9% (527/800)",
-            "detail_zh": "21.9 手 · 2.51/3 存活",
-            "detail_en": "21.9t · 2.51/3 alive"
+            "value_zh": "60.4% (483/800)",
+            "value_en": "60.4% (483/800)",
+            "detail_zh": "24.8 手 · 2.41/3 存活",
+            "detail_en": "24.8t · 2.41/3 alive"
           },
           {
             "kind": "auto",
             "label_zh": "抗自动攻方",
             "label_en": "vs Auto Raider",
-            "value_zh": "92.0% (736/800)",
-            "value_en": "92.0% (736/800)",
-            "detail_zh": "19.9 手 · 2.86/3 存活",
-            "detail_en": "19.9t · 2.86/3 alive"
+            "value_zh": "93.4% (747/800)",
+            "value_en": "93.4% (747/800)",
+            "detail_zh": "20.2 手 · 2.89/3 存活",
+            "detail_en": "20.2t · 2.89/3 alive"
           }
         ],
-        "mode_note_zh": "注：游戏内金库防守固定为自动托管（无法手操守库），上述为遭遇 8 套高阶攻方（含 2 套 Squill 与清增益队）的广池实测。",
-        "mode_note_en": "Note: Vault defense is always Auto in-game; tested against 8 elite raiders including 2× Squill and Taka dispel squads.",
-        "benchmark_zh": "Lv.99 顶配自动守军 (+20%) vs 8 套高阶攻方（含 2 套 Squill，各 100 场）",
-        "benchmark_en": "Lv.99 Scarce-Legendary Auto Vault (+20%) vs 8× Elite raiders (incl. 2× Squill, 100 runs each)",
+        "mode_note_zh": "注：游戏内金库防守固定为自动托管（无法手操守库），上述为遭遇 8 套零神话高阶攻方（含 2 套 Squill 与清增益队）的广池实测。",
+        "mode_note_en": "Note: Vault defense is always Auto in-game; tested against 8 zero-Mythic elite raiders including 2× Squill and Taka dispel squads.",
+        "benchmark_zh": "Lv.99 零神话自动守军 (+20%) vs 8 套高阶攻方（含 2 套 Squill，各 100 场）",
+        "benchmark_en": "Lv.99 Zero-Mythic Auto Vault (+20%) vs 8× Elite raiders (incl. 2× Squill, 100 runs each)",
         "sim_preset": "build_heist_def_endgame"
       },
       "zees": [
         {
-          "id": "inti",
-          "role_zh": "抢速窃益清场（无创世换 Matoka）",
-          "role_en": "Speed Buff-Steal (Alt: Matoka)",
+          "id": "matoka",
+          "role_zh": "主核火龙·高速点晕+全队灼烧",
+          "role_en": "Lead Fire Carry · Fast Stun + Team Burn",
           "traits": [
             {
               "stat": "dmg",
@@ -2749,9 +2749,9 @@
           "traits_en": "2DMG+2SPD L20"
         },
         {
-          "id": "yutu",
-          "role_zh": "弹射点晕群烧（无创世换 Matoka）",
-          "role_en": "Bounce Stun/Burn (Alt: Matoka)",
+          "id": "matoka",
+          "role_zh": "副核火龙·双火灼烧叠加压血线",
+          "role_en": "2nd Fire Carry · Stacked AoE Burn",
           "traits": [
             {
               "stat": "dmg",
@@ -2774,9 +2774,9 @@
           "traits_en": "2DMG+2SPD L20"
         },
         {
-          "id": "karu",
-          "role_zh": "50% 吸血群斩（无创世换 Niska）",
-          "role_en": "50% Leech AoE (Alt: Niska)",
+          "id": "niska",
+          "role_zh": "水系群攻削攻+连击破防（可换第 3 只 Matoka）",
+          "role_en": "Water AoE Weaken + Shred (Alt: 3rd Matoka)",
           "traits": [
             {
               "stat": "dmg",
@@ -2827,14 +2827,14 @@
         }
       ],
       "tips_zh": [
-        "稀缺度提醒：除号角 Nina Wach'a（全服 106 件、OpenSea 有现货约 $105）外，其余 4 件创世传奇均仅 22–26 件且长期无挂单；中阶玩家请优先使用上方零传奇暗影守库阵。",
-        "关键避坑：切忌用审判法杖（均血会把满血队友拉下半血，白送攻方灵魂锤 +60% 斩杀），高速强攻或上方圣浪人反伤才是守库正解。",
-        "无创世三神首选「双 Matoka + Niska」同配装：8 套广池抗手操 63.6%（20.0 手更快）/ 抗自动 91.1%（18.1 手），对爆发攻方压制力极强。"
+        "稀缺度提醒：全队零神话 Zee，除号角 Nina Wach'a（全服 106 件、OpenSea 有现货约 $105）外，其余 4 件创世传奇仅 22–26 件且长期无货；中阶玩家请优先使用上方零传奇暗影守库阵。",
+        "同系灵活替补：不想单独买号角也可直接戴灵魂之盾（抗手操 60.1% / 抗自动 94.3% 几乎持平）；手里双 Niska 可换「双 Niska + Matoka」（抗手操 57.8% / 抗自动 89.9%），三 Matoka 可达 61.1%。",
+        "关键避坑：切忌用审判法杖（均血会把满血队友拉下半血，白送攻方灵魂锤 +60% 斩杀）；本阵对双 Niska+Matoka 守率 96%、对双 Squill 反奶队高达 73%–83%。"
       ],
       "tips_en": [
-        "Scarcity note: Aside from Nina Wach'a (106 supply, ~$105 listed), the other 4 Genesis Legendaries have ~22–26 supply and are rarely listed; use the Zero-Legendary Umbra vaults above until endgame.",
-        "Avoid Judicator's Staff on defense: HP equalization pulls healthy allies below 50% HP right into enemy Mace +60% execute range.",
-        "Best non-Genesis burst vault: 2×Matoka+Niska with the same gear holds 63.6% vs 8 elite Manual raiders (faster at 20.0t) and 91.1% vs Auto (18.1t)."
+        "Scarcity note: Zero Mythic Zees needed; aside from Nina Wach'a (106 supply, ~$105 listed), the other 4 Genesis Legendaries have ~22–26 supply and are rarely listed—use the Zero-Legendary Umbra vaults above until endgame.",
+        "Flexible swaps: Shield of Souls works almost identically here (60.1% vs Manual / 94.3% vs Auto) if you prefer not to buy Nina; 2×Niska + Matoka holds 57.8% / 89.9%, and 3×Matoka reaches 61.1%.",
+        "Avoid Judicator's Staff on defense (HP equalization drags healthy allies below 50% into enemy Mace +60% execute range). This vault crushes 2×Niska+Matoka (96%) and both Squill anti-heal raiders (73%–83%)."
       ]
     }
   ]

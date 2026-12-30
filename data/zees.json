@@ -1234,8 +1234,8 @@
       "role": "Tank",
       "element": "Radiant",
       "acquisition": "rare_nft",
-      "acquisition_en": "Limited / Rare NFT",
-      "acquisition_zh": "稀缺链上",
+      "acquisition_en": "Mythic · Ultra-Scarce NFT",
+      "acquisition_zh": "神话极稀缺（市场极难买到）",
       "lv1": {
         "hp": 560,
         "dmg": 80,
@@ -1250,8 +1250,8 @@
         "crit": 0.15,
         "spd": 197
       },
-      "note_en": "Limited Ronin Radiant tank that taunts, halves/reflects damage, and builds Power Surge stacks for multi-target shield bursts.",
-      "note_zh": "Ronin 限量高稀缺度光辉坦克，嘲讽半伤反弹并叠加充能，输出与身板顶尖。",
+      "note_en": "Ultra-scarce Ronin Mythic Radiant tank (rarely listed; use regular Inaji for practical builds). Taunts, halves/reflects damage, and builds Power Surge stacks for multi-target shield bursts.",
+      "note_zh": "Ronin 极稀缺神话光辉坦克，公开市场极难买到（实战高阶请直接用流通度高的普通 Inaji）；嘲讽半伤反弹并叠加充能，输出与身板顶尖。",
       "abilities": [
         "Transcendence - taunts all enemies, halves incoming damage, and reflects the other half while stacking up 1 Power Surge charge for each hit. Passive ability: Inaji gains 1 Power Surge stack whenever healed",
         "Empyrean Echo (CD 2) - teleports between enemies in a Flash of celestial Fury, striking one plus 1 extra target per Power Surge stack; each hit grants a shield worth 50 % of the damage dealt. Consumes all Power Surge stacks after casting."
@@ -1276,8 +1276,8 @@
       "role": "Damage",
       "element": "Radiant",
       "acquisition": "rare_nft",
-      "acquisition_en": "Genesis / Rare NFT",
-      "acquisition_zh": "稀缺链上（极少）",
+      "acquisition_en": "Mythic · Ultra-Scarce NFT",
+      "acquisition_zh": "神话极稀缺（市场极难买到）",
       "lv1": {
         "hp": 480,
         "dmg": 80,
@@ -1292,8 +1292,8 @@
         "crit": 0.2,
         "spd": 240
       },
-      "note_en": "2022 Genesis Radiant attacker (0.75 ETH mint, very scarce). Explosive base stats with built-in attack/speed traits and buff-stealing AoE.",
-      "note_zh": "2022 年 0.75 ETH 铸造，存量极少；天生高面板与三攻一速词条，擅长窃取并清除敌方增益。",
+      "note_en": "2022 Genesis Mythic Radiant attacker (0.75 ETH mint, virtually unlisted on public markets). Explosive base stats with built-in attack/speed traits and buff-stealing AoE; not required for any recommended build.",
+      "note_zh": "2022 年 0.75 ETH 创世神话光辉输出，全服极稀缺且公开市场基本买不到（三神集齐仅极少数 OG）；天生高面板与三攻一速词条，本站在推荐阵容中均不强求。",
       "abilities": [
         "Smite - Smashes the target with radiant energy, dealing damage and stealing their buffs. Cannot steal stealth. Ability Power: 144",
         "The Beginning - Shifts the battle to a primordial state, damaging all enemy Zee and removing their buffs. Ability Power: 69"
@@ -1318,8 +1318,8 @@
       "role": "Damage",
       "element": "Astral",
       "acquisition": "rare_nft",
-      "acquisition_en": "Genesis / Rare NFT",
-      "acquisition_zh": "稀缺链上（极少）",
+      "acquisition_en": "Mythic · Ultra-Scarce NFT",
+      "acquisition_zh": "神话极稀缺（市场极难买到）",
       "lv1": {
         "hp": 520,
         "dmg": 77,
@@ -1334,8 +1334,8 @@
         "crit": 0.2,
         "spd": 240
       },
-      "note_en": "Scarce early Astral attacker combining bouncing stun projectiles with team-wide DoT.",
-      "note_zh": "2022 年早期稀缺高阶星界输出，多目标弹射眩晕与群伤持续伤害。",
+      "note_en": "2022 Genesis Mythic Astral attacker (virtually unlisted on public markets) combining bouncing stun projectiles with team-wide DoT; not required for any recommended build.",
+      "note_zh": "2022 年创世神话星界输出，全服极稀缺且公开市场基本买不到；多目标弹射眩晕与群伤灼烧，本站在推荐阵容中均不强求。",
       "abilities": [
         "North Star - Shoots a star that bounces randomly between enemy Zee, dealing damage on each bounce. Stuns the first Zee hit. Total bounce count = alive enemy team size - 1. Each subsequent bounce deals 15% less damage. Ability Power: 65",
         "Cosmic Tempest - Transports the battle to the astral plane, summoning a tempest that damages all enemy Zee and applies DoT for 2 turns. Ability Power: 52"
@@ -1360,8 +1360,8 @@
       "role": "Damage",
       "element": "Dark Matter",
       "acquisition": "rare_nft",
-      "acquisition_en": "Genesis / Rare NFT",
-      "acquisition_zh": "稀缺链上（极少）",
+      "acquisition_en": "Mythic · Ultra-Scarce NFT",
+      "acquisition_zh": "神话极稀缺（市场极难买到）",
       "lv1": {
         "hp": 500,
         "dmg": 80,
@@ -1376,8 +1376,8 @@
         "crit": 0.2,
         "spd": 240
       },
-      "note_en": "Scarce early Dark Matter attacker with 50% damage-to-heal sustain on both single-target and AoE hits.",
-      "note_zh": "2022 年早期稀缺暗物质输出，兼具单体与全体 50% 伤害吸血。",
+      "note_en": "2022 Genesis Mythic Dark Matter attacker (virtually unlisted on public markets) with 50% damage-to-heal sustain on both single-target and AoE hits; not required for any recommended build.",
+      "note_zh": "2022 年创世神话暗物质输出，全服极稀缺且公开市场基本买不到；兼具单体与全体 50% 伤害吸血，本站在推荐阵容中均不强求。",
       "abilities": [
         "Devour - Summons a portal from its dimension to strike an enemy, healing for 50% of the damage dealt. Ability Power: 95",
         "The End - Transports the battle to a void of finality, dealing damage to all enemy Zee and healing for 50% of the total damage dealt. Ability Power: 43"

@@ -3977,8 +3977,8 @@
       "id": "build_dungeon_endgame",
       "format": "5v5",
       "defender_bonus": false,
-      "label_zh": "Build 推荐 · 暗影高阶 5v5：Lv.86 圣浪人+Inti+Yutu+Karu+Zoomba (Lv.20 词条·聪明手操) vs Lv.93 精英波次",
-      "label_en": "Build · Endgame 5v5: Lv.86 Sacred Inaji+Inti+Yutu+Karu+Zoomba (Lv.20 · Smart Manual) vs Lv.93 Elites",
+      "label_zh": "Build 推荐 · 暗影高阶 5v5（零神话）：Lv.86 Inaji+Matoka+Niska+Shukti+Zoomba (Lv.20 词条·聪明手操) vs Lv.93 精英波次",
+      "label_en": "Build · Endgame 5v5 (Zero-Mythic): Lv.86 Inaji+Matoka+Niska+Shukti+Zoomba (Lv.20 · Smart Manual) vs Lv.93 Elites",
       "sideA": {
         "ai": "tactical",
         "nina_start": "dmg",
@@ -3993,7 +3993,7 @@
         },
         "team": [
           {
-            "id": "sacred-inaji",
+            "id": "inaji",
             "level": 86,
             "traits": [
               {
@@ -4015,7 +4015,7 @@
             ]
           },
           {
-            "id": "inti",
+            "id": "matoka",
             "level": 86,
             "traits": [
               {
@@ -4037,7 +4037,7 @@
             ]
           },
           {
-            "id": "yutu",
+            "id": "niska",
             "level": 86,
             "traits": [
               {
@@ -4059,7 +4059,7 @@
             ]
           },
           {
-            "id": "karu",
+            "id": "shukti",
             "level": 86,
             "traits": [
               {
@@ -4118,7 +4118,7 @@
         },
         "team": [
           {
-            "id": "sacred-inaji",
+            "id": "inaji",
             "level": 93
           },
           {
@@ -4820,8 +4820,8 @@
       "id": "build_heist_atk_endgame",
       "format": "3v3",
       "defender_bonus": true,
-      "label_zh": "Build 推荐 · Heist 进攻高阶：Lv.99 Zoomba+Yutu+圣浪人 (Lv.20 词条·聪明手操) 破双 Matoka+Niska",
-      "label_en": "Build · Heist Attack Endgame: Lv.99 Zoomba+Yutu+Sacred Inaji (Lv.20 · Smart Manual) vs 2xMatoka+Niska",
+      "label_zh": "Build 推荐 · Heist 进攻高阶（零神话）：Lv.99 Zoomba+Niska+Inaji (Lv.20 词条·聪明手操) 破双 Matoka+Niska",
+      "label_en": "Build · Heist Attack Endgame (Zero-Mythic): Lv.99 Zoomba+Niska+Inaji (Lv.20 · Smart Manual) vs 2xMatoka+Niska",
       "sideA": {
         "ai": "tactical",
         "nina_start": "dmg",
@@ -4858,7 +4858,7 @@
             ]
           },
           {
-            "id": "yutu",
+            "id": "niska",
             "level": 99,
             "traits": [
               {
@@ -4880,7 +4880,7 @@
             ]
           },
           {
-            "id": "sacred-inaji",
+            "id": "inaji",
             "level": 99,
             "traits": [
               {
@@ -4929,11 +4929,11 @@
                 "level": 20
               },
               {
-                "stat": "dmg",
+                "stat": "spd",
                 "level": 20
               },
               {
-                "stat": "dmg",
+                "stat": "spd",
                 "level": 20
               }
             ]
@@ -4951,11 +4951,11 @@
                 "level": 20
               },
               {
-                "stat": "dmg",
+                "stat": "spd",
                 "level": 20
               },
               {
-                "stat": "dmg",
+                "stat": "spd",
                 "level": 20
               }
             ]
@@ -4977,7 +4977,7 @@
                 "level": 20
               },
               {
-                "stat": "spd",
+                "stat": "dmg",
                 "level": 20
               }
             ]
@@ -5496,8 +5496,8 @@
       "id": "build_heist_def_endgame_sustain",
       "format": "3v3",
       "defender_bonus": true,
-      "label_zh": "Build 推荐 · Heist 防守高阶（攻守一体）：B 队自动圣浪人+Yutu+Zoomba (灵魂盾+Lv.20+20%) 抗 Squill 破阵",
-      "label_en": "Build · Heist Defense Endgame (Dual-Use): Team B Auto Sacred Inaji+Yutu+Zoomba (Shield+Lv.20 +20%) vs Squill Raider",
+      "label_zh": "Build 推荐 · Heist 防守高阶（零神话盾阵）：B 队自动 Inaji+Matoka+Niska (灵魂盾+Lv.20+20%) 抗 Squill 破阵",
+      "label_en": "Build · Heist Defense Endgame (Zero-Mythic Shield): Team B Auto Inaji+Matoka+Niska (Shield+Lv.20 +20%) vs Squill Raider",
       "sideA": {
         "ai": "tactical",
         "nina_start": "dmg",
@@ -5534,7 +5534,7 @@
             ]
           },
           {
-            "id": "yutu",
+            "id": "matoka",
             "level": 99,
             "traits": [
               {
@@ -5556,7 +5556,7 @@
             ]
           },
           {
-            "id": "sacred-inaji",
+            "id": "inaji",
             "level": 99,
             "traits": [
               {
@@ -5593,7 +5593,7 @@
         },
         "team": [
           {
-            "id": "sacred-inaji",
+            "id": "inaji",
             "level": 99,
             "traits": [
               {
@@ -5615,7 +5615,7 @@
             ]
           },
           {
-            "id": "yutu",
+            "id": "matoka",
             "level": 99,
             "traits": [
               {
@@ -5637,23 +5637,23 @@
             ]
           },
           {
-            "id": "zoomba",
+            "id": "niska",
             "level": 99,
             "traits": [
               {
-                "stat": "hp",
+                "stat": "dmg",
                 "level": 20
               },
               {
-                "stat": "hp",
+                "stat": "dmg",
                 "level": 20
               },
               {
-                "stat": "hp",
+                "stat": "dmg",
                 "level": 20
               },
               {
-                "stat": "hp",
+                "stat": "spd",
                 "level": 20
               }
             ]
@@ -5665,8 +5665,8 @@
       "id": "build_heist_def_endgame",
       "format": "3v3",
       "defender_bonus": true,
-      "label_zh": "Build 推荐 · Heist 防守高阶：B 队自动创世三核号角 (Lv.20 词条+20%) 抗聪明手操破阵",
-      "label_en": "Build · Heist Defense Endgame: Team B Auto Inti+Yutu+Karu Nina (Lv.20 +20%) vs Smart Manual Raider",
+      "label_zh": "Build 推荐 · Heist 防守高阶（零神话号角）：B 队自动双 Matoka+Niska 号角 (Lv.20 词条+20%) 抗聪明手操破阵",
+      "label_en": "Build · Heist Defense Endgame (Zero-Mythic Nina): Team B Auto 2xMatoka+Niska Nina (Lv.20 +20%) vs Smart Manual Raider",
       "sideA": {
         "ai": "tactical",
         "nina_start": "dmg",
@@ -5725,7 +5725,7 @@
             ]
           },
           {
-            "id": "karu",
+            "id": "matoka",
             "level": 99,
             "traits": [
               {
@@ -5762,7 +5762,7 @@
         },
         "team": [
           {
-            "id": "inti",
+            "id": "matoka",
             "level": 99,
             "traits": [
               {
@@ -5784,7 +5784,7 @@
             ]
           },
           {
-            "id": "yutu",
+            "id": "matoka",
             "level": 99,
             "traits": [
               {
@@ -5806,7 +5806,7 @@
             ]
           },
           {
-            "id": "karu",
+            "id": "niska",
             "level": 99,
             "traits": [
               {
@@ -5883,11 +5883,116 @@
           "necklace": "103010010"
         },
         "team": [
-          { "id": "matoka", "level": 99, "traits": [{ "stat": "dmg", "level": 10 }, { "stat": "dmg", "level": 10 }, { "stat": "dmg", "level": 10 }, { "stat": "dmg", "level": 10 }] },
-          { "id": "fipsa", "level": 99, "traits": [{ "stat": "dmg", "level": 10 }, { "stat": "dmg", "level": 10 }, { "stat": "dmg", "level": 10 }, { "stat": "crt", "level": 10 }] },
-          { "id": "matoka", "level": 99, "traits": [{ "stat": "hp", "level": 10 }, { "stat": "hp", "level": 10 }, { "stat": "hp", "level": 10 }, { "stat": "dmg", "level": 10 }] },
-          { "id": "fipsa", "level": 99, "traits": [{ "stat": "dmg", "level": 5 }, { "stat": "dmg", "level": 5 }, { "stat": "dmg", "level": 5 }, { "stat": "crt", "level": 5 }] },
-          { "id": "chaka", "level": 99, "traits": [{ "stat": "crt", "level": 10 }, { "stat": "crt", "level": 10 }, { "stat": "crt", "level": 10 }, { "stat": "crt", "level": 10 }] }
+          {
+            "id": "matoka",
+            "level": 99,
+            "traits": [
+              {
+                "stat": "dmg",
+                "level": 10
+              },
+              {
+                "stat": "dmg",
+                "level": 10
+              },
+              {
+                "stat": "dmg",
+                "level": 10
+              },
+              {
+                "stat": "dmg",
+                "level": 10
+              }
+            ]
+          },
+          {
+            "id": "fipsa",
+            "level": 99,
+            "traits": [
+              {
+                "stat": "dmg",
+                "level": 10
+              },
+              {
+                "stat": "dmg",
+                "level": 10
+              },
+              {
+                "stat": "dmg",
+                "level": 10
+              },
+              {
+                "stat": "crt",
+                "level": 10
+              }
+            ]
+          },
+          {
+            "id": "matoka",
+            "level": 99,
+            "traits": [
+              {
+                "stat": "hp",
+                "level": 10
+              },
+              {
+                "stat": "hp",
+                "level": 10
+              },
+              {
+                "stat": "hp",
+                "level": 10
+              },
+              {
+                "stat": "dmg",
+                "level": 10
+              }
+            ]
+          },
+          {
+            "id": "fipsa",
+            "level": 99,
+            "traits": [
+              {
+                "stat": "dmg",
+                "level": 5
+              },
+              {
+                "stat": "dmg",
+                "level": 5
+              },
+              {
+                "stat": "dmg",
+                "level": 5
+              },
+              {
+                "stat": "crt",
+                "level": 5
+              }
+            ]
+          },
+          {
+            "id": "chaka",
+            "level": 99,
+            "traits": [
+              {
+                "stat": "crt",
+                "level": 10
+              },
+              {
+                "stat": "crt",
+                "level": 10
+              },
+              {
+                "stat": "crt",
+                "level": 10
+              },
+              {
+                "stat": "crt",
+                "level": 10
+              }
+            ]
+          }
         ]
       },
       {
@@ -5908,11 +6013,116 @@
           "necklace": "103010010"
         },
         "team": [
-          { "id": "matoka", "level": 99, "traits": [{ "stat": "dmg", "level": 10 }, { "stat": "dmg", "level": 10 }, { "stat": "dmg", "level": 10 }, { "stat": "dmg", "level": 10 }] },
-          { "id": "fipsa", "level": 99, "traits": [{ "stat": "dmg", "level": 10 }, { "stat": "dmg", "level": 10 }, { "stat": "dmg", "level": 10 }, { "stat": "crt", "level": 10 }] },
-          { "id": "matoka", "level": 99, "traits": [{ "stat": "hp", "level": 10 }, { "stat": "hp", "level": 10 }, { "stat": "hp", "level": 10 }, { "stat": "dmg", "level": 10 }] },
-          { "id": "fipsa", "level": 99, "traits": [{ "stat": "dmg", "level": 5 }, { "stat": "dmg", "level": 5 }, { "stat": "dmg", "level": 5 }, { "stat": "crt", "level": 5 }] },
-          { "id": "chaka", "level": 99, "traits": [{ "stat": "crt", "level": 10 }, { "stat": "crt", "level": 10 }, { "stat": "crt", "level": 10 }, { "stat": "crt", "level": 10 }] }
+          {
+            "id": "matoka",
+            "level": 99,
+            "traits": [
+              {
+                "stat": "dmg",
+                "level": 10
+              },
+              {
+                "stat": "dmg",
+                "level": 10
+              },
+              {
+                "stat": "dmg",
+                "level": 10
+              },
+              {
+                "stat": "dmg",
+                "level": 10
+              }
+            ]
+          },
+          {
+            "id": "fipsa",
+            "level": 99,
+            "traits": [
+              {
+                "stat": "dmg",
+                "level": 10
+              },
+              {
+                "stat": "dmg",
+                "level": 10
+              },
+              {
+                "stat": "dmg",
+                "level": 10
+              },
+              {
+                "stat": "crt",
+                "level": 10
+              }
+            ]
+          },
+          {
+            "id": "matoka",
+            "level": 99,
+            "traits": [
+              {
+                "stat": "hp",
+                "level": 10
+              },
+              {
+                "stat": "hp",
+                "level": 10
+              },
+              {
+                "stat": "hp",
+                "level": 10
+              },
+              {
+                "stat": "dmg",
+                "level": 10
+              }
+            ]
+          },
+          {
+            "id": "fipsa",
+            "level": 99,
+            "traits": [
+              {
+                "stat": "dmg",
+                "level": 5
+              },
+              {
+                "stat": "dmg",
+                "level": 5
+              },
+              {
+                "stat": "dmg",
+                "level": 5
+              },
+              {
+                "stat": "crt",
+                "level": 5
+              }
+            ]
+          },
+          {
+            "id": "chaka",
+            "level": 99,
+            "traits": [
+              {
+                "stat": "crt",
+                "level": 10
+              },
+              {
+                "stat": "crt",
+                "level": 10
+              },
+              {
+                "stat": "crt",
+                "level": 10
+              },
+              {
+                "stat": "crt",
+                "level": 10
+              }
+            ]
+          }
         ]
       },
       {
@@ -5933,9 +6143,72 @@
           "necklace": "103010010"
         },
         "team": [
-          { "id": "zoomba", "level": 90, "traits": [{ "stat": "dmg", "level": 10 }, { "stat": "dmg", "level": 10 }, { "stat": "hp", "level": 10 }, { "stat": "hp", "level": 10 }] },
-          { "id": "chomp", "level": 90, "traits": [{ "stat": "dmg", "level": 10 }, { "stat": "dmg", "level": 10 }, { "stat": "hp", "level": 10 }, { "stat": "hp", "level": 10 }] },
-          { "id": "taka", "level": 90, "traits": [{ "stat": "dmg", "level": 10 }, { "stat": "dmg", "level": 10 }, { "stat": "hp", "level": 10 }, { "stat": "hp", "level": 10 }] }
+          {
+            "id": "zoomba",
+            "level": 90,
+            "traits": [
+              {
+                "stat": "dmg",
+                "level": 10
+              },
+              {
+                "stat": "dmg",
+                "level": 10
+              },
+              {
+                "stat": "hp",
+                "level": 10
+              },
+              {
+                "stat": "hp",
+                "level": 10
+              }
+            ]
+          },
+          {
+            "id": "chomp",
+            "level": 90,
+            "traits": [
+              {
+                "stat": "dmg",
+                "level": 10
+              },
+              {
+                "stat": "dmg",
+                "level": 10
+              },
+              {
+                "stat": "hp",
+                "level": 10
+              },
+              {
+                "stat": "hp",
+                "level": 10
+              }
+            ]
+          },
+          {
+            "id": "taka",
+            "level": 90,
+            "traits": [
+              {
+                "stat": "dmg",
+                "level": 10
+              },
+              {
+                "stat": "dmg",
+                "level": 10
+              },
+              {
+                "stat": "hp",
+                "level": 10
+              },
+              {
+                "stat": "hp",
+                "level": 10
+              }
+            ]
+          }
         ]
       },
       {
@@ -5956,7 +6229,28 @@
           "necklace": "103010010"
         },
         "team": [
-          { "id": "matoka", "level": 99, "traits": [{ "stat": "dmg", "level": 15 }, { "stat": "dmg", "level": 15 }, { "stat": "dmg", "level": 15 }, { "stat": "dmg", "level": 15 }] }
+          {
+            "id": "matoka",
+            "level": 99,
+            "traits": [
+              {
+                "stat": "dmg",
+                "level": 15
+              },
+              {
+                "stat": "dmg",
+                "level": 15
+              },
+              {
+                "stat": "dmg",
+                "level": 15
+              },
+              {
+                "stat": "dmg",
+                "level": 15
+              }
+            ]
+          }
         ]
       }
     ]
