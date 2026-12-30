@@ -1177,7 +1177,7 @@ tbody tr:last-child td { border-bottom: 0; }
   border-radius: 999px;
   border: 1px solid var(--green);
   background: var(--green);
-  color: #fff;
+  color: var(--pill-ink);
   font-size: .82rem;
   font-weight: 700;
   text-decoration: none;
@@ -1185,7 +1185,7 @@ tbody tr:last-child td { border-bottom: 0; }
   flex-shrink: 0;
   transition: transform .12s ease, opacity .12s ease;
 }
-.build-sim-cta:hover { opacity: .92; transform: translateY(-1px); color: #fff; }
+.build-sim-cta:hover { opacity: .92; transform: translateY(-1px); color: var(--pill-ink); }
 .build-evidence-strip {
   display: flex;
   flex-direction: column;
@@ -1327,7 +1327,8 @@ tbody tr:last-child td { border-bottom: 0; }
   border-radius: 12px;
   background: var(--surface);
 }
-.econ-card h3 { margin: 0 0 .35rem; font-size: 1rem; font-weight: 900; display: flex; align-items: center; justify-content: space-between; gap: .4rem; }
+.econ-card h3 { margin: 0 0 .35rem; font-size: 1rem; font-weight: 900; display: flex; align-items: center; justify-content: space-between; gap: .35rem .45rem; flex-wrap: wrap; }
+.econ-card h3 .badge { max-width: 100%; white-space: normal; text-align: left; }
 .econ-card p { margin: 0; font-size: .85rem; color: var(--muted); line-height: 1.5; }
 .item-row-rarity { font-weight: 700; }
 .rarity-Mythic { color: #c92a2a; }
@@ -1505,12 +1506,12 @@ tbody tr:last-child td { border-bottom: 0; }
   padding: .42rem .85rem;
   border-radius: 8px;
   background: var(--accent);
-  color: #fff;
+  color: var(--pill-ink);
   font-weight: 700;
   font-size: .84rem;
   text-decoration: none;
 }
-.quest-primary-cta:hover { opacity: .92; color: #fff; }
+.quest-primary-cta:hover { opacity: .92; color: var(--pill-ink); }
 .quest-ref-row {
   display: inline-flex;
   flex-wrap: wrap;
@@ -1907,6 +1908,19 @@ tbody tr:last-child td { border-bottom: 0; }
   .sim-calc-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sim-calc-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+@media (max-width: 640px) {
+  .sim-eq-table thead { display: none; }
+  .sim-eq-table, .sim-eq-table tbody, .sim-eq-table tr, .sim-eq-table td { display: block; width: 100%; }
+  .sim-eq-table tr { padding: .5rem .6rem; border-bottom: 1px solid var(--line); }
+  .sim-eq-table tr:last-child { border-bottom: none; }
+  .sim-eq-table td { padding: .2rem 0; border-bottom: none; }
+  .sim-eq-table td[data-label]::before {
+    content: attr(data-label) "：";
+    font-weight: 700;
+    color: var(--ink);
+    margin-right: .25rem;
+  }
+}
 
 /* ===== Solo World Boss (Mulcher) Card & 1-5 Relay Roster Controls ===== */
 .sim-wb-add-row {
@@ -1927,6 +1941,13 @@ tbody tr:last-child td { border-bottom: 0; }
 .sim-wb-stat-grid {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: .45rem;
+}
+.sim-wb-stat-grid .sim-stat-d {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  line-height: 1.3;
+  margin-top: .15rem;
 }
 .sim-wb-box {
   background: var(--paper);
@@ -2567,7 +2588,27 @@ tbody tr:last-child td { border-bottom: 0; }
 }
 .sim-chart-legend { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; font-size: .8rem; color: var(--muted); margin-bottom: .45rem; }
 .sim-chart-legend i { display: inline-block; width: 16px; height: 3px; vertical-align: middle; margin-right: 5px; border-radius: 2px; }
-.sim-hp-svg { display: block; width: 100%; height: auto; cursor: crosshair; }
+.sim-chart-svg-wrap {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  gap: .35rem;
+}
+.sim-chart-yaxis {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 6px 0 8px;
+  font-family: var(--mono);
+  font-size: .72rem;
+  line-height: 1;
+  color: var(--muted);
+  text-align: right;
+  min-width: 2.4rem;
+  flex-shrink: 0;
+  user-select: none;
+}
+.sim-hp-svg { display: block; width: 100%; height: auto; flex: 1; min-width: 0; cursor: crosshair; }
 .sim-scrubber-row { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-top: .6rem; }
 .sim-step-slider { flex: 1 1 12rem; accent-color: var(--green); }
 .sim-step-lbl { font-size: .82rem; color: var(--ink); min-width: 7.2rem; text-align: right; }

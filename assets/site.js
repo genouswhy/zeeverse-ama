@@ -76,6 +76,17 @@ function expandSearchTerms(terms) {
   });
 }
 
+// Preserve query params & hash (e.g. ?mode=world_boss, ?preset=..., #mulcher, #perks) across EN <-> ZH switch
+for (const langLink of document.querySelectorAll(".languages a[href]")) {
+  langLink.addEventListener("click", () => {
+    const baseHref = langLink.getAttribute("href");
+    if (!baseHref || baseHref.startsWith("#")) return;
+    const cleanBase = baseHref.split("?")[0].split("#")[0];
+    const suffix = (location.search || "") + (location.hash || "");
+    if (suffix) langLink.setAttribute("href", cleanBase + suffix);
+  });
+}
+
 // 0. Grouped Top Navigation Dropdowns & Mobile Drawer
 const navGroups = Array.from(document.querySelectorAll(".nav-group"));
 if (navGroups.length) {
@@ -412,7 +423,7 @@ function attachGlobalSearch(inputEl, panelEl, containerEl, onNavigate = null) {
             amaHits.push({
               title: `${day} · ${labels.transcript}${p.seconds != null ? " " + formatClock(p.seconds) : ""}`,
               sub: makeSnippet(p.text, idx, terms[0].length),
-              badge: isZh ? "原声" : "Audio",
+              badge: locale === "zh" ? "原声" : "Audio",
               href: `${prefix}transcripts/${day}.html#${p.anchor}`,
             });
             break;

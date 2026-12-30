@@ -1442,10 +1442,12 @@
           const simPreset = ev && ev.sim_preset ? ev.sim_preset : "";
           const ctaHref = simPreset
             ? `../tools/battle-simulator.html?preset=${encodeURIComponent(simPreset)}`
-            : (b.mode === "mulcher" ? "../guides/mulcher.html" : "");
+            : (b.mode === "mulcher" ? "../tools/battle-simulator.html?mode=world_boss" : "");
           const ctaText = simPreset
             ? (isZh ? "🎮 一键导入模拟器试试 →" : "🎮 Try in Battle Simulator →")
-            : (isZh ? "🌿 查看 Mulcher 完整机制与掉落 →" : "🌿 Read Full Mulcher Guide →");
+            : (b.mode === "mulcher"
+                ? (isZh ? "🌳 打开单刷世界 BOSS 模拟器 →" : "🌳 Open Solo World Boss Sim →")
+                : "");
           return el("article", { class: `build-card ${tier}` }, [
             el("div", { class: "build-head" }, [
               el("div", {}, [

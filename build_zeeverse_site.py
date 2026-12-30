@@ -363,7 +363,7 @@ def html_page(
             "label": words["nav_group_tools"],
             "keys": {"sim", "xp"},
             "items": [
-                ("sim", words["nav_sim"], "3v3/5v5 装备面板、批量推演与日志" if is_zh else "3v3/5v5 gear panels & batch replay", root + loc + "tools/battle-simulator.html"),
+                ("sim", words["nav_sim"], "3v3/5v5、单刷世界 BOSS 与伤害试算" if is_zh else "3v3/5v5, Solo World Boss & damage calc", root + loc + "tools/battle-simulator.html"),
                 ("xp", words["nav_xp"], "Lv.1–99 经验、场次与回体测算" if is_zh else "Lv.1–99 runs & energy calculator", root + loc + "tools/xp-calculator.html"),
             ],
         },
@@ -588,36 +588,41 @@ def resolve_guide_links(tokens, locale: str, rel_path: str):
                 continue
             href = child.attrGet("href") or ""
             frag = ""
+            query = ""
             if "#" in href:
                 base, frag_part = href.split("#", 1)
                 frag = "#" + frag_part
             else:
                 base = href
+            if "?" in base:
+                base, query_part = base.split("?", 1)
+                query = "?" + query_part
+            suffix = query + frag
             if base.startswith("ama:"):
                 day = base[4:].strip()
-                child.attrSet("href", f"{root}{loc}{day}.html{frag}")
+                child.attrSet("href", f"{root}{loc}{day}.html{suffix}")
             elif base.startswith("transcript:"):
                 day = base[11:].strip()
-                child.attrSet("href", f"{root}transcripts/{day}.html{frag}")
+                child.attrSet("href", f"{root}transcripts/{day}.html{suffix}")
                 child.attrSet("class", "audio-cue")
             elif base.startswith("guide:"):
                 slug = base[6:].strip()
-                child.attrSet("href", f"{root}{loc}guides/{slug}.html{frag}")
+                child.attrSet("href", f"{root}{loc}guides/{slug}.html{suffix}")
             elif base.startswith("db:"):
                 name = base[3:].strip()
-                child.attrSet("href", f"{root}{loc}db/{name}.html{frag}")
+                child.attrSet("href", f"{root}{loc}db/{name}.html{suffix}")
             elif base.startswith("tool:"):
                 name = base[5:].strip()
-                child.attrSet("href", f"{root}{loc}tools/{name}.html{frag}")
+                child.attrSet("href", f"{root}{loc}tools/{name}.html{suffix}")
             elif base == "quests:":
-                child.attrSet("href", f"{root}{loc}quests/index.html{frag}")
+                child.attrSet("href", f"{root}{loc}quests/index.html{suffix}")
             elif base.startswith("quests:"):
                 qslug = base.split(":", 1)[1].strip()
-                child.attrSet("href", f"{root}{loc}quests/{qslug}.html{frag}")
+                child.attrSet("href", f"{root}{loc}quests/{qslug}.html{suffix}")
             elif base == "builds:":
-                child.attrSet("href", f"{root}{loc}builds/index.html{frag}")
+                child.attrSet("href", f"{root}{loc}builds/index.html{suffix}")
             elif base == "economy:":
-                child.attrSet("href", f"{root}{loc}economy/index.html{frag}")
+                child.attrSet("href", f"{root}{loc}economy/index.html{suffix}")
 
 
 def parse_front_matter(text: str) -> tuple[dict[str, str], str]:
@@ -1092,9 +1097,9 @@ def portal_home_page(locale: str, guides: list[dict], latest_ama: tuple, ama_cou
         ("xp", "升级与体力计算器" if is_zh else "XP & Energy Calculator",
          "支持 Lv.1–99 自由测算，自动识别 Lv.50→51 进化节点并提示升级溢出清空。" if is_zh else "Lv.1–99 XP, runs & regen days with automatic Lv.50→51 Evolution step handling.",
          "Lv.1–99 · Evo Aware", f"{root}{loc}tools/xp-calculator.html"),
-        ("sim", "3v3 / 5v5 战斗模拟器" if is_zh else "3v3 / 5v5 Battle Simulator",
-         "自选双方 7 槽装备、4 词条加点与 3v3/5v5 阵容，实时看叠加面板、多档 AI 批量推演与逐手战报。" if is_zh else "Pick 7-slot gear, 4-trait power-ups & 3v3/5v5 rosters with live panels, multi-AI batch runs & turn-by-turn logs.",
-         "3v3 / 5v5 · Batch & Replay", f"{root}{loc}tools/battle-simulator.html"),
+        ("sim", "3v3 / 5v5 / 单刷世界 BOSS 模拟器" if is_zh else "3v3 / 5v5 / Solo World Boss Simulator",
+         "自选 7 槽装备、4 词条与 3v3/5v5 或 1–5 宠车轮战单刷 Mulcher，含伤害公式试算、批量推演与逐手战报。" if is_zh else "Pick 7-slot gear, 4-trait power-ups & 3v3/5v5 or 1–5 Zee Solo Mulcher relay with damage calculator, batch runs & turn logs.",
+         "3v3 / 5v5 / Mulcher · Replay", f"{root}{loc}tools/battle-simulator.html"),
         ("treasure", "藏宝图挖宝点位" if is_zh else "Treasure Map Dig Spots",
          f"{treasure_count} 处 v1.21+ 实拍点位：按羊皮纸线索一眼速查，配大地图标点、3D 站位图与点击放大查看。" if is_zh else f"{treasure_count} verified v1.21+ dig spots: match your parchment clue visually with world map pins, 3D spots & zoom.",
          f"{treasure_count} Verified · Visual Matcher", f"{root}{loc}tools/treasure-maps.html"),
@@ -1127,7 +1132,7 @@ def portal_home_page(locale: str, guides: list[dict], latest_ama: tuple, ama_cou
     ama_badge = f"最新第 {ama_count} 期 · {day}" if is_zh else f"Latest Issue #{ama_count} · {day}"
     sim_spot_href = f"{root}{loc}tools/battle-simulator.html"
     builds_spot_href = f"{root}{loc}builds/index.html"
-    sim_spot_title = f"{builds_count} 套推荐 Build & 3v3/5v5 战斗模拟器" if is_zh else f"{builds_count} Tested Builds & Battle Simulator"
+    sim_spot_title = f"{builds_count} 套推荐 Build & 战斗模拟器（含单刷世界 BOSS）" if is_zh else f"{builds_count} Tested Builds & Battle Simulator (incl. Solo Mulcher)"
     sim_spot_desc = (
         "地牢、Mulcher 与 Heist 攻守 4 大场景均提供手操与自动双模式胜率对比，附每宠 4 词条加点与一键导入模拟器试玩。"
         if is_zh else
@@ -2112,7 +2117,8 @@ def builds_hub_page(locale: str, builds_data: dict, zees_data: dict, media_manif
     </article>
   </div>
   <div class="spotlight-links" style="margin-top:1.1rem">
-    <a class="btn-link primary" href="{root}{loc}tools/battle-simulator.html">🎮 {"打开 3v3 / 5v5 战斗模拟器自由改配" if is_zh else "Open 3v3 / 5v5 Battle Simulator"}</a>
+    <a class="btn-link primary" href="{root}{loc}tools/battle-simulator.html">🎮 {"打开 3v3 / 5v5 战斗模拟器" if is_zh else "Open 3v3 / 5v5 Battle Simulator"}</a>
+    <a class="btn-link" href="{root}{loc}tools/battle-simulator.html?mode=world_boss">🌳 {"单刷世界 BOSS (Mulcher) 模拟器" if is_zh else "Solo World Boss (Mulcher) Sim"}</a>
     <a class="btn-link" href="{root}{loc}db/zees.html#matchups">{"打开 7 属性克制盘 & 鸟人套检测" if is_zh else "Open Element Wheel & Bird Set Checker"}</a>
     <a class="btn-link" href="{root}{loc}guides/dungeons.html">{"普通地牢与首领机制" if is_zh else "Classic & Campaign Dungeons"}</a>
     <a class="btn-link" href="{root}{loc}guides/umbra.html">{"暗影 5v5 进阶攻略" if is_zh else "5v5 Stronghold of Umbra"}</a>
@@ -2571,10 +2577,10 @@ def build_global_search_index(datasets: dict, guides: dict, quest_guides: dict, 
         })
 
     db_entries.append({
-        "title_en": "3v3 / 5v5 Battle Simulator (Equipped Panels, Batch Runs & Replay Log)",
-        "title_zh": "3v3 / 5v5 战斗模拟器（叠加装备面板、自动批量模拟与逐手战报）",
-        "sub_en": "Pick both teams' 7-slot gear, 4-Trait Power Ups & 3v3/5v5 rosters, run up to 1,000 auto matches & view turn-by-turn logs.",
-        "sub_zh": "自由配置双方 7 槽装备、4 词条 Power Up 与 3v3/5v5 阵容，实时查看面板、批量自动模拟并友好回看每局战斗日志。",
+        "title_en": "3v3 / 5v5 / Solo World Boss Simulator (Panels, Formula Calc & Replay)",
+        "title_zh": "3v3 / 5v5 / 单刷世界 BOSS 战斗模拟器（面板、公式试算与战报）",
+        "sub_en": "Pick 7-slot gear, 4-Trait Power Ups & 3v3/5v5 or 1–5 Zee Solo Mulcher relay with formula calc, batch runs & turn logs.",
+        "sub_zh": "自由配置 7 槽装备、4 词条与 3v3/5v5 或 1–5 宠车轮战单刷 Mulcher，实时看公式试算、批量推演与逐手战报。",
         "badge": "Tool",
         "path": "tools/battle-simulator.html",
         "search": "battle simulator 3v3 5v5 heist combat pvp gear panel batch replay log 战斗模拟器 推演 自动模式 批量模拟 战斗日志 配装 面板 词条 power up",

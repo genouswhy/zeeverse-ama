@@ -982,15 +982,15 @@
                 el("tbody", {}, [
                   el("tr", {}, [
                     el("td", {}, el("strong", { class: "sim-eq-tag", text: isZh ? "普攻 (Direct Attack)" : "Basic Attack" })),
-                    el("td", { text: isZh ? "固定威力 95（×1.9）" : "Fixed Power 95 (×1.9)" }),
-                    el("td", { text: isZh ? "可暴击（2 倍）：按攻方面板 CRIT 算（如 20% 暴击 → ×1.20）" : "Can 2× Crit: uses attacker CRIT (e.g. 20% → ×1.20)" }),
-                    el("td", { text: isZh ? "可被闪避：按目标面板 CRIT 算（如 15% → ×0.85）；攻方戴灵魂之盾必中（×1）" : "Uses defender CRIT (e.g. 15% → ×0.85); Shield of Souls makes it ×1 (0% dodge)" }),
+                    el("td", { "data-label": isZh ? "威力 / 50" : "Power / 50", text: isZh ? "固定威力 95（×1.9）" : "Fixed Power 95 (×1.9)" }),
+                    el("td", { "data-label": isZh ? "暴击项" : "Crit Term", text: isZh ? "可暴击（2 倍）：按攻方面板 CRIT 算（如 20% 暴击 → ×1.20）" : "Can 2× Crit: uses attacker CRIT (e.g. 20% → ×1.20)" }),
+                    el("td", { "data-label": isZh ? "闪避项" : "Dodge Term", text: isZh ? "可被闪避：按目标面板 CRIT 算（如 15% → ×0.85）；攻方戴灵魂之盾必中（×1）" : "Uses defender CRIT (e.g. 15% → ×0.85); Shield of Souls makes it ×1 (0% dodge)" }),
                   ]),
                   el("tr", {}, [
                     el("td", {}, el("strong", { class: "sim-eq-tag", text: isZh ? "主动技能 (Active Skills)" : "Active Skills" })),
-                    el("td", { text: isZh ? "按技能威力算（如威力 110 → ×2.2）" : "Uses skill Power (e.g. 110 → ×2.2)" }),
-                    el("td", { text: isZh ? "常规不暴击（直接按 ×1 算）；极少数特例如 Moku 落叶伏击可 2 倍暴击" : "No crit (simply ×1); rare hits like Moku Fall Back rise can 2× crit" }),
-                    el("td", { text: isZh ? "无视普通闪避（×1）；仅目标穿狐花套会被闪 10%（×0.90），戴灵魂之盾仍必中（×1）" : "Ignores basic dodge (×1); only Foxblossom set dodges 10% (×0.90), bypassed by NoDodge" }),
+                    el("td", { "data-label": isZh ? "威力 / 50" : "Power / 50", text: isZh ? "按技能威力算（如威力 110 → ×2.2）" : "Uses skill Power (e.g. 110 → ×2.2)" }),
+                    el("td", { "data-label": isZh ? "暴击项" : "Crit Term", text: isZh ? "常规不暴击（直接按 ×1 算）；极少数特例如 Moku 落叶伏击可 2 倍暴击" : "No crit (simply ×1); rare hits like Moku Fall Back rise can 2× crit" }),
+                    el("td", { "data-label": isZh ? "闪避项" : "Dodge Term", text: isZh ? "无视普通闪避（×1）；仅目标穿狐花套会被闪 10%（×0.90），戴灵魂之盾仍必中（×1）" : "Ignores basic dodge (×1); only Foxblossom set dodges 10% (×0.90), bypassed by NoDodge" }),
                   ]),
                 ]),
               ]),
@@ -1238,9 +1238,9 @@
 
     const aiOptions = isWb
       ? [
-          ["auto", isZh ? "标准自动（大世界实盘）" : "Standard Auto (Live Quick Battle)"],
-          ["spell", AI_LABELS.spell],
-          ["tactical", AI_LABELS.tactical],
+          ["auto", isZh ? "标准自动（大世界实盘强制自动）" : "Standard Auto (Live Forced Auto)"],
+          ["spell", isZh ? "假设性偏好技能（仅供对照）" : "Hypothetical Skill-First (Compare Only)"],
+          ["tactical", isZh ? "假设性聪明手操（大世界强制自动，仅供对照）" : "Hypothetical Manual (Live Is Auto-Only)"],
         ]
       : [
           ["auto", AI_LABELS.auto],
@@ -2504,7 +2504,7 @@
       return res;
     });
     const peak = Math.max(1, ...series.flatMap((r) => [r[0].effRatio, r[1].effRatio]));
-    const W = 960, H = 180, padL = 36, padR = 16, padT = 14, padB = 18;
+    const W = 960, H = 180, padL = 8, padR = 12, padT = 12, padB = 12;
     const X = (i) => padL + ((W - padL - padR) * i) / Math.max(1, totalSteps);
     const Y = (ratio) => H - padB - ((H - padT - padB) * ratio) / peak;
 
@@ -2522,11 +2522,7 @@
       gridLine.setAttribute("x1", padL); gridLine.setAttribute("x2", W - padR);
       gridLine.setAttribute("y1", y); gridLine.setAttribute("y2", y);
       gridLine.setAttribute("stroke", "var(--line)");
-      const lbl = document.createElementNS(svgNS, "text");
-      lbl.setAttribute("x", 2); lbl.setAttribute("y", y + 4);
-      lbl.setAttribute("fill", "var(--muted)"); lbl.setAttribute("font-size", "11");
-      lbl.textContent = `${Math.round(frac * 100)}%`;
-      svg.append(gridLine, lbl);
+      svg.append(gridLine);
     }
 
     const lineSpecs = [
@@ -2565,7 +2561,14 @@
         el("span", {}, [el("i", { style: "background:#175e42" }), document.createTextNode(isWbReplay ? (isZh ? "我方全队总血量 (虚线含盾)" : "Your Team HP (dashed +Shield)") : (isZh ? "A 队血量 (虚线含盾)" : "Team A HP (dashed +Shield)"))]),
         el("span", {}, [el("i", { style: "background:#c45132" }), document.createTextNode(isWbReplay ? (isZh ? "Mulcher 世界 BOSS 血量" : "Mulcher Boss HP") : (isZh ? "B 队血量 (虚线含盾)" : "Team B HP (dashed +Shield)"))]),
       ]),
-      svg,
+      el("div", { class: "sim-chart-svg-wrap" }, [
+        el("div", { class: "sim-chart-yaxis", "aria-hidden": "true" }, [
+          el("span", { text: `${Math.round(peak * 100)}%` }),
+          el("span", { text: `${Math.round(peak * 50)}%` }),
+          el("span", { text: "0%" }),
+        ]),
+        svg,
+      ]),
       el("div", { class: "sim-scrubber-row" }, [
         el("button", { type: "button", class: "mini-lv-btn", text: "⏮", title: isZh ? "开局" : "Start", onclick: () => { stopAutoPlay(); setReplayStep(0); } }),
         el("button", { type: "button", class: "mini-lv-btn", text: "◀", title: isZh ? "上一步" : "Prev", onclick: () => { stopAutoPlay(); setReplayStep(state.replayStep - 1); } }),
@@ -2646,7 +2649,7 @@
 
     const cursor = document.getElementById("sim-svg-cursor");
     if (cursor) {
-      const x = 36 + ((960 - 52) * step) / Math.max(1, totalSteps);
+      const x = 8 + ((960 - 20) * step) / Math.max(1, totalSteps);
       cursor.setAttribute("x1", x.toFixed(1));
       cursor.setAttribute("x2", x.toFixed(1));
     }
@@ -2800,6 +2803,16 @@
       const tgtText = entry.target < 0 ? (isZh ? "全体" : "All") : `${units[entry.target].side === 0 ? "A" : "B"}·${units[entry.target].name}`;
       const src = zeeImg(actor.id, actor.stage);
 
+      const roundBox = formattedRnd.length
+        ? el("div", { class: "sim-round-tick-box" }, [
+            el("span", { class: "sim-round-tick-lbl", text: replay.mode === "world_boss" ? (isZh ? `第 ${entry.round} 回合初结算：` : `Round ${entry.round} Opening:`) : (isZh ? `进入第 ${entry.nextRound} 回合结算：` : `Start of Round ${entry.nextRound}:`) }),
+            el("div", { class: "sim-ev-chips" }, formattedRnd.map((c) => el("span", { class: `sim-ev-chip ${c.cls}`, text: c.text }))),
+          ])
+        : null;
+      const actionChips = formatted.length
+        ? el("div", { class: "sim-ev-chips" }, formatted.map((c) => el("span", { class: `sim-ev-chip ${c.cls}`, text: c.text })))
+        : null;
+
       nodes.push(el("div", {
         class: `sim-log-turn side-${actor.side === 0 ? "a" : "b"}${state.replayStep === entry.step ? " active" : ""}`,
         "data-step": String(entry.step),
@@ -2816,13 +2829,7 @@
           el("span", { class: "sim-log-skill", text: skillLabel(entry.skill) }),
           el("span", { class: "sim-log-tgt", text: `→ ${tgtText}` }),
         ]),
-        formatted.length ? el("div", { class: "sim-ev-chips" }, formatted.map((c) => el("span", { class: `sim-ev-chip ${c.cls}`, text: c.text }))) : null,
-        formattedRnd.length
-          ? el("div", { class: "sim-round-tick-box" }, [
-              el("span", { class: "sim-round-tick-lbl", text: replay.mode === "world_boss" ? (isZh ? `第 ${entry.round} 回合初结算：` : `Round ${entry.round} Opening:`) : (isZh ? `进入第 ${entry.nextRound} 回合结算：` : `Start of Round ${entry.nextRound}:`) }),
-              el("div", { class: "sim-ev-chips" }, formattedRnd.map((c) => el("span", { class: `sim-ev-chip ${c.cls}`, text: c.text }))),
-            ])
-          : null,
+        ...(replay.mode === "world_boss" ? [roundBox, actionChips] : [actionChips, roundBox]),
       ]));
     }
 

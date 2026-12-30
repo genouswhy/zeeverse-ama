@@ -13,7 +13,7 @@ summary: Zero-Legendary budget 2-wave solo tactics (~$2 Rare armor + Chakari/Hot
 
 ## 1. Core Specs & Fastest Route
 
-- **Profile**: Lv.70 **Grass** open-world Boss with **120,000 HP**, supporting up to **30 Shamans** simultaneously. Fire Zees deal bonus matchup damage (see [Zeedex & Element Wheel](db:zees#matchups) and [Recommended Builds](builds:#mulcher)).
+- **Profile**: Lv.70 **Grass** open-world Boss with **120,000 HP**, supporting up to **30 Shamans** simultaneously. Fire Zees deal bonus matchup damage (see [Zeedex & Element Wheel](db:zees#matchups), [Recommended Builds](builds:#mulcher), and the [🌳 Solo World Boss Simulator (1–5 Zee relay & zero-turn swaps)](tool:battle-simulator?mode=world_boss)).
 - **Respawn & Daily Cap**: In `v1.21.2` (Dec 22, 2026), respawn time was cut in half from 60 minutes to **every 30 minutes** (server-wide broadcast) and the daily kill cap doubled from 50 to **100 kills/day**. Hear Jackal's announcement at [2026-12-17 AMA (01:33)](transcript:2026-12-17#t-93).
 - **Loot Rule**: Every participating Zee earns XP; **Top Damage wins the loot chest** (no participation pity planned for Mulcher). Players can also summon it early with a `Mulch Pile`.
 - **Exact Location & Shortest Travel**: Far north-northeast border where **MEADOW (east edge)** meets **WILDS (northwest corner)**, right next to the paired **Iron + Coal** nodes.
