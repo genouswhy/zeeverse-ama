@@ -960,7 +960,7 @@
         }),
       ]),
       el("div", { class: "sim-formula-body" }, [
-        // 1. Unified Core Expected Damage Formula (Single Full-Width Equation)
+        // 1. Unified Core Expected Damage Formula (Single Full-Width Equation + Clean 2-Row Table)
         el("div", { class: "sim-formula-sec" }, [
           el("h3", { text: isZh ? "1. 核心单手期望伤害公式（已融合暴击与闪避）" : "1. Unified Expected Damage Formula (Crit + Dodge Fused)" }),
           el("div", { class: "sim-formula-eq sim-formula-single" }, [
@@ -971,22 +971,28 @@
                 ? "单手期望伤害 = A × [ A / (A + B) ] × (威力 / 50) × 属性克制 × (1 + 暴击率) × (1 - 闪避率)"
                 : "Expected DMG = A × [ A / (A + B) ] × (Power / 50) × Element × (1 + CritRate) × (1 - DodgeRate)",
             }),
-            el("div", { class: "sim-eq-cases" }, [
-              el("div", { class: "sim-eq-case" }, [
-                el("strong", { class: "sim-eq-tag", text: isZh ? "普攻（Direct Attack）" : "Basic Attack" }),
-                el("span", {
-                  text: isZh
-                    ? "威力 = 95（倍率 1.9） · 暴击率 = 攻方面板 CRIT（暴击固定 2 倍伤害） · 闪避率 = 目标面板 CRIT（攻方戴「灵魂之盾」必中，闪避归 0）"
-                    : "Power = 95 (×1.9) · CritRate = Attacker CRIT (exact 2×) · DodgeRate = Target CRIT (0% if attacker wears Shield of Souls / NoDodge)",
-                }),
-              ]),
-              el("div", { class: "sim-eq-case" }, [
-                el("strong", { class: "sim-eq-tag", text: isZh ? "主动技能（Active Skills）" : "Active Skills" }),
-                el("span", {
-                  text: isZh
-                    ? "威力 = 技能自带威力 · 暴击率 = 0（常规技能不暴击；极少数特例如 Moku 落叶伏击可 2 倍暴击） · 闪避率 = 0（仅目标穿「狐花套」时 10%，灵魂之盾同样归 0）"
-                    : "Power = Skill Power · CritRate = 0% (standard skills don't crit; rare exceptions like Moku Fall Back rise can 2× crit) · DodgeRate = 0% (10% vs Foxblossom set, bypassed by Shield of Souls)",
-                }),
+            el("div", { class: "table-scroll" }, [
+              el("table", { class: "sim-eq-table" }, [
+                el("thead", {}, el("tr", {}, [
+                  isZh ? "攻击类型" : "Attack Type",
+                  isZh ? "威力 / 50" : "Power / 50",
+                  isZh ? "暴击项 (1 + 暴击率)" : "Crit Term (1 + CritRate)",
+                  isZh ? "闪避项 (1 - 闪避率)" : "Dodge Term (1 - DodgeRate)",
+                ].map((h) => el("th", { text: h })))),
+                el("tbody", {}, [
+                  el("tr", {}, [
+                    el("td", {}, el("strong", { class: "sim-eq-tag", text: isZh ? "普攻 (Direct Attack)" : "Basic Attack" })),
+                    el("td", { text: isZh ? "固定威力 95（×1.9）" : "Fixed Power 95 (×1.9)" }),
+                    el("td", { text: isZh ? "可暴击（2 倍）：按攻方面板 CRIT 算（如 20% 暴击 → ×1.20）" : "Can 2× Crit: uses attacker CRIT (e.g. 20% → ×1.20)" }),
+                    el("td", { text: isZh ? "可被闪避：按目标面板 CRIT 算（如 15% → ×0.85）；攻方戴灵魂之盾必中（×1）" : "Uses defender CRIT (e.g. 15% → ×0.85); Shield of Souls makes it ×1 (0% dodge)" }),
+                  ]),
+                  el("tr", {}, [
+                    el("td", {}, el("strong", { class: "sim-eq-tag", text: isZh ? "主动技能 (Active Skills)" : "Active Skills" })),
+                    el("td", { text: isZh ? "按技能威力算（如威力 110 → ×2.2）" : "Uses skill Power (e.g. 110 → ×2.2)" }),
+                    el("td", { text: isZh ? "常规不暴击（直接按 ×1 算）；极少数特例如 Moku 落叶伏击可 2 倍暴击" : "No crit (simply ×1); rare hits like Moku Fall Back rise can 2× crit" }),
+                    el("td", { text: isZh ? "无视普通闪避（×1）；仅目标穿狐花套会被闪 10%（×0.90），戴灵魂之盾仍必中（×1）" : "Ignores basic dodge (×1); only Foxblossom set dodges 10% (×0.90), bypassed by NoDodge" }),
+                  ]),
+                ]),
               ]),
             ]),
           ]),
@@ -998,7 +1004,7 @@
           }),
         ]),
 
-        // 2. Effective Attack A & Effective Defense B
+        // 2. Effective Attack A & Effective Defense B + 3 Newcomer Examples
         el("div", { class: "sim-formula-sec" }, [
           el("h3", { text: isZh ? "2. 有效攻击 A 与有效防御 B 怎么算？（先加固定值，再乘百分比加算池）" : "2. How Effective ATK (A) & Effective DEF (B) Are Computed (Flat First, Then Additive % Pool)" }),
           el("div", { class: "sim-ab-box" }, [
@@ -1034,14 +1040,53 @@
             }),
             el("li", {
               text: isZh
-                ? "【攻防收益直觉 & 速算例】因分子是 A²、分母是 A+B，攻防相等时 +10% 有效攻约多打 +15.2% 伤害，+10% 有效防约少受 4.8% 伤害。例：攻防各 1,000、攻方 20% 暴击、目标 15% 闪避 → 普攻单发跳 0 / 950 / 1,900，场均期望 969；戴灵魂之盾消闪避后跳升至 1,140（净增 +17.6%）。"
-                : "[Quick Mental Rule] Because damage scales as A²/(A+B), at A=B, +10% ATK yields ~+15.2% damage while +10% DEF cuts damage by ~4.8%. Example: A=B=1,000, 20% ATK CRIT, 15% Target CRIT → basic hits 0 / 950 / 1,900 (969 EV), jumping to 1,140 (+17.6%) with Shield of Souls.",
-            }),
-            el("li", {
-              text: isZh
                 ? "【实测核验说明】主干公式与固定 2 倍暴击由满级 Heist 与世界 BOSS 实盘录像反推验证（中性命中误差普遍 ≤ 1 点血）；属性克制（克制 ×1.14 / 中性 ×1.0 / 被克 ×0.88）为地牢实测均值，非官方公开源码。"
                 : "[Verification Note] Core A²/(A+B) scaling and 2× crit are reverse-validated from live Lv.99 Heist & World Boss replays (typical error ≤ 1 HP on neutral hits); element factors (1.14× / 1.0× / 0.88×) are empirical dungeon averages, not published game source.",
             }),
+          ]),
+          el("div", { class: "sim-examples-grid" }, [
+            el("div", { class: "sim-ex-card" }, [
+              el("strong", { class: "sim-ex-title", text: isZh ? "例子 1 · 普攻怎么算 & 灵魂之盾值多少？" : "Example 1 · Basic Hit & Shield of Souls Value" }),
+              el("p", {
+                text: isZh
+                  ? "双方有效攻防都是 1,000、无克制，攻方暴击 20%、目标暴击（兼普攻闪避）15%。"
+                  : "Both sides have 1,000 ATK/DEF (neutral), 20% attacker CRIT, 15% defender CRIT (basic dodge).",
+              }),
+              el("p", {
+                class: "mono sim-ex-math",
+                text: isZh
+                  ? "基础 = 1000 × 0.5 × 1.9 = 950（跳 0 / 950 / 1,900）\n无灵魂盾期望 = 950 × 1.20 × 0.85 = 969\n戴灵魂盾期望 = 950 × 1.20 × 1 = 1,140（净赚 +17.6%）"
+                  : "Base = 1000 × 0.5 × 1.9 = 950 (rolls 0 / 950 / 1,900)\nNo Shield EV = 950 × 1.20 × 0.85 = 969\nWith Shield EV = 950 × 1.20 × 1 = 1,140 (+17.6% gain)",
+              }),
+            ]),
+            el("div", { class: "sim-ex-card" }, [
+              el("strong", { class: "sim-ex-title", text: isZh ? "例子 2 · 主动技能克制伤害怎么算？" : "Example 2 · Elemental Active Skill Hit" }),
+              el("p", {
+                text: isZh
+                  ? "同样攻防各 1,000，火打草克制（×1.1435），放一个威力 110 的主动技能（如 Matoka 怒火冲撞），目标未穿狐花套。"
+                  : "Same 1,000 ATK/DEF, Fire vs Grass (×1.1435), casting a Power 110 skill (e.g. Matoka Seeing Red) vs non-Foxblossom.",
+              }),
+              el("p", {
+                class: "mono sim-ex-math",
+                text: isZh
+                  ? "1000 × 0.5 × (110/50) × 1.1435 × 1 × 1 = 1,258\n（常规技能不暴击也不被普闪，稳稳打出 1,258）"
+                  : "1000 × 0.5 × (110/50) × 1.1435 × 1 × 1 = 1,258\n(No crit, no basic dodge — steady 1,258 every cast)",
+              }),
+            ]),
+            el("div", { class: "sim-ex-card" }, [
+              el("strong", { class: "sim-ex-title", text: isZh ? "例子 3 · 为什么高增伤叠加会「稀释」？" : "Example 3 · Why Additive ATK% Gets Diluted" }),
+              el("p", {
+                text: isZh
+                  ? "同样再多加 +25% 攻击（比如号角攻态），打 1,000 防御目标的无克制普攻基础伤害对比："
+                  : "Adding the same +25% ATK (e.g. Nina stance) vs a 1,000 DEF neutral target on basic attack:",
+              }),
+              el("p", {
+                class: "mono sim-ex-math",
+                text: isZh
+                  ? "0% 增伤起步（A: 1000→1250）：950 → 1,320（+38.9%）\n已有 +100% 时（A: 2000→2250）：2,534 → 2,960（仅 +16.8%）"
+                  : "From 0% ATK% (A: 1000→1250): 950 → 1,320 (+38.9%)\nAt +100% ATK% (A: 2000→2250): 2,534 → 2,960 (+16.8% only)",
+              }),
+            ]),
           ]),
         ]),
 

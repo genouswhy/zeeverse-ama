@@ -1728,19 +1728,65 @@ tbody tr:last-child td { border-bottom: 0; }
   padding: .4rem .62rem;
   flex: 1;
 }
-.sim-eq-cases {
+.sim-eq-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .79rem;
+  line-height: 1.5;
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.sim-eq-table th, .sim-eq-table td {
+  padding: .45rem .6rem;
+  border-bottom: 1px solid var(--line-soft);
+  text-align: left;
+  vertical-align: top;
+}
+.sim-eq-table th {
+  font-size: .74rem;
+  color: var(--muted);
+  background: var(--soft);
+  white-space: nowrap;
+}
+.sim-eq-table td { color: var(--muted); }
+.sim-eq-table tr:last-child td { border-bottom: none; }
+.sim-examples-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .6rem;
+  margin-top: .65rem;
+}
+.sim-ex-card {
+  background: var(--paper);
+  border: 1px solid var(--line-soft);
+  border-radius: 10px;
+  padding: .65rem .78rem;
   display: flex;
   flex-direction: column;
   gap: .35rem;
-  font-size: .8rem;
-  color: var(--muted);
-  line-height: 1.55;
 }
-.sim-eq-case {
-  display: flex;
-  align-items: baseline;
-  gap: .5rem;
-  flex-wrap: wrap;
+.sim-ex-title {
+  font-size: .8rem;
+  color: var(--ink);
+  line-height: 1.35;
+}
+.sim-ex-card p {
+  margin: 0;
+  font-size: .76rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.sim-ex-math {
+  white-space: pre-line;
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  border-radius: 7px;
+  padding: .4rem .55rem;
+  color: var(--ink) !important;
+  font-size: .74rem !important;
+  line-height: 1.55 !important;
 }
 .sim-eq-note { margin: 0; font-size: .78rem; color: var(--muted); line-height: 1.5; }
 .sim-formula-micro { margin: .45rem 0 0; font-size: .78rem; color: var(--muted); line-height: 1.55; }
@@ -1857,6 +1903,7 @@ tbody tr:last-child td { border-bottom: 0; }
   word-break: break-word;
 }
 @media (max-width: 900px) {
+  .sim-examples-grid { grid-template-columns: 1fr; }
   .sim-calc-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sim-calc-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
