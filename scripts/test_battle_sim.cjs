@@ -884,6 +884,70 @@ const SearchCore = require(path.join(ROOT, "assets", "battle-sim-search.js"));
   console.log(`  Gate 9 Moku Fall Back verified: ${leafAmbushTurns} rises (all replaced normal turn), ${leafAmbushCrits}/${leafAmbushHits} crits, ${leafHideBlocked} blocked hits`);
 }
 
+// 15. Gate 10: previewExpectedHit() single-source crit + dodge + pierce + execute parity
+{
+  const nakedGear = Engine.evalEquipment(presetsById.naked.slots, ["Fire", "Neutral", "Water"], simData);
+  const noDodgeGear = Engine.evalEquipment(presetsById.soul_shield.slots, ["Fire", "Neutral", "Water"], simData);
+  const foxblossomGear = Engine.evalEquipment({
+    mask: "100220061", shirt: "100740002", pants: "100740003", weapon: "100220042", offhand: "100620000", ring: "", necklace: "",
+  }, ["Fire", "Neutral", "Water"], simData);
+  assert.strictEqual(foxblossomGear.flags.abilityDodge, 0.1, "Foxblossom set must grant 10% abilityDodge");
+  assert.strictEqual(noDodgeGear.flags.noDodge, true, "Soul Shield preset must enable noDodge");
+
+  // Synthetic symmetric A=B=1000, atk CRT=20%, def CRT=15% -> exact 950 / 1900 / EV 969 (noDodge -> 1140)
+  const synAtk = {
+    final: { crt: 0.2 },
+    elemOpeningPct: 0, ninaOpenDmg: 0, ninaOpenDef: 0,
+    pools: { dmgBaseFlat: 1000, dmgStaticPct: 0, defBaseFlat: 1000, defStaticPct: 0 },
+  };
+  const synDef = {
+    final: { crt: 0.15 },
+    elemOpeningPct: 0, ninaOpenDmg: 0, ninaOpenDef: 0,
+    pools: { dmgBaseFlat: 1000, dmgStaticPct: 0, defBaseFlat: 1000, defStaticPct: 0 },
+  };
+  const basicDodge = Engine.previewExpectedHit(synAtk, synDef, {
+    skillId: "direct_attack", power: 95, isBasic: true,
+    attackerElement: "neutral", defenderElement: "neutral",
+    attackerFlags: nakedGear.flags, defenderFlags: nakedGear.flags,
+  }, simData, elementsData);
+  assert.strictEqual(basicDodge.normal, 950);
+  assert.strictEqual(basicDodge.critical, 1900);
+  assert(Math.abs(basicDodge.expectedPerTurn - 969) < 1e-6, `Expected 969, got ${basicDodge.expectedPerTurn}`);
+  assert.strictEqual(basicDodge.dodgeReason, "basic_crt");
+
+  const basicNoDodge = Engine.previewExpectedHit(synAtk, synDef, {
+    skillId: "direct_attack", power: 95, isBasic: true,
+    attackerElement: "neutral", defenderElement: "neutral",
+    attackerFlags: noDodgeGear.flags, defenderFlags: nakedGear.flags,
+  }, simData, elementsData);
+  assert.strictEqual(basicNoDodge.dodgeRate, 0);
+  assert(Math.abs(basicNoDodge.expectedPerTurn - 1140) < 1e-6, `Expected 1140 with NoDodge, got ${basicNoDodge.expectedPerTurn}`);
+
+  // Active skill: no crit, Foxblossom 10% ability dodge
+  const skillVsFox = Engine.previewExpectedHit(synAtk, synDef, {
+    skillId: "matoka_action0", power: 110, isBasic: false, canCrit: false,
+    attackerElement: "neutral", defenderElement: "neutral",
+    attackerFlags: nakedGear.flags, defenderFlags: foxblossomGear.flags,
+  }, simData, elementsData);
+  assert.strictEqual(skillVsFox.canCrit, false);
+  assert.strictEqual(skillVsFox.normal, 1100);
+  assert.strictEqual(skillVsFox.critical, 1100);
+  assert.strictEqual(skillVsFox.dodgeRate, 0.1);
+  assert(Math.abs(skillVsFox.expectedPerTurn - 990) < 1e-6, `Expected 990 vs Foxblossom, got ${skillVsFox.expectedPerTurn}`);
+
+  // Blind overrides NoDodge to 50% miss
+  const blindHit = Engine.previewExpectedHit(synAtk, synDef, {
+    skillId: "direct_attack", power: 95, isBasic: true, blind: true,
+    attackerElement: "neutral", defenderElement: "neutral",
+    attackerFlags: noDodgeGear.flags, defenderFlags: nakedGear.flags,
+  }, simData, elementsData);
+  assert.strictEqual(blindHit.dodgeRate, 0.5);
+  assert.strictEqual(blindHit.dodgeReason, "blind");
+  assert(Math.abs(blindHit.expectedPerTurn - 570) < 1e-6, `Expected 570 when blinded, got ${blindHit.expectedPerTurn}`);
+
+  console.log(`  Gate 10 previewExpectedHit verified: A=B=1000 basic EV=${basicDodge.expectedPerTurn} (NoDodge=${basicNoDodge.expectedPerTurn}), Foxblossom skill EV=${skillVsFox.expectedPerTurn}, Blind EV=${blindHit.expectedPerTurn}`);
+}
+
 console.log(`ALL BATTLE SIMULATOR REGRESSION TESTS PASSED!`);
 console.log(`  Verified ${totalSteps} logged turns & ${totalKOs} victim-matched KOs across 250 full matches (0 P0-1/P0-2/P0-4/P0-5 violations)`);
 console.log(`  Production Engine Heist Lv.99 refs: ${heistPassed}/${heistCases.length} within ±1 | Karu->Sacred Inaji Devour=${karuDevour}`);

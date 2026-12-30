@@ -367,7 +367,7 @@
     const factor = (elemFactors && elemFactors[match]) || 1.0;
     const raw = (power / 50) * (A * A) / Math.max(1, A + B) * factor;
     const normal = Math.ceil(raw);
-    return { raw, normal, critical: 2 * normal, match };
+    return { raw, normal, critical: 2 * normal, match, factor };
   }
 
   function previewHit(attackerPanel, defenderPanel, opts, simData, elementsData) {
@@ -376,14 +376,88 @@
     const atkDelta = (o.atkDelta || 0) + (o.lowTarget && o.lowHpBonus ? o.lowHpBonus : 0);
     const defDelta = o.defDelta || 0;
     const pierce = o.pierce || 0;
-    const A = attackerPanel.pools.dmgBaseFlat * Math.max(0.05, 1 + attackerPanel.pools.dmgStaticPct + atkDelta);
-    const B = defenderPanel.pools.defBaseFlat * Math.max(0.05, 1 + defenderPanel.pools.defStaticPct + defDelta) * (1 - pierce);
+    const atkMult = Math.max(0.05, 1 + attackerPanel.pools.dmgStaticPct + atkDelta);
+    const defMult = Math.max(0.05, 1 + defenderPanel.pools.defStaticPct + defDelta);
+    const A = attackerPanel.pools.dmgBaseFlat * atkMult;
+    const B = defenderPanel.pools.defBaseFlat * defMult * (1 - pierce);
     const elemTable = buildElementTable(elementsData);
     const aElem = normElement(o.attackerElement || "neutral");
     const dElem = normElement(o.defenderElement || "neutral");
     const match = elemTable[aElem + "/" + dElem] || "neutral";
     const elemFactors = (simData && simData.element_factors) || { strong: 1.1435, neutral: 1.0, weak: 0.8819 };
-    return calcPowerDamage(A, B, power, match, elemFactors);
+    const hit = calcPowerDamage(A, B, power, match, elemFactors);
+    return Object.assign(hit, {
+      A,
+      B,
+      atkBaseFlat: attackerPanel.pools.dmgBaseFlat,
+      defBaseFlat: defenderPanel.pools.defBaseFlat,
+      atkMult,
+      defMult,
+      pierce,
+      power,
+    });
+  }
+
+  function previewExpectedHit(attackerPanel, defenderPanel, opts, simData, elementsData) {
+    const o = opts || {};
+    const isBasic = o.isBasic !== undefined ? Boolean(o.isBasic) : (o.power == null || o.skillId === "direct_attack");
+    const canCrit = Boolean(isBasic || o.canCrit);
+    const attackerFlags = o.attackerFlags || {};
+    const defenderFlags = o.defenderFlags || {};
+    const pierce = o.pierce != null ? o.pierce : (isBasic ? (attackerFlags.basicPierce || 0) : 0);
+    const lowHpBonus = o.lowHpBonus != null
+      ? o.lowHpBonus
+      : (attackerFlags.lowHpExecute ? attackerFlags.lowHpExecute.dmgBonus : 0);
+    const openingAtkDelta = (o.includeOpening !== false ? ((attackerPanel.elemOpeningPct || 0) + (attackerPanel.ninaOpenDmg || 0)) : 0);
+    const openingDefDelta = (o.includeOpening !== false ? (defenderPanel.ninaOpenDef || 0) : 0);
+    const hit = previewHit(attackerPanel, defenderPanel, {
+      power: o.power != null ? o.power : 95,
+      atkDelta: openingAtkDelta + (o.atkDelta || 0),
+      defDelta: openingDefDelta + (o.defDelta || 0),
+      lowTarget: Boolean(o.lowTarget),
+      lowHpBonus,
+      pierce,
+      attackerElement: o.attackerElement || "neutral",
+      defenderElement: o.defenderElement || "neutral",
+    }, simData, elementsData);
+
+    const critRate = canCrit ? Math.max(0, Math.min(1, attackerPanel.final.crt || 0)) : 0;
+    const blind = Boolean(o.blind);
+    const noDodge = Boolean(attackerFlags.noDodge);
+    let dodgeRate = 0;
+    let dodgeReason = "skill_sure";
+    if (blind) {
+      dodgeRate = 0.5;
+      dodgeReason = "blind";
+    } else if (noDodge) {
+      dodgeRate = 0;
+      dodgeReason = "no_dodge";
+    } else if (isBasic) {
+      dodgeRate = Math.max(0, Math.min(1, defenderPanel.final.crt || 0));
+      dodgeReason = "basic_crt";
+    } else {
+      dodgeRate = Math.max(0, Math.min(1, defenderFlags.abilityDodge || 0));
+      dodgeReason = dodgeRate > 0 ? "ability_dodge" : "skill_sure";
+    }
+    const hitRate = Math.max(0, 1 - dodgeRate);
+    const expectedOnHit = hit.normal * (1 + critRate);
+    const expectedPerTurn = expectedOnHit * hitRate;
+    const rawExpectedPerTurn = hit.raw * (1 + critRate) * hitRate;
+
+    return Object.assign(hit, {
+      isBasic,
+      canCrit,
+      critical: canCrit ? hit.critical : hit.normal,
+      critRate,
+      dodgeRate,
+      dodgeReason,
+      hitRate,
+      expectedOnHit,
+      expectedPerTurn,
+      rawExpectedPerTurn,
+      lowHpApplied: Boolean(o.lowTarget && lowHpBonus > 0),
+      lowHpBonusApplied: (o.lowTarget && lowHpBonus > 0) ? lowHpBonus : 0,
+    });
   }
 
   /* ---------- Explicit Fork-Safe Combat State (Single Source of Truth) ---------- */
@@ -2224,7 +2298,9 @@
     evalTraitPowerUps,
     evalEquipment,
     computeUnitPanel,
+    calcPowerDamage,
     previewHit,
+    previewExpectedHit,
     simulateMatch,
     runBatch,
     aggregateMatches,

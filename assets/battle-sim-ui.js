@@ -182,6 +182,16 @@
     configVersion: 0,
     openTraits: new Set(),
     openFormulas: new Set(),
+    formulaCardOpen: false,
+    calc: {
+      atkKey: "A-0",
+      defKey: "B-0",
+      skillId: "direct_attack",
+      lowTarget: false,
+      blind: false,
+      tempAtkPct: 0,
+      tempDefPct: 0,
+    },
     matchFilter: "all",
     matchSort: "index",
     matchPage: 0,
@@ -240,6 +250,7 @@
       state.resultsStale = true;
       renderBatchResults();
     }
+    renderFormulaCard();
     renderBuilders();
   }
 
@@ -494,11 +505,418 @@
     applyMatchPreset(presetSelect.value, true);
   });
 
+  const formulaWrap = el("div", { id: "sim-formula-wrap" });
   const buildersWrap = el("div", { class: "sim-sides-grid", id: "sim-builders" });
   const resultsWrap = el("section", { class: "sim-results-wrap", id: "sim-results", hidden: true });
   const replayWrap = el("section", { class: "sim-replay-wrap", id: "sim-replay", hidden: true });
 
-  rootEl.replaceChildren(toolbar, buildersWrap, resultsWrap, replayWrap);
+  rootEl.replaceChildren(formulaWrap, toolbar, buildersWrap, resultsWrap, replayWrap);
+
+  /* ---------- Collapsible Damage Formula Card + Live Single-Hit Expected Calculator ---------- */
+  function collectLiveRosterEntries() {
+    const size = state.format === "5v5" ? 5 : 3;
+    const entries = [];
+    for (const [sideKey, sideIdx, sideTag] of [["sideA", 0, "A"], ["sideB", 1, "B"]]) {
+      const sc = state[sideKey];
+      sc.team = ensureTeamSize(sc.team, size);
+      const teamElems = sc.team.map((u) => (ZEES_BY_ID[u.id] ? ZEES_BY_ID[u.id].element : "Neutral"));
+      const gearEval = Engine.evalEquipment(sc.gear, teamElems, SIM);
+      const isDefender = sideIdx === 1 && state.defenderBonus;
+      sc.team.forEach((slotSpec, rIdx) => {
+        const zee = ZEES_BY_ID[slotSpec.id] || ZEES[0];
+        const kitInfo = SIM.species_kits[zee.id];
+        if (!kitInfo) return;
+        const panel = Engine.computeUnitPanel(zee, kitInfo, slotSpec.level, slotSpec.traits, gearEval, {
+          defenderBonus: isDefender,
+          defenderBonusPct: SIM.defender_bonus_pct || 0.2,
+          ninaStart: sc.ninaStart,
+          traitCurve: SIM.trait_levels,
+        });
+        const evoName = slotSpec.level >= 51 && zee.evo2 && zee.evo2 !== zee.name ? zee.evo2 : zee.name;
+        const activeKit = (slotSpec.level >= 51 || kitInfo.single_stage) ? kitInfo.evo2 : kitInfo.evo1;
+        entries.push({
+          key: `${sideTag}-${rIdx}`,
+          sideTag,
+          sideIdx,
+          slotNum: rIdx + 1,
+          zee,
+          name: evoName,
+          level: slotSpec.level,
+          element: zee.element,
+          panel,
+          gearEval,
+          activeKit,
+        });
+      });
+    }
+    return entries;
+  }
+
+  function getDamageSkillsForEntry(entry) {
+    const out = [];
+    for (const skId of entry.activeKit) {
+      const sk = SKILLS[skId];
+      if (!sk) continue;
+      const d = sk.data || {};
+      if (d.damage && d.damage.value > 0) {
+        const isBasic = skId === "direct_attack";
+        out.push({
+          id: skId,
+          power: d.damage.value,
+          isBasic,
+          canCrit: isBasic,
+          weight: d.damage.weight || null,
+          bounce: d.damage.bounceModifier != null ? d.damage.bounceModifier : null,
+          label: isZh
+            ? `${sk.name_zh} (威力 ${d.damage.value}${isBasic ? " · 普攻可暴击" : ""}${d.damage.weight ? " · 1–3段" : ""}${d.damage.bounceModifier != null ? " · 弹射" : ""})`
+            : `${sk.name_en} (Power ${d.damage.value}${isBasic ? " · Basic Crit" : ""}${d.damage.weight ? " · 1–3 hits" : ""}${d.damage.bounceModifier != null ? " · Bounce" : ""})`,
+        });
+      } else if (d.leafHide && d.leafHide.aoePower > 0) {
+        out.push({
+          id: skId,
+          power: d.leafHide.aoePower,
+          isBasic: false,
+          canCrit: Boolean(d.leafHide.canCrit),
+          weight: null,
+          bounce: null,
+          label: isZh
+            ? `${sk.name_zh} · 破叶群攻 (威力 ${d.leafHide.aoePower} · 可暴击)`
+            : `${sk.name_en} · Ambush AoE (Power ${d.leafHide.aoePower} · Can Crit)`,
+        });
+      }
+    }
+    if (!out.length) {
+      out.push({
+        id: "direct_attack",
+        power: 95,
+        isBasic: true,
+        canCrit: true,
+        weight: null,
+        bounce: null,
+        label: isZh ? "普通攻击 (威力 95 · 普攻可暴击)" : "Direct Attack (Power 95 · Basic Crit)",
+      });
+    }
+    return out;
+  }
+
+  function renderFormulaCard() {
+    const entries = collectLiveRosterEntries();
+    if (!entries.length) return;
+    let atkEntry = entries.find((e) => e.key === state.calc.atkKey) || entries[0];
+    let defEntry = entries.find((e) => e.key === state.calc.defKey)
+      || entries.find((e) => e.sideIdx !== atkEntry.sideIdx)
+      || entries[entries.length - 1];
+    state.calc.atkKey = atkEntry.key;
+    state.calc.defKey = defEntry.key;
+
+    const dmgSkills = getDamageSkillsForEntry(atkEntry);
+    let activeSkill = dmgSkills.find((s) => s.id === state.calc.skillId) || dmgSkills[0];
+    state.calc.skillId = activeSkill.id;
+
+    const calcRes = Engine.previewExpectedHit(atkEntry.panel, defEntry.panel, {
+      skillId: activeSkill.id,
+      power: activeSkill.power,
+      isBasic: activeSkill.isBasic,
+      canCrit: activeSkill.canCrit,
+      attackerElement: atkEntry.element,
+      defenderElement: defEntry.element,
+      attackerFlags: atkEntry.gearEval.flags,
+      defenderFlags: defEntry.gearEval.flags,
+      lowTarget: state.calc.lowTarget,
+      blind: state.calc.blind,
+      atkDelta: state.calc.tempAtkPct,
+      defDelta: state.calc.tempDefPct,
+      includeOpening: true,
+    }, SIM, ELEMENTS);
+
+    const matchLabel = calcRes.match === "strong"
+      ? (isZh ? `克制 ×${calcRes.factor.toFixed(4)}` : `Strong ×${calcRes.factor.toFixed(4)}`)
+      : calcRes.match === "weak"
+        ? (isZh ? `被克 ×${calcRes.factor.toFixed(4)}` : `Weak ×${calcRes.factor.toFixed(4)}`)
+        : (isZh ? "中性 ×1.00" : "Neutral ×1.00");
+
+    const dodgeNote = calcRes.dodgeReason === "blind"
+      ? (isZh ? "致盲覆盖 50% 闪避" : "Blind overrides: 50% miss")
+      : calcRes.dodgeReason === "no_dodge"
+        ? (isZh ? "灵魂之盾必中 (0% 闪避)" : "Shield of Souls: 0% dodge")
+        : calcRes.dodgeReason === "basic_crt"
+          ? (isZh ? `目标面板 CRIT ${fmtPct(calcRes.dodgeRate, 1)} 普攻闪避` : `Target CRIT ${fmtPct(calcRes.dodgeRate, 1)} basic dodge`)
+          : calcRes.dodgeReason === "ability_dodge"
+            ? (isZh ? `狐花套 ${fmtPct(calcRes.dodgeRate, 0)} 技能闪避` : `Foxblossom ${fmtPct(calcRes.dodgeRate, 0)} skill dodge`)
+            : (isZh ? "常规技能无自然闪避 (必中)" : "Skills ignore natural dodge");
+
+    const multiHitAvg = activeSkill.weight
+      ? activeSkill.weight.reduce((acc, w, idx) => acc + w * (idx + 1), 0)
+      : 1;
+
+    const atkSel = el("select", { class: "sim-select sm", id: "sim-calc-atk", "aria-label": isZh ? "试算攻击方" : "Calculator Attacker" },
+      entries.map((e) => {
+        const o = el("option", {
+          value: e.key,
+          text: `${e.sideTag}#${e.slotNum} ${e.name} (L${e.level} · ${isZh ? ELEM_ZH[e.element] || e.element : e.element})`,
+        });
+        if (e.key === atkEntry.key) o.selected = true;
+        return o;
+      })
+    );
+    atkSel.addEventListener("change", () => {
+      state.calc.atkKey = atkSel.value;
+      const nextAtk = entries.find((e) => e.key === atkSel.value);
+      if (nextAtk && defEntry.sideIdx === nextAtk.sideIdx) {
+        const foe = entries.find((e) => e.sideIdx !== nextAtk.sideIdx);
+        if (foe) state.calc.defKey = foe.key;
+      }
+      renderFormulaCard();
+    });
+
+    const defSel = el("select", { class: "sim-select sm", id: "sim-calc-def", "aria-label": isZh ? "试算目标" : "Calculator Target" },
+      entries.map((e) => {
+        const o = el("option", {
+          value: e.key,
+          text: `${e.sideTag}#${e.slotNum} ${e.name} (L${e.level} · ${isZh ? ELEM_ZH[e.element] || e.element : e.element})`,
+        });
+        if (e.key === defEntry.key) o.selected = true;
+        return o;
+      })
+    );
+    defSel.addEventListener("change", () => {
+      state.calc.defKey = defSel.value;
+      renderFormulaCard();
+    });
+
+    const skillSel = el("select", { class: "sim-select sm", id: "sim-calc-skill", "aria-label": isZh ? "试算技能" : "Calculator Skill" },
+      dmgSkills.map((s) => {
+        const o = el("option", { value: s.id, text: s.label });
+        if (s.id === activeSkill.id) o.selected = true;
+        return o;
+      })
+    );
+    skillSel.addEventListener("change", () => {
+      state.calc.skillId = skillSel.value;
+      renderFormulaCard();
+    });
+
+    const tempAtkSel = el("select", { class: "sim-select sm", id: "sim-calc-temp-atk", "aria-label": isZh ? "战中攻修正" : "In-Battle ATK Mod" }, [
+      [0, isZh ? "战中攻修正：无" : "Temp ATK: 0%"],
+      [0.2, isZh ? "破盾 1 层 (+20% 攻)" : "Shatter ×1 (+20% ATK)"],
+      [0.4, isZh ? "破盾 2 层 (+40% 攻)" : "Shatter ×2 (+40% ATK)"],
+      [0.5, isZh ? "加攻 Buff (+50% 攻)" : "ATK Buff (+50% ATK)"],
+      [-0.3, isZh ? "减攻 Weaken (-30% 攻)" : "Weaken (-30% ATK)"],
+    ].map(([v, txt]) => {
+      const o = el("option", { value: String(v), text: txt });
+      if (Math.abs(state.calc.tempAtkPct - v) < 1e-6) o.selected = true;
+      return o;
+    }));
+    tempAtkSel.addEventListener("change", () => {
+      state.calc.tempAtkPct = Number(tempAtkSel.value) || 0;
+      renderFormulaCard();
+    });
+
+    const tempDefSel = el("select", { class: "sim-select sm", id: "sim-calc-temp-def", "aria-label": isZh ? "目标防修正" : "Target DEF Mod" }, [
+      [0, isZh ? "目标防修正：无" : "Target DEF: 0%"],
+      [-0.2, isZh ? "减防 1 层 (-20% 防)" : "DEF Down (-20%)"],
+      [-0.4, isZh ? "减防 2 层 (-40% 防)" : "DEF Down (-40%)"],
+      [-0.6, isZh ? "减防 3 层 (-60% 防)" : "DEF Down (-60%)"],
+    ].map(([v, txt]) => {
+      const o = el("option", { value: String(v), text: txt });
+      if (Math.abs(state.calc.tempDefPct - v) < 1e-6) o.selected = true;
+      return o;
+    }));
+    tempDefSel.addEventListener("change", () => {
+      state.calc.tempDefPct = Number(tempDefSel.value) || 0;
+      renderFormulaCard();
+    });
+
+    const lowChk = el("input", { type: "checkbox", id: "sim-calc-low", checked: state.calc.lowTarget });
+    lowChk.addEventListener("change", () => {
+      state.calc.lowTarget = lowChk.checked;
+      renderFormulaCard();
+    });
+    const blindChk = el("input", { type: "checkbox", id: "sim-calc-blind", checked: state.calc.blind });
+    blindChk.addEventListener("change", () => {
+      state.calc.blind = blindChk.checked;
+      renderFormulaCard();
+    });
+
+    const hasMace = Boolean(atkEntry.gearEval.flags.lowHpExecute);
+    const traceLine1 = isZh
+      ? `有效攻击 A = (${Math.round(calcRes.atkBaseFlat)} 基础+固定) × ${calcRes.atkMult.toFixed(3)} = ${calcRes.A.toFixed(1)} ｜ 有效防御 B = (${Math.round(calcRes.defBaseFlat)} 基础+固定) × ${calcRes.defMult.toFixed(3)}${calcRes.pierce > 0 ? ` × (1 - ${Math.round(calcRes.pierce * 100)}% 穿防)` : ""} = ${calcRes.B.toFixed(1)}`
+      : `Effective ATK A = (${Math.round(calcRes.atkBaseFlat)} base+flat) × ${calcRes.atkMult.toFixed(3)} = ${calcRes.A.toFixed(1)} | Effective DEF B = (${Math.round(calcRes.defBaseFlat)} base+flat) × ${calcRes.defMult.toFixed(3)}${calcRes.pierce > 0 ? ` × (1 - ${Math.round(calcRes.pierce * 100)}% pierce)` : ""} = ${calcRes.B.toFixed(1)}`;
+    const traceLine2 = isZh
+      ? `代入：${calcRes.A.toFixed(1)} × (${calcRes.A.toFixed(1)} / ${(calcRes.A + calcRes.B).toFixed(1)}) × ${(calcRes.power / 50).toFixed(2)} [威力${calcRes.power}] × ${calcRes.factor.toFixed(4)} [${matchLabel.split(" ")[0]}] = ⌈${calcRes.raw.toFixed(1)}⌉ → ${fmt(calcRes.normal)}；融合暴击 (×${(1 + calcRes.critRate).toFixed(3)}) 与命中 (×${calcRes.hitRate.toFixed(3)}) = ${calcRes.expectedPerTurn.toFixed(1)} / 单段`
+      : `Plug-in: ${calcRes.A.toFixed(1)} × (${calcRes.A.toFixed(1)} / ${(calcRes.A + calcRes.B).toFixed(1)}) × ${(calcRes.power / 50).toFixed(2)} [Pwr ${calcRes.power}] × ${calcRes.factor.toFixed(4)} = ⌈${calcRes.raw.toFixed(1)}⌉ → ${fmt(calcRes.normal)}; × (1+${fmtPct(calcRes.critRate, 1)}) crit × ${fmtPct(calcRes.hitRate, 1)} hit = ${calcRes.expectedPerTurn.toFixed(1)} / hit`;
+
+    const detailsNode = el("details", {
+      class: "sim-formula-card",
+      id: "sim-formula-card",
+      open: state.formulaCardOpen,
+      ontoggle: (ev) => {
+        state.formulaCardOpen = ev.currentTarget.open;
+      },
+    }, [
+      el("summary", { class: "sim-formula-summary" }, [
+        el("span", {
+          text: isZh
+            ? "📐 伤害计算公式、有效攻防 (A / B) 拆解与实时单发试算器"
+            : "📐 Damage Formula, Effective ATK / DEF (A & B) Breakdown & Live Hit Calculator",
+        }),
+        el("span", {
+          class: "badge badge-mono",
+          text: isZh ? "融合暴击 & 闪避 · 联动下方阵容" : "Crit + Dodge Fused · Live Synced",
+        }),
+      ]),
+      el("div", { class: "sim-formula-body" }, [
+        // 1. Core Expected Damage Formulas
+        el("div", { class: "sim-formula-sec" }, [
+          el("h3", { text: isZh ? "1. 核心单手期望伤害公式（已融合暴击与闪避）" : "1. Expected Damage Per Action (Crit + Dodge Fused)" }),
+          el("div", { class: "sim-formula-eq-grid" }, [
+            el("div", { class: "sim-formula-eq" }, [
+              el("div", { class: "sim-eq-tag", text: isZh ? "普攻单手期望（威力 95 → 倍率 1.9 · 可暴击）" : "Basic Attack Expected (Power 95 → ×1.9 · Can Crit)" }),
+              el("code", {
+                class: "sim-eq-code",
+                text: isZh
+                  ? "普攻期望 = A × [ A / (A + B) ] × 1.9 × 属性克制 × (1 + C攻) × (1 - D普闪)"
+                  : "Basic EV = A × [ A / (A + B) ] × 1.9 × Element × (1 + CRIT_atk) × (1 - Dodge_basic)",
+              }),
+              el("p", {
+                class: "sim-eq-note",
+                text: isZh
+                  ? "暴击固定 2 倍，故期望乘 (1 + 攻方面板暴击率 C攻)；目标普攻闪避 D普闪 = 敌方面板 CRIT（佩戴「灵魂之盾 NoDodge」时 D普闪 = 0 必中）。"
+                  : "Crits deal exact 2× damage → ×(1 + attacker CRIT). Basic dodge = defender CRIT (reduced to 0 by Shield of Souls NoDodge).",
+              }),
+            ]),
+            el("div", { class: "sim-formula-eq" }, [
+              el("div", { class: "sim-eq-tag", text: isZh ? "主动技能单手期望（常规技能直伤不暴击）" : "Active Skill Expected (Direct Skills Do Not Crit)" }),
+              el("code", {
+                class: "sim-eq-code",
+                text: isZh
+                  ? "技能期望 = A × [ A / (A + B) ] × (技能威力 / 50) × 属性克制 × (1 - D技闪)"
+                  : "Skill EV = A × [ A / (A + B) ] × (Power / 50) × Element × (1 - Dodge_skill)",
+              }),
+              el("p", {
+                class: "sim-eq-note",
+                text: isZh
+                  ? "常规技能无自然闪避（D技闪 = 0）；仅目标穿「狐花套」时 D技闪 = 10%（灵魂之盾同样可消除）。极少数特殊段如 Moku「落叶伏击」可触发 2× 暴击。"
+                  : "Skills bypass natural dodge (0%), except Foxblossom set (10% ability dodge, also bypassed by NoDodge). Special hits like Moku Fall Back rise can still 2× crit.",
+              }),
+            ]),
+          ]),
+          el("p", {
+            class: "sim-formula-micro",
+            text: isZh
+              ? "※ 单发实际跳字只会是 0（闪避）、⌈基础伤害⌉（普通 1×）或 2×⌈基础伤害⌉（暴击 2×），以上公式代表长期场均期望。攻击方中「致盲」时命中率临时覆盖为 50%；后置结算依次经过减伤 → 反伤分摊 → 单手 40% 血封顶 → 护盾/扣血（羊驼盒爆、Trumpy 储伤、爆盾与破盾溅射走各自机制）。"
+              : "※ Actual hits show 0 (dodge), ⌈base⌉ (1×), or 2×⌈base⌉ (2× crit); the formulas above show long-run expected value. Blind overrides hit rate to 50%. Post-hit pipeline: DMG Reduce → Reflect split → 40% max-hit cap → Shield/HP.",
+          }),
+        ]),
+
+        // 2. Effective Attack A & Effective Defense B
+        el("div", { class: "sim-formula-sec" }, [
+          el("h3", { text: isZh ? "2. 有效攻击 A 与有效防御 B 怎么算？（先加固定值，再乘百分比加算池）" : "2. How Effective ATK (A) & Effective DEF (B) Are Computed (Flat First, Then Additive % Pool)" }),
+          el("div", { class: "sim-ab-box" }, [
+            el("div", { class: "sim-ab-row" }, [
+              el("strong", { class: "sim-ab-key", text: isZh ? "有效攻击 A =" : "Effective A =" }),
+              el("code", {
+                class: "sim-eq-code inline",
+                text: isZh
+                  ? "(基础攻 + 装备固定攻) × (1 + 词条攻% + 装备攻% + 守军20% + 所有套装/技能/破盾/低血斩杀等临时攻%)"
+                  : "(Base ATK + Flat Gear ATK) × (1 + Trait ATK% + Gear ATK% + Defender 20% + Set / Buff / Shatter / Execute ATK%)",
+              }),
+            ]),
+            el("div", { class: "sim-ab-row" }, [
+              el("strong", { class: "sim-ab-key", text: isZh ? "有效防御 B =" : "Effective B =" }),
+              el("code", {
+                class: "sim-eq-code inline",
+                text: isZh
+                  ? "(基础防 + 装备固定防) × (1 + 词条防% + 装备防% + 守军20% + 号角防态/减防等临时防%) × (1 - 穿防率)"
+                  : "(Base DEF + Flat Gear DEF) × (1 + Trait DEF% + Gear DEF% + Defender 20% + Stance / DEF-Down%) × (1 - Pierce)",
+              }),
+            ]),
+          ]),
+          el("ul", { class: "sim-takeaway-list" }, [
+            el("li", {
+              text: isZh
+                ? "【同池加算会稀释】灵魂锤 (<50% 血 +60% 攻)、属性套 (>80% 血 +40% 攻)、号角攻态 (+25% 攻)、鸟人套 (+10% 攻)、大脚怪破盾 (+20%/层) 全都加算进 A 的同一个百分比池（最低倍率 0.05）；而宝藏武器普攻穿防 25%、暴击 (1+C)、必中 (1-D) 与属性克制都是独立乘区。"
+                : "[Additive Dilution vs Independent Multipliers] Mace (+60%), Element Set (+40%), Nina (+25%), Bird Set (+10%), and Shatter (+20%/stack) all add into A's single % pool (min 0.05×). Treasure 25% basic pierce, Crit (1+C), NoDodge (1-D), and Element are separate multipliers.",
+            }),
+            el("li", {
+              text: isZh
+                ? "【攻防收益直觉 & 速算例】因分子是 A²、分母是 A+B，攻防相等时 +10% 有效攻约多打 +15.2% 伤害，+10% 有效防约少受 4.8% 伤害。例：攻防各 1,000、攻方 20% 暴击、敌方 15% 闪避 → 无必中时普攻期望 969（跳 0 / 950 / 1,900），戴灵魂之盾后跳升至 1,140（独立 +17.6%）。"
+                : "[Quick Mental Rule] Because the numerator is A² and denominator is A+B, at A=B, +10% ATK yields ~+15.2% damage while +10% DEF cuts damage by ~4.8%. Example: A=B=1,000, 20% ATK CRIT, 15% DEF dodge → 969 EV (1,140 with Shield of Souls, +17.6% pure gain).",
+            }),
+            el("li", {
+              text: isZh
+                ? "【实测校准口径】主干攻防公式与固定 2× 暴击由满级 Heist 实战录像反推验证（留出测试 27/28 击绝对误差 ≤ 1 点，平均误差 0.25%）；属性克制倍率（克制 ×1.1435 / 中性 ×1.0 / 被克 ×0.8819）为地牢实战均值估算，非官方公开源码。"
+                : "[Calibration Transparency] Core A²/(A+B) scaling and 2× crit are reverse-validated from live Lv.99 Heist replays (27/28 holdout hits within ±1 HP, 0.25% MAPE). Element multipliers (1.1435× / 1.0× / 0.8819×) are empirical dungeon averages, not published server source.",
+            }),
+          ]),
+        ]),
+
+        // 3. Live Interactive Single-Hit Expected Damage Calculator
+        el("div", { class: "sim-formula-sec sim-calc-box", id: "sim-live-calc" }, [
+          el("div", { class: "sim-calc-head" }, [
+            el("h3", { style: "margin:0", text: isZh ? "3. 实时单发伤害 & 期望试算器（自动读取下方 A / B 队当前配装与面板）" : "3. Live Single-Hit & Expected Damage Calculator (Synced with Team A / B Below)" }),
+            el("span", { class: "badge badge-official", text: matchLabel }),
+          ]),
+          el("div", { class: "sim-calc-controls" }, [
+            el("label", { class: "sim-calc-field" }, [el("span", { text: isZh ? "攻击方" : "Attacker" }), atkSel]),
+            el("label", { class: "sim-calc-field" }, [el("span", { text: isZh ? "目标" : "Target" }), defSel]),
+            el("label", { class: "sim-calc-field" }, [el("span", { text: isZh ? "技能 / 普攻" : "Skill / Basic" }), skillSel]),
+            el("label", { class: "sim-calc-field" }, [el("span", { text: isZh ? "战中攻修正" : "Temp ATK" }), tempAtkSel]),
+            el("label", { class: "sim-calc-field" }, [el("span", { text: isZh ? "目标防修正" : "Target DEF" }), tempDefSel]),
+          ]),
+          el("div", { class: "sim-calc-toggles" }, [
+            el("label", { class: `sim-calc-chk${hasMace ? " active-gear" : ""}` }, [
+              lowChk,
+              el("span", {
+                text: isZh
+                  ? `目标 < 50% 血${hasMace ? "（已戴灵魂锤：激活 +60% 攻）" : "（当前未戴灵魂锤）"}`
+                  : `Target < 50% HP${hasMace ? " (Mace equipped: +60% ATK)" : " (no Mace equipped)"}`,
+              }),
+            ]),
+            el("label", { class: "sim-calc-chk" }, [
+              blindChk,
+              el("span", { text: isZh ? "攻击方致盲（临时 50% 丢失）" : "Attacker Blinded (50% miss)" }),
+            ]),
+          ]),
+          el("div", { class: "sim-calc-kpis" }, [
+            el("div", { class: "sim-calc-kpi" }, [
+              el("span", { class: "sim-calc-kpi-k", text: isZh ? "普通命中跳字 (1×)" : "Normal Hit (1×)" }),
+              el("strong", { class: "sim-calc-kpi-v mono", id: "sim-calc-out-normal", text: fmt(calcRes.normal) }),
+              el("small", { class: "sim-calc-kpi-sub", text: isZh ? `破防占比 ${(calcRes.A / Math.max(1, calcRes.A + calcRes.B) * 100).toFixed(1)}%` : `Penetration ${(calcRes.A / Math.max(1, calcRes.A + calcRes.B) * 100).toFixed(1)}%` }),
+            ]),
+            el("div", { class: "sim-calc-kpi" }, [
+              el("span", { class: "sim-calc-kpi-k", text: isZh ? "暴击命中跳字 (2×)" : "Crit Hit (2×)" }),
+              el("strong", { class: "sim-calc-kpi-v mono", id: "sim-calc-out-crit", text: calcRes.canCrit ? fmt(calcRes.critical) : (isZh ? "不可暴击" : "No Crit") }),
+              el("small", { class: "sim-calc-kpi-sub", text: calcRes.canCrit ? (isZh ? `攻方暴击率 ${fmtPct(calcRes.critRate, 1)}` : `ATK CRIT ${fmtPct(calcRes.critRate, 1)}`) : (isZh ? "常规技能直伤不暴击" : "Standard skill cannot crit") }),
+            ]),
+            el("div", { class: "sim-calc-kpi" }, [
+              el("span", { class: "sim-calc-kpi-k", text: isZh ? "命中率 / 闪避率" : "Hit / Dodge Rate" }),
+              el("strong", { class: "sim-calc-kpi-v mono", id: "sim-calc-out-hitrate", text: `${fmtPct(calcRes.hitRate, 1)} / ${fmtPct(calcRes.dodgeRate, 1)}` }),
+              el("small", { class: "sim-calc-kpi-sub", text: dodgeNote }),
+            ]),
+            el("div", { class: "sim-calc-kpi highlight" }, [
+              el("span", { class: "sim-calc-kpi-k", text: isZh ? "融合暴击 & 闪避单手期望" : "Expected DMG (Crit+Dodge)" }),
+              el("strong", { class: "sim-calc-kpi-v mono", id: "sim-calc-out-ev", text: `${fmt(Math.round(calcRes.expectedPerTurn))}` }),
+              el("small", {
+                class: "sim-calc-kpi-sub",
+                text: activeSkill.weight
+                  ? (isZh ? `单段均值 · ${multiHitAvg.toFixed(1)} 段合计约 ${fmt(Math.round(calcRes.expectedPerTurn * multiHitAvg))}` : `Per hit · ~${fmt(Math.round(calcRes.expectedPerTurn * multiHitAvg))} avg (${multiHitAvg.toFixed(1)} hits)`)
+                  : (activeSkill.bounce != null
+                      ? (isZh ? "首段期望（后续弹射每段 -15%）" : "First hit EV (bounces -15% each)")
+                      : (isZh ? `命中后均伤 ${fmt(Math.round(calcRes.expectedOnHit))}` : `On-hit avg ${fmt(Math.round(calcRes.expectedOnHit))}`)),
+              }),
+            ]),
+          ]),
+          el("div", { class: "sim-calc-trace mono" }, [
+            el("div", { text: traceLine1 }),
+            el("div", { text: traceLine2 }),
+          ]),
+        ]),
+      ]),
+    ]);
+
+    formulaWrap.replaceChildren(detailsNode);
+  }
 
   /* ---------- Side Team & Equipment Builders ---------- */
   function buildTraitEditor(traitsArr, onChange) {
@@ -1829,5 +2247,6 @@
   const urlPreset = new URLSearchParams(location.search).get("preset");
   if (urlPreset) applyMatchPreset(urlPreset, false);
   syncBatchLimitUI();
+  renderFormulaCard();
   renderBuilders();
 })();

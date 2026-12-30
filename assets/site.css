@@ -1658,6 +1658,193 @@ tbody tr:last-child td { border-bottom: 0; }
 .trait-lv-sel { flex: 0 0 auto; font-family: var(--mono); }
 
 /* ===== 3v3 / 5v5 Battle Simulator ===== */
+/* ===== Formula Explanation & Live Hit Calculator Card ===== */
+.sim-formula-card {
+  margin-bottom: .95rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: .75rem 1rem;
+}
+.sim-formula-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6rem;
+  flex-wrap: wrap;
+  cursor: pointer;
+  font-weight: 800;
+  font-size: .95rem;
+  color: var(--ink);
+  list-style: none;
+}
+.sim-formula-summary::-webkit-details-marker { display: none; }
+.sim-formula-body {
+  margin-top: .85rem;
+  padding-top: .8rem;
+  border-top: 1px solid var(--line-soft);
+  display: flex;
+  flex-direction: column;
+  gap: .95rem;
+}
+.sim-formula-sec h3 {
+  margin: 0 0 .5rem;
+  font-size: .92rem;
+  color: var(--ink);
+}
+.sim-formula-eq-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .65rem;
+}
+.sim-formula-eq {
+  background: var(--paper);
+  border: 1px solid var(--line-soft);
+  border-radius: 10px;
+  padding: .65rem .8rem;
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
+}
+.sim-eq-tag { font-size: .78rem; font-weight: 700; color: var(--accent); }
+.sim-eq-code {
+  display: block;
+  font-family: var(--mono);
+  font-size: .82rem;
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  border-radius: 8px;
+  padding: .42rem .6rem;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+.sim-eq-code.inline {
+  white-space: normal;
+  word-break: break-word;
+  flex: 1;
+}
+.sim-eq-note { margin: 0; font-size: .78rem; color: var(--muted); line-height: 1.5; }
+.sim-formula-micro { margin: .45rem 0 0; font-size: .78rem; color: var(--muted); line-height: 1.55; }
+.sim-ab-box {
+  display: flex;
+  flex-direction: column;
+  gap: .45rem;
+  background: var(--paper);
+  border: 1px solid var(--line-soft);
+  border-radius: 10px;
+  padding: .65rem .8rem;
+}
+.sim-ab-row {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  flex-wrap: wrap;
+}
+.sim-ab-key {
+  min-width: 96px;
+  font-size: .82rem;
+  color: var(--ink);
+  flex-shrink: 0;
+}
+.sim-takeaway-list {
+  margin: .55rem 0 0;
+  padding-left: 1.15rem;
+  font-size: .82rem;
+  color: var(--muted);
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  gap: .28rem;
+}
+.sim-calc-box {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: .85rem .95rem;
+  display: flex;
+  flex-direction: column;
+  gap: .65rem;
+}
+.sim-calc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  flex-wrap: wrap;
+}
+.sim-calc-controls {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: .5rem;
+}
+.sim-calc-field {
+  display: flex;
+  flex-direction: column;
+  gap: .22rem;
+  font-size: .75rem;
+  font-weight: 700;
+  color: var(--muted);
+  min-width: 0;
+}
+.sim-calc-field select { width: 100%; min-width: 0; }
+.sim-calc-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem 1.1rem;
+  align-items: center;
+}
+.sim-calc-chk {
+  display: inline-flex;
+  align-items: center;
+  gap: .38rem;
+  font-size: .8rem;
+  color: var(--muted);
+  cursor: pointer;
+}
+.sim-calc-chk.active-gear { color: var(--ink); font-weight: 700; }
+.sim-calc-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .55rem;
+}
+.sim-calc-kpi {
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  border-radius: 10px;
+  padding: .55rem .7rem;
+  display: flex;
+  flex-direction: column;
+  gap: .15rem;
+}
+.sim-calc-kpi.highlight {
+  border-color: var(--accent);
+  background: var(--info-bg);
+}
+.sim-calc-kpi-k { font-size: .72rem; font-weight: 700; color: var(--muted); }
+.sim-calc-kpi-v { font-size: 1.18rem; color: var(--ink); line-height: 1.25; }
+.sim-calc-kpi.highlight .sim-calc-kpi-v { color: var(--accent); }
+.sim-calc-kpi-sub { font-size: .72rem; color: var(--muted); line-height: 1.35; }
+.sim-calc-trace {
+  font-size: .75rem;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  padding: .48rem .65rem;
+  line-height: 1.55;
+  display: flex;
+  flex-direction: column;
+  gap: .2rem;
+  word-break: break-word;
+}
+@media (max-width: 900px) {
+  .sim-formula-eq-grid { grid-template-columns: 1fr; }
+  .sim-calc-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sim-calc-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 .sim-toolbar { display: flex; flex-direction: column; gap: .7rem; }
 .sim-toolbar-row { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; justify-content: space-between; }
 .sim-run-row { padding-top: .6rem; border-top: 1px solid var(--line-soft); }
