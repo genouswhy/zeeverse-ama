@@ -82,13 +82,8 @@ You do **not** need top-tier legendary gear to solo Mulcher. Understanding the *
   - Mulcher naturally dodges ~11.5%–15% of basic attacks, which make up nearly half of total damage. Under `Pacha (+40%) + Mace (+60%)`, `Nina Wach'a`'s alternating `+25% ATK` (avg `+12.5%`, 0 base stats) gives a smaller boost stacked alongside other % buffs;
   - The v1.21.0 **`The Shield of Souls`** (`+100 HP / +5% HP / +16 DMG / +5% DMG` + eliminates natural dodge) outperforms Nina by **~+3%–8%** avg DPS while helping hold the Pacha 80% HP threshold.
 
-## 5. Other Dungeon Boss Mechanics
+## 5. Other Dungeon Bosses & Upcoming 2027 World Bosses
 
-| Boss | Core Mechanics & Counterplay |
-| --- | --- |
-| **Cragoth (& Crog)** | `Serpent Shield` redirects **80%** of Cragoth's damage to the serpent head; a slain head respawns after **3 turns** at **50% HP**—burst the body during downtime. |
-| **Dredger** | `Rough Seas` hits all enemies and summons 1 Tentacle **every 3rd attack**; `All Hands` summons **3 Tentacles at 50% HP**. Slain tentacles deal AoE damage + `Rising Tide`, or sink naturally after 3 turns. |
-| **Thatch & Thresh** | `Thatch`'s `Bale Out` ramps AoE damage and shields both bosses for **10% max HP every 3rd turn** (explodes if unbroken within 1 turn); `Thresh` ramps single-target hits and **stuns every 3rd strike**. |
-| **Vorah / Vulcan / Seether** | `Vorah` carries `Doom Shield`; `Vulcan` is a Fire boss; `Seether` is a Grass worm boss with a low-HP strike (`Guts and Roses`). |
+- **Campaign Caves, 5v5 Umbra & Hollow Trials**: Full boss counterplay (`Cragoth`, `Dredger`, `Thatch & Thresh`, `Vorah / Vulcan / Seether`), `Stronghold of Umbra` drops, and 0-Energy `Hollow Trials` endless pushing are now organized in the dedicated [🏰 Dungeons & Hollow Trials Guide](guide:dungeons).
 
 > **Upcoming 2027 World Bosses**: **Emberwing** (feathers to craft new gear or upgrade Bird Person set) and a **Fishing Boss** (planned ~20-slot fish basket)—hear [2026-12-17 AMA (10:42)](transcript:2026-12-17#t-642).

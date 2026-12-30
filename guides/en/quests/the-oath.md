@@ -74,6 +74,7 @@ Report back to **`Inaji`** once all 3 favors are done.
 - **Clicking `Licked Raddish` does nothing?** Make sure **`Chaka`** is dragged into the top green **`Follower`** slot via the bottom-right **Zoomba** icon (`TEAM` panel; add it at a Sanctuary first if not in your 5 slots), and **long-click** (not single-click) the item to trigger **`Track`**.
 - **Ran out of special bait during Phase 2?** Talk to **`Inaji`** again — quest-bait NPCs reissue bait so you can never softlock.
 - **What do I do with `Totem Flask`?** Sell it directly to **The Hoarder** for **`25,000 Spirit`** (higher with Shaman Collector rank bonus).
+- **How do Hollow Trials rewards & climbing work?** It costs **0 Energy** every 12 hours, awards XP on defeat by floors cleared, and lets you claim `20/40/60/80`-tier relics from the lobby pedestal—see the [🏰 Dungeons & Hollow Trials Guide](guide:dungeons) for early-floor shield-stacking strategies.
 
 ## References & Credits
 

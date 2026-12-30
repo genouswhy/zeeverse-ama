@@ -86,6 +86,7 @@ COPY = {
         "nav_group_tools": "Tools",
         "nav_guides": "Start Here",
         "nav_quests": "Quests",
+        "nav_dungeons": "Dungeons & Endless",
         "nav_mulcher": "World Boss Mulcher",
         "nav_heist": "Heist Raids",
         "nav_life_skills": "Life Skills",
@@ -165,6 +166,7 @@ COPY = {
         "nav_group_tools": "工具",
         "nav_guides": "新手入门",
         "nav_quests": "任务攻略",
+        "nav_dungeons": "地牢与无尽",
         "nav_mulcher": "世界 Boss Mulcher",
         "nav_heist": "Heist 掠夺",
         "nav_life_skills": "生活技能",
@@ -240,6 +242,7 @@ COPY = {
 GAME_ICONS: dict[str, str] = {
     "guides": "media/ui/guides.webp",                # Native HUD: Shaman Spell Book (Blue Magic Hand)
     "quests": "media/ui/quests.webp",                # Native HUD: Quest Bookmark Ribbon
+    "dungeons": "media/items/100730001.webp",        # Simulacrum Umbra Mask
     "mulcher": "media/zees/mulcher.webp",            # World Boss Mulcher
     "heist": "media/items/100820000.webp",           # Heist Token (Golden Vault Seal)
     "economy": "media/ui/economy.webp",              # Native $VEE Token Icon
@@ -302,10 +305,11 @@ def html_page(
             "kind": "group",
             "id": "group-guides",
             "label": words["nav_group_guides"],
-            "keys": {"guides", "quests", "mulcher", "heist", "life-skills", "shaman-skills", "economy"},
+            "keys": {"guides", "quests", "dungeons", "mulcher", "heist", "life-skills", "shaman-skills", "economy"},
             "items": [
                 ("guides", words["nav_guides"], "3 步开荒、世界地图与升级进化" if is_zh else "Starter roadmap, map & evolution", root + loc + "guides/index.html"),
                 ("quests", words["nav_quests"], "主线三章 + 10 条独立图文" if is_zh else "Campaign + 10 standalone quests", root + loc + "quests/index.html"),
+                ("dungeons", words["nav_dungeons"], "暗影 5v5、主线洞窟与无尽 0 体力叠盾冲层" if is_zh else "5v5 Umbra, Campaign Caves & 0-Energy Hollow Trials", root + loc + "guides/dungeons.html"),
                 ("mulcher", words["nav_mulcher"], "平民单刷、30m 刷新与 100% 掉落" if is_zh else "Solo tactics, 30m respawn & drops", root + loc + "guides/mulcher.html"),
                 ("heist", words["nav_heist"], "金库 72h 产 $HRT、门票与 +20% 守库规则" if is_zh else "72h Vault $HRT, Tokens & +20% defense", root + loc + "guides/heist.html"),
                 ("life-skills", words["nav_life_skills"], "钓鱼/伐木/采矿/农耕/炼药 8 项全表" if is_zh else "All 8 gathering & crafting skills", root + loc + "guides/life-skills.html"),
@@ -2079,6 +2083,7 @@ def builds_hub_page(locale: str, builds_data: dict, zees_data: dict, media_manif
   <div class="spotlight-links" style="margin-top:1.1rem">
     <a class="btn-link primary" href="{root}{loc}tools/battle-simulator.html">🎮 {"打开 3v3 / 5v5 战斗模拟器自由改配" if is_zh else "Open 3v3 / 5v5 Battle Simulator"}</a>
     <a class="btn-link" href="{root}{loc}db/zees.html#matchups">{"打开 7 属性克制盘 & 鸟人套检测" if is_zh else "Open Element Wheel & Bird Set Checker"}</a>
+    <a class="btn-link" href="{root}{loc}guides/dungeons.html">{"查看地牢与无尽试炼全攻略" if is_zh else "Read Dungeons & Hollow Trials Guide"}</a>
     <a class="btn-link" href="{root}{loc}guides/mulcher.html">{"查看 Mulcher 完整掉落与机制" if is_zh else "Read Full Mulcher Guide"}</a>
     <a class="btn-link" href="{root}{loc}guides/heist.html">{"查看 Heist 掠夺与金库规则" if is_zh else "Read Full Heist Raid Guide"}</a>
   </div>
@@ -2759,7 +2764,7 @@ def build(reports, output, embed_origin=None, media_base=None, image_base=None):
 
         for g in glist:
             rel_g = g["rel_path"]
-            nav_key = g["slug"] if g["slug"] in ("mulcher", "heist", "life-skills", "shaman-skills") else "guides"
+            nav_key = g["slug"] if g["slug"] in ("dungeons", "mulcher", "heist", "life-skills", "shaman-skills") else "guides"
             files[rel_g] = html_page(
                 locale, rel_g, f"{g['title']} · {SITE_NAME}",
                 guide_page(locale, g, glist, datasets["mulcher"], rel_g),

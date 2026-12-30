@@ -56,7 +56,7 @@ const SYNONYM_GROUPS = [
   ["能量药", "体力", "能量", "energy", "potion"],
   ["装备", "套装", "面具", "武器", "gear", "equipment", "set", "mask", "staff", "shield", "mace"],
   ["属性", "克制", "火", "水", "草", "暗物质", "星界", "光辉", "element", "fire", "water", "grass", "dark matter", "astral", "radiant"],
-  ["地牢", "副本", "暗影", "wicker", "ship", "well", "slumber", "dungeon", "umbra", "xp", "升级", "经验", "leveling"],
+  ["地牢", "副本", "暗影", "无尽", "无尽试炼", "hollow trials", "infinity", "叠盾", "台子", "灵魂头", "forge", "熔炉", "wicker", "ship", "well", "slumber", "dungeon", "umbra", "xp", "升级", "经验", "leveling"],
   ["任务", "主线", "quest", "soulchain", "soul searching", "oath", "cut made", "root of the problem"],
   ["货币", "互转", "充值", "提现", "gex", "market", "vee", "gold", "spirit", "hoarder", "经济"],
   ["进化", "evolve", "evolution", "coyote", "lapsa", "fox", "狐狸", "evo3"],

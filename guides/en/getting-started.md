@@ -59,6 +59,7 @@ summary: Everything a new Shaman needs: wallet setup, Energy regen, accessible s
 | What You Need Next | Jump Straight To |
 | --- | --- |
 | **Complete standalone walkthroughs for Campaign Parts 1–3 & all 10 quests** | [📜 Quests Hub (Dedicated Walkthrough Pages)](quests:) |
+| **All Dungeons, 5v5 Umbra drops & 0-Energy Hollow Trials endless climbing** | [🏰 Dungeons & Hollow Trials Guide](guide:dungeons) |
 | **Ready-to-use Dungeon, Mulcher & Heist Attack/Defense teams** | [⚔️ Recommended Builds (Budget & Endgame)](builds:) |
 | **Browse all 27 Zees with Lv.1–99 stat sliders, compare & 7-Element Wheel** | [🐉 Zeedex & Element Matchups](db:zees) |
 | **Browse 9 Sets, Key Weapons/Masks/Shields, 408 items & `$VEE / Gold / Spirit`** | [🛡️ Items & Gear DB](db:items) · [💰 Token Economy Hub](economy:) |

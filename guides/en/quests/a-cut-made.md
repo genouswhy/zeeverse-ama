@@ -69,7 +69,7 @@ Deliver all 3 fragments back to **`Waka`**.
 
 - **`Kurei` keeps brushing me off?** Talk to him **3 consecutive times** without leaving — on the 3rd dialogue he sends you to **`Tuno`**.
 - **Fastest way to reach 5v5 Stronghold of Umbra afterward?** It sits in northwest **`RUINS`** (which has a full Stash, Sanctuary & Hoarder outpost). Take `Village totem → Woods totem` early on; once a 5v5 boss drops **`Tablet of Ritual Site Teleport`** and you reach Shamanism Lv.35, cast **`Ritual Site Teleport`** straight to the gate!
-- **Best 5v5 Umbra squad?** Check [Recommended Builds — Endgame 5v5 Umbra](builds:#dungeons) (and avoid bringing low-level `Moku` whose `Pile On` taunt draws lethal focus fire).
+- **Best 5v5 Umbra squad?** Check [Recommended Builds — Endgame 5v5 Umbra](builds:#dungeons) and the [🏰 Dungeons & Hollow Trials Guide](guide:dungeons) (and avoid bringing low-level `Moku` whose `Pile On` taunt draws lethal focus fire).
 
 ## References & Credits
 
