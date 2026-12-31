@@ -1514,15 +1514,40 @@ def items_db_page(locale: str, items_data: dict, gear_data: dict, media_manifest
 </main>"""
 
 
-def item_detail_page(locale: str, items_data: dict, gear_data: dict, battle_sim_data: dict, media_manifest: dict, rel_path: str) -> str:
+def item_detail_page(
+    locale: str,
+    items_data: dict,
+    gear_data: dict,
+    battle_sim_data: dict,
+    builds_data: dict,
+    media_manifest: dict,
+    rel_path: str,
+) -> str:
     is_zh = locale == "zh"
     root = root_prefix_for(rel_path)
     sim_eq_ids = [e["id"] for e in (battle_sim_data or {}).get("equipment") or [] if e.get("id")]
+    builds_by_item: dict[str, list[dict]] = {}
+    for b in (builds_data or {}).get("builds") or []:
+        b_meta = {
+            "id": b["id"],
+            "mode": b["mode"],
+            "tier_zh": b.get("tier_zh", ""),
+            "tier_en": b.get("tier_en", ""),
+            "title_zh": b.get("title_zh", ""),
+            "title_en": b.get("title_en", ""),
+        }
+        seen_in_build: set[str] = set()
+        for g in b.get("gear") or []:
+            gid = str(g.get("id") or "")
+            if gid and gid not in seen_in_build:
+                seen_in_build.add(gid)
+                builds_by_item.setdefault(gid, []).append(b_meta)
     payload = json.dumps(
         {
             "items": items_data,
             "gear": gear_data,
             "sim_eq_ids": sim_eq_ids,
+            "builds_by_item": builds_by_item,
             "media": {"items": media_manifest.get("items", {})},
             "_root": root,
         },
@@ -2904,7 +2929,7 @@ def build(reports, output, embed_origin=None, media_base=None, image_base=None):
         item_page_title = f"物品详情 · {SITE_NAME}" if locale == "zh" else f"Item Details · {SITE_NAME}"
         files[rel_item] = html_page(
             locale, rel_item, item_page_title,
-            item_detail_page(locale, datasets["items"], datasets["gear"], datasets["battle_sim"], datasets["media"], rel_item),
+            item_detail_page(locale, datasets["items"], datasets["gear"], datasets["battle_sim"], datasets["builds"], datasets["media"], rel_item),
             active_nav="items", include_tools_js=True,
         )
 

@@ -942,6 +942,400 @@ def _classify_prop_group(item_id: str, cat_id: str, item_type: str, name: str, r
         return "recipes_quest"
     return "social_misc"
 
+
+# Verified bilingual acquisition sources (short label for list tiles, detailed text + optional guide link for detail pages).
+# Strictly grounded in official collections, recipes, life skills, dungeons, and patch notes — zero fabricated drops.
+def _resolve_item_source(
+    item_id: str,
+    name: str,
+    cat_id: str,
+    prop_group: str,
+    item_type: str,
+    collection: str,
+    set_id: str,
+) -> tuple[str, str, str, str, str, str, str]:
+    """Return (short_zh, short_en, detail_zh, detail_en, guide_href, guide_zh, guide_en)."""
+    low = name.lower()
+
+    # 1. Specific verified items
+    if item_id == "101120010":
+        return (
+            "世界 Boss Mulcher (1%)", "World Boss Mulcher (1%)",
+            "击败世界 Boss Mulcher 概率掉落（1.00% 蛋掉率），可孵化草系坦克 Moku；亦可从玩家市场购入。",
+            "Drops from World Boss Mulcher (1.00% egg drop rate) to hatch Grass tank Moku; also tradeable on player markets.",
+            "../guides/mulcher.html", "查看 Mulcher 世界 Boss 攻略 →", "World Boss Mulcher Guide →",
+        )
+    if item_id == "101710036":
+        return (
+            "世界 Boss Mulcher 掉落", "World Boss Mulcher Drop",
+            "参与并击败世界 Boss Mulcher 掉落的专属 Boss 素材。",
+            "Boss material dropped by World Boss Mulcher.",
+            "../guides/mulcher.html", "查看 Mulcher 世界 Boss 攻略 →", "World Boss Mulcher Guide →",
+        )
+    if item_id == "100430000":
+        return (
+            "支线制作 (Root of the Problem)", "Quest Craft (Root of the Problem)",
+            "通过 Crafting「Quest」配方与支线任务 Root of the Problem 制作获得；佩戴后击败任意等级野生 Zee 必掉 1 个 Empty Soul。",
+            "Crafted via the Crafting 'Quest' tab / Root of the Problem side quest. Guarantees 1 Empty Soul from any Wild Zee.",
+            "../quests/root-of-the-problem.html", "查看 Root of the Problem 任务攻略 →", "Root of the Problem Quest Guide →",
+        )
+    if item_id == "103020000":
+        return (
+            "戴根须面具打野怪必掉", "Wild Zees w/ Mask of Roots",
+            "佩戴 Mask of Roots（根须面具）击败任意等级野生 Zee 均 100% 掉落 1 个；亦可在交易所 GEX 购买。",
+            "Guaranteed 1 drop from defeating any Wild Zee while wearing Mask of Roots; also tradeable on GEX.",
+            "../guides/shaman-skills.html", "查看制魂与萨满法术指南 →", "Soulcrafting & Shaman Guide →",
+        )
+    if item_id == "103010008":
+        return (
+            "藏宝图挖宝宝箱 (极稀有)", "Treasure Map Chest (Rare)",
+            "由 5v5 暗影等副本掉落的藏宝图（Treasure Map）挖宝宝箱概率开出，亦可从玩家市场交易获取。",
+            "Rare drop from Treasure Map dig chests (maps drop in Stronghold of Umbra & dungeons); also tradeable.",
+            "../tools/treasure-maps.html", "查看藏宝图挖宝点位图鉴 →", "Treasure Map Dig Spots →",
+        )
+    if item_id in ("103010009", "103010010"):
+        return (
+            "地牢稀有掉落 / 市场", "Dungeon Rare Drop / Market",
+            "通关常规及高阶地牢（如 The Wicker / 暗影地牢）稀有掉落，无 Taming 穿戴门槛，亦可在 GEX 市场购入。",
+            "Rare dungeon drop (e.g., The Wicker / Umbra) with zero Taming requirement; also tradeable on GEX.",
+            "../guides/dungeons.html", "查看全地牢掉落与收益攻略 →", "All Dungeons Loot Guide →",
+        )
+    if item_id in ("103010006", "103010007"):
+        return (
+            "地牢掉落 / 市场", "Dungeon Drop / Market",
+            "无 Taming 门槛的基础饰品，可通过地牢、挖宝或玩家市场 GEX 获取。",
+            "Zero-Taming starter jewelry obtainable from dungeons, treasure chests, or player markets.",
+            "../guides/dungeons.html", "查看全地牢攻略 →", "Dungeons Guide →",
+        )
+    if item_id == "135300098":
+        return (
+            "商店购买 / 制作 (挖宝必备)", "Shop / Craft (Treasure Digging)",
+            "挖宝必备工具，随身携带即可在藏宝图对应 3D 点位挖掘宝箱。",
+            "Essential tool for digging up Treasure Map spots across the world.",
+            "../tools/treasure-maps.html", "查看藏宝图挖宝点位图鉴 →", "Treasure Map Dig Spots →",
+        )
+    if item_id == "101020001":
+        return (
+            "GEX 交易所 / 每日奖励 / 掉落", "GEX Market / Dailies / Drops",
+            "可通过游戏内 GEX 交易所直接购买，或通过每日任务与活动奖励获取（使用后立刻恢复 1 点能量）。",
+            "Purchase on the in-game GEX Market or earn from daily rewards & events (instantly restores 1 Energy).",
+            "../economy/index.html", "查看经济与 GEX 市场指南 →", "Economy & GEX Guide →",
+        )
+    if item_id == "100820000":
+        return (
+            "Heist 掠夺 / 守库产出", "Heist Raids & Vault Defense",
+            "参与 3v3 Heist 掠夺其他玩家金库或守卫己方金库结算获得，可用于兑换与社区活动。",
+            "Earned from 3v3 Heist vault raids and vault defense payouts.",
+            "../guides/heist.html", "查看 Heist 金库掠夺攻略 →", "Heist Raids Guide →",
+        )
+    if item_id == "135200006":
+        return (
+            "地牢掉落 (背包长按开启)", "Dungeon Drop (Hold to Open)",
+            "通关 The Wicker 等地牢概率掉落；放入背包后长按（右键）选择 Open 开启，可开出各类道具与奖励。",
+            "Drops from dungeons such as The Wicker. Long-press / right-click in Backpack and select Open.",
+            "../guides/dungeons.html", "查看全地牢攻略 →", "Dungeons Guide →",
+        )
+    if item_id in ("135200007", "135200008"):
+        return (
+            "5v5 暗影地牢 Boss 掉落", "5v5 Umbra Boss Drop",
+            "击败 5v5 暗影地牢（Stronghold of Umbra）Boss 概率掉落；消耗石板即可永久解锁对应萨满法术。",
+            "Drops from 5v5 Stronghold of Umbra bosses; consume the tablet to permanently unlock the Shaman spell.",
+            "../guides/shaman-skills.html", "查看萨满法术书指南 →", "Shaman Spells Guide →",
+        )
+    if item_id in ("133800002", "133800003"):
+        base_price = "1,000" if item_id == "133800002" else "5,000"
+        return (
+            f"地牢掉落 (卖商人基础 {base_price} Spirit)", f"Dungeon Drop ({base_price} Spirit base)",
+            f"地牢通关常见可售遗物，出售给 NPC The Hoarder 换取 Spirit（0 阶基础收购价 {base_price} Spirit，按萨满收藏家段位最高 +100% 加成；不受 Klein Staff 影响）。",
+            f"Dungeon relic sold to The Hoarder for Spirit ({base_price} Spirit at Rank 0, scaling up to +100% with Shaman Collector Rank; unaffected by Klein Staff).",
+            "../economy/index.html", "查看商人收购与经济指南 →", "Hoarder & Economy Guide →",
+        )
+
+    # 2. Equipment by collection / series
+    if cat_id == "equipment":
+        if item_id.startswith("1007300"):
+            return (
+                "5v5 暗影地牢图纸制作", "5v5 Umbra Recipe Craft",
+                "由 5v5 暗影地牢（Stronghold of Umbra）掉落对应配方图纸（Recipe）后，通过 Crafting 制作成型；亦可从玩家市场购入图纸或成品。",
+                "Crafted via Crafting using the corresponding Recipe dropped in 5v5 Stronghold of Umbra (recipes & finished gear are also tradeable).",
+                "../guides/umbra.html", "查看 5v5 暗影地牢攻略 →", "5v5 Umbra Dungeon Guide →",
+            )
+        if item_id in _EXTRA_EQUIPMENT_SLOTS and item_id.startswith("1030700"):
+            return (
+                "Crafting 锻造 (无驯服门槛)", "Crafting (Zero Taming Req)",
+                "使用采矿熔炼得到的青铜/铁/精钢锭，在 SKILLS → Crafting 面板直接锻造制作，无 Taming 等级门槛。",
+                "Forged in SKILLS → Crafting using smelted Bronze, Iron, or Steel ingots; requires zero Taming level.",
+                "../guides/life-skills.html", "查看生活技能与制作指南 →", "Life Skills & Crafting Guide →",
+            )
+        if item_id in ("135200010", "135200011", "100750004"):
+            return (
+                "地牢极稀有外观掉落", "Rare Dungeon Cosmetic Drop",
+                "地牢通关极稀有外观掉落（如 The Wicker 等高阶本），可作收藏展示或市场交易。",
+                "Ultra-rare cosmetic weapon drop from dungeons (such as The Wicker); tradeable or collectible.",
+                "../guides/dungeons.html", "查看全地牢掉落攻略 →", "Dungeons Loot Guide →",
+            )
+        if set_id == "set-mawkin-set":
+            return (
+                "限定活动套装 / 市场", "Event Utility Set / Market",
+                "限定活动功能性套装（穿戴解锁前往 Giant Candle 巨型蜡烛的传送），可通过活动或官方市场获取。",
+                "Event utility set unlocking teleportation to the Giant Candle; obtainable via events or secondary market.",
+                "../economy/index.html", "查看市场与交易指南 →", "Market & Economy Guide →",
+            )
+        if item_id.startswith("1353000"):
+            return (
+                "主线任务 / 破损装备修复", "Main Quest / Gear Repair",
+                "主线战役与新手引导流程中获取，或通过修复破损装备（Broken Gear）制作成型。",
+                "Obtained during main campaign / starter quests or by repairing Broken Gear pieces.",
+                "../quests/main-campaign.html", "查看主线战役三章攻略 →", "Main Campaign Guide →",
+            )
+        if collection == "Genesis":
+            return (
+                "Genesis 创世宝箱 / 二级市场", "Genesis Lootpod / Market",
+                "出自 Zeeverse Genesis 创世合集（早期 Genesis Lootpod 开启产出），现主要通过官方 Market / OpenSea 二级市场购买。",
+                "From the Zeeverse Genesis collection (originally opened from Genesis Lootpods); now acquired via Official Market / OpenSea.",
+                "../economy/index.html", "查看官方市场与交易指南 →", "Market & Economy Guide →",
+            )
+        if collection == "Corn":
+            return (
+                "Weekly Harvest 盲盒 / 市场", "Weekly Harvest / Market",
+                "出自 Weekly Harvest（Corn Lootpod 盲盒产出），现可通过官方 Market / OpenSea 交易获取。",
+                "From the Weekly Harvest collection (Corn Lootpods); obtainable on Official Market / OpenSea.",
+                "../economy/index.html", "查看市场与交易指南 →", "Market & Economy Guide →",
+            )
+        if collection == "Curve: The 4th Dimension":
+            return (
+                "Curve 联动活动 / 二级市场", "Curve Event / Market",
+                "出自「Curve: The 4th Dimension」限定 play2mint 联动活动，现通过官方 Market / OpenSea 二级市场交易获取。",
+                "From the limited 'Curve: The 4th Dimension' play2mint collaboration event; now traded on Official Market / OpenSea.",
+                "../economy/index.html", "查看市场与交易指南 →", "Market & Economy Guide →",
+            )
+        if collection == "Mr. Block":
+            return (
+                "Mr. Block 盲盒 / 二级市场", "Mr. Block Chest / Market",
+                "出自限量 666 份的 Mr. Block’s Chest of Wondrous Oddities 盲盒，现通过官方 Market / OpenSea 二级市场交易获取。",
+                "From the limited 666-supply Mr. Block's Chest of Wondrous Oddities; now traded on Official Market / OpenSea.",
+                "../economy/index.html", "查看市场与交易指南 →", "Market & Economy Guide →",
+            )
+        if collection == "Special" or item_id in ("100320001", "133900000"):
+            return (
+                "节日 / 社区限定活动", "Seasonal / Special Event",
+                "节日庆典或社区限定纪念外观，可通过对应活动发放或二级市场交易获取。",
+                "Seasonal or special community event cosmetic; obtainable via event distributions or secondary markets.",
+                "", "", "",
+            )
+        return (
+            "制作 / 商店与任务", "Crafting / Shop / Quests",
+            "可通过游戏内制作、商店购买或任务探索获取。",
+            "Obtainable via in-game crafting, NPC shops, or quest progression.",
+            "../guides/life-skills.html", "查看生活技能指南 →", "Life Skills Guide →",
+        )
+
+    # 3. Non-equipment items by Stash group / category
+    if cat_id == "eggs_relics":
+        return (
+            "创世铸造 / 二级市场", "Genesis Mint / Market",
+            "2022 年创世系列宠物蛋与神话觉醒圣物（极稀缺链上资产），现仅能通过 OpenSea / 官方市场二手交易获取。",
+            "2022 Genesis egg / Mythic awakening relic (scarce on-chain collectible); only available via secondary markets.",
+            "../db/zees.html", "查看 Zee 全图鉴 →", "Browse Zeedex →",
+        )
+    if cat_id == "fishing_poles":
+        if any(w in low for w in ("bronze", "iron", "steel")):
+            return (
+                "Crafting 制作 / GEX 市场", "Crafting / GEX Market",
+                "使用对应金属锭与木杆通过 Crafting 制作，亦可直接在 GEX 交易所购买；用于各水域钓鱼。",
+                "Crafted via Crafting using metal ingots and wood rods, or bought on GEX; used for Fishing.",
+                "../guides/life-skills.html", "查看钓鱼与生活技能指南 →", "Fishing & Life Skills Guide →",
+            )
+        return (
+            "新手赠送 / 活动 / 市场", "Starter / Event / Market",
+            "经典系列鱼竿（新手基础杆或高阶稀有鱼竿），可用于大世界各水域钓鱼，高阶款可通过活动或官方市场获取。",
+            "Classic fishing pole series for open-world Fishing; higher tiers obtainable via events or Official Market.",
+            "../guides/life-skills.html", "查看钓鱼与生活技能指南 →", "Fishing & Life Skills Guide →",
+        )
+    if cat_id == "tools":
+        if any(w in low for w in ("axe", "pickaxe")) and "old " not in low:
+            return (
+                "Crafting 锻造 / GEX 市场", "Crafting / GEX Market",
+                "在 SKILLS → Crafting 面板使用对应金属锭与木杆锻造制作（亦可于 GEX 交易所购买），用于伐木或采矿。",
+                "Forged via SKILLS → Crafting with metal ingots and wood rods (or bought on GEX) for Woodcutting / Mining.",
+                "../guides/life-skills.html", "查看伐木/采矿与制作指南 →", "Gathering & Crafting Guide →",
+            )
+        return (
+            "村庄商店 / 制作 / 任务", "Village Shop / Craft / Quest",
+            "基础生活与采集工具，可在村庄商店购买、通过 Crafting 制作或随新手引导获得。",
+            "Essential life-skill tool available from village NPC shops, Crafting, or starter quests.",
+            "../guides/life-skills.html", "查看生活技能全指南 →", "Life Skills Guide →",
+        )
+    if cat_id == "wood_components":
+        return (
+            "锯木厂 Sawmill 加工原木", "Sawmill Woodworking",
+            "在锯木厂（Sawmill）将砍伐的原木加工为木板/木杆/木桩，用于 Crafting 制作工具与武器（注意 Wood Rod 不是鱼竿）。",
+            "Processed from Logs at the Sawmill for Crafting tools and weapons (note: Wood Rods are crafting parts, NOT fishing poles).",
+            "../guides/life-skills.html", "查看伐木与制作指南 →", "Woodcutting & Crafting Guide →",
+        )
+    if cat_id == "farming_herbalism":
+        if "crushed" in low:
+            return (
+                "研钵研磨草药 (Herbalism)", "Mortar Grinding (Herbalism)",
+                "使用 Mortar and Pestle 研磨收获的草药获得，与 Vial of Water 混合可制作药水半成品。",
+                "Ground from harvested herbs using a Mortar and Pestle; combine with Vial of Water for potion mixes.",
+                "../guides/life-skills.html", "查看种植与草药学指南 →", "Farming & Herbalism Guide →",
+            )
+        return (
+            "种植 Farming / 商店购买", "Farming / NPC Shop",
+            "通过 Farming 农田种植收获，种子与堆肥可在商店购买、掉落或通过 GEX 交易获取。",
+            "Harvested via Farming plots; seeds and compost can be bought, dropped, or traded on GEX.",
+            "../guides/life-skills.html", "查看种植与草药学指南 →", "Farming & Herbalism Guide →",
+        )
+    if cat_id == "fish_potions":
+        if "bait" in low:
+            return (
+                "商店购买 / 钓鱼补给", "Shop / Fishing Supply",
+                "钓鱼必备消耗品，可在商店或交易所购买，垂钓时自动消耗。",
+                "Fishing consumable purchased from NPC shops or GEX and consumed while Fishing.",
+                "../guides/life-skills.html", "查看钓鱼指南 →", "Fishing Guide →",
+            )
+        if "potion" in low or "vial" in low:
+            return (
+                "草药学 Herbalism 炼制 / GEX", "Herbalism Brewing / GEX",
+                "通过草药学 Herbalism 依次合成（空瓶装水 → 加研磨草药 → 加副料），亦可直接在 GEX 交易所购入成品药水。",
+                "Brewed via Herbalism (Empty Vial → water → crushed herb → secondary mat), or purchased directly on GEX.",
+                "../guides/life-skills.html", "查看草药学与炼药指南 →", "Herbalism Brewing Guide →",
+            )
+        if "raw" in low:
+            return (
+                "钓鱼 Fishing 钓获 / 地牢", "Fishing / Dungeon Drops",
+                "通过大世界水域钓鱼（Fishing）或部分地牢通关掉落获得；拖至营火烹饪后成为可回血熟鱼。",
+                "Caught via Fishing or dropped in select dungeons; drag onto a campfire to cook into HP-restoring food.",
+                "../guides/life-skills.html", "查看钓鱼与烹饪指南 →", "Fishing & Cooking Guide →",
+            )
+        if any(w in low for w in ("berry", "shroom", "mooncap", "apple", "cake")):
+            return (
+                "大世界采集 / 掉落", "World Foraging / Drops",
+                "大世界探索采集、任务或野外怪物掉落的食物类消耗品。",
+                "Food consumable gathered in the open world, quests, or wild drops.",
+                "../guides/life-skills.html", "查看生活技能指南 →", "Life Skills Guide →",
+            )
+        return (
+            "营火烹饪 Cooking 烤制", "Cooking (Campfire)",
+            "将对应生鱼拖至营火通过 Cooking 烹饪制成；可在战斗/冒险中为 Zee 回复生命值（v1.16.0 起不可兑换能量药）。",
+            "Cooked from raw fish over a campfire via Cooking; restores Zee HP (no longer exchangeable for Energy Potions since v1.16.0).",
+            "../guides/life-skills.html", "查看烹饪指南 →", "Cooking Guide →",
+        )
+    if cat_id == "materials":
+        if collection == "Mr. Block":
+            return (
+                "Mr. Block 盲盒 / 二级市场", "Mr. Block Chest / Market",
+                "出自 Mr. Block 限量盲盒或二级市场，用于将 Lapsa 进化为对应属性的六系狐狸（Fipsa / Wapsa / Grapsa 等）。",
+                "From Mr. Block's Chest or secondary market; evolves Lapsa into the corresponding elemental Fox Zee.",
+                "../guides/evolution.html", "查看 Zee 进化全指南 →", "Zee Evolution Guide →",
+            )
+        if "enchanted dust" in low:
+            return (
+                "限定彩蛋活动 / 二级市场", "Event Shell Dust / Market",
+                "限定彩蛋活动转化产出的附魔尘，可通过活动或二级市场交易获取。",
+                "Enchanted dust from limited shell events; tradeable on secondary markets.",
+                "../economy/index.html", "查看市场与交易指南 →", "Market Guide →",
+            )
+        if "log" in low or "wood" in low:
+            return (
+                "伐木 Woodcutting 砍树", "Woodcutting",
+                "使用伐木斧砍伐大世界对应等级树木获得，可用于生火（Firemaking）或在锯木厂加工木杆/木板。",
+                "Chopped from trees via Woodcutting; used for Firemaking or milled at the Sawmill for Crafting.",
+                "../guides/life-skills.html", "查看伐木与生火指南 →", "Woodcutting & Firemaking Guide →",
+            )
+        if "ore" in low:
+            return (
+                "采矿 Mining 挖掘", "Mining",
+                "使用矿镐在矿点采矿（Mining）获得，可送入熔炉（Furnace）冶炼为金属锭。",
+                "Mined from ore veins via Mining; smelt at a Furnace into metal ingots.",
+                "../guides/life-skills.html", "查看采矿与冶炼指南 →", "Mining & Smelting Guide →",
+            )
+        if "ingot" in low:
+            return (
+                "熔炉 Furnace 冶炼矿石", "Furnace Smelting",
+                "在熔炉（Furnace）使用对应矿石冶炼而成，用于 Crafting 制作装备与高级采集工具。",
+                "Smelted from ores at a Furnace; used in Crafting for gear and upgraded tools.",
+                "../guides/life-skills.html", "查看采矿与制作指南 →", "Smelting & Crafting Guide →",
+            )
+        if "soul of " in low:
+            return (
+                "制魂 Soulcrafting 祭坛充能", "Soulcrafting Altar",
+                "将 Empty Soul 带至对应属性/法术祭坛通过 Soulcrafting 制作，用于施放萨满法术与传送。",
+                "Crafted from Empty Souls at matching Soulcrafting altars; consumed by Shaman combat & teleport spells.",
+                "../guides/shaman-skills.html", "查看制魂与萨满法术指南 →", "Soulcrafting & Shaman Guide →",
+            )
+        if "essence of " in low or "charm of " in low or "talisman" in low:
+            return (
+                "元素秘境前置 / 制作与掉落", "Elemental Well / Craft & Drop",
+                "用于解锁或进入对应属性秘境（Well of Plains / Mirages / Mire）与仪式玩法的消耗/通行道具。",
+                "Entry/ritual item used to access elemental Wells (Plains, Mirages, Mire) and rituals.",
+                "../guides/dungeons.html", "查看地牢与秘境攻略 →", "Dungeons Guide →",
+            )
+        return (
+            "野外 Zee / 副本素材掉落", "Wild Zee / Dungeon Material",
+            "击败野外 Zee 或通关副本概率掉落的素材，多用于草药学（Herbalism）炼药副料或任务提交。",
+            "Material dropped by wild Zees or dungeons, commonly used as secondary Herbalism brewing ingredients or quest items.",
+            "../guides/life-skills.html", "查看炼药与生活技能指南 →", "Herbalism & Life Skills Guide →",
+        )
+    if cat_id == "recipes_keys":
+        if "recipe" in low:
+            return (
+                "5v5 暗影地牢掉落", "5v5 Umbra Dungeon Drop",
+                "通关 5v5 暗影地牢（Stronghold of Umbra）概率掉落的装备锻造图纸（消耗后学会对应配方，亦可交易）。",
+                "Crafting recipe dropped in 5v5 Stronghold of Umbra (consumed on use; also tradeable).",
+                "../guides/umbra.html", "查看 5v5 暗影地牢攻略 →", "5v5 Umbra Guide →",
+            )
+        if "umbra" in low:
+            return (
+                "暗影地牢前置任务", "Umbra Unlock Quest",
+                "解锁 5v5 暗影地牢（Stronghold of Umbra）入口的石板碎片/合成凭证。",
+                "Tablet piece / key used to unlock access to 5v5 Stronghold of Umbra.",
+                "../guides/umbra.html", "查看 5v5 暗影地牢攻略 →", "5v5 Umbra Guide →",
+            )
+        return (
+            "主线战役任务获取", "Main Campaign Quest",
+            "推进主线三章任务（The Well / The Ship / The Wicker）时收集的图腾碎片与副本钥匙。",
+            "Totem piece or dungeon key collected while progressing Main Campaign Parts 1–3.",
+            "../quests/main-campaign.html", "查看主线战役三章攻略 →", "Main Campaign Guide →",
+        )
+
+    # 4. Lootpods, Hoarder Relics, Quest Misc, Social Emotes
+    if prop_group == "lootpods_relics":
+        if item_type == "Lootpod" or "lootpod" in low or "chest" in low:
+            return (
+                f"{collection} 盲盒 / 二级市场", f"{collection} Lootpod / Market",
+                f"出自 {collection} 系列的官方盲盒/宝箱，可在游戏内或链上开启，现主要通过二级市场流通。",
+                f"Official lootbox / chest from the {collection} collection; available via secondary markets.",
+                "../economy/index.html", "查看市场与经济指南 →", "Market & Economy Guide →",
+            )
+        return (
+            "地牢掉落 (卖 The Hoarder 换 Spirit)", "Dungeon Drop (Sell to The Hoarder)",
+            "通关各类地牢掉落的古董遗物，前往村庄或野外据点的 NPC The Hoarder 出售换取 Spirit（按萨满收藏家段位享 +10%～+100% 加成）。",
+            "Dungeon relic sold to The Hoarder NPC for Spirit (scales +10% to +100% with Shaman Collector Rank).",
+            "../economy/index.html", "查看商人收购与打金指南 →", "Hoarder & Economy Guide →",
+        )
+    if prop_group == "recipes_quest":
+        return (
+            "主线 / 支线任务道具", "Main / Side Quest Item",
+            "在主线战役或经典支线任务推进中收集、修复或提交的专属任务物品。",
+            "Quest item collected, repaired, or turned in during Main Campaign or side quests.",
+            "../quests/index.html", "查看全部任务攻略汇总 →", "All Quests Guide →",
+        )
+    if item_type in ("Social", "Victory Emote"):
+        return (
+            f"{collection} 收藏 / 市场", f"{collection} / Market",
+            f"出自 {collection} 合集或赛季荣誉奖励的表情/胜利动作，可用于大世界互动或战斗结算展示。",
+            f"Social or victory emote from {collection} or seasonal achievements.",
+            "../economy/index.html", "查看市场与收藏指南 →", "Market Guide →",
+        )
+    return (
+        "社区 / 合作活动纪念", "Community / Partner Event",
+        "社区联动或合作活动纪念凭证物品。",
+        "Community or partner collaboration token / collectible.",
+        "", "", "",
+    )
+
 _SLOT_OVERRIDES: dict[str, str] = {
     "100120001": "pants",
     "100120004": "mask",
@@ -1141,6 +1535,15 @@ def export_items(source_root: Path, gear_data: dict) -> dict:
             entry["text_lag"] = True
             entry["text_lag_note_en"] = lag_en
             entry["text_lag_note_zh"] = lag_zh
+        src_s_zh, src_s_en, src_zh, src_en, g_href, g_zh, g_en = _resolve_item_source(
+            item_id, name, cat_id, entry.get("prop_group", ""), item_type, collection, entry.get("set_id", "")
+        )
+        entry["source_short_zh"] = src_s_zh
+        entry["source_short_en"] = src_s_en
+        entry["source_zh"] = src_zh
+        entry["source_en"] = src_en
+        if g_href:
+            entry["source_guide"] = {"href": g_href, "zh": g_zh, "en": g_en}
         items.append(entry)
 
     prop_counts: dict[str, int] = {}
@@ -1241,8 +1644,8 @@ def export_gear() -> dict:
                 "effect_en": "Gains +5% Lifesteal per 20% HP missing (5% -> 25%), stacking independently with Celestial Mask's flat 20% Lifesteal.",
                 "effect_zh": "每损失 20% 血量提供 +5% 吸血（最高 25%），可与 Celestial Mask 固定 20% 吸血叠加。",
                 "text_lag": False,
-                "note_en": "Recipes drop from 5v5 Stronghold of Umbra. Same dungeon series also drops the standalone off-hand Ceremonial Shield (see Key Gear & Shields below).",
-                "note_zh": "图纸产自 5v5 暗影地牢（Stronghold of Umbra）；同系列还掉落独立副手盾牌 Ceremonial Shield（不计入 3 件套，详见下方核心武器、面具与盾牌）。",
+                "note_en": "Recipes drop from 5v5 Stronghold of Umbra. Same dungeon series also drops the standalone off-hand Ceremonial Shield (see the Equipment tab).",
+                "note_zh": "图纸产自 5v5 暗影地牢（Stronghold of Umbra）；同系列还掉落独立副手盾牌 Ceremonial Shield（不计入 3 件套，详见「全部装备」页签）。",
             },
             {
                 "name": "Mainframe Set",

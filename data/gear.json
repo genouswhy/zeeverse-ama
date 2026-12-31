@@ -100,8 +100,8 @@
       "effect_en": "Gains +5% Lifesteal per 20% HP missing (5% -> 25%), stacking independently with Celestial Mask's flat 20% Lifesteal.",
       "effect_zh": "每损失 20% 血量提供 +5% 吸血（最高 25%），可与 Celestial Mask 固定 20% 吸血叠加。",
       "text_lag": false,
-      "note_en": "Recipes drop from 5v5 Stronghold of Umbra. Same dungeon series also drops the standalone off-hand Ceremonial Shield (see Key Gear & Shields below).",
-      "note_zh": "图纸产自 5v5 暗影地牢（Stronghold of Umbra）；同系列还掉落独立副手盾牌 Ceremonial Shield（不计入 3 件套，详见下方核心武器、面具与盾牌）。",
+      "note_en": "Recipes drop from 5v5 Stronghold of Umbra. Same dungeon series also drops the standalone off-hand Ceremonial Shield (see the Equipment tab).",
+      "note_zh": "图纸产自 5v5 暗影地牢（Stronghold of Umbra）；同系列还掉落独立副手盾牌 Ceremonial Shield（不计入 3 件套，详见「全部装备」页签）。",
       "id": "set-umbra-set"
     },
     {

@@ -1484,15 +1484,99 @@ tbody tr:last-child td { border-bottom: 0; }
 .rarity-head-Rare { border-bottom-color: rgba(34, 113, 199, .38); }
 .tier-group-title { margin: 0; font-size: 1.08rem; font-weight: 900; }
 
-/* Stash-Grouped Other Items Cards */
-.prop-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+/* Compact 3-Column Equipment & Stash Prop Tiles (Layer 1 — Zero Redundancy) */
+.eq-tile-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .72rem; }
+.eq-tile {
+  display: flex;
+  flex-direction: column;
+  gap: .48rem;
+  padding: .75rem .82rem;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--surface);
+  text-decoration: none;
+  color: var(--body);
+  scroll-margin-top: calc(var(--bar-height) + 1.4rem);
+  transition: transform .13s ease, border-color .13s ease, box-shadow .13s ease, background .13s ease;
+}
+.eq-tile:hover, .eq-tile:focus-visible {
+  transform: translateY(-2px);
+  background: var(--hover);
+  box-shadow: 0 6px 16px rgba(16, 43, 35, .12);
+}
+.eq-tile.is-targeted {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.eq-tile-top { display: flex; align-items: flex-start; gap: .6rem; }
+.eq-tile-titles { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: .16rem; }
+.eq-tile-name { font-size: .92rem; font-weight: 900; line-height: 1.25; overflow-wrap: anywhere; }
+.eq-tile:hover .eq-tile-name { text-decoration: underline; }
+.eq-tile-tags { display: flex; flex-wrap: wrap; gap: .25rem; margin-top: .14rem; }
+.micro-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: .08rem .4rem;
+  border-radius: 999px;
+  font-size: .69rem;
+  font-weight: 800;
+  line-height: 1.35;
+  border: 1px solid var(--line);
+  background: var(--soft);
+  color: var(--body);
+}
+.micro-tag.is-leg { background: var(--warn-bg); border-color: var(--warn-line); color: var(--warn-ink); }
+.micro-tag.is-spec { background: var(--info-bg); border-color: var(--info-line); color: var(--info-ink); }
+.micro-tag.is-set { color: var(--green); border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
+.stat-chip-row { display: flex; flex-wrap: wrap; gap: .26rem; }
+.stat-mini-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: .1rem .4rem;
+  border-radius: 6px;
+  background: var(--soft);
+  border: 1px solid var(--line-soft);
+  font: 700 .75rem var(--mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.stat-mini-chip.is-pos { color: #147a47; }
+.stat-mini-chip.is-neg { color: #c4312d; }
+:root[data-theme="dark"] .stat-mini-chip.is-pos { color: #72e0a8; }
+:root[data-theme="dark"] .stat-mini-chip.is-neg { color: #ff8a84; }
+.eq-tile-nostat { font-size: .76rem; color: var(--muted); font-style: italic; }
+.tile-source-foot {
+  margin-top: auto;
+  padding-top: .32rem;
+  border-top: 1px dashed var(--line-soft);
+  font-size: .73rem;
+  color: var(--muted);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.item-source-line {
+  font-size: .8rem;
+  font-weight: 700;
+  color: var(--body);
+  padding: .25rem .1rem 0;
+}
+.hover-card-source {
+  font-size: .76rem;
+  color: var(--muted);
+  padding-top: .25rem;
+  border-top: 1px dashed var(--line-soft);
+  line-height: 1.4;
+}
+
+/* Stash-Grouped Other Items Compact Tiles (3-col) */
+.prop-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .62rem; }
 .prop-card {
   display: flex;
   align-items: flex-start;
-  gap: .75rem;
-  padding: .75rem .88rem;
+  gap: .62rem;
+  padding: .62rem .74rem;
   border: 1px solid var(--line);
-  border-radius: 11px;
+  border-radius: 10px;
   background: var(--surface);
   text-decoration: none;
   color: var(--body);
@@ -1503,13 +1587,38 @@ tbody tr:last-child td { border-bottom: 0; }
   background: var(--hover);
   box-shadow: 0 5px 14px rgba(16, 43, 35, .1);
 }
-.prop-card-body { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: .2rem; }
-.prop-card-head { display: flex; flex-wrap: wrap; align-items: center; gap: .38rem; }
-.prop-card-name { font-size: .94rem; font-weight: 900; color: var(--ink); overflow-wrap: anywhere; }
+.prop-card-body { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: .18rem; }
+.prop-card-head { display: flex; flex-wrap: wrap; align-items: center; gap: .32rem; }
+.prop-card-name { font-size: .88rem; font-weight: 900; color: var(--ink); line-height: 1.25; overflow-wrap: anywhere; }
 .prop-card:hover .prop-card-name { text-decoration: underline; }
-.prop-card-id { margin-left: auto; font: 500 .73rem var(--mono); color: var(--muted); }
-.prop-card-desc { margin: 0; font-size: .82rem; color: var(--body); line-height: 1.45; overflow-wrap: anywhere; }
-.prop-card-meta { font-size: .74rem; color: var(--muted); font-weight: 700; margin-top: .1rem; }
+
+/* Detail Page Deep-Dive Modules (Acquisition, Builds Used In, Same-Slot Alts) */
+.detail-source-box {
+  padding: .85rem 1rem;
+  border-radius: 11px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+}
+.detail-source-links { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .25rem; }
+.detail-builds-list { display: flex; flex-direction: column; gap: .45rem; }
+.detail-build-chip {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  padding: .52rem .75rem;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--soft);
+  text-decoration: none;
+  color: var(--ink);
+  font-size: .86rem;
+  transition: background .12s ease, transform .12s ease;
+}
+.detail-build-chip:hover { background: var(--hover); transform: translateX(2px); }
+.detail-build-chip strong { flex: 1; min-width: 0; }
+.detail-build-arrow { color: var(--green); font-weight: 900; }
+.alt-gear-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; }
+
 .empty-filter-box {
   padding: 2rem 1.2rem;
   text-align: center;
@@ -1519,8 +1628,11 @@ tbody tr:last-child td { border-bottom: 0; }
   color: var(--muted);
 }
 
+@media (max-width: 64rem) {
+  .eq-tile-grid, .prop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (max-width: 54rem) {
-  .prop-grid { grid-template-columns: minmax(0, 1fr); }
+  .eq-tile-grid, .prop-grid, .alt-gear-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 44rem) {
   .item-detail-card { padding: 1.05rem; }
