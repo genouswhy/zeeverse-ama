@@ -1,7 +1,7 @@
 {
   "verified_patch": "1.21.2",
   "verified_date": "2026-12-27",
-  "count": 408,
+  "count": 409,
   "categories": [
     {
       "id": "fishing_poles",
@@ -31,7 +31,7 @@
       "id": "eggs_relics",
       "en": "Eggs & Awakening Relics",
       "zh": "宠物蛋与创世圣物",
-      "count": 6
+      "count": 7
     },
     {
       "id": "recipes_keys",
@@ -72,7 +72,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "fishing_poles",
-      "desc": "A fishing rod, useful for catching fish."
+      "desc": "A fishing rod, useful for catching fish.",
+      "flavor": "A fishing rod, useful for catching fish."
     },
     {
       "id": "100420101",
@@ -81,7 +82,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "fishing_poles",
-      "desc": "A fishing rod, useful for catching fish."
+      "desc": "A fishing rod, useful for catching fish.",
+      "flavor": "A fishing rod, useful for catching fish."
     },
     {
       "id": "100420102",
@@ -90,7 +92,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "fishing_poles",
-      "desc": "A fishing rod, useful for catching fish."
+      "desc": "A fishing rod, useful for catching fish.",
+      "flavor": "A fishing rod, useful for catching fish."
     },
     {
       "id": "100420103",
@@ -99,7 +102,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "fishing_poles",
-      "desc": "A fishing rod, useful for catching fish."
+      "desc": "A fishing rod, useful for catching fish.",
+      "flavor": "A fishing rod, useful for catching fish."
     },
     {
       "id": "100420105",
@@ -108,7 +112,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "fishing_poles",
-      "desc": "I can fish with this!"
+      "desc": "I can fish with this!",
+      "flavor": "I can fish with this!"
     },
     {
       "id": "100420106",
@@ -117,7 +122,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "fishing_poles",
-      "desc": "I can fish with this!"
+      "desc": "I can fish with this!",
+      "flavor": "I can fish with this!"
     },
     {
       "id": "100420107",
@@ -126,7 +132,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "fishing_poles",
-      "desc": "I can fish with this!"
+      "desc": "I can fish with this!",
+      "flavor": "I can fish with this!"
     },
     {
       "id": "101310001",
@@ -135,7 +142,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "tools",
-      "desc": "I can water my plants with this."
+      "desc": "I can water my plants with this.",
+      "flavor": "I can water my plants with this."
     },
     {
       "id": "101310002",
@@ -144,7 +152,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "tools",
-      "desc": "Super efficient against weeds."
+      "desc": "Super efficient against weeds.",
+      "flavor": "Super efficient against weeds."
     },
     {
       "id": "101310003",
@@ -153,7 +162,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "tools",
-      "desc": "Provides 10% chance to receive an additional crop when harvesting."
+      "desc": "Provides 10% chance to receive an additional crop when harvesting.",
+      "flavor": "Provides 10% chance to receive an additional crop when harvesting."
     },
     {
       "id": "101710022",
@@ -162,7 +172,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "tools",
-      "desc": "Great for crushing things!"
+      "desc": "Great for crushing things!",
+      "flavor": "Great for crushing things!"
     },
     {
       "id": "101910000",
@@ -171,7 +182,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "tools",
-      "desc": "Reliable in cutting down trees!"
+      "desc": "Reliable in cutting down trees!",
+      "flavor": "Reliable in cutting down trees!"
     },
     {
       "id": "101910001",
@@ -180,7 +192,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "tools",
-      "desc": "Reliable in cutting down trees!"
+      "desc": "Reliable in cutting down trees!",
+      "flavor": "Reliable in cutting down trees!"
     },
     {
       "id": "101910002",
@@ -189,7 +202,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "tools",
-      "desc": "Reliable in cutting down trees!"
+      "desc": "Reliable in cutting down trees!",
+      "flavor": "Reliable in cutting down trees!"
     },
     {
       "id": "101910003",
@@ -198,7 +212,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "tools",
-      "desc": "Reliable in cutting down trees!"
+      "desc": "Reliable in cutting down trees!",
+      "flavor": "Reliable in cutting down trees!"
     },
     {
       "id": "101910004",
@@ -207,7 +222,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "tools",
-      "desc": "Reliable in cutting down trees."
+      "desc": "Reliable in cutting down trees.",
+      "flavor": "Reliable in cutting down trees."
     },
     {
       "id": "101910005",
@@ -216,7 +232,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "tools",
-      "desc": "Reliable in cutting down trees."
+      "desc": "Reliable in cutting down trees.",
+      "flavor": "Reliable in cutting down trees."
     },
     {
       "id": "101910006",
@@ -225,7 +242,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "tools",
-      "desc": "Reliable in cutting down trees."
+      "desc": "Reliable in cutting down trees.",
+      "flavor": "Reliable in cutting down trees."
     },
     {
       "id": "102010000",
@@ -234,7 +252,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "tools",
-      "desc": "Ignites flames with ease."
+      "desc": "Ignites flames with ease.",
+      "flavor": "Ignites flames with ease."
     },
     {
       "id": "103030001",
@@ -243,7 +262,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "tools",
-      "desc": "Smashing!"
+      "desc": "Smashing!",
+      "flavor": "Smashing!"
     },
     {
       "id": "103030002",
@@ -252,7 +272,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "tools",
-      "desc": "Smashing!"
+      "desc": "Smashing!",
+      "flavor": "Smashing!"
     },
     {
       "id": "103030003",
@@ -261,7 +282,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "tools",
-      "desc": "Smashing!"
+      "desc": "Smashing!",
+      "flavor": "Smashing!"
     },
     {
       "id": "103030004",
@@ -270,7 +292,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "tools",
-      "desc": "Smashing!"
+      "desc": "Smashing!",
+      "flavor": "Smashing!"
     },
     {
       "id": "103030005",
@@ -279,7 +302,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "tools",
-      "desc": "Smashing!"
+      "desc": "Smashing!",
+      "flavor": "Smashing!"
     },
     {
       "id": "103030006",
@@ -288,7 +312,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "tools",
-      "desc": "Smashing!"
+      "desc": "Smashing!",
+      "flavor": "Smashing!"
     },
     {
       "id": "103050000",
@@ -297,7 +322,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "tools",
-      "desc": "A versatile tool!"
+      "desc": "A versatile tool!",
+      "flavor": "A versatile tool!"
     },
     {
       "id": "135200001",
@@ -315,7 +341,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "tools",
-      "desc": "Good for digging!"
+      "desc": "Good for digging!",
+      "flavor": "Good for digging!"
     },
     {
       "id": "103060000",
@@ -324,7 +351,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "wood_components",
-      "desc": "Something could be attached to this."
+      "desc": "Something could be attached to this.",
+      "flavor": "Something could be attached to this."
     },
     {
       "id": "103060001",
@@ -333,7 +361,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "wood_components",
-      "desc": "Something could be attached to this."
+      "desc": "Something could be attached to this.",
+      "flavor": "Something could be attached to this."
     },
     {
       "id": "103060005",
@@ -342,7 +371,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "wood_components",
-      "desc": "Something could be attached to this."
+      "desc": "Something could be attached to this.",
+      "flavor": "Something could be attached to this."
     },
     {
       "id": "103060006",
@@ -351,7 +381,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "wood_components",
-      "desc": "Something could be attached to this."
+      "desc": "Something could be attached to this.",
+      "flavor": "Something could be attached to this."
     },
     {
       "id": "103060007",
@@ -360,7 +391,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "wood_components",
-      "desc": "Something could be attached to this."
+      "desc": "Something could be attached to this.",
+      "flavor": "Something could be attached to this."
     },
     {
       "id": "103060008",
@@ -369,7 +401,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "wood_components",
-      "desc": "Something could be attached to this."
+      "desc": "Something could be attached to this.",
+      "flavor": "Something could be attached to this."
     },
     {
       "id": "103060009",
@@ -378,7 +411,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "wood_components",
-      "desc": "Something could be attached to this."
+      "desc": "Something could be attached to this.",
+      "flavor": "Something could be attached to this."
     },
     {
       "id": "103060010",
@@ -387,7 +421,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "wood_components",
-      "desc": "Something could be attached to this."
+      "desc": "Something could be attached to this.",
+      "flavor": "Something could be attached to this."
     },
     {
       "id": "103060011",
@@ -405,7 +440,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "wood_components",
-      "desc": "Something could be attached to this."
+      "desc": "Something could be attached to this.",
+      "flavor": "Something could be attached to this."
     },
     {
       "id": "103060013",
@@ -414,7 +450,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "wood_components",
-      "desc": "Something could be attached to this."
+      "desc": "Something could be attached to this.",
+      "flavor": "Something could be attached to this."
     },
     {
       "id": "103060014",
@@ -423,7 +460,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "wood_components",
-      "desc": "Something could be attached to this."
+      "desc": "Something could be attached to this.",
+      "flavor": "Something could be attached to this."
     },
     {
       "id": "103060015",
@@ -432,7 +470,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "wood_components",
-      "desc": "Something could be attached to this."
+      "desc": "Something could be attached to this.",
+      "flavor": "Something could be attached to this."
     },
     {
       "id": "103060016",
@@ -441,7 +480,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "wood_components",
-      "desc": "Something could be attached to this."
+      "desc": "Something could be attached to this.",
+      "flavor": "Something could be attached to this."
     },
     {
       "id": "103060017",
@@ -450,7 +490,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "wood_components",
-      "desc": "Something could be attached to this."
+      "desc": "Something could be attached to this.",
+      "flavor": "Something could be attached to this."
     },
     {
       "id": "103060018",
@@ -459,7 +500,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "wood_components",
-      "desc": "Something could be attached to this."
+      "desc": "Something could be attached to this.",
+      "flavor": "Something could be attached to this."
     },
     {
       "id": "103060019",
@@ -468,7 +510,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "wood_components",
-      "desc": "Something could be attached to this."
+      "desc": "Something could be attached to this.",
+      "flavor": "Something could be attached to this."
     },
     {
       "id": "103060020",
@@ -477,7 +520,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "wood_components",
-      "desc": "Something could be attached to this."
+      "desc": "Something could be attached to this.",
+      "flavor": "Something could be attached to this."
     },
     {
       "id": "135200000",
@@ -495,7 +539,21 @@
       "type": "Equipment",
       "collection": "Curve: The 4th Dimension",
       "category": "equipment",
-      "desc": "This item is part of the Curve Hula Set acquired from \"Curve: The 4th Dimension\" play2mint quest. Stats: HP +50, SPD +8."
+      "desc": "This item is part of the Curve Hula Set acquired from \"Curve: The 4th Dimension\" play2mint quest. Stats: HP +50, SPD +8.",
+      "slot": "pants",
+      "stats": [
+        {
+          "stat": "hp",
+          "unit": "flat",
+          "value": 50
+        },
+        {
+          "stat": "spd",
+          "unit": "flat",
+          "value": 8
+        }
+      ],
+      "flavor": "This item is part of the Curve Hula Set acquired from \"Curve: The 4th Dimension\" play2mint quest."
     },
     {
       "id": "100120004",
@@ -504,7 +562,21 @@
       "type": "Equipment",
       "collection": "Curve: The 4th Dimension",
       "category": "equipment",
-      "desc": "This item is part of the Curve Hula Set acquired from \"Curve: The 4th Dimension\" play2mint quest. Stats: HP +50, DEF +8."
+      "desc": "This item is part of the Curve Hula Set acquired from \"Curve: The 4th Dimension\" play2mint quest. Stats: HP +50, DEF +8.",
+      "slot": "mask",
+      "stats": [
+        {
+          "stat": "hp",
+          "unit": "flat",
+          "value": 50
+        },
+        {
+          "stat": "def",
+          "unit": "flat",
+          "value": 8
+        }
+      ],
+      "flavor": "This item is part of the Curve Hula Set acquired from \"Curve: The 4th Dimension\" play2mint quest."
     },
     {
       "id": "100120005",
@@ -513,7 +585,21 @@
       "type": "Equipment",
       "collection": "Curve: The 4th Dimension",
       "category": "equipment",
-      "desc": "This item is part of the Curve Hula Set acquired from \"Curve: The 4th Dimension\" play2mint quest. Stats: HP +50, ATK +8."
+      "desc": "This item is part of the Curve Hula Set acquired from \"Curve: The 4th Dimension\" play2mint quest. Stats: HP +50, ATK +8.",
+      "slot": "shirt",
+      "stats": [
+        {
+          "stat": "hp",
+          "unit": "flat",
+          "value": 50
+        },
+        {
+          "stat": "dmg",
+          "unit": "flat",
+          "value": 8
+        }
+      ],
+      "flavor": "This item is part of the Curve Hula Set acquired from \"Curve: The 4th Dimension\" play2mint quest."
     },
     {
       "id": "100120006",
@@ -522,7 +608,24 @@
       "type": "Equipment",
       "collection": "Curve: The 4th Dimension",
       "category": "equipment",
-      "desc": "Stats: SPD -8. Part of Mainframe Set. Live v1.21.0+: At max stacks, triggers team-wide AoE Overload damage each round. v1.21.0 halved Overload AoE damage."
+      "desc": "Stats: SPD -8. Part of Mainframe Set. Live v1.21.0+: At max stacks, triggers team-wide AoE Overload damage each round. v1.21.0 halved Overload AoE damage.",
+      "name_zh": "主机裤子",
+      "slot": "pants",
+      "stats": [
+        {
+          "stat": "spd",
+          "unit": "flat",
+          "value": 8
+        }
+      ],
+      "flavor": "This item is part of the Curve Mainframe Set acquired from \"Curve: The 4th Dimension\" play2mint quest.",
+      "special_en": "Single-piece passive: Gains +8 SPD each round (stacks up to 3x).",
+      "special_zh": "单件特效：每回合叠加 +8 速度（最高 3 层）。",
+      "set_id": "set-mainframe-set",
+      "set_name": "Mainframe Set",
+      "set_zh": "主机套",
+      "set_bonus_en": "At max stacks, triggers team-wide AoE Overload damage each round. v1.21.0 halved Overload AoE damage.",
+      "set_bonus_zh": "满层后每回合初触发全队群伤；1.21.0 已将满层 Overload 群伤减半。"
     },
     {
       "id": "100120008",
@@ -531,7 +634,29 @@
       "type": "Equipment",
       "collection": "Curve: The 4th Dimension",
       "category": "equipment",
-      "desc": "Stats: ATK -8, ATK -5%. Part of Mainframe Set. Live v1.21.0+: At max stacks, triggers team-wide AoE Overload damage each round. v1.21.0 halved Overload AoE damage."
+      "desc": "Stats: ATK -8, ATK -5%. Part of Mainframe Set. Live v1.21.0+: At max stacks, triggers team-wide AoE Overload damage each round. v1.21.0 halved Overload AoE damage.",
+      "name_zh": "主机面具",
+      "slot": "mask",
+      "stats": [
+        {
+          "stat": "dmg",
+          "unit": "flat",
+          "value": 24
+        },
+        {
+          "stat": "dmg",
+          "unit": "pct",
+          "value": -5
+        }
+      ],
+      "flavor": "This item is part of the Curve Mainframe Set acquired from \"Curve: The 4th Dimension\" play2mint quest.",
+      "special_en": "Single-piece passive: Gains +7% ATK each round (stacks up to 3x).",
+      "special_zh": "单件特效：每回合叠加 +7% 攻击力（最高 3 层）。",
+      "set_id": "set-mainframe-set",
+      "set_name": "Mainframe Set",
+      "set_zh": "主机套",
+      "set_bonus_en": "At max stacks, triggers team-wide AoE Overload damage each round. v1.21.0 halved Overload AoE damage.",
+      "set_bonus_zh": "满层后每回合初触发全队群伤；1.21.0 已将满层 Overload 群伤减半。"
     },
     {
       "id": "100120009",
@@ -540,7 +665,29 @@
       "type": "Equipment",
       "collection": "Curve: The 4th Dimension",
       "category": "equipment",
-      "desc": "Stats: DEF -8, DEF -5%. Part of Mainframe Set. Live v1.21.0+: At max stacks, triggers team-wide AoE Overload damage each round. v1.21.0 halved Overload AoE damage."
+      "desc": "Stats: DEF -8, DEF -5%. Part of Mainframe Set. Live v1.21.0+: At max stacks, triggers team-wide AoE Overload damage each round. v1.21.0 halved Overload AoE damage.",
+      "name_zh": "主机上衣",
+      "slot": "shirt",
+      "stats": [
+        {
+          "stat": "def",
+          "unit": "flat",
+          "value": 24
+        },
+        {
+          "stat": "def",
+          "unit": "pct",
+          "value": -5
+        }
+      ],
+      "flavor": "This item is part of the Curve Mainframe Set acquired from \"Curve: The 4th Dimension\" play2mint quest.",
+      "special_en": "Single-piece passive: Gains +7% DEF each round (stacks up to 3x).",
+      "special_zh": "单件特效：每回合叠加 +7% 防御力（最高 3 层）。",
+      "set_id": "set-mainframe-set",
+      "set_name": "Mainframe Set",
+      "set_zh": "主机套",
+      "set_bonus_en": "At max stacks, triggers team-wide AoE Overload damage each round. v1.21.0 halved Overload AoE damage.",
+      "set_bonus_zh": "满层后每回合初触发全队群伤；1.21.0 已将满层 Overload 群伤减半。"
     },
     {
       "id": "100120010",
@@ -549,7 +696,39 @@
       "type": "Equipment",
       "collection": "Curve: The 4th Dimension",
       "category": "equipment",
-      "desc": "A Legendary Klein Staff acquired from \"Curve: The 4th Dimension\" play2mint quest. Stats: HP -100, ATK +16, SPD +16, HP -25%, ATK +5%. Special: Increase Vee gains from dungeons by 20%."
+      "desc": "A Legendary Klein Staff acquired from \"Curve: The 4th Dimension\" play2mint quest. Stats: HP -100, ATK +16, SPD +16, HP -25%, ATK +5%. Special: Increase Vee gains from dungeons by 20%.",
+      "name_zh": "克莱因法杖",
+      "slot": "weapon",
+      "stats": [
+        {
+          "stat": "hp",
+          "unit": "flat",
+          "value": -100
+        },
+        {
+          "stat": "hp",
+          "unit": "pct",
+          "value": -25
+        },
+        {
+          "stat": "dmg",
+          "unit": "flat",
+          "value": 16
+        },
+        {
+          "stat": "dmg",
+          "unit": "pct",
+          "value": 5
+        },
+        {
+          "stat": "spd",
+          "unit": "flat",
+          "value": 16
+        }
+      ],
+      "flavor": "A Legendary Klein Staff acquired from \"Curve: The 4th Dimension\" play2mint quest.",
+      "special_en": "Increases direct dungeon Spirit/VEE drops by +20% (does not boost selling relics at The Hoarder).",
+      "special_zh": "提升地牢直接掉落的 Spirit 收益 +20%（不叠加 The Hoarder 卖遗物价格）。"
     },
     {
       "id": "100120011",
@@ -558,7 +737,39 @@
       "type": "Equipment",
       "collection": "Curve: The 4th Dimension",
       "category": "equipment",
-      "desc": "A Legendary Llama mask acquired from \"Curve: The 4th Dimension\" play2mint quest. Stats: HP -100, ATK +16, HP -25%, ATK +5%, Crit Chance +10%. Special: Increase experience gains by 50%."
+      "desc": "A Legendary Llama mask acquired from \"Curve: The 4th Dimension\" play2mint quest. Stats: HP -100, ATK +16, HP -25%, ATK +5%, Crit Chance +10%. Special: Increase experience gains by 50%.",
+      "name_zh": "曲线羊驼面具",
+      "slot": "mask",
+      "stats": [
+        {
+          "stat": "hp",
+          "unit": "flat",
+          "value": -100
+        },
+        {
+          "stat": "hp",
+          "unit": "pct",
+          "value": -25
+        },
+        {
+          "stat": "dmg",
+          "unit": "flat",
+          "value": 16
+        },
+        {
+          "stat": "dmg",
+          "unit": "pct",
+          "value": 5
+        },
+        {
+          "stat": "crit",
+          "unit": "pct",
+          "value": 10
+        }
+      ],
+      "flavor": "A Legendary Llama mask acquired from \"Curve: The 4th Dimension\" play2mint quest.",
+      "special_en": "Increases combat XP gains by +50%.",
+      "special_zh": "战斗经验（XP）获取提升 +50%，刷 The Wicker 练级神器。"
     },
     {
       "id": "100220000",
@@ -567,7 +778,21 @@
       "type": "Equipment",
       "collection": "Genesis",
       "category": "equipment",
-      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP +150, DEF -8."
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP +150, DEF -8.",
+      "slot": "mask",
+      "stats": [
+        {
+          "stat": "hp",
+          "unit": "flat",
+          "value": 150
+        },
+        {
+          "stat": "def",
+          "unit": "flat",
+          "value": -8
+        }
+      ],
+      "flavor": "This item is part of the Zeeverse Genesis collection."
     },
     {
       "id": "100220001",
@@ -576,7 +801,21 @@
       "type": "Equipment",
       "collection": "Genesis",
       "category": "equipment",
-      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP -50, DEF +24."
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP -50, DEF +24.",
+      "slot": "mask",
+      "stats": [
+        {
+          "stat": "hp",
+          "unit": "flat",
+          "value": -50
+        },
+        {
+          "stat": "def",
+          "unit": "flat",
+          "value": 24
+        }
+      ],
+      "flavor": "This item is part of the Zeeverse Genesis collection."
     },
     {
       "id": "100220002",
@@ -585,7 +824,21 @@
       "type": "Equipment",
       "collection": "Genesis",
       "category": "equipment",
-      "desc": "This item is part of the Zeeverse Genesis collection. Stats: ATK -8, DEF +24."
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: ATK -8, DEF +24.",
+      "slot": "mask",
+      "stats": [
+        {
+          "stat": "dmg",
+          "unit": "flat",
+          "value": -8
+        },
+        {
+          "stat": "def",
+          "unit": "flat",
+          "value": 24
+        }
+      ],
+      "flavor": "This item is part of the Zeeverse Genesis collection."
     },
     {
       "id": "100220003",
@@ -594,7 +847,21 @@
       "type": "Equipment",
       "collection": "Genesis",
       "category": "equipment",
-      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP +100, SPD -8."
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP +100, SPD -8.",
+      "slot": "pants",
+      "stats": [
+        {
+          "stat": "hp",
+          "unit": "flat",
+          "value": 100
+        },
+        {
+          "stat": "spd",
+          "unit": "flat",
+          "value": -8
+        }
+      ],
+      "flavor": "This item is part of the Zeeverse Genesis collection."
     },
     {
       "id": "100220004",
@@ -603,7 +870,21 @@
       "type": "Equipment",
       "collection": "Genesis",
       "category": "equipment",
-      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP +100, ATK -8."
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP +100, ATK -8.",
+      "slot": "pants",
+      "stats": [
+        {
+          "stat": "hp",
+          "unit": "flat",
+          "value": 100
+        },
+        {
+          "stat": "dmg",
+          "unit": "flat",
+          "value": -8
+        }
+      ],
+      "flavor": "This item is part of the Zeeverse Genesis collection."
     },
     {
       "id": "100220005",
@@ -612,7 +893,21 @@
       "type": "Equipment",
       "collection": "Genesis",
       "category": "equipment",
-      "desc": "This item is part of the Zeeverse Genesis collection. Stats: ATK -8, DEF +16."
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: ATK -8, DEF +16.",
+      "slot": "pants",
+      "stats": [
+        {
+          "stat": "dmg",
+          "unit": "flat",
+          "value": -8
+        },
+        {
+          "stat": "def",
+          "unit": "flat",
+          "value": 16
+        }
+      ],
+      "flavor": "This item is part of the Zeeverse Genesis collection."
     },
     {
       "id": "100220006",
@@ -621,7 +916,21 @@
       "type": "Equipment",
       "collection": "Genesis",
       "category": "equipment",
-      "desc": "This item is part of the Zeeverse Genesis collection. Stats: DEF +16, SPD -8."
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: DEF +16, SPD -8.",
+      "slot": "pants",
+      "stats": [
+        {
+          "stat": "def",
+          "unit": "flat",
+          "value": 16
+        },
+        {
+          "stat": "spd",
+          "unit": "flat",
+          "value": -8
+        }
+      ],
+      "flavor": "This item is part of the Zeeverse Genesis collection."
     },
     {
       "id": "100220007",
@@ -630,7 +939,21 @@
       "type": "Equipment",
       "collection": "Genesis",
       "category": "equipment",
-      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP -50, ATK +16."
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP -50, ATK +16.",
+      "slot": "pants",
+      "stats": [
+        {
+          "stat": "hp",
+          "unit": "flat",
+          "value": -50
+        },
+        {
+          "stat": "dmg",
+          "unit": "flat",
+          "value": 16
+        }
+      ],
+      "flavor": "This item is part of the Zeeverse Genesis collection."
     },
     {
       "id": "100220008",
@@ -639,7 +962,21 @@
       "type": "Equipment",
       "collection": "Genesis",
       "category": "equipment",
-      "desc": "This item is part of the Zeeverse Genesis collection. Stats: ATK +16, DEF -8."
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: ATK +16, DEF -8.",
+      "slot": "pants",
+      "stats": [
+        {
+          "stat": "dmg",
+          "unit": "flat",
+          "value": 16
+        },
+        {
+          "stat": "def",
+          "unit": "flat",
+          "value": -8
+        }
+      ],
+      "flavor": "This item is part of the Zeeverse Genesis collection."
     },
     {
       "id": "100220009",
@@ -648,7 +985,21 @@
       "type": "Equipment",
       "collection": "Genesis",
       "category": "equipment",
-      "desc": "This item is part of the Zeeverse Genesis collection. Stats: DEF -8, SPD +16."
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: DEF -8, SPD +16.",
+      "slot": "pants",
+      "stats": [
+        {
+          "stat": "def",
+          "unit": "flat",
+          "value": -8
+        },
+        {
+          "stat": "spd",
+          "unit": "flat",
+          "value": 16
+        }
+      ],
+      "flavor": "This item is part of the Zeeverse Genesis collection."
     },
     {
       "id": "100220010",
@@ -657,7 +1008,21 @@
       "type": "Equipment",
       "collection": "Genesis",
       "category": "equipment",
-      "desc": "This item is part of the Zeeverse Genesis collection. Stats: ATK -8, SPD +16."
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: ATK -8, SPD +16.",
+      "slot": "pants",
+      "stats": [
+        {
+          "stat": "dmg",
+          "unit": "flat",
+          "value": -8
+        },
+        {
+          "stat": "spd",
+          "unit": "flat",
+          "value": 16
+        }
+      ],
+      "flavor": "This item is part of the Zeeverse Genesis collection."
     },
     {
       "id": "100220011",
@@ -666,7 +1031,21 @@
       "type": "Equipment",
       "collection": "Genesis",
       "category": "equipment",
-      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP +150, SPD -8."
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP +150, SPD -8.",
+      "slot": "pants",
+      "stats": [
+        {
+          "stat": "hp",
+          "unit": "flat",
+          "value": 150
+        },
+        {
+          "stat": "spd",
+          "unit": "flat",
+          "value": -8
+        }
+      ],
+      "flavor": "This item is part of the Zeeverse Genesis collection."
     },
     {
       "id": "100220012",
@@ -675,7 +1054,22 @@
       "type": "Equipment",
       "collection": "Genesis",
       "category": "equipment",
-      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP +150, ATK -8."
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP +150, ATK -8.",
+      "name_zh": "战士护腿",
+      "slot": "pants",
+      "stats": [
+        {
+          "stat": "hp",
+          "unit": "flat",
+          "value": 150
+        },
+        {
+          "stat": "dmg",
+          "unit": "flat",
+          "value": -8
+        }
+      ],
+      "flavor": "This item is part of the Zeeverse Genesis collection."
     },
     {
       "id": "100220013",
@@ -684,7 +1078,21 @@
       "type": "Equipment",
       "collection": "Genesis",
       "category": "equipment",
-      "desc": "This item is part of the Zeeverse Genesis collection. Stats: ATK -8, DEF +24."
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: ATK -8, DEF +24.",
+      "slot": "pants",
+      "stats": [
+        {
+          "stat": "dmg",
+          "unit": "flat",
+          "value": -8
+        },
+        {
+          "stat": "def",
+          "unit": "flat",
+          "value": 24
+        }
+      ],
+      "flavor": "This item is part of the Zeeverse Genesis collection."
     },
     {
       "id": "100220014",
@@ -693,7 +1101,21 @@
       "type": "Equipment",
       "collection": "Genesis",
       "category": "equipment",
-      "desc": "This item is part of the Zeeverse Genesis collection. Stats: DEF +24, SPD -8."
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: DEF +24, SPD -8.",
+      "slot": "pants",
+      "stats": [
+        {
+          "stat": "def",
+          "unit": "flat",
+          "value": 24
+        },
+        {
+          "stat": "spd",
+          "unit": "flat",
+          "value": -8
+        }
+      ],
+      "flavor": "This item is part of the Zeeverse Genesis collection."
     },
     {
       "id": "100220015",
@@ -702,7 +1124,21 @@
       "type": "Equipment",
       "collection": "Genesis",
       "category": "equipment",
-      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP -50, ATK +24."
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP -50, ATK +24.",
+      "slot": "pants",
+      "stats": [
+        {
+          "stat": "hp",
+          "unit": "flat",
+          "value": -50
+        },
+        {
+          "stat": "dmg",
+          "unit": "flat",
+          "value": 24
+        }
+      ],
+      "flavor": "This item is part of the Zeeverse Genesis collection."
     },
     {
       "id": "100220016",
@@ -711,7 +1147,22 @@
       "type": "Equipment",
       "collection": "Genesis",
       "category": "equipment",
-      "desc": "This item is part of the Zeeverse Genesis collection. Stats: ATK +24, DEF -8."
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: ATK +24, DEF -8.",
+      "name_zh": "冬日毛裤",
+      "slot": "pants",
+      "stats": [
+        {
+          "stat": "dmg",
+          "unit": "flat",
+          "value": 24
+        },
+        {
+          "stat": "def",
+          "unit": "flat",
+          "value": -8
+        }
+      ],
+      "flavor": "This item is part of the Zeeverse Genesis collection."
     },
     {
       "id": "100220025",
@@ -720,7 +1171,35 @@
       "type": "Equipment",
       "collection": "Genesis",
       "category": "equipment",
-      "desc": "Part of Uwatsi Set. Live v1.21.0+: Water Tribe Zees gain +40% DMG while above 80% HP (> 80%). v1.21.0 reworked piece stats to +30% DEF (removed ATK penalty) and -10 SPD per piece. (In-game tooltip may lag behind live mechanics.)"
+      "desc": "Part of Uwatsi Set. Live v1.21.0+: Water Tribe Zees gain +40% DMG while above 80% HP (> 80%). v1.21.0 reworked piece stats to +30% DEF (removed ATK penalty) and -10 SPD per piece. (In-game tooltip may lag behind live mechanics.)",
+      "name_zh": "乌瓦齐上衣（水）",
+      "slot": "shirt",
+      "stats": [
+        {
+          "stat": "def",
+          "unit": "flat",
+          "value": 24
+        },
+        {
+          "stat": "def",
+          "unit": "pct",
+          "value": 30
+        },
+        {
+          "stat": "spd",
+          "unit": "flat",
+          "value": -10
+        }
+      ],
+      "flavor": "This item is part of the Uwatsi set in the Zeeverse Genesis collection.",
+      "set_id": "set-uwatsi-set",
+      "set_name": "Uwatsi Set",
+      "set_zh": "乌瓦齐套（水系）",
+      "set_bonus_en": "Water Tribe Zees gain +40% DMG while above 80% HP (> 80%). v1.21.0 reworked piece stats to +30% DEF (removed ATK penalty) and -10 SPD per piece.",
+      "set_bonus_zh": "水系 Zee 在 HP > 80% 时 +40% 伤害。1.21.0 改为每件 +30% DEF（移除减攻惩罚），每件 -10 SPD。",
+      "text_lag": true,
+      "text_lag_note_en": "v1.21.0 reworked Uwatsi piece stats to +24 DEF, +30% DEF, -10 SPD (removed ATK penalty); in-game tooltips may still show legacy values.",
+      "text_lag_note_zh": "1.21.0 已重做为 +24 DEF、+30% DEF、-10 SPD（移除减攻惩罚），游戏内旧文案可能滞后。"
     },
     {
       "id": "100220026",
@@ -729,7 +1208,35 @@
       "type": "Equipment",
       "collection": "Genesis",
       "category": "equipment",
-      "desc": "Part of Uwatsi Set. Live v1.21.0+: Water Tribe Zees gain +40% DMG while above 80% HP (> 80%). v1.21.0 reworked piece stats to +30% DEF (removed ATK penalty) and -10 SPD per piece. (In-game tooltip may lag behind live mechanics.)"
+      "desc": "Part of Uwatsi Set. Live v1.21.0+: Water Tribe Zees gain +40% DMG while above 80% HP (> 80%). v1.21.0 reworked piece stats to +30% DEF (removed ATK penalty) and -10 SPD per piece. (In-game tooltip may lag behind live mechanics.)",
+      "name_zh": "乌瓦齐裤子（水）",
+      "slot": "pants",
+      "stats": [
+        {
+          "stat": "def",
+          "unit": "flat",
+          "value": 24
+        },
+        {
+          "stat": "def",
+          "unit": "pct",
+          "value": 30
+        },
+        {
+          "stat": "spd",
+          "unit": "flat",
+          "value": -10
+        }
+      ],
+      "flavor": "This item is part of the Uwatsi set in the Zeeverse Genesis collection.",
+      "set_id": "set-uwatsi-set",
+      "set_name": "Uwatsi Set",
+      "set_zh": "乌瓦齐套（水系）",
+      "set_bonus_en": "Water Tribe Zees gain +40% DMG while above 80% HP (> 80%). v1.21.0 reworked piece stats to +30% DEF (removed ATK penalty) and -10 SPD per piece.",
+      "set_bonus_zh": "水系 Zee 在 HP > 80% 时 +40% 伤害。1.21.0 改为每件 +30% DEF（移除减攻惩罚），每件 -10 SPD。",
+      "text_lag": true,
+      "text_lag_note_en": "v1.21.0 reworked Uwatsi piece stats to +24 DEF, +30% DEF, -10 SPD (removed ATK penalty); in-game tooltips may still show legacy values.",
+      "text_lag_note_zh": "1.21.0 已重做为 +24 DEF、+30% DEF、-10 SPD（移除减攻惩罚），游戏内旧文案可能滞后。"
     },
     {
       "id": "100220027",
@@ -738,7 +1245,35 @@
       "type": "Equipment",
       "collection": "Genesis",
       "category": "equipment",
-      "desc": "Part of Uwatsi Set. Live v1.21.0+: Water Tribe Zees gain +40% DMG while above 80% HP (> 80%). v1.21.0 reworked piece stats to +30% DEF (removed ATK penalty) and -10 SPD per piece. (In-game tooltip may lag behind live mechanics.)"
+      "desc": "Part of Uwatsi Set. Live v1.21.0+: Water Tribe Zees gain +40% DMG while above 80% HP (> 80%). v1.21.0 reworked piece stats to +30% DEF (removed ATK penalty) and -10 SPD per piece. (In-game tooltip may lag behind live mechanics.)",
+      "name_zh": "乌瓦齐面具（水）",
+      "slot": "mask",
+      "stats": [
+        {
+          "stat": "def",
+          "unit": "flat",
+          "value": 24
+        },
+        {
+          "stat": "def",
+          "unit": "pct",
+          "value": 30
+        },
+        {
+          "stat": "spd",
+          "unit": "flat",
+          "value": -10
+        }
+      ],
+      "flavor": "This item is part of the Uwatsi set in the Zeeverse Genesis collection.",
+      "set_id": "set-uwatsi-set",
+      "set_name": "Uwatsi Set",
+      "set_zh": "乌瓦齐套（水系）",
+      "set_bonus_en": "Water Tribe Zees gain +40% DMG while above 80% HP (> 80%). v1.21.0 reworked piece stats to +30% DEF (removed ATK penalty) and -10 SPD per piece.",
+      "set_bonus_zh": "水系 Zee 在 HP > 80% 时 +40% 伤害。1.21.0 改为每件 +30% DEF（移除减攻惩罚），每件 -10 SPD。",
+      "text_lag": true,
+      "text_lag_note_en": "v1.21.0 reworked Uwatsi piece stats to +24 DEF, +30% DEF, -10 SPD (removed ATK penalty); in-game tooltips may still show legacy values.",
+      "text_lag_note_zh": "1.21.0 已重做为 +24 DEF、+30% DEF、-10 SPD（移除减攻惩罚），游戏内旧文案可能滞后。"
     },
     {
       "id": "100220028",
@@ -747,7 +1282,37 @@
       "type": "Equipment",
       "collection": "Genesis",
       "category": "equipment",
-      "desc": "This item is part of the Pacha set in the Zeeverse Genesis collection. Stats: HP +150, DEF -8, HP +10%, DEF -5%. Set Bonus: While your FIRE Tribe Zee have MORE THAN 80% hp their ATTACK stat is increased by 40%."
+      "desc": "This item is part of the Pacha set in the Zeeverse Genesis collection. Stats: HP +150, DEF -8, HP +10%, DEF -5%. Set Bonus: While your FIRE Tribe Zee have MORE THAN 80% hp their ATTACK stat is increased by 40%.",
+      "name_zh": "帕查裤子（火）",
+      "slot": "pants",
+      "stats": [
+        {
+          "stat": "hp",
+          "unit": "flat",
+          "value": 150
+        },
+        {
+          "stat": "hp",
+          "unit": "pct",
+          "value": 10
+        },
+        {
+          "stat": "def",
+          "unit": "flat",
+          "value": -8
+        },
+        {
+          "stat": "def",
+          "unit": "pct",
+          "value": -5
+        }
+      ],
+      "flavor": "This item is part of the Pacha set in the Zeeverse Genesis collection.",
+      "set_id": "set-pacha-set",
+      "set_name": "Pacha Set",
+      "set_zh": "帕查套（火系）",
+      "set_bonus_en": "Fire Tribe Zees gain +40% DMG while above 80% HP (> 80%). Drops immediately once HP falls below threshold.",
+      "set_bonus_zh": "火系 Zee 在 HP > 80% 时获得 +40% 伤害；一旦跌破 80% 当回合即失效。"
     },
     {
       "id": "100220029",
@@ -756,7 +1321,37 @@
       "type": "Equipment",
       "collection": "Genesis",
       "category": "equipment",
-      "desc": "This item is part of the Pacha set in the Zeeverse Genesis collection. Stats: HP +150, DEF -8, HP +10%, DEF -5%. Set Bonus: While your FIRE Tribe Zee have MORE THAN 80% hp their ATTACK stat is increased by 40%."
+      "desc": "This item is part of the Pacha set in the Zeeverse Genesis collection. Stats: HP +150, DEF -8, HP +10%, DEF -5%. Set Bonus: While your FIRE Tribe Zee have MORE THAN 80% hp their ATTACK stat is increased by 40%.",
+      "name_zh": "帕查面具（火）",
+      "slot": "mask",
+      "stats": [
+        {
+          "stat": "hp",
+          "unit": "flat",
+          "value": 150
+        },
+        {
+          "stat": "hp",
+          "unit": "pct",
+          "value": 10
+        },
+        {
+          "stat": "def",
+          "unit": "flat",
+          "value": -8
+        },
+        {
+          "stat": "def",
+          "unit": "pct",
+          "value": -5
+        }
+      ],
+      "flavor": "This item is part of the Pacha set in the Zeeverse Genesis collection.",
+      "set_id": "set-pacha-set",
+      "set_name": "Pacha Set",
+      "set_zh": "帕查套（火系）",
+      "set_bonus_en": "Fire Tribe Zees gain +40% DMG while above 80% HP (> 80%). Drops immediately once HP falls below threshold.",
+      "set_bonus_zh": "火系 Zee 在 HP > 80% 时获得 +40% 伤害；一旦跌破 80% 当回合即失效。"
     },
     {
       "id": "100220030",
@@ -765,7 +1360,37 @@
       "type": "Equipment",
       "collection": "Genesis",
       "category": "equipment",
-      "desc": "This item is part of the Pacha set in the Zeeverse Genesis collection. Stats: HP +150, DEF -8, HP +10%, DEF -5%. Set Bonus: While your FIRE Tribe Zee have MORE THAN 80% hp their ATTACK stat is increased by 40%."
+      "desc": "This item is part of the Pacha set in the Zeeverse Genesis collection. Stats: HP +150, DEF -8, HP +10%, DEF -5%. Set Bonus: While your FIRE Tribe Zee have MORE THAN 80% hp their ATTACK stat is increased by 40%.",
+      "name_zh": "帕查上衣（火）",
+      "slot": "shirt",
+      "stats": [
+        {
+          "stat": "hp",
+          "unit": "flat",
+          "value": 150
+        },
+        {
+          "stat": "hp",
+          "unit": "pct",
+          "value": 10
+        },
+        {
+          "stat": "def",
+          "unit": "flat",
+          "value": -8
+        },
+        {
+          "stat": "def",
+          "unit": "pct",
+          "value": -5
+        }
+      ],
+      "flavor": "This item is part of the Pacha set in the Zeeverse Genesis collection.",
+      "set_id": "set-pacha-set",
+      "set_name": "Pacha Set",
+      "set_zh": "帕查套（火系）",
+      "set_bonus_en": "Fire Tribe Zees gain +40% DMG while above 80% HP (> 80%). Drops immediately once HP falls below threshold.",
+      "set_bonus_zh": "火系 Zee 在 HP > 80% 时获得 +40% 伤害；一旦跌破 80% 当回合即失效。"
     },
     {
       "id": "100220031",
@@ -774,7 +1399,37 @@
       "type": "Equipment",
       "collection": "Genesis",
       "category": "equipment",
-      "desc": "This item is part of the Ullumi set in the Zeeverse Genesis collection. Stats: HP -50, ATK +24, HP -5%, ATK +10%. Set Bonus: While your JUNGLE Tribe Zee have MORE THAN 80% hp their ATTACK stat is increased by 40%."
+      "desc": "This item is part of the Ullumi set in the Zeeverse Genesis collection. Stats: HP -50, ATK +24, HP -5%, ATK +10%. Set Bonus: While your JUNGLE Tribe Zee have MORE THAN 80% hp their ATTACK stat is increased by 40%.",
+      "name_zh": "乌鲁米裤子（草）",
+      "slot": "pants",
+      "stats": [
+        {
+          "stat": "hp",
+          "unit": "flat",
+          "value": -50
+        },
+        {
+          "stat": "hp",
+          "unit": "pct",
+          "value": -5
+        },
+        {
+          "stat": "dmg",
+          "unit": "flat",
+          "value": 24
+        },
+        {
+          "stat": "dmg",
+          "unit": "pct",
+          "value": 10
+        }
+      ],
+      "flavor": "This item is part of the Ullumi set in the Zeeverse Genesis collection.",
+      "set_id": "set-ullumi-set",
+      "set_name": "Ullumi Set",
+      "set_zh": "乌鲁米套（草系）",
+      "set_bonus_en": "Grass Tribe Zees gain +40% DMG while above 80% HP (> 80%).",
+      "set_bonus_zh": "草系 Zee 在 HP > 80% 时获得 +40% 伤害。"
     },
     {
       "id": "100220032",
@@ -783,7 +1438,37 @@
       "type": "Equipment",
       "collection": "Genesis",
       "category": "equipment",
-      "desc": "This item is part of the Ullumi set in the Zeeverse Genesis collection. Stats: HP -50, ATK +24, HP -5%, ATK +10%. Set Bonus: While your JUNGLE Tribe Zee have MORE THAN 80% hp their ATTACK stat is increased by 40%."
+      "desc": "This item is part of the Ullumi set in the Zeeverse Genesis collection. Stats: HP -50, ATK +24, HP -5%, ATK +10%. Set Bonus: While your JUNGLE Tribe Zee have MORE THAN 80% hp their ATTACK stat is increased by 40%.",
+      "name_zh": "乌鲁米面具（草）",
+      "slot": "mask",
+      "stats": [
+        {
+          "stat": "hp",
+          "unit": "flat",
+          "value": -50
+        },
+        {
+          "stat": "hp",
+          "unit": "pct",
+          "value": -5
+        },
+        {
+          "stat": "dmg",
+          "unit": "flat",
+          "value": 24
+        },
+        {
+          "stat": "dmg",
+          "unit": "pct",
+          "value": 10
+        }
+      ],
+      "flavor": "This item is part of the Ullumi set in the Zeeverse Genesis collection.",
+      "set_id": "set-ullumi-set",
+      "set_name": "Ullumi Set",
+      "set_zh": "乌鲁米套（草系）",
+      "set_bonus_en": "Grass Tribe Zees gain +40% DMG while above 80% HP (> 80%).",
+      "set_bonus_zh": "草系 Zee 在 HP > 80% 时获得 +40% 伤害。"
     },
     {
       "id": "100220033",
@@ -792,7 +1477,37 @@
       "type": "Equipment",
       "collection": "Genesis",
       "category": "equipment",
-      "desc": "This item is part of the Ullumi set in the Zeeverse Genesis collection. Stats: HP -50, ATK +24, HP -5%, ATK +10%. Set Bonus: While your JUNGLE Tribe Zee have MORE THAN 80% hp their ATTACK stat is increased by 40%."
+      "desc": "This item is part of the Ullumi set in the Zeeverse Genesis collection. Stats: HP -50, ATK +24, HP -5%, ATK +10%. Set Bonus: While your JUNGLE Tribe Zee have MORE THAN 80% hp their ATTACK stat is increased by 40%.",
+      "name_zh": "乌鲁米上衣（草）",
+      "slot": "shirt",
+      "stats": [
+        {
+          "stat": "hp",
+          "unit": "flat",
+          "value": -50
+        },
+        {
+          "stat": "hp",
+          "unit": "pct",
+          "value": -5
+        },
+        {
+          "stat": "dmg",
+          "unit": "flat",
+          "value": 24
+        },
+        {
+          "stat": "dmg",
+          "unit": "pct",
+          "value": 10
+        }
+      ],
+      "flavor": "This item is part of the Ullumi set in the Zeeverse Genesis collection.",
+      "set_id": "set-ullumi-set",
+      "set_name": "Ullumi Set",
+      "set_zh": "乌鲁米套（草系）",
+      "set_bonus_en": "Grass Tribe Zees gain +40% DMG while above 80% HP (> 80%).",
+      "set_bonus_zh": "草系 Zee 在 HP > 80% 时获得 +40% 伤害。"
     },
     {
       "id": "100220034",
@@ -801,7 +1516,21 @@
       "type": "Equipment",
       "collection": "Genesis",
       "category": "equipment",
-      "desc": "This item is part of the Zeeverse Genesis collection. Stats: ATK +24, DEF -8."
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: ATK +24, DEF -8.",
+      "slot": "mask",
+      "stats": [
+        {
+          "stat": "dmg",
+          "unit": "flat",
+          "value": 24
+        },
+        {
+          "stat": "def",
+          "unit": "flat",
+          "value": -8
+        }
+      ],
+      "flavor": "This item is part of the Zeeverse Genesis collection."
     },
     {
       "id": "100220035",
@@ -810,7 +1539,21 @@
       "type": "Equipment",
       "collection": "Genesis",
       "category": "equipment",
-      "desc": "This item is part of the Zeeverse Genesis collection. Stats: ATK +24, SPD -8."
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: ATK +24, SPD -8.",
+      "slot": "mask",
+      "stats": [
+        {
+          "stat": "dmg",
+          "unit": "flat",
+          "value": 24
+        },
+        {
+          "stat": "spd",
+          "unit": "flat",
+          "value": -8
+        }
+      ],
+      "flavor": "This item is part of the Zeeverse Genesis collection."
     },
     {
       "id": "100220036",
@@ -819,7 +1562,22 @@
       "type": "Equipment",
       "collection": "Genesis",
       "category": "equipment",
-      "desc": "This item is part of the Zeeverse Genesis collection. Stats: ATK +24, Crit Chance -8%."
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: ATK +24, Crit Chance -8%.",
+      "name_zh": "战士面具",
+      "slot": "mask",
+      "stats": [
+        {
+          "stat": "dmg",
+          "unit": "flat",
+          "value": 24
+        },
+        {
+          "stat": "crit",
+          "unit": "pct",
+          "value": -8
+        }
+      ],
+      "flavor": "This item is part of the Zeeverse Genesis collection."
     },
     {
       "id": "100220037",
@@ -828,7 +1586,21 @@
       "type": "Equipment",
       "collection": "Genesis",
       "category": "equipment",
-      "desc": "This item is part of the Zeeverse Genesis collection. Stats: DEF +24, SPD -8."
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: DEF +24, SPD -8.",
+      "slot": "mask",
+      "stats": [
+        {
+          "stat": "def",
+          "unit": "flat",
+          "value": 24
+        },
+        {
+          "stat": "spd",
+          "unit": "flat",
+          "value": -8
+        }
+      ],
+      "flavor": "This item is part of the Zeeverse Genesis collection."
     },
     {
       "id": "100220038",
@@ -837,7 +1609,21 @@
       "type": "Equipment",
       "collection": "Genesis",
       "category": "equipment",
-      "desc": "This item is part of the Zeeverse Genesis collection. Stats: DEF +24, Crit Chance -8%."
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: DEF +24, Crit Chance -8%.",
+      "slot": "mask",
+      "stats": [
+        {
+          "stat": "def",
+          "unit": "flat",
+          "value": 24
+        },
+        {
+          "stat": "crit",
+          "unit": "pct",
+          "value": -8
+        }
+      ],
+      "flavor": "This item is part of the Zeeverse Genesis collection."
     },
     {
       "id": "100220039",
@@ -846,7 +1632,21 @@
       "type": "Equipment",
       "collection": "Genesis",
       "category": "equipment",
-      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP -50, ATK +24."
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP -50, ATK +24.",
+      "slot": "mask",
+      "stats": [
+        {
+          "stat": "hp",
+          "unit": "flat",
+          "value": -50
+        },
+        {
+          "stat": "dmg",
+          "unit": "flat",
+          "value": 24
+        }
+      ],
+      "flavor": "This item is part of the Zeeverse Genesis collection."
     },
     {
       "id": "100220040",
@@ -855,7 +1655,32 @@
       "type": "Equipment",
       "collection": "Genesis",
       "category": "equipment",
-      "desc": "Stats: ATK +16, ATK +5%, Crit Chance +10%. Live v1.21.0+: Reworked: Basic attacks ignore 25% of target DEF."
+      "desc": "Stats: ATK +16, ATK +5%, Crit Chance +10%. Live v1.21.0+: Reworked: Basic attacks ignore 25% of target DEF.",
+      "name_zh": "宝藏法杖",
+      "slot": "weapon",
+      "stats": [
+        {
+          "stat": "dmg",
+          "unit": "flat",
+          "value": 16
+        },
+        {
+          "stat": "dmg",
+          "unit": "pct",
+          "value": 5
+        },
+        {
+          "stat": "crit",
+          "unit": "pct",
+          "value": 10
+        }
+      ],
+      "flavor": "This item is part of the Zeeverse Genesis collection.",
+      "special_en": "Basic attacks ignore 25% of target DEF (reworked in v1.21.0).",
+      "special_zh": "普攻无视目标 25% 防御力（1.21.0 重做，取代旧版破盾增伤）。",
+      "text_lag": true,
+      "text_lag_note_en": "v1.21.0 reworked passive to basic attacks ignoring 25% target DEF.",
+      "text_lag_note_zh": "1.21.0 特效重做为普攻无视目标 25% 防御。"
     },
     {
       "id": "100220041",
@@ -864,7 +1689,37 @@
       "type": "Equipment",
       "collection": "Genesis",
       "category": "equipment",
-      "desc": "Live v1.21.0+: Reworked stats: +100 HP, +5% HP, +16 DMG, +5% DMG (DEF removed). Attacks cannot be naturally dodged (Blind/Stealth still apply)."
+      "desc": "Live v1.21.0+: Reworked stats: +100 HP, +5% HP, +16 DMG, +5% DMG (DEF removed). Attacks cannot be naturally dodged (Blind/Stealth still apply).",
+      "name_zh": "灵魂之盾",
+      "slot": "offhand",
+      "stats": [
+        {
+          "stat": "hp",
+          "unit": "flat",
+          "value": 100
+        },
+        {
+          "stat": "hp",
+          "unit": "pct",
+          "value": 5
+        },
+        {
+          "stat": "dmg",
+          "unit": "flat",
+          "value": 16
+        },
+        {
+          "stat": "dmg",
+          "unit": "pct",
+          "value": 5
+        }
+      ],
+      "flavor": "This item is part of the Zeeverse Genesis collection.",
+      "special_en": "Attacks cannot be naturally dodged (Blind and Stealth still apply).",
+      "special_zh": "普攻必中，消除敌方自然闪避（致盲与隐身仍照常生效）。长线 PvE 与世界 Boss 稳压副手。",
+      "text_lag": true,
+      "text_lag_note_en": "v1.21.0 reworked stats to +100 HP, +5% HP, +16 DMG, +5% DMG (DEF removed).",
+      "text_lag_note_zh": "1.21.0 已重做面板为 +100 HP、+5% HP、+16 DMG、+5% DMG（移除防御）。"
     },
     {
       "id": "100220042",
@@ -873,7 +1728,37 @@
       "type": "Equipment",
       "collection": "Genesis",
       "category": "equipment",
-      "desc": "Stats: HP +100, DEF +16, HP +5%, DEF +5%. Live v1.21.0+: +60% DMG vs targets below 50% HP (up from 40%); enemy healing reduction removed. Burn ticks also benefit."
+      "desc": "Stats: HP +100, DEF +16, HP +5%, DEF +5%. Live v1.21.0+: +60% DMG vs targets below 50% HP (up from 40%); enemy healing reduction removed. Burn ticks also benefit.",
+      "name_zh": "灵魂钉头锤",
+      "slot": "weapon",
+      "stats": [
+        {
+          "stat": "hp",
+          "unit": "flat",
+          "value": 100
+        },
+        {
+          "stat": "hp",
+          "unit": "pct",
+          "value": 5
+        },
+        {
+          "stat": "def",
+          "unit": "flat",
+          "value": 16
+        },
+        {
+          "stat": "def",
+          "unit": "pct",
+          "value": 5
+        }
+      ],
+      "flavor": "This item is part of the Zeeverse Genesis collection.",
+      "special_en": "+60% DMG against targets below 50% HP (Burn ticks also benefit; enemy healing reduction removed in v1.21.0).",
+      "special_zh": "对生命值低于 50% 的目标伤害 +60%（灼烧同样受益；1.21.0 已移除减疗）。单目标世界 Boss 竞速最优主手。",
+      "text_lag": true,
+      "text_lag_note_en": "v1.21.0 buffed execute bonus to +60% DMG and removed enemy healing reduction.",
+      "text_lag_note_zh": "1.21.0 将低血增伤提升至 +60% 并移除敌方减疗。"
     },
     {
       "id": "100220043",
@@ -882,7 +1767,21 @@
       "type": "Equipment",
       "collection": "Genesis",
       "category": "equipment",
-      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP +100, Crit Chance -8%."
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP +100, Crit Chance -8%.",
+      "slot": "mask",
+      "stats": [
+        {
+          "stat": "hp",
+          "unit": "flat",
+          "value": 100
+        },
+        {
+          "stat": "crit",
+          "unit": "pct",
+          "value": -8
+        }
+      ],
+      "flavor": "This item is part of the Zeeverse Genesis collection."
     },
     {
       "id": "100220044",
@@ -891,7 +1790,21 @@
       "type": "Equipment",
       "collection": "Genesis",
       "category": "equipment",
-      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP +100, SPD -8."
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP +100, SPD -8.",
+      "slot": "mask",
+      "stats": [
+        {
+          "stat": "hp",
+          "unit": "flat",
+          "value": 100
+        },
+        {
+          "stat": "spd",
+          "unit": "flat",
+          "value": -8
+        }
+      ],
+      "flavor": "This item is part of the Zeeverse Genesis collection."
     },
     {
       "id": "100220045",
@@ -900,7 +1813,21 @@
       "type": "Equipment",
       "collection": "Genesis",
       "category": "equipment",
-      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP +100, ATK -8."
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP +100, ATK -8.",
+      "slot": "mask",
+      "stats": [
+        {
+          "stat": "hp",
+          "unit": "flat",
+          "value": 100
+        },
+        {
+          "stat": "dmg",
+          "unit": "flat",
+          "value": -8
+        }
+      ],
+      "flavor": "This item is part of the Zeeverse Genesis collection."
     },
     {
       "id": "100220046",
@@ -909,7 +1836,21 @@
       "type": "Equipment",
       "collection": "Genesis",
       "category": "equipment",
-      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP +100, DEF -8."
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP +100, DEF -8.",
+      "slot": "mask",
+      "stats": [
+        {
+          "stat": "hp",
+          "unit": "flat",
+          "value": 100
+        },
+        {
+          "stat": "def",
+          "unit": "flat",
+          "value": -8
+        }
+      ],
+      "flavor": "This item is part of the Zeeverse Genesis collection."
     },
     {
       "id": "100220047",
@@ -918,7 +1859,21 @@
       "type": "Equipment",
       "collection": "Genesis",
       "category": "equipment",
-      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP -50, DEF +16."
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP -50, DEF +16.",
+      "slot": "mask",
+      "stats": [
+        {
+          "stat": "hp",
+          "unit": "flat",
+          "value": -50
+        },
+        {
+          "stat": "def",
+          "unit": "flat",
+          "value": 16
+        }
+      ],
+      "flavor": "This item is part of the Zeeverse Genesis collection."
     },
     {
       "id": "100220048",
@@ -927,7 +1882,21 @@
       "type": "Equipment",
       "collection": "Genesis",
       "category": "equipment",
-      "desc": "This item is part of the Zeeverse Genesis collection. Stats: ATK -8, DEF +16."
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: ATK -8, DEF +16.",
+      "slot": "mask",
+      "stats": [
+        {
+          "stat": "dmg",
+          "unit": "flat",
+          "value": -8
+        },
+        {
+          "stat": "def",
+          "unit": "flat",
+          "value": 16
+        }
+      ],
+      "flavor": "This item is part of the Zeeverse Genesis collection."
     },
     {
       "id": "100220049",
@@ -936,7 +1905,21 @@
       "type": "Equipment",
       "collection": "Genesis",
       "category": "equipment",
-      "desc": "This item is part of the Zeeverse Genesis collection. Stats: DEF +16, SPD -8."
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: DEF +16, SPD -8.",
+      "slot": "mask",
+      "stats": [
+        {
+          "stat": "def",
+          "unit": "flat",
+          "value": 16
+        },
+        {
+          "stat": "spd",
+          "unit": "flat",
+          "value": -8
+        }
+      ],
+      "flavor": "This item is part of the Zeeverse Genesis collection."
     },
     {
       "id": "100220050",
@@ -945,7 +1928,21 @@
       "type": "Equipment",
       "collection": "Genesis",
       "category": "equipment",
-      "desc": "This item is part of the Zeeverse Genesis collection. Stats: DEF +16, Crit Chance -8%."
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: DEF +16, Crit Chance -8%.",
+      "slot": "mask",
+      "stats": [
+        {
+          "stat": "def",
+          "unit": "flat",
+          "value": 16
+        },
+        {
+          "stat": "crit",
+          "unit": "pct",
+          "value": -8
+        }
+      ],
+      "flavor": "This item is part of the Zeeverse Genesis collection."
     },
     {
       "id": "100220051",
@@ -954,7 +1951,21 @@
       "type": "Equipment",
       "collection": "Genesis",
       "category": "equipment",
-      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP -50, ATK +16."
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP -50, ATK +16.",
+      "slot": "mask",
+      "stats": [
+        {
+          "stat": "hp",
+          "unit": "flat",
+          "value": -50
+        },
+        {
+          "stat": "dmg",
+          "unit": "flat",
+          "value": 16
+        }
+      ],
+      "flavor": "This item is part of the Zeeverse Genesis collection."
     },
     {
       "id": "100220052",
@@ -963,7 +1974,21 @@
       "type": "Equipment",
       "collection": "Genesis",
       "category": "equipment",
-      "desc": "This item is part of the Zeeverse Genesis collection. Stats: ATK +16, DEF -8."
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: ATK +16, DEF -8.",
+      "slot": "mask",
+      "stats": [
+        {
+          "stat": "dmg",
+          "unit": "flat",
+          "value": 16
+        },
+        {
+          "stat": "def",
+          "unit": "flat",
+          "value": -8
+        }
+      ],
+      "flavor": "This item is part of the Zeeverse Genesis collection."
     },
     {
       "id": "100220053",
@@ -972,7 +1997,21 @@
       "type": "Equipment",
       "collection": "Genesis",
       "category": "equipment",
-      "desc": "This item is part of the Zeeverse Genesis collection. Stats: ATK +16, SPD -8."
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: ATK +16, SPD -8.",
+      "slot": "mask",
+      "stats": [
+        {
+          "stat": "dmg",
+          "unit": "flat",
+          "value": 16
+        },
+        {
+          "stat": "spd",
+          "unit": "flat",
+          "value": -8
+        }
+      ],
+      "flavor": "This item is part of the Zeeverse Genesis collection."
     },
     {
       "id": "100220054",
@@ -981,7 +2020,21 @@
       "type": "Equipment",
       "collection": "Genesis",
       "category": "equipment",
-      "desc": "This item is part of the Zeeverse Genesis collection. Stats: ATK +16, Crit Chance -8%."
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: ATK +16, Crit Chance -8%.",
+      "slot": "mask",
+      "stats": [
+        {
+          "stat": "dmg",
+          "unit": "flat",
+          "value": 16
+        },
+        {
+          "stat": "crit",
+          "unit": "pct",
+          "value": -8
+        }
+      ],
+      "flavor": "This item is part of the Zeeverse Genesis collection."
     },
     {
       "id": "100220055",
@@ -990,7 +2043,21 @@
       "type": "Equipment",
       "collection": "Genesis",
       "category": "equipment",
-      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP -100, SPD +16."
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP -100, SPD +16.",
+      "slot": "mask",
+      "stats": [
+        {
+          "stat": "hp",
+          "unit": "flat",
+          "value": -100
+        },
+        {
+          "stat": "spd",
+          "unit": "flat",
+          "value": 16
+        }
+      ],
+      "flavor": "This item is part of the Zeeverse Genesis collection."
     },
     {
       "id": "100220056",
@@ -999,7 +2066,21 @@
       "type": "Equipment",
       "collection": "Genesis",
       "category": "equipment",
-      "desc": "This item is part of the Zeeverse Genesis collection. Stats: DEF -8, SPD +16."
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: DEF -8, SPD +16.",
+      "slot": "mask",
+      "stats": [
+        {
+          "stat": "def",
+          "unit": "flat",
+          "value": -8
+        },
+        {
+          "stat": "spd",
+          "unit": "flat",
+          "value": 16
+        }
+      ],
+      "flavor": "This item is part of the Zeeverse Genesis collection."
     },
     {
       "id": "100220057",
@@ -1008,7 +2089,21 @@
       "type": "Equipment",
       "collection": "Genesis",
       "category": "equipment",
-      "desc": "This item is part of the Zeeverse Genesis collection. Stats: ATK -8, SPD +16."
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: ATK -8, SPD +16.",
+      "slot": "mask",
+      "stats": [
+        {
+          "stat": "dmg",
+          "unit": "flat",
+          "value": -8
+        },
+        {
+          "stat": "spd",
+          "unit": "flat",
+          "value": 16
+        }
+      ],
+      "flavor": "This item is part of the Zeeverse Genesis collection."
     },
     {
       "id": "100220058",
@@ -1017,7 +2112,26 @@
       "type": "Equipment",
       "collection": "Genesis",
       "category": "equipment",
-      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP +50, SPD +8, HP +5%."
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP +50, SPD +8, HP +5%.",
+      "slot": "mask",
+      "stats": [
+        {
+          "stat": "hp",
+          "unit": "flat",
+          "value": 50
+        },
+        {
+          "stat": "hp",
+          "unit": "pct",
+          "value": 5
+        },
+        {
+          "stat": "spd",
+          "unit": "flat",
+          "value": 8
+        }
+      ],
+      "flavor": "This item is part of the Zeeverse Genesis collection."
     },
     {
       "id": "100220059",
@@ -1026,7 +2140,26 @@
       "type": "Equipment",
       "collection": "Genesis",
       "category": "equipment",
-      "desc": "This item is part of the Zeeverse Genesis collection. Stats: DEF +8, SPD +8, DEF +5%."
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: DEF +8, SPD +8, DEF +5%.",
+      "slot": "mask",
+      "stats": [
+        {
+          "stat": "def",
+          "unit": "flat",
+          "value": 8
+        },
+        {
+          "stat": "def",
+          "unit": "pct",
+          "value": 5
+        },
+        {
+          "stat": "spd",
+          "unit": "flat",
+          "value": 8
+        }
+      ],
+      "flavor": "This item is part of the Zeeverse Genesis collection."
     },
     {
       "id": "100220060",
@@ -1035,7 +2168,26 @@
       "type": "Equipment",
       "collection": "Genesis",
       "category": "equipment",
-      "desc": "This item is part of the Zeeverse Genesis collection. Stats: ATK +8, SPD +8, ATK +5%."
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: ATK +8, SPD +8, ATK +5%.",
+      "slot": "mask",
+      "stats": [
+        {
+          "stat": "dmg",
+          "unit": "flat",
+          "value": 8
+        },
+        {
+          "stat": "dmg",
+          "unit": "pct",
+          "value": 5
+        },
+        {
+          "stat": "spd",
+          "unit": "flat",
+          "value": 8
+        }
+      ],
+      "flavor": "This item is part of the Zeeverse Genesis collection."
     },
     {
       "id": "100220061",
@@ -1044,7 +2196,34 @@
       "type": "Equipment",
       "collection": "Genesis",
       "category": "equipment",
-      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP +100, ATK +16, HP +5%, ATK +5%. Special: Your units have 20% bloodthirst."
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP +100, ATK +16, HP +5%, ATK +5%. Special: Your units have 20% bloodthirst.",
+      "name_zh": "天体面具",
+      "slot": "mask",
+      "stats": [
+        {
+          "stat": "hp",
+          "unit": "flat",
+          "value": 100
+        },
+        {
+          "stat": "hp",
+          "unit": "pct",
+          "value": 5
+        },
+        {
+          "stat": "dmg",
+          "unit": "flat",
+          "value": 16
+        },
+        {
+          "stat": "dmg",
+          "unit": "pct",
+          "value": 5
+        }
+      ],
+      "flavor": "This item is part of the Zeeverse Genesis collection.",
+      "special_en": "Grants flat 20% Lifesteal (stacks independently with the Umbra Set bonus).",
+      "special_zh": "全队获得固定 20% 吸血（可与暗影套吸血独立叠加），世界 Boss 续航核心。"
     },
     {
       "id": "100220062",
@@ -1053,7 +2232,27 @@
       "type": "Equipment",
       "collection": "Genesis",
       "category": "equipment",
-      "desc": "Stats: DEF +24, DEF +10%. Live v1.21.0+: Breaking an enemy shield boosts team DMG by 20% (up to 3x) and triggers a 40% ATK AoE explosion (up from 20%)."
+      "desc": "Stats: DEF +24, DEF +10%. Live v1.21.0+: Breaking an enemy shield boosts team DMG by 20% (up to 3x) and triggers a 40% ATK AoE explosion (up from 20%).",
+      "name_zh": "大脚怪面具",
+      "slot": "mask",
+      "stats": [
+        {
+          "stat": "def",
+          "unit": "flat",
+          "value": 24
+        },
+        {
+          "stat": "def",
+          "unit": "pct",
+          "value": 10
+        }
+      ],
+      "flavor": "This item is part of the Zeeverse Genesis collection.",
+      "special_en": "Breaking an enemy shield boosts team DMG by +20% (up to 3 stacks) and triggers a 40% ATK AoE explosion (buffed from 20% in v1.21.0).",
+      "special_zh": "击破敌方护盾时全队获得 +20% 增伤（最多 3 层），并触发 40% 攻击力的全体爆炸伤害（1.21.0 由 20% 提升）。",
+      "text_lag": true,
+      "text_lag_note_en": "v1.21.0 buffed shield-break AoE explosion from 20% to 40% ATK.",
+      "text_lag_note_zh": "1.21.0 将破盾爆炸伤害由 20% 提升至 40% 攻击力。"
     },
     {
       "id": "100220063",
@@ -1062,7 +2261,24 @@
       "type": "Equipment",
       "collection": "Genesis",
       "category": "equipment",
-      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP +150, HP +10%. Special: Your units can't lose more than 40% of HP in single turn."
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP +150, HP +10%. Special: Your units can't lose more than 40% of HP in single turn.",
+      "name_zh": "阿努纳奇面具",
+      "slot": "mask",
+      "stats": [
+        {
+          "stat": "hp",
+          "unit": "flat",
+          "value": 150
+        },
+        {
+          "stat": "hp",
+          "unit": "pct",
+          "value": 10
+        }
+      ],
+      "flavor": "This item is part of the Zeeverse Genesis collection.",
+      "special_en": "Caps HP lost from any single action at 40% of max HP.",
+      "special_zh": "单次行动承受的生命值损失封顶为最大生命值的 40%，防秒杀核心面具。"
     },
     {
       "id": "100220064",
@@ -1071,7 +2287,21 @@
       "type": "Equipment",
       "collection": "Genesis",
       "category": "equipment",
-      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP +150, Crit Chance -8%."
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP +150, Crit Chance -8%.",
+      "slot": "mask",
+      "stats": [
+        {
+          "stat": "hp",
+          "unit": "flat",
+          "value": 150
+        },
+        {
+          "stat": "crit",
+          "unit": "pct",
+          "value": -8
+        }
+      ],
+      "flavor": "This item is part of the Zeeverse Genesis collection."
     },
     {
       "id": "100220065",
@@ -1080,7 +2310,22 @@
       "type": "Equipment",
       "collection": "Genesis",
       "category": "equipment",
-      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP +150, SPD -8."
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP +150, SPD -8.",
+      "name_zh": "苏帕伊面具",
+      "slot": "mask",
+      "stats": [
+        {
+          "stat": "hp",
+          "unit": "flat",
+          "value": 150
+        },
+        {
+          "stat": "spd",
+          "unit": "flat",
+          "value": -8
+        }
+      ],
+      "flavor": "This item is part of the Zeeverse Genesis collection."
     },
     {
       "id": "100220066",
@@ -1089,7 +2334,21 @@
       "type": "Equipment",
       "collection": "Genesis",
       "category": "equipment",
-      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP +150, ATK -8."
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP +150, ATK -8.",
+      "slot": "mask",
+      "stats": [
+        {
+          "stat": "hp",
+          "unit": "flat",
+          "value": 150
+        },
+        {
+          "stat": "dmg",
+          "unit": "flat",
+          "value": -8
+        }
+      ],
+      "flavor": "This item is part of the Zeeverse Genesis collection."
     },
     {
       "id": "100220067",
@@ -1098,7 +2357,21 @@
       "type": "Equipment",
       "collection": "Genesis",
       "category": "equipment",
-      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP +100, SPD -8."
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP +100, SPD -8.",
+      "slot": "shirt",
+      "stats": [
+        {
+          "stat": "hp",
+          "unit": "flat",
+          "value": 100
+        },
+        {
+          "stat": "spd",
+          "unit": "flat",
+          "value": -8
+        }
+      ],
+      "flavor": "This item is part of the Zeeverse Genesis collection."
     },
     {
       "id": "100220068",
@@ -1107,7 +2380,21 @@
       "type": "Equipment",
       "collection": "Genesis",
       "category": "equipment",
-      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP +100, ATK -8."
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP +100, ATK -8.",
+      "slot": "shirt",
+      "stats": [
+        {
+          "stat": "hp",
+          "unit": "flat",
+          "value": 100
+        },
+        {
+          "stat": "dmg",
+          "unit": "flat",
+          "value": -8
+        }
+      ],
+      "flavor": "This item is part of the Zeeverse Genesis collection."
     },
     {
       "id": "100220069",
@@ -1116,7 +2403,21 @@
       "type": "Equipment",
       "collection": "Genesis",
       "category": "equipment",
-      "desc": "This item is part of the Zeeverse Genesis collection. Stats: ATK -8, DEF +16."
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: ATK -8, DEF +16.",
+      "slot": "shirt",
+      "stats": [
+        {
+          "stat": "dmg",
+          "unit": "flat",
+          "value": -8
+        },
+        {
+          "stat": "def",
+          "unit": "flat",
+          "value": 16
+        }
+      ],
+      "flavor": "This item is part of the Zeeverse Genesis collection."
     },
     {
       "id": "100220070",
@@ -1125,7 +2426,21 @@
       "type": "Equipment",
       "collection": "Genesis",
       "category": "equipment",
-      "desc": "This item is part of the Zeeverse Genesis collection. Stats: DEF +16, SPD -8."
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: DEF +16, SPD -8.",
+      "slot": "shirt",
+      "stats": [
+        {
+          "stat": "def",
+          "unit": "flat",
+          "value": 16
+        },
+        {
+          "stat": "spd",
+          "unit": "flat",
+          "value": -8
+        }
+      ],
+      "flavor": "This item is part of the Zeeverse Genesis collection."
     },
     {
       "id": "100220071",
@@ -1134,7 +2449,21 @@
       "type": "Equipment",
       "collection": "Genesis",
       "category": "equipment",
-      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP -50, ATK +16."
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP -50, ATK +16.",
+      "slot": "shirt",
+      "stats": [
+        {
+          "stat": "hp",
+          "unit": "flat",
+          "value": -50
+        },
+        {
+          "stat": "dmg",
+          "unit": "flat",
+          "value": 16
+        }
+      ],
+      "flavor": "This item is part of the Zeeverse Genesis collection."
     },
     {
       "id": "100220072",
@@ -1143,7 +2472,21 @@
       "type": "Equipment",
       "collection": "Genesis",
       "category": "equipment",
-      "desc": "This item is part of the Zeeverse Genesis collection. Stats: ATK +16, DEF -8."
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: ATK +16, DEF -8.",
+      "slot": "shirt",
+      "stats": [
+        {
+          "stat": "dmg",
+          "unit": "flat",
+          "value": 16
+        },
+        {
+          "stat": "def",
+          "unit": "flat",
+          "value": -8
+        }
+      ],
+      "flavor": "This item is part of the Zeeverse Genesis collection."
     },
     {
       "id": "100220073",
@@ -1152,7 +2495,21 @@
       "type": "Equipment",
       "collection": "Genesis",
       "category": "equipment",
-      "desc": "This item is part of the Zeeverse Genesis collection. Stats: DEF -8, SPD +16."
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: DEF -8, SPD +16.",
+      "slot": "shirt",
+      "stats": [
+        {
+          "stat": "def",
+          "unit": "flat",
+          "value": -8
+        },
+        {
+          "stat": "spd",
+          "unit": "flat",
+          "value": 16
+        }
+      ],
+      "flavor": "This item is part of the Zeeverse Genesis collection."
     },
     {
       "id": "100220074",
@@ -1161,7 +2518,21 @@
       "type": "Equipment",
       "collection": "Genesis",
       "category": "equipment",
-      "desc": "This item is part of the Zeeverse Genesis collection. Stats: ATK -8, SPD +16."
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: ATK -8, SPD +16.",
+      "slot": "shirt",
+      "stats": [
+        {
+          "stat": "dmg",
+          "unit": "flat",
+          "value": -8
+        },
+        {
+          "stat": "spd",
+          "unit": "flat",
+          "value": 16
+        }
+      ],
+      "flavor": "This item is part of the Zeeverse Genesis collection."
     },
     {
       "id": "100220075",
@@ -1170,7 +2541,21 @@
       "type": "Equipment",
       "collection": "Genesis",
       "category": "equipment",
-      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP +150, SPD -8."
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP +150, SPD -8.",
+      "slot": "shirt",
+      "stats": [
+        {
+          "stat": "hp",
+          "unit": "flat",
+          "value": 150
+        },
+        {
+          "stat": "spd",
+          "unit": "flat",
+          "value": -8
+        }
+      ],
+      "flavor": "This item is part of the Zeeverse Genesis collection."
     },
     {
       "id": "100220076",
@@ -1179,7 +2564,21 @@
       "type": "Equipment",
       "collection": "Genesis",
       "category": "equipment",
-      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP +150, ATK -8."
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP +150, ATK -8.",
+      "slot": "shirt",
+      "stats": [
+        {
+          "stat": "hp",
+          "unit": "flat",
+          "value": 150
+        },
+        {
+          "stat": "dmg",
+          "unit": "flat",
+          "value": -8
+        }
+      ],
+      "flavor": "This item is part of the Zeeverse Genesis collection."
     },
     {
       "id": "100220077",
@@ -1188,7 +2587,21 @@
       "type": "Equipment",
       "collection": "Genesis",
       "category": "equipment",
-      "desc": "This item is part of the Zeeverse Genesis collection. Stats: ATK -8, DEF +24."
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: ATK -8, DEF +24.",
+      "slot": "shirt",
+      "stats": [
+        {
+          "stat": "dmg",
+          "unit": "flat",
+          "value": -8
+        },
+        {
+          "stat": "def",
+          "unit": "flat",
+          "value": 24
+        }
+      ],
+      "flavor": "This item is part of the Zeeverse Genesis collection."
     },
     {
       "id": "100220078",
@@ -1197,7 +2610,22 @@
       "type": "Equipment",
       "collection": "Genesis",
       "category": "equipment",
-      "desc": "This item is part of the Zeeverse Genesis collection. Stats: DEF +24, SPD -8."
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: DEF +24, SPD -8.",
+      "name_zh": "骨甲护胸",
+      "slot": "shirt",
+      "stats": [
+        {
+          "stat": "def",
+          "unit": "flat",
+          "value": 24
+        },
+        {
+          "stat": "spd",
+          "unit": "flat",
+          "value": -8
+        }
+      ],
+      "flavor": "This item is part of the Zeeverse Genesis collection."
     },
     {
       "id": "100220079",
@@ -1206,7 +2634,21 @@
       "type": "Equipment",
       "collection": "Genesis",
       "category": "equipment",
-      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP -50, ATK +24."
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: HP -50, ATK +24.",
+      "slot": "shirt",
+      "stats": [
+        {
+          "stat": "hp",
+          "unit": "flat",
+          "value": -50
+        },
+        {
+          "stat": "dmg",
+          "unit": "flat",
+          "value": 24
+        }
+      ],
+      "flavor": "This item is part of the Zeeverse Genesis collection."
     },
     {
       "id": "100220080",
@@ -1215,7 +2657,21 @@
       "type": "Equipment",
       "collection": "Genesis",
       "category": "equipment",
-      "desc": "This item is part of the Zeeverse Genesis collection. Stats: ATK +24, DEF -8."
+      "desc": "This item is part of the Zeeverse Genesis collection. Stats: ATK +24, DEF -8.",
+      "slot": "shirt",
+      "stats": [
+        {
+          "stat": "dmg",
+          "unit": "flat",
+          "value": 24
+        },
+        {
+          "stat": "def",
+          "unit": "flat",
+          "value": -8
+        }
+      ],
+      "flavor": "This item is part of the Zeeverse Genesis collection."
     },
     {
       "id": "100220084",
@@ -1224,7 +2680,37 @@
       "type": "Equipment",
       "collection": "Genesis",
       "category": "equipment",
-      "desc": "Stats: HP +100, SPD +24, HP +5%. Part of Soulkeeper Set. Live v1.21.0+: v1.21.0 update: Team-wide once-per-battle lethal save restores 10% max HP (down from 50%) after stun. Bottoms no longer resets cooldowns. (In-game tooltip may lag behind live mechanics.)"
+      "desc": "Stats: HP +100, SPD +24, HP +5%. Part of Soulkeeper Set. Live v1.21.0+: v1.21.0 update: Team-wide once-per-battle lethal save restores 10% max HP (down from 50%) after stun and no longer resets cooldowns (Soulkeeper's Bottom retains its separate 8% per-round cooldown reset). (In-game tooltip may lag behind live mechanics.)",
+      "name_zh": "灵魂守望者裤子",
+      "slot": "pants",
+      "stats": [
+        {
+          "stat": "hp",
+          "unit": "flat",
+          "value": 100
+        },
+        {
+          "stat": "hp",
+          "unit": "pct",
+          "value": 5
+        },
+        {
+          "stat": "spd",
+          "unit": "flat",
+          "value": 24
+        }
+      ],
+      "flavor": "This item is part of the Legendary Soulkeeper's set in the Zeeverse Genesis collection.",
+      "special_en": "Single-piece passive: 8% chance at round start to reset skill cooldowns (separate from the v1.21.0 set bonus).",
+      "special_zh": "单件特效：每轮有 8% 概率重置技能冷却（独立于 1.21.0 套装免死机制）。",
+      "set_id": "set-soulkeeper-set",
+      "set_name": "Soulkeeper Set",
+      "set_zh": "灵魂守望者套",
+      "set_bonus_en": "v1.21.0 update: Team-wide once-per-battle lethal save restores 10% max HP (down from 50%) after stun and no longer resets cooldowns (Soulkeeper's Bottom retains its separate 8% per-round cooldown reset).",
+      "set_bonus_zh": "1.21.0 更新：全队共享一次濒死免死，眩晕后回复 10% 最大 HP（原 50%），且免死不再重置技能冷却（裤子单件仍保留每轮 8% 概率重置冷却）。",
+      "text_lag": true,
+      "text_lag_note_en": "v1.21.0 set bonus restores 10% max HP (down from 50%) without resetting CDs; legacy tooltips may lag.",
+      "text_lag_note_zh": "1.21.0 套装免死回血下调至 10% 且不重置冷却，客户端旧文案可能滞后。"
     },
     {
       "id": "100220085",
@@ -1233,7 +2719,42 @@
       "type": "Equipment",
       "collection": "Genesis",
       "category": "equipment",
-      "desc": "Stats: HP +100, DEF +16, HP +5%, DEF +5%. Part of Soulkeeper Set. Live v1.21.0+: v1.21.0 update: Team-wide once-per-battle lethal save restores 10% max HP (down from 50%) after stun. Bottoms no longer resets cooldowns. (In-game tooltip may lag behind live mechanics.)"
+      "desc": "Stats: HP +100, DEF +16, HP +5%, DEF +5%. Part of Soulkeeper Set. Live v1.21.0+: v1.21.0 update: Team-wide once-per-battle lethal save restores 10% max HP (down from 50%) after stun and no longer resets cooldowns (Soulkeeper's Bottom retains its separate 8% per-round cooldown reset). (In-game tooltip may lag behind live mechanics.)",
+      "name_zh": "灵魂守望者面具",
+      "slot": "mask",
+      "stats": [
+        {
+          "stat": "hp",
+          "unit": "flat",
+          "value": 100
+        },
+        {
+          "stat": "hp",
+          "unit": "pct",
+          "value": 5
+        },
+        {
+          "stat": "def",
+          "unit": "flat",
+          "value": 16
+        },
+        {
+          "stat": "def",
+          "unit": "pct",
+          "value": 5
+        }
+      ],
+      "flavor": "This item is part of the Legendary Soulkeeper's set in the Zeeverse Genesis collection.",
+      "special_en": "Single-piece passive: +20% Healing received, and 50% of overhealing converts into a Shield.",
+      "special_zh": "单件特效：治疗效果 +20%，溢出治疗量的 50% 自动转化为护盾。",
+      "set_id": "set-soulkeeper-set",
+      "set_name": "Soulkeeper Set",
+      "set_zh": "灵魂守望者套",
+      "set_bonus_en": "v1.21.0 update: Team-wide once-per-battle lethal save restores 10% max HP (down from 50%) after stun and no longer resets cooldowns (Soulkeeper's Bottom retains its separate 8% per-round cooldown reset).",
+      "set_bonus_zh": "1.21.0 更新：全队共享一次濒死免死，眩晕后回复 10% 最大 HP（原 50%），且免死不再重置技能冷却（裤子单件仍保留每轮 8% 概率重置冷却）。",
+      "text_lag": true,
+      "text_lag_note_en": "v1.21.0 set bonus restores 10% max HP (down from 50%) without resetting CDs; legacy tooltips may lag.",
+      "text_lag_note_zh": "1.21.0 套装免死回血下调至 10% 且不重置冷却，客户端旧文案可能滞后。"
     },
     {
       "id": "100220086",
@@ -1242,7 +2763,42 @@
       "type": "Equipment",
       "collection": "Genesis",
       "category": "equipment",
-      "desc": "Stats: HP +100, ATK +16, HP +5%, ATK +5%. Part of Soulkeeper Set. Live v1.21.0+: v1.21.0 update: Team-wide once-per-battle lethal save restores 10% max HP (down from 50%) after stun. Bottoms no longer resets cooldowns. (In-game tooltip may lag behind live mechanics.)"
+      "desc": "Stats: HP +100, ATK +16, HP +5%, ATK +5%. Part of Soulkeeper Set. Live v1.21.0+: v1.21.0 update: Team-wide once-per-battle lethal save restores 10% max HP (down from 50%) after stun and no longer resets cooldowns (Soulkeeper's Bottom retains its separate 8% per-round cooldown reset). (In-game tooltip may lag behind live mechanics.)",
+      "name_zh": "灵魂守望者上衣",
+      "slot": "shirt",
+      "stats": [
+        {
+          "stat": "hp",
+          "unit": "flat",
+          "value": 100
+        },
+        {
+          "stat": "hp",
+          "unit": "pct",
+          "value": 5
+        },
+        {
+          "stat": "dmg",
+          "unit": "flat",
+          "value": 16
+        },
+        {
+          "stat": "dmg",
+          "unit": "pct",
+          "value": 5
+        }
+      ],
+      "flavor": "This item is part of the Legendary Soulkeeper's set in the Zeeverse Genesis collection.",
+      "special_en": "Single-piece passive: +20% Shield strength.",
+      "special_zh": "单件特效：护盾强度 +20%。",
+      "set_id": "set-soulkeeper-set",
+      "set_name": "Soulkeeper Set",
+      "set_zh": "灵魂守望者套",
+      "set_bonus_en": "v1.21.0 update: Team-wide once-per-battle lethal save restores 10% max HP (down from 50%) after stun and no longer resets cooldowns (Soulkeeper's Bottom retains its separate 8% per-round cooldown reset).",
+      "set_bonus_zh": "1.21.0 更新：全队共享一次濒死免死，眩晕后回复 10% 最大 HP（原 50%），且免死不再重置技能冷却（裤子单件仍保留每轮 8% 概率重置冷却）。",
+      "text_lag": true,
+      "text_lag_note_en": "v1.21.0 set bonus restores 10% max HP (down from 50%) without resetting CDs; legacy tooltips may lag.",
+      "text_lag_note_zh": "1.21.0 套装免死回血下调至 10% 且不重置冷却，客户端旧文案可能滞后。"
     },
     {
       "id": "100320000",
@@ -1251,7 +2807,9 @@
       "type": "Cosmetic",
       "collection": "Special",
       "category": "equipment",
-      "desc": "Feels good man."
+      "desc": "Feels good man.",
+      "slot": "mask",
+      "flavor": "Feels good man."
     },
     {
       "id": "100320001",
@@ -1260,7 +2818,9 @@
       "type": "Cosmetic",
       "collection": "Zee Items",
       "category": "equipment",
-      "desc": "Beetroot Mask"
+      "desc": "Beetroot Mask",
+      "slot": "mask",
+      "flavor": "Beetroot Mask"
     },
     {
       "id": "100420000",
@@ -1269,7 +2829,16 @@
       "type": "Equipment",
       "collection": "Corn",
       "category": "equipment",
-      "desc": "This item is part of the Weekly Harvest collection. Stats: HP +50."
+      "desc": "This item is part of the Weekly Harvest collection. Stats: HP +50.",
+      "slot": "mask",
+      "stats": [
+        {
+          "stat": "hp",
+          "unit": "flat",
+          "value": 50
+        }
+      ],
+      "flavor": "This item is part of the Weekly Harvest collection."
     },
     {
       "id": "100420001",
@@ -1278,7 +2847,16 @@
       "type": "Equipment",
       "collection": "Corn",
       "category": "equipment",
-      "desc": "This item is part of the Weekly Harvest collection. Stats: DEF +8."
+      "desc": "This item is part of the Weekly Harvest collection. Stats: DEF +8.",
+      "slot": "mask",
+      "stats": [
+        {
+          "stat": "def",
+          "unit": "flat",
+          "value": 8
+        }
+      ],
+      "flavor": "This item is part of the Weekly Harvest collection."
     },
     {
       "id": "100420002",
@@ -1287,7 +2865,16 @@
       "type": "Equipment",
       "collection": "Corn",
       "category": "equipment",
-      "desc": "This item is part of the Weekly Harvest collection. Stats: ATK +8."
+      "desc": "This item is part of the Weekly Harvest collection. Stats: ATK +8.",
+      "slot": "mask",
+      "stats": [
+        {
+          "stat": "dmg",
+          "unit": "flat",
+          "value": 8
+        }
+      ],
+      "flavor": "This item is part of the Weekly Harvest collection."
     },
     {
       "id": "100420003",
@@ -1296,7 +2883,16 @@
       "type": "Equipment",
       "collection": "Corn",
       "category": "equipment",
-      "desc": "This item is part of the Weekly Harvest collection. Stats: SPD +8."
+      "desc": "This item is part of the Weekly Harvest collection. Stats: SPD +8.",
+      "slot": "mask",
+      "stats": [
+        {
+          "stat": "spd",
+          "unit": "flat",
+          "value": 8
+        }
+      ],
+      "flavor": "This item is part of the Weekly Harvest collection."
     },
     {
       "id": "100420004",
@@ -1305,7 +2901,16 @@
       "type": "Equipment",
       "collection": "Corn",
       "category": "equipment",
-      "desc": "This item is part of the Weekly Harvest collection. Stats: Crit Chance +8%."
+      "desc": "This item is part of the Weekly Harvest collection. Stats: Crit Chance +8%.",
+      "slot": "mask",
+      "stats": [
+        {
+          "stat": "crit",
+          "unit": "pct",
+          "value": 8
+        }
+      ],
+      "flavor": "This item is part of the Weekly Harvest collection."
     },
     {
       "id": "100420005",
@@ -1314,7 +2919,21 @@
       "type": "Equipment",
       "collection": "Corn",
       "category": "equipment",
-      "desc": "This item is part of the Weekly Harvest collection. Stats: HP +25, DEF +4."
+      "desc": "This item is part of the Weekly Harvest collection. Stats: HP +25, DEF +4.",
+      "slot": "mask",
+      "stats": [
+        {
+          "stat": "hp",
+          "unit": "flat",
+          "value": 25
+        },
+        {
+          "stat": "def",
+          "unit": "flat",
+          "value": 4
+        }
+      ],
+      "flavor": "This item is part of the Weekly Harvest collection."
     },
     {
       "id": "100420006",
@@ -1323,7 +2942,21 @@
       "type": "Equipment",
       "collection": "Corn",
       "category": "equipment",
-      "desc": "This item is part of the Weekly Harvest collection. Stats: HP +25, ATK +4."
+      "desc": "This item is part of the Weekly Harvest collection. Stats: HP +25, ATK +4.",
+      "slot": "mask",
+      "stats": [
+        {
+          "stat": "hp",
+          "unit": "flat",
+          "value": 25
+        },
+        {
+          "stat": "dmg",
+          "unit": "flat",
+          "value": 4
+        }
+      ],
+      "flavor": "This item is part of the Weekly Harvest collection."
     },
     {
       "id": "100420007",
@@ -1332,7 +2965,21 @@
       "type": "Equipment",
       "collection": "Corn",
       "category": "equipment",
-      "desc": "This item is part of the Weekly Harvest collection. Stats: HP +25, SPD +4."
+      "desc": "This item is part of the Weekly Harvest collection. Stats: HP +25, SPD +4.",
+      "slot": "mask",
+      "stats": [
+        {
+          "stat": "hp",
+          "unit": "flat",
+          "value": 25
+        },
+        {
+          "stat": "spd",
+          "unit": "flat",
+          "value": 4
+        }
+      ],
+      "flavor": "This item is part of the Weekly Harvest collection."
     },
     {
       "id": "100420008",
@@ -1341,7 +2988,21 @@
       "type": "Equipment",
       "collection": "Corn",
       "category": "equipment",
-      "desc": "This item is part of the Weekly Harvest collection. Stats: HP +25, Crit Chance +4%."
+      "desc": "This item is part of the Weekly Harvest collection. Stats: HP +25, Crit Chance +4%.",
+      "slot": "mask",
+      "stats": [
+        {
+          "stat": "hp",
+          "unit": "flat",
+          "value": 25
+        },
+        {
+          "stat": "crit",
+          "unit": "pct",
+          "value": 4
+        }
+      ],
+      "flavor": "This item is part of the Weekly Harvest collection."
     },
     {
       "id": "100420009",
@@ -1350,7 +3011,21 @@
       "type": "Equipment",
       "collection": "Corn",
       "category": "equipment",
-      "desc": "This item is part of the Weekly Harvest collection. Stats: ATK +4, Crit Chance +4%."
+      "desc": "This item is part of the Weekly Harvest collection. Stats: ATK +4, Crit Chance +4%.",
+      "slot": "mask",
+      "stats": [
+        {
+          "stat": "dmg",
+          "unit": "flat",
+          "value": 4
+        },
+        {
+          "stat": "crit",
+          "unit": "pct",
+          "value": 4
+        }
+      ],
+      "flavor": "This item is part of the Weekly Harvest collection."
     },
     {
       "id": "100420010",
@@ -1359,7 +3034,21 @@
       "type": "Equipment",
       "collection": "Corn",
       "category": "equipment",
-      "desc": "This item is part of the Weekly Harvest collection. Stats: ATK +4, SPD +4."
+      "desc": "This item is part of the Weekly Harvest collection. Stats: ATK +4, SPD +4.",
+      "slot": "mask",
+      "stats": [
+        {
+          "stat": "dmg",
+          "unit": "flat",
+          "value": 4
+        },
+        {
+          "stat": "spd",
+          "unit": "flat",
+          "value": 4
+        }
+      ],
+      "flavor": "This item is part of the Weekly Harvest collection."
     },
     {
       "id": "100420011",
@@ -1368,7 +3057,21 @@
       "type": "Equipment",
       "collection": "Corn",
       "category": "equipment",
-      "desc": "This item is part of the Weekly Harvest collection. Stats: ATK +4, DEF +4."
+      "desc": "This item is part of the Weekly Harvest collection. Stats: ATK +4, DEF +4.",
+      "slot": "mask",
+      "stats": [
+        {
+          "stat": "dmg",
+          "unit": "flat",
+          "value": 4
+        },
+        {
+          "stat": "def",
+          "unit": "flat",
+          "value": 4
+        }
+      ],
+      "flavor": "This item is part of the Weekly Harvest collection."
     },
     {
       "id": "100420012",
@@ -1377,7 +3080,16 @@
       "type": "Equipment",
       "collection": "Corn",
       "category": "equipment",
-      "desc": "This item is part of the Weekly Harvest collection. Stats: DEF +8."
+      "desc": "This item is part of the Weekly Harvest collection. Stats: DEF +8.",
+      "slot": "shirt",
+      "stats": [
+        {
+          "stat": "def",
+          "unit": "flat",
+          "value": 8
+        }
+      ],
+      "flavor": "This item is part of the Weekly Harvest collection."
     },
     {
       "id": "100420013",
@@ -1386,7 +3098,16 @@
       "type": "Equipment",
       "collection": "Corn",
       "category": "equipment",
-      "desc": "This item is part of the Weekly Harvest collection. Stats: ATK +8."
+      "desc": "This item is part of the Weekly Harvest collection. Stats: ATK +8.",
+      "slot": "shirt",
+      "stats": [
+        {
+          "stat": "dmg",
+          "unit": "flat",
+          "value": 8
+        }
+      ],
+      "flavor": "This item is part of the Weekly Harvest collection."
     },
     {
       "id": "100420014",
@@ -1395,7 +3116,16 @@
       "type": "Equipment",
       "collection": "Corn",
       "category": "equipment",
-      "desc": "This item is part of the Weekly Harvest collection. Stats: HP +50."
+      "desc": "This item is part of the Weekly Harvest collection. Stats: HP +50.",
+      "slot": "shirt",
+      "stats": [
+        {
+          "stat": "hp",
+          "unit": "flat",
+          "value": 50
+        }
+      ],
+      "flavor": "This item is part of the Weekly Harvest collection."
     },
     {
       "id": "100420015",
@@ -1404,7 +3134,16 @@
       "type": "Equipment",
       "collection": "Corn",
       "category": "equipment",
-      "desc": "This item is part of the Weekly Harvest collection. Stats: Crit Chance +8%."
+      "desc": "This item is part of the Weekly Harvest collection. Stats: Crit Chance +8%.",
+      "slot": "shirt",
+      "stats": [
+        {
+          "stat": "crit",
+          "unit": "pct",
+          "value": 8
+        }
+      ],
+      "flavor": "This item is part of the Weekly Harvest collection."
     },
     {
       "id": "100420016",
@@ -1413,7 +3152,16 @@
       "type": "Equipment",
       "collection": "Corn",
       "category": "equipment",
-      "desc": "This item is part of the Weekly Harvest collection. Stats: SPD +8."
+      "desc": "This item is part of the Weekly Harvest collection. Stats: SPD +8.",
+      "slot": "shirt",
+      "stats": [
+        {
+          "stat": "spd",
+          "unit": "flat",
+          "value": 8
+        }
+      ],
+      "flavor": "This item is part of the Weekly Harvest collection."
     },
     {
       "id": "100420017",
@@ -1422,7 +3170,16 @@
       "type": "Equipment",
       "collection": "Corn",
       "category": "equipment",
-      "desc": "This item is part of the Weekly Harvest collection. Stats: SPD +8."
+      "desc": "This item is part of the Weekly Harvest collection. Stats: SPD +8.",
+      "slot": "pants",
+      "stats": [
+        {
+          "stat": "spd",
+          "unit": "flat",
+          "value": 8
+        }
+      ],
+      "flavor": "This item is part of the Weekly Harvest collection."
     },
     {
       "id": "100420018",
@@ -1431,7 +3188,16 @@
       "type": "Equipment",
       "collection": "Corn",
       "category": "equipment",
-      "desc": "This item is part of the Weekly Harvest collection. Stats: HP +50."
+      "desc": "This item is part of the Weekly Harvest collection. Stats: HP +50.",
+      "slot": "pants",
+      "stats": [
+        {
+          "stat": "hp",
+          "unit": "flat",
+          "value": 50
+        }
+      ],
+      "flavor": "This item is part of the Weekly Harvest collection."
     },
     {
       "id": "100420019",
@@ -1440,7 +3206,16 @@
       "type": "Equipment",
       "collection": "Corn",
       "category": "equipment",
-      "desc": "This item is part of the Weekly Harvest collection. Stats: DEF +8."
+      "desc": "This item is part of the Weekly Harvest collection. Stats: DEF +8.",
+      "slot": "pants",
+      "stats": [
+        {
+          "stat": "def",
+          "unit": "flat",
+          "value": 8
+        }
+      ],
+      "flavor": "This item is part of the Weekly Harvest collection."
     },
     {
       "id": "100420020",
@@ -1449,7 +3224,16 @@
       "type": "Equipment",
       "collection": "Corn",
       "category": "equipment",
-      "desc": "This item is part of the Weekly Harvest collection. Stats: Crit Chance +8%."
+      "desc": "This item is part of the Weekly Harvest collection. Stats: Crit Chance +8%.",
+      "slot": "pants",
+      "stats": [
+        {
+          "stat": "crit",
+          "unit": "pct",
+          "value": 8
+        }
+      ],
+      "flavor": "This item is part of the Weekly Harvest collection."
     },
     {
       "id": "100420021",
@@ -1458,7 +3242,16 @@
       "type": "Equipment",
       "collection": "Corn",
       "category": "equipment",
-      "desc": "This item is part of the Weekly Harvest collection. Stats: ATK +8."
+      "desc": "This item is part of the Weekly Harvest collection. Stats: ATK +8.",
+      "slot": "pants",
+      "stats": [
+        {
+          "stat": "dmg",
+          "unit": "flat",
+          "value": 8
+        }
+      ],
+      "flavor": "This item is part of the Weekly Harvest collection."
     },
     {
       "id": "100420022",
@@ -1467,7 +3260,16 @@
       "type": "Equipment",
       "collection": "Corn",
       "category": "equipment",
-      "desc": "This item is part of the Weekly Harvest collection. Stats: HP +100."
+      "desc": "This item is part of the Weekly Harvest collection. Stats: HP +100.",
+      "slot": "mask",
+      "stats": [
+        {
+          "stat": "hp",
+          "unit": "flat",
+          "value": 100
+        }
+      ],
+      "flavor": "This item is part of the Weekly Harvest collection."
     },
     {
       "id": "100420023",
@@ -1476,7 +3278,21 @@
       "type": "Equipment",
       "collection": "Corn",
       "category": "equipment",
-      "desc": "This item is part of the Weekly Harvest collection. Stats: HP +50, SPD +8."
+      "desc": "This item is part of the Weekly Harvest collection. Stats: HP +50, SPD +8.",
+      "slot": "mask",
+      "stats": [
+        {
+          "stat": "hp",
+          "unit": "flat",
+          "value": 50
+        },
+        {
+          "stat": "spd",
+          "unit": "flat",
+          "value": 8
+        }
+      ],
+      "flavor": "This item is part of the Weekly Harvest collection."
     },
     {
       "id": "100420024",
@@ -1485,7 +3301,16 @@
       "type": "Equipment",
       "collection": "Corn",
       "category": "equipment",
-      "desc": "This item is part of the Weekly Harvest collection. Stats: DEF +16."
+      "desc": "This item is part of the Weekly Harvest collection. Stats: DEF +16.",
+      "slot": "shirt",
+      "stats": [
+        {
+          "stat": "def",
+          "unit": "flat",
+          "value": 16
+        }
+      ],
+      "flavor": "This item is part of the Weekly Harvest collection."
     },
     {
       "id": "100420025",
@@ -1494,7 +3319,16 @@
       "type": "Equipment",
       "collection": "Corn",
       "category": "equipment",
-      "desc": "This item is part of the Weekly Harvest collection. Stats: ATK +16."
+      "desc": "This item is part of the Weekly Harvest collection. Stats: ATK +16.",
+      "slot": "pants",
+      "stats": [
+        {
+          "stat": "dmg",
+          "unit": "flat",
+          "value": 16
+        }
+      ],
+      "flavor": "This item is part of the Weekly Harvest collection."
     },
     {
       "id": "100420026",
@@ -1503,7 +3337,27 @@
       "type": "Equipment",
       "collection": "Corn",
       "category": "equipment",
-      "desc": "This item is part of the Weekly Harvest collection. Stats: HP +150, HP +5%. Special: Gain +10% DMG if there are no repeat types in your active team."
+      "desc": "This item is part of the Weekly Harvest collection. Stats: HP +150, HP +5%. Special: Gain +10% DMG if there are no repeat types in your active team.",
+      "name_zh": "鸟人面具",
+      "slot": "mask",
+      "stats": [
+        {
+          "stat": "hp",
+          "unit": "flat",
+          "value": 150
+        },
+        {
+          "stat": "hp",
+          "unit": "pct",
+          "value": 5
+        }
+      ],
+      "flavor": "This item is part of the Weekly Harvest collection.",
+      "set_id": "set-bird-person-set",
+      "set_name": "Bird Person Set",
+      "set_zh": "鸟人套",
+      "set_bonus_en": "+10% DMG when your active team has no duplicate elements.",
+      "set_bonus_zh": "出战队伍无重复属性时全队获得 +10% 伤害。"
     },
     {
       "id": "100420027",
@@ -1512,7 +3366,27 @@
       "type": "Equipment",
       "collection": "Corn",
       "category": "equipment",
-      "desc": "This item is part of the Weekly Harvest collection. Stats: DEF +24, DEF +5%. Special: Gain +10% DMG if there are no repeat types in your active team."
+      "desc": "This item is part of the Weekly Harvest collection. Stats: DEF +24, DEF +5%. Special: Gain +10% DMG if there are no repeat types in your active team.",
+      "name_zh": "鸟人上衣",
+      "slot": "shirt",
+      "stats": [
+        {
+          "stat": "def",
+          "unit": "flat",
+          "value": 24
+        },
+        {
+          "stat": "def",
+          "unit": "pct",
+          "value": 5
+        }
+      ],
+      "flavor": "This item is part of the Weekly Harvest collection.",
+      "set_id": "set-bird-person-set",
+      "set_name": "Bird Person Set",
+      "set_zh": "鸟人套",
+      "set_bonus_en": "+10% DMG when your active team has no duplicate elements.",
+      "set_bonus_zh": "出战队伍无重复属性时全队获得 +10% 伤害。"
     },
     {
       "id": "100420028",
@@ -1521,7 +3395,27 @@
       "type": "Equipment",
       "collection": "Corn",
       "category": "equipment",
-      "desc": "This item is part of the Weekly Harvest collection. Stats: ATK +24, ATK +5%. Special: Gain +10% DMG if there are no repeat types in your active team."
+      "desc": "This item is part of the Weekly Harvest collection. Stats: ATK +24, ATK +5%. Special: Gain +10% DMG if there are no repeat types in your active team.",
+      "name_zh": "鸟人裤子",
+      "slot": "pants",
+      "stats": [
+        {
+          "stat": "dmg",
+          "unit": "flat",
+          "value": 24
+        },
+        {
+          "stat": "dmg",
+          "unit": "pct",
+          "value": 5
+        }
+      ],
+      "flavor": "This item is part of the Weekly Harvest collection.",
+      "set_id": "set-bird-person-set",
+      "set_name": "Bird Person Set",
+      "set_zh": "鸟人套",
+      "set_bonus_en": "+10% DMG when your active team has no duplicate elements.",
+      "set_bonus_zh": "出战队伍无重复属性时全队获得 +10% 伤害。"
     },
     {
       "id": "100420029",
@@ -1530,7 +3424,35 @@
       "type": "Equipment",
       "collection": "Corn",
       "category": "equipment",
-      "desc": "Live v1.21.0+: Reworked to +4% HP, +4% DEF, +4% DMG, +4 SPD (Crit removed)."
+      "desc": "Live v1.21.0+: Reworked to +4% HP, +4% DEF, +4% DMG, +4 SPD (Crit removed).",
+      "name_zh": "利爪",
+      "slot": "weapon",
+      "stats": [
+        {
+          "stat": "hp",
+          "unit": "pct",
+          "value": 4
+        },
+        {
+          "stat": "dmg",
+          "unit": "pct",
+          "value": 4
+        },
+        {
+          "stat": "def",
+          "unit": "pct",
+          "value": 4
+        },
+        {
+          "stat": "spd",
+          "unit": "flat",
+          "value": 4
+        }
+      ],
+      "flavor": "This item is part of the Weekly Harvest collection.",
+      "text_lag": true,
+      "text_lag_note_en": "v1.21.0 reworked stats to +4% HP, +4% DMG, +4% DEF, +4 SPD (Crit removed).",
+      "text_lag_note_zh": "1.21.0 已重做为 +4% HP、+4% DMG、+4% DEF、+4 SPD（移除暴击）。"
     },
     {
       "id": "100430000",
@@ -1539,7 +3461,11 @@
       "type": "Cosmetic",
       "collection": "Zee Items",
       "category": "equipment",
-      "desc": "While equipped, defeating any Wild Zee of any level always drops 1 Empty Soul."
+      "desc": "While equipped, defeating any Wild Zee of any level always drops 1 Empty Soul.",
+      "name_zh": "根须面具",
+      "slot": "mask",
+      "special_en": "While equipped, defeating any Wild Zee of any level always drops 1 Empty Soul.",
+      "special_zh": "佩戴后击败任意等级野生 Zee 均固定掉落 1 个空虚的灵魂（Empty Soul）。"
     },
     {
       "id": "100620000",
@@ -1548,7 +3474,15 @@
       "type": "Equipment",
       "collection": "Corn",
       "category": "equipment",
-      "desc": "Live v1.21.0+: 0 base stats; alternates +25% DMG and +25% DEF each round (down from 30%). Stronger in short-burst PvP than high-%-buff PvE."
+      "desc": "Live v1.21.0+: 0 base stats; alternates +25% DMG and +25% DEF each round (down from 30%). Stronger in short-burst PvP than high-%-buff PvE.",
+      "name_zh": "号角（Nina Wach'a）",
+      "slot": "offhand",
+      "flavor": "The chipped tooth of Vulcan, acquired in a fierce battle.",
+      "special_en": "Alternates +25% DMG and +25% DEF each round (adjusted from 30% in v1.21.0).",
+      "special_zh": "每回合交替提供 +25% 攻击力或 +25% 防御力（1.21.0 由 30% 下调）。短回合爆发 PvP 价值更高。",
+      "text_lag": true,
+      "text_lag_note_en": "v1.21.0 adjusted rotating buff from +30% to +25% DMG/DEF.",
+      "text_lag_note_zh": "1.21.0 将交替攻防加成由 +30% 调整为 +25%。"
     },
     {
       "id": "100730001",
@@ -1557,7 +3491,32 @@
       "type": "Equipment",
       "collection": "Zee Items",
       "category": "equipment",
-      "desc": "A facsimile of the headwear once worn by the true Shamans of Umbra. Stats: HP +250, SPD -8, HP +5%. Special: Gain 5% Bloodthirst for every 20% HP missing."
+      "desc": "A facsimile of the headwear once worn by the true Shamans of Umbra. Stats: HP +250, SPD -8, HP +5%. Special: Gain 5% Bloodthirst for every 20% HP missing.",
+      "name_zh": "暗影面具",
+      "slot": "mask",
+      "stats": [
+        {
+          "stat": "hp",
+          "unit": "flat",
+          "value": 250
+        },
+        {
+          "stat": "hp",
+          "unit": "pct",
+          "value": 5
+        },
+        {
+          "stat": "spd",
+          "unit": "flat",
+          "value": -8
+        }
+      ],
+      "flavor": "A facsimile of the headwear once worn by the true Shamans of Umbra.",
+      "set_id": "set-umbra-set",
+      "set_name": "Umbra Set",
+      "set_zh": "暗影套",
+      "set_bonus_en": "Gains +5% Lifesteal per 20% HP missing (5% -> 25%), stacking independently with Celestial Mask's flat 20% Lifesteal.",
+      "set_bonus_zh": "每损失 20% 血量提供 +5% 吸血（最高 25%），可与 Celestial Mask 固定 20% 吸血叠加。"
     },
     {
       "id": "100730002",
@@ -1566,7 +3525,32 @@
       "type": "Equipment",
       "collection": "Zee Items",
       "category": "equipment",
-      "desc": "A facsimile of the upper vestments once worn by the true Shamans of Umbra. Stats: HP +250, SPD -8, HP +5%. Special: Gain 5% Bloodthirst for every 20% HP missing."
+      "desc": "A facsimile of the upper vestments once worn by the true Shamans of Umbra. Stats: HP +250, SPD -8, HP +5%. Special: Gain 5% Bloodthirst for every 20% HP missing.",
+      "name_zh": "暗影上衣",
+      "slot": "shirt",
+      "stats": [
+        {
+          "stat": "hp",
+          "unit": "flat",
+          "value": 250
+        },
+        {
+          "stat": "hp",
+          "unit": "pct",
+          "value": 5
+        },
+        {
+          "stat": "spd",
+          "unit": "flat",
+          "value": -8
+        }
+      ],
+      "flavor": "A facsimile of the upper vestments once worn by the true Shamans of Umbra.",
+      "set_id": "set-umbra-set",
+      "set_name": "Umbra Set",
+      "set_zh": "暗影套",
+      "set_bonus_en": "Gains +5% Lifesteal per 20% HP missing (5% -> 25%), stacking independently with Celestial Mask's flat 20% Lifesteal.",
+      "set_bonus_zh": "每损失 20% 血量提供 +5% 吸血（最高 25%），可与 Celestial Mask 固定 20% 吸血叠加。"
     },
     {
       "id": "100730003",
@@ -1575,7 +3559,32 @@
       "type": "Equipment",
       "collection": "Zee Items",
       "category": "equipment",
-      "desc": "A facsimile of the legwear once worn by the true Shamans of Umbra. Stats: HP +250, SPD -8, HP +5%. Special: Gain 5% Bloodthirst for every 20% HP missing."
+      "desc": "A facsimile of the legwear once worn by the true Shamans of Umbra. Stats: HP +250, SPD -8, HP +5%. Special: Gain 5% Bloodthirst for every 20% HP missing.",
+      "name_zh": "暗影裤子",
+      "slot": "pants",
+      "stats": [
+        {
+          "stat": "hp",
+          "unit": "flat",
+          "value": 250
+        },
+        {
+          "stat": "hp",
+          "unit": "pct",
+          "value": 5
+        },
+        {
+          "stat": "spd",
+          "unit": "flat",
+          "value": -8
+        }
+      ],
+      "flavor": "A facsimile of the legwear once worn by the true Shamans of Umbra.",
+      "set_id": "set-umbra-set",
+      "set_name": "Umbra Set",
+      "set_zh": "暗影套",
+      "set_bonus_en": "Gains +5% Lifesteal per 20% HP missing (5% -> 25%), stacking independently with Celestial Mask's flat 20% Lifesteal.",
+      "set_bonus_zh": "每损失 20% 血量提供 +5% 吸血（最高 25%），可与 Celestial Mask 固定 20% 吸血叠加。"
     },
     {
       "id": "100730004",
@@ -1584,7 +3593,27 @@
       "type": "Equipment",
       "collection": "Zee Items",
       "category": "equipment",
-      "desc": "Stats: HP +150, HP +10%. Live v1.21.0+: Reworked: Equalizes HP across your team at the start of each round."
+      "desc": "Stats: HP +150, HP +10%. Live v1.21.0+: Reworked: Equalizes HP across your team at the start of each round.",
+      "name_zh": "审判法杖",
+      "slot": "offhand",
+      "stats": [
+        {
+          "stat": "hp",
+          "unit": "flat",
+          "value": 150
+        },
+        {
+          "stat": "hp",
+          "unit": "pct",
+          "value": 10
+        }
+      ],
+      "flavor": "For every judgment, there must be a reckoning - beware what you take from an Umbra wielder.",
+      "special_en": "Equalizes HP% across all living teammates at the start of each round (reworked in v1.21.0).",
+      "special_zh": "每回合开始时平分/拉平己方存活全队的血量比例（1.21.0 重做）。",
+      "text_lag": true,
+      "text_lag_note_en": "v1.21.0 reworked passive to equalize living team HP% at round start.",
+      "text_lag_note_zh": "1.21.0 特效重做为每回合初拉平己方全队血量比例。"
     },
     {
       "id": "100730005",
@@ -1593,7 +3622,22 @@
       "type": "Equipment",
       "collection": "Zee Items",
       "category": "equipment",
-      "desc": "A shield adorned with jewels, rumored to invigorate those who bear witness. Stats: HP +150, HP +5%."
+      "desc": "A shield adorned with jewels, rumored to invigorate those who bear witness. Stats: HP +150, HP +5%.",
+      "name_zh": "暗影礼仪盾",
+      "slot": "offhand",
+      "stats": [
+        {
+          "stat": "hp",
+          "unit": "flat",
+          "value": 150
+        },
+        {
+          "stat": "hp",
+          "unit": "pct",
+          "value": 5
+        }
+      ],
+      "flavor": "A shield adorned with jewels, rumored to invigorate those who bear witness."
     },
     {
       "id": "100730006",
@@ -1602,7 +3646,22 @@
       "type": "Equipment",
       "collection": "Zee Items",
       "category": "equipment",
-      "desc": "Keep away from Chaka! Stats: HP +100."
+      "desc": "Keep away from Chaka! Stats: HP +100.",
+      "name_zh": "雕饰骨盾",
+      "slot": "offhand",
+      "stats": [
+        {
+          "stat": "hp",
+          "unit": "flat",
+          "value": 100
+        },
+        {
+          "stat": "spd",
+          "unit": "flat",
+          "value": 8
+        }
+      ],
+      "flavor": "Keep away from Chaka!"
     },
     {
       "id": "100740001",
@@ -1611,7 +3670,50 @@
       "type": "Equipment",
       "collection": "Mr. Block",
       "category": "equipment",
-      "desc": "Stats: HP +100, DEF -8, SPD +8, DMG +8, HP +2%, ATK +3%. Part of Foxblossom Set. Live v1.21.0+: v1.21.0 rework: Grants your Zees a 10% chance to dodge enemy abilities (replaced old dodge-cooldown-reduction). (In-game tooltip may lag behind live mechanics.)"
+      "desc": "Stats: HP +100, DEF -8, SPD +8, DMG +8, HP +2%, ATK +3%. Part of Foxblossom Set. Live v1.21.0+: v1.21.0 rework: Grants your Zees a 10% chance to dodge enemy abilities (replaced old dodge-cooldown-reduction). (In-game tooltip may lag behind live mechanics.)",
+      "name_zh": "狐花面具",
+      "slot": "mask",
+      "stats": [
+        {
+          "stat": "hp",
+          "unit": "flat",
+          "value": 100
+        },
+        {
+          "stat": "hp",
+          "unit": "pct",
+          "value": 2
+        },
+        {
+          "stat": "dmg",
+          "unit": "flat",
+          "value": 8
+        },
+        {
+          "stat": "dmg",
+          "unit": "pct",
+          "value": 3
+        },
+        {
+          "stat": "def",
+          "unit": "flat",
+          "value": -8
+        },
+        {
+          "stat": "spd",
+          "unit": "flat",
+          "value": 8
+        }
+      ],
+      "flavor": "A fox-shaped mask discovered by Mr.Block during his extensive travels.",
+      "set_id": "set-foxblossom-set",
+      "set_name": "Foxblossom Set",
+      "set_zh": "狐花套",
+      "set_bonus_en": "v1.21.0 rework: Grants your Zees a 10% chance to dodge enemy abilities (replaced old dodge-cooldown-reduction).",
+      "set_bonus_zh": "1.21.0 重做：己方 Zee 有 10% 概率闪避敌方技能（取代旧版闪避 20% 减冷却）。",
+      "text_lag": true,
+      "text_lag_note_en": "v1.21.0 reworked set bonus to 10% chance to dodge enemy abilities; client text may still show legacy dodge CD reduction.",
+      "text_lag_note_zh": "1.21.0 套装特效已重做为 10% 概率闪避敌方技能，游戏内旧文案可能滞后。"
     },
     {
       "id": "100740002",
@@ -1620,7 +3722,50 @@
       "type": "Equipment",
       "collection": "Mr. Block",
       "category": "equipment",
-      "desc": "Stats: HP +100, DEF -8, SPD +8, DMG +8, HP +2%, ATK +3%. Part of Foxblossom Set. Live v1.21.0+: v1.21.0 rework: Grants your Zees a 10% chance to dodge enemy abilities (replaced old dodge-cooldown-reduction). (In-game tooltip may lag behind live mechanics.)"
+      "desc": "Stats: HP +100, DEF -8, SPD +8, DMG +8, HP +2%, ATK +3%. Part of Foxblossom Set. Live v1.21.0+: v1.21.0 rework: Grants your Zees a 10% chance to dodge enemy abilities (replaced old dodge-cooldown-reduction). (In-game tooltip may lag behind live mechanics.)",
+      "name_zh": "狐花上衣",
+      "slot": "shirt",
+      "stats": [
+        {
+          "stat": "hp",
+          "unit": "flat",
+          "value": 100
+        },
+        {
+          "stat": "hp",
+          "unit": "pct",
+          "value": 2
+        },
+        {
+          "stat": "dmg",
+          "unit": "flat",
+          "value": 8
+        },
+        {
+          "stat": "dmg",
+          "unit": "pct",
+          "value": 3
+        },
+        {
+          "stat": "def",
+          "unit": "flat",
+          "value": -8
+        },
+        {
+          "stat": "spd",
+          "unit": "flat",
+          "value": 8
+        }
+      ],
+      "flavor": "A graceful top discovered by Mr. Block during his extensive travels.",
+      "set_id": "set-foxblossom-set",
+      "set_name": "Foxblossom Set",
+      "set_zh": "狐花套",
+      "set_bonus_en": "v1.21.0 rework: Grants your Zees a 10% chance to dodge enemy abilities (replaced old dodge-cooldown-reduction).",
+      "set_bonus_zh": "1.21.0 重做：己方 Zee 有 10% 概率闪避敌方技能（取代旧版闪避 20% 减冷却）。",
+      "text_lag": true,
+      "text_lag_note_en": "v1.21.0 reworked set bonus to 10% chance to dodge enemy abilities; client text may still show legacy dodge CD reduction.",
+      "text_lag_note_zh": "1.21.0 套装特效已重做为 10% 概率闪避敌方技能，游戏内旧文案可能滞后。"
     },
     {
       "id": "100740003",
@@ -1629,7 +3774,50 @@
       "type": "Equipment",
       "collection": "Mr. Block",
       "category": "equipment",
-      "desc": "Stats: HP +100, DEF -8, SPD +8, DMG +8, HP +2%, ATK +3%. Part of Foxblossom Set. Live v1.21.0+: v1.21.0 rework: Grants your Zees a 10% chance to dodge enemy abilities (replaced old dodge-cooldown-reduction). (In-game tooltip may lag behind live mechanics.)"
+      "desc": "Stats: HP +100, DEF -8, SPD +8, DMG +8, HP +2%, ATK +3%. Part of Foxblossom Set. Live v1.21.0+: v1.21.0 rework: Grants your Zees a 10% chance to dodge enemy abilities (replaced old dodge-cooldown-reduction). (In-game tooltip may lag behind live mechanics.)",
+      "name_zh": "狐花裤子",
+      "slot": "pants",
+      "stats": [
+        {
+          "stat": "hp",
+          "unit": "flat",
+          "value": 100
+        },
+        {
+          "stat": "hp",
+          "unit": "pct",
+          "value": 2
+        },
+        {
+          "stat": "dmg",
+          "unit": "flat",
+          "value": 8
+        },
+        {
+          "stat": "dmg",
+          "unit": "pct",
+          "value": 3
+        },
+        {
+          "stat": "def",
+          "unit": "flat",
+          "value": -8
+        },
+        {
+          "stat": "spd",
+          "unit": "flat",
+          "value": 8
+        }
+      ],
+      "flavor": "Flowing trousers discovered by Mr. Block during his extensive travels.",
+      "set_id": "set-foxblossom-set",
+      "set_name": "Foxblossom Set",
+      "set_zh": "狐花套",
+      "set_bonus_en": "v1.21.0 rework: Grants your Zees a 10% chance to dodge enemy abilities (replaced old dodge-cooldown-reduction).",
+      "set_bonus_zh": "1.21.0 重做：己方 Zee 有 10% 概率闪避敌方技能（取代旧版闪避 20% 减冷却）。",
+      "text_lag": true,
+      "text_lag_note_en": "v1.21.0 reworked set bonus to 10% chance to dodge enemy abilities; client text may still show legacy dodge CD reduction.",
+      "text_lag_note_zh": "1.21.0 套装特效已重做为 10% 概率闪避敌方技能，游戏内旧文案可能滞后。"
     },
     {
       "id": "100740004",
@@ -1638,7 +3826,34 @@
       "type": "Equipment",
       "collection": "Mr. Block",
       "category": "equipment",
-      "desc": "Live v1.21.0+: +100 HP, +5% HP, +16 DMG, +5% DMG. Basic attacks have 10% chance to deal +20% bonus hit and bounce (~22%) to another enemy."
+      "desc": "Live v1.21.0+: +100 HP, +5% HP, +16 DMG, +5% DMG. Basic attacks have 10% chance to deal +20% bonus hit and bounce (~22%) to another enemy.",
+      "name_zh": "狐狸法杖",
+      "slot": "weapon",
+      "stats": [
+        {
+          "stat": "hp",
+          "unit": "flat",
+          "value": 100
+        },
+        {
+          "stat": "hp",
+          "unit": "pct",
+          "value": 5
+        },
+        {
+          "stat": "dmg",
+          "unit": "flat",
+          "value": 16
+        },
+        {
+          "stat": "dmg",
+          "unit": "pct",
+          "value": 5
+        }
+      ],
+      "flavor": "A legendary antiquity discovered by Mr. Block during his extensive travels.",
+      "special_en": "Basic attacks have a 10% chance to deal a +20% bonus hit and bounce (~22% DMG) to another living enemy.",
+      "special_zh": "普攻有 10% 概率对主目标追加 20% 伤害，并在多目标存活时弹射至另一名敌人造成约 22% 伤害。"
     },
     {
       "id": "100750001",
@@ -1647,7 +3862,15 @@
       "type": "Cosmetic",
       "collection": "Zee Items",
       "category": "equipment",
-      "desc": "Crows won't come near you. Neither will most people."
+      "desc": "Crows won't come near you. Neither will most people.",
+      "name_zh": "莫金面具",
+      "slot": "mask",
+      "flavor": "Crows won't come near you. Neither will most people.",
+      "set_id": "set-mawkin-set",
+      "set_name": "Mawkin Set",
+      "set_zh": "莫金套",
+      "set_bonus_en": "Unlocks teleportation to the Giant Candle.",
+      "set_bonus_zh": "解锁通往巨型蜡烛（Giant Candle）的传送功能。"
     },
     {
       "id": "100750002",
@@ -1656,7 +3879,15 @@
       "type": "Cosmetic",
       "collection": "Zee Items",
       "category": "equipment",
-      "desc": "Warm in autumn. Flammable all year."
+      "desc": "Warm in autumn. Flammable all year.",
+      "name_zh": "莫金上衣",
+      "slot": "shirt",
+      "flavor": "Warm in autumn. Flammable all year.",
+      "set_id": "set-mawkin-set",
+      "set_name": "Mawkin Set",
+      "set_zh": "莫金套",
+      "set_bonus_en": "Unlocks teleportation to the Giant Candle.",
+      "set_bonus_zh": "解锁通往巨型蜡烛（Giant Candle）的传送功能。"
     },
     {
       "id": "100750003",
@@ -1665,7 +3896,15 @@
       "type": "Cosmetic",
       "collection": "Zee Items",
       "category": "equipment",
-      "desc": "Itchy. Very itchy."
+      "desc": "Itchy. Very itchy.",
+      "name_zh": "莫金裤子",
+      "slot": "pants",
+      "flavor": "Itchy. Very itchy.",
+      "set_id": "set-mawkin-set",
+      "set_name": "Mawkin Set",
+      "set_zh": "莫金套",
+      "set_bonus_en": "Unlocks teleportation to the Giant Candle.",
+      "set_bonus_zh": "解锁通往巨型蜡烛（Giant Candle）的传送功能。"
     },
     {
       "id": "100920009",
@@ -1674,7 +3913,9 @@
       "type": "Cosmetic",
       "collection": "Zee Items",
       "category": "equipment",
-      "desc": "Stores two consumables for nourishment in battle."
+      "desc": "Stores two consumables for nourishment in battle.",
+      "slot": "bag",
+      "flavor": "Stores two consumables for nourishment in battle."
     },
     {
       "id": "101020000",
@@ -1683,7 +3924,9 @@
       "type": "Cosmetic",
       "collection": "Special",
       "category": "equipment",
-      "desc": "It’s so charming, you might just want to take a bite!"
+      "desc": "It’s so charming, you might just want to take a bite!",
+      "slot": "mask",
+      "flavor": "It’s so charming, you might just want to take a bite!"
     },
     {
       "id": "101020002",
@@ -1692,7 +3935,9 @@
       "type": "Cosmetic",
       "collection": "Special",
       "category": "equipment",
-      "desc": "A cheerful mask lashed together with candy canes."
+      "desc": "A cheerful mask lashed together with candy canes.",
+      "slot": "mask",
+      "flavor": "A cheerful mask lashed together with candy canes."
     },
     {
       "id": "102010090",
@@ -1701,7 +3946,9 @@
       "type": "Cosmetic",
       "collection": "Special",
       "category": "equipment",
-      "desc": "Its previous owner sure was in a stick-y situation."
+      "desc": "Its previous owner sure was in a stick-y situation.",
+      "slot": "mask",
+      "flavor": "Its previous owner sure was in a stick-y situation."
     },
     {
       "id": "103010006",
@@ -1710,7 +3957,10 @@
       "type": "Cosmetic",
       "collection": "Zee Items",
       "category": "equipment",
-      "desc": "Dug up, dusted off, and still shiny."
+      "desc": "Dug up, dusted off, and still shiny.",
+      "name_zh": "金戒指",
+      "slot": "ring",
+      "flavor": "Dug up, dusted off, and still shiny."
     },
     {
       "id": "103010007",
@@ -1719,7 +3969,10 @@
       "type": "Cosmetic",
       "collection": "Zee Items",
       "category": "equipment",
-      "desc": "Light, simple, and good for your health."
+      "desc": "Light, simple, and good for your health.",
+      "name_zh": "金项链",
+      "slot": "necklace",
+      "flavor": "Light, simple, and good for your health."
     },
     {
       "id": "103010008",
@@ -1728,7 +3981,10 @@
       "type": "Cosmetic",
       "collection": "Zee Items",
       "category": "equipment",
-      "desc": "Good things come to those who wear it."
+      "desc": "Good things come to those who wear it.",
+      "name_zh": "幸运戒指",
+      "slot": "ring",
+      "flavor": "Good things come to those who wear it."
     },
     {
       "id": "103010009",
@@ -1737,7 +3993,17 @@
       "type": "Cosmetic",
       "collection": "Zee Items",
       "category": "equipment",
-      "desc": "Hits harder than the plain one."
+      "desc": "Hits harder than the plain one.",
+      "name_zh": "扭纹金戒",
+      "slot": "ring",
+      "stats": [
+        {
+          "stat": "dmg",
+          "unit": "flat",
+          "value": 16
+        }
+      ],
+      "flavor": "Hits harder than the plain one."
     },
     {
       "id": "103010010",
@@ -1746,7 +4012,17 @@
       "type": "Cosmetic",
       "collection": "Zee Items",
       "category": "equipment",
-      "desc": "Twice the gold, twice as sturdy."
+      "desc": "Twice the gold, twice as sturdy.",
+      "name_zh": "螺旋金链",
+      "slot": "necklace",
+      "stats": [
+        {
+          "stat": "hp",
+          "unit": "flat",
+          "value": 100
+        }
+      ],
+      "flavor": "Twice the gold, twice as sturdy."
     },
     {
       "id": "133900000",
@@ -1755,7 +4031,9 @@
       "type": "Cosmetic",
       "collection": "Zee Items",
       "category": "equipment",
-      "desc": "A staff used by envoys."
+      "desc": "A staff used by envoys.",
+      "slot": "weapon",
+      "flavor": "A staff used by envoys."
     },
     {
       "id": "135200010",
@@ -1764,7 +4042,10 @@
       "type": "Cosmetic",
       "collection": "Zee Items",
       "category": "equipment",
-      "desc": "For one to clear the path ahead."
+      "desc": "For one to clear the path ahead.",
+      "name_zh": "守望者之牙",
+      "slot": "weapon",
+      "flavor": "For one to clear the path ahead."
     },
     {
       "id": "135200011",
@@ -1773,7 +4054,10 @@
       "type": "Cosmetic",
       "collection": "Zee Items",
       "category": "equipment",
-      "desc": "For one to light the path ahead."
+      "desc": "For one to light the path ahead.",
+      "name_zh": "守望者之光",
+      "slot": "offhand",
+      "flavor": "For one to light the path ahead."
     },
     {
       "id": "135300001",
@@ -1782,7 +4066,9 @@
       "type": "Cosmetic",
       "collection": "Zee Items",
       "category": "equipment",
-      "desc": "A staff made from old wood."
+      "desc": "A staff made from old wood.",
+      "slot": "weapon",
+      "flavor": "A staff made from old wood."
     },
     {
       "id": "135300002",
@@ -1791,7 +4077,9 @@
       "type": "Cosmetic",
       "collection": "Zee Items",
       "category": "equipment",
-      "desc": "Bottoms made from worn cloth."
+      "desc": "Bottoms made from worn cloth.",
+      "slot": "pants",
+      "flavor": "Bottoms made from worn cloth."
     },
     {
       "id": "135300003",
@@ -1800,7 +4088,9 @@
       "type": "Cosmetic",
       "collection": "Zee Items",
       "category": "equipment",
-      "desc": "A top made from worn cloth."
+      "desc": "A top made from worn cloth.",
+      "slot": "shirt",
+      "flavor": "A top made from worn cloth."
     },
     {
       "id": "135300004",
@@ -1809,7 +4099,9 @@
       "type": "Cosmetic",
       "collection": "Zee Items",
       "category": "equipment",
-      "desc": "A right hand accessory made from worn cloth."
+      "desc": "A right hand accessory made from worn cloth.",
+      "slot": "weapon",
+      "flavor": "A right hand accessory made from worn cloth."
     },
     {
       "id": "135300087",
@@ -1818,7 +4110,9 @@
       "type": "Cosmetic",
       "collection": "Zee Items",
       "category": "equipment",
-      "desc": "A top of tribal origin."
+      "desc": "A top of tribal origin.",
+      "slot": "shirt",
+      "flavor": "A top of tribal origin."
     },
     {
       "id": "135300088",
@@ -1827,7 +4121,9 @@
       "type": "Cosmetic",
       "collection": "Zee Items",
       "category": "equipment",
-      "desc": "A mask of tribal origin."
+      "desc": "A mask of tribal origin.",
+      "slot": "mask",
+      "flavor": "A mask of tribal origin."
     },
     {
       "id": "135300089",
@@ -1836,7 +4132,9 @@
       "type": "Cosmetic",
       "collection": "Zee Items",
       "category": "equipment",
-      "desc": "Bottoms of tribal origin."
+      "desc": "Bottoms of tribal origin.",
+      "slot": "pants",
+      "flavor": "Bottoms of tribal origin."
     },
     {
       "id": "135300090",
@@ -1845,7 +4143,9 @@
       "type": "Cosmetic",
       "collection": "Zee Items",
       "category": "equipment",
-      "desc": "A staff of tribal origin."
+      "desc": "A staff of tribal origin.",
+      "slot": "weapon",
+      "flavor": "A staff of tribal origin."
     },
     {
       "id": "135300091",
@@ -1854,7 +4154,9 @@
       "type": "Cosmetic",
       "collection": "Zee Items",
       "category": "equipment",
-      "desc": "A shield of tribal origin."
+      "desc": "A shield of tribal origin.",
+      "slot": "offhand",
+      "flavor": "A shield of tribal origin."
     },
     {
       "id": "101110000",
@@ -1863,7 +4165,8 @@
       "type": "Item",
       "collection": "Genesis",
       "category": "eggs_relics",
-      "desc": "A spark yearning for air, its fiery awakening long overdue."
+      "desc": "A spark yearning for air, its fiery awakening long overdue.",
+      "flavor": "A spark yearning for air, its fiery awakening long overdue."
     },
     {
       "id": "101110001",
@@ -1872,7 +4175,8 @@
       "type": "Item",
       "collection": "Genesis",
       "category": "eggs_relics",
-      "desc": "A glow harbored in silence, its radiant reveal long awaited."
+      "desc": "A glow harbored in silence, its radiant reveal long awaited.",
+      "flavor": "A glow harbored in silence, its radiant reveal long awaited."
     },
     {
       "id": "101110002",
@@ -1881,7 +4185,8 @@
       "type": "Item",
       "collection": "Genesis",
       "category": "eggs_relics",
-      "desc": "A whisper among leaves, its grassy awakening long overdue."
+      "desc": "A whisper among leaves, its grassy awakening long overdue.",
+      "flavor": "A whisper among leaves, its grassy awakening long overdue."
     },
     {
       "id": "101110003",
@@ -1890,7 +4195,8 @@
       "type": "Item",
       "collection": "Genesis",
       "category": "eggs_relics",
-      "desc": "A shadow bound in mystery, its dark unveiling awaited."
+      "desc": "A shadow bound in mystery, its dark unveiling awaited.",
+      "flavor": "A shadow bound in mystery, its dark unveiling awaited."
     },
     {
       "id": "101110004",
@@ -1899,7 +4205,8 @@
       "type": "Item",
       "collection": "Genesis",
       "category": "eggs_relics",
-      "desc": "A ripple awaiting the storm, its watery awakening long overdue."
+      "desc": "A ripple awaiting the storm, its watery awakening long overdue.",
+      "flavor": "A ripple awaiting the storm, its watery awakening long overdue."
     },
     {
       "id": "101110005",
@@ -1908,7 +4215,18 @@
       "type": "Item",
       "collection": "Genesis",
       "category": "eggs_relics",
-      "desc": "A cosmos in repose, its stellar awakening overdue."
+      "desc": "A cosmos in repose, its stellar awakening overdue.",
+      "flavor": "A cosmos in repose, its stellar awakening overdue."
+    },
+    {
+      "id": "101120010",
+      "name": "Moku Egg",
+      "rarity": "Legendary",
+      "type": "Item",
+      "collection": "World Boss",
+      "category": "eggs_relics",
+      "desc": "Mulcher 世界 Boss 掉落的 1% 稀有宠物蛋，可孵化草系 Zee Moku（Lv.50 可进化为 Molko）。",
+      "flavor": "Mulcher 世界 Boss 掉落的 1% 稀有宠物蛋，可孵化草系 Zee Moku（Lv.50 可进化为 Molko）。"
     },
     {
       "id": "135000001",
@@ -1962,7 +4280,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "recipes_keys",
-      "desc": "A battered page showing how to craft a Decorated Bone. Falls apart after use."
+      "desc": "A battered page showing how to craft a Decorated Bone. Falls apart after use.",
+      "flavor": "A battered page showing how to craft a Decorated Bone. Falls apart after use."
     },
     {
       "id": "135110012",
@@ -1971,7 +4290,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "recipes_keys",
-      "desc": "A battered page showing how to craft a Ceremonial Shield. Falls apart after use."
+      "desc": "A battered page showing how to craft a Ceremonial Shield. Falls apart after use.",
+      "flavor": "A battered page showing how to craft a Ceremonial Shield. Falls apart after use."
     },
     {
       "id": "135110013",
@@ -1980,7 +4300,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "recipes_keys",
-      "desc": "A battered page showing how to craft a Simulacrum Umbra Mask. Falls apart after use."
+      "desc": "A battered page showing how to craft a Simulacrum Umbra Mask. Falls apart after use.",
+      "flavor": "A battered page showing how to craft a Simulacrum Umbra Mask. Falls apart after use."
     },
     {
       "id": "135110014",
@@ -1989,7 +4310,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "recipes_keys",
-      "desc": "A battered page showing how to craft a Simulacrum Umbra Top. Falls apart after use."
+      "desc": "A battered page showing how to craft a Simulacrum Umbra Top. Falls apart after use.",
+      "flavor": "A battered page showing how to craft a Simulacrum Umbra Top. Falls apart after use."
     },
     {
       "id": "135110015",
@@ -1998,7 +4320,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "recipes_keys",
-      "desc": "A battered page showing how to craft a Simulacrum Umbra Bottom. Falls apart after use."
+      "desc": "A battered page showing how to craft a Simulacrum Umbra Bottom. Falls apart after use.",
+      "flavor": "A battered page showing how to craft a Simulacrum Umbra Bottom. Falls apart after use."
     },
     {
       "id": "135110016",
@@ -2007,7 +4330,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "recipes_keys",
-      "desc": "A battered page showing how to craft a Judicator’s Staff. Falls apart after use."
+      "desc": "A battered page showing how to craft a Judicator’s Staff. Falls apart after use.",
+      "flavor": "A battered page showing how to craft a Judicator’s Staff. Falls apart after use."
     },
     {
       "id": "135200007",
@@ -2016,7 +4340,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "recipes_keys",
-      "desc": "An old tablet etched with battle runes. Consume to permanently unlock the Bloodthirst spell. The tablet is destroyed in the process."
+      "desc": "An old tablet etched with battle runes. Consume to permanently unlock the Bloodthirst spell. The tablet is destroyed in the process.",
+      "flavor": "An old tablet etched with battle runes. Consume to permanently unlock the Bloodthirst spell. The tablet is destroyed in the process."
     },
     {
       "id": "135200008",
@@ -2025,7 +4350,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "recipes_keys",
-      "desc": "An old tablet marked with ritual symbols. Consume to permanently unlock the Ritual Site Teleport spell. The tablet is destroyed in the process."
+      "desc": "An old tablet marked with ritual symbols. Consume to permanently unlock the Ritual Site Teleport spell. The tablet is destroyed in the process.",
+      "flavor": "An old tablet marked with ritual symbols. Consume to permanently unlock the Ritual Site Teleport spell. The tablet is destroyed in the process."
     },
     {
       "id": "135300070",
@@ -2124,7 +4450,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "farming_herbalism",
-      "desc": "Enhances crop growth."
+      "desc": "Enhances crop growth.",
+      "flavor": "Enhances crop growth."
     },
     {
       "id": "101710003",
@@ -2133,7 +4460,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "farming_herbalism",
-      "desc": "I should mix this in a Vial of Water."
+      "desc": "I should mix this in a Vial of Water.",
+      "flavor": "I should mix this in a Vial of Water."
     },
     {
       "id": "101710004",
@@ -2142,7 +4470,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "farming_herbalism",
-      "desc": "I should mix this in a Vial of Water."
+      "desc": "I should mix this in a Vial of Water.",
+      "flavor": "I should mix this in a Vial of Water."
     },
     {
       "id": "101710005",
@@ -2151,7 +4480,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "farming_herbalism",
-      "desc": "I should mix this in a Vial of Water."
+      "desc": "I should mix this in a Vial of Water.",
+      "flavor": "I should mix this in a Vial of Water."
     },
     {
       "id": "101710006",
@@ -2160,7 +4490,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "farming_herbalism",
-      "desc": "I should mix this in a Vial of Water."
+      "desc": "I should mix this in a Vial of Water.",
+      "flavor": "I should mix this in a Vial of Water."
     },
     {
       "id": "101710023",
@@ -2169,7 +4500,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "farming_herbalism",
-      "desc": "Warmth radiates from this crop."
+      "desc": "Warmth radiates from this crop.",
+      "flavor": "Warmth radiates from this crop."
     },
     {
       "id": "101710024",
@@ -2178,7 +4510,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "farming_herbalism",
-      "desc": "It is slightly cold to the touch."
+      "desc": "It is slightly cold to the touch.",
+      "flavor": "It is slightly cold to the touch."
     },
     {
       "id": "101710025",
@@ -2187,7 +4520,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "farming_herbalism",
-      "desc": "It does not look edible."
+      "desc": "It does not look edible.",
+      "flavor": "It does not look edible."
     },
     {
       "id": "101710026",
@@ -2196,7 +4530,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "farming_herbalism",
-      "desc": "It is still moving!"
+      "desc": "It is still moving!",
+      "flavor": "It is still moving!"
     },
     {
       "id": "101710027",
@@ -2205,7 +4540,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "farming_herbalism",
-      "desc": "I should plant this."
+      "desc": "I should plant this.",
+      "flavor": "I should plant this."
     },
     {
       "id": "101710028",
@@ -2214,7 +4550,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "farming_herbalism",
-      "desc": "I should plant this."
+      "desc": "I should plant this.",
+      "flavor": "I should plant this."
     },
     {
       "id": "101710029",
@@ -2223,7 +4560,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "farming_herbalism",
-      "desc": "I should plant this."
+      "desc": "I should plant this.",
+      "flavor": "I should plant this."
     },
     {
       "id": "101710030",
@@ -2232,7 +4570,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "farming_herbalism",
-      "desc": "I should plant this."
+      "desc": "I should plant this.",
+      "flavor": "I should plant this."
     },
     {
       "id": "101710031",
@@ -2259,7 +4598,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "fish_potions",
-      "desc": "This versatile bait is key for reeling in fish from any waters."
+      "desc": "This versatile bait is key for reeling in fish from any waters.",
+      "flavor": "This versatile bait is key for reeling in fish from any waters."
     },
     {
       "id": "100920001",
@@ -2268,7 +4608,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "fish_potions",
-      "desc": "Possibly edible when cooked."
+      "desc": "Possibly edible when cooked.",
+      "flavor": "Possibly edible when cooked."
     },
     {
       "id": "100920002",
@@ -2277,7 +4618,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "fish_potions",
-      "desc": "Looks tasty! Restores 50 HP."
+      "desc": "Looks tasty! Restores 50 HP.",
+      "flavor": "Looks tasty! Restores 50 HP."
     },
     {
       "id": "100920003",
@@ -2286,7 +4628,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "fish_potions",
-      "desc": "Possibly edible when cooked."
+      "desc": "Possibly edible when cooked.",
+      "flavor": "Possibly edible when cooked."
     },
     {
       "id": "100920004",
@@ -2295,7 +4638,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "fish_potions",
-      "desc": "Looks tasty-er! Restores 100 HP."
+      "desc": "Looks tasty-er! Restores 100 HP.",
+      "flavor": "Looks tasty-er! Restores 100 HP."
     },
     {
       "id": "100920005",
@@ -2304,7 +4648,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "fish_potions",
-      "desc": "Possibly edible when cooked."
+      "desc": "Possibly edible when cooked.",
+      "flavor": "Possibly edible when cooked."
     },
     {
       "id": "100920006",
@@ -2313,7 +4658,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "fish_potions",
-      "desc": "Looks delicious! Restores 200 HP."
+      "desc": "Looks delicious! Restores 200 HP.",
+      "flavor": "Looks delicious! Restores 200 HP."
     },
     {
       "id": "100920007",
@@ -2322,7 +4668,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "fish_potions",
-      "desc": "Possibly edible when cooked. I hope."
+      "desc": "Possibly edible when cooked. I hope.",
+      "flavor": "Possibly edible when cooked. I hope."
     },
     {
       "id": "100920008",
@@ -2331,7 +4678,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "fish_potions",
-      "desc": "Now that’s a feast! Restores 400 HP."
+      "desc": "Now that’s a feast! Restores 400 HP.",
+      "flavor": "Now that’s a feast! Restores 400 HP."
     },
     {
       "id": "100920011",
@@ -2340,7 +4688,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "fish_potions",
-      "desc": "Possibly edible when cooked."
+      "desc": "Possibly edible when cooked.",
+      "flavor": "Possibly edible when cooked."
     },
     {
       "id": "100920012",
@@ -2349,7 +4698,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "fish_potions",
-      "desc": "Looks tasty! Restores 100 HP."
+      "desc": "Looks tasty! Restores 100 HP.",
+      "flavor": "Looks tasty! Restores 100 HP."
     },
     {
       "id": "100920013",
@@ -2358,7 +4708,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "fish_potions",
-      "desc": "Its subtle golden gleam brings a smile to my face."
+      "desc": "Its subtle golden gleam brings a smile to my face.",
+      "flavor": "Its subtle golden gleam brings a smile to my face."
     },
     {
       "id": "100920014",
@@ -2367,7 +4718,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "fish_potions",
-      "desc": "Its golden-browned crust brings a smile to my face! Restores 100 HP."
+      "desc": "Its golden-browned crust brings a smile to my face! Restores 100 HP.",
+      "flavor": "Its golden-browned crust brings a smile to my face! Restores 100 HP."
     },
     {
       "id": "100920015",
@@ -2376,7 +4728,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "fish_potions",
-      "desc": "Possibly edible when cooked."
+      "desc": "Possibly edible when cooked.",
+      "flavor": "Possibly edible when cooked."
     },
     {
       "id": "100920016",
@@ -2385,7 +4738,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "fish_potions",
-      "desc": "Looks tastier! Restores 150 HP."
+      "desc": "Looks tastier! Restores 150 HP.",
+      "flavor": "Looks tastier! Restores 150 HP."
     },
     {
       "id": "100920017",
@@ -2394,7 +4748,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "fish_potions",
-      "desc": "Its shimmering golden scales fill me with wonder."
+      "desc": "Its shimmering golden scales fill me with wonder.",
+      "flavor": "Its shimmering golden scales fill me with wonder."
     },
     {
       "id": "100920018",
@@ -2403,7 +4758,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "fish_potions",
-      "desc": "Its mouth-watering golden glaze fills me with appetite! Restores 150 HP."
+      "desc": "Its mouth-watering golden glaze fills me with appetite! Restores 150 HP.",
+      "flavor": "Its mouth-watering golden glaze fills me with appetite! Restores 150 HP."
     },
     {
       "id": "100920019",
@@ -2412,7 +4768,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "fish_potions",
-      "desc": "Possibly edible when cooked."
+      "desc": "Possibly edible when cooked.",
+      "flavor": "Possibly edible when cooked."
     },
     {
       "id": "100920020",
@@ -2421,7 +4778,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "fish_potions",
-      "desc": "Looks delicious! Restores 300 HP."
+      "desc": "Looks delicious! Restores 300 HP.",
+      "flavor": "Looks delicious! Restores 300 HP."
     },
     {
       "id": "100920021",
@@ -2430,7 +4788,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "fish_potions",
-      "desc": "Its brilliant golden hue inspires awe in my heart."
+      "desc": "Its brilliant golden hue inspires awe in my heart.",
+      "flavor": "Its brilliant golden hue inspires awe in my heart."
     },
     {
       "id": "100920022",
@@ -2439,7 +4798,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "fish_potions",
-      "desc": "Its richly golden skin inspires a feast-worthy craving in my heart. Restores 300 HP."
+      "desc": "Its richly golden skin inspires a feast-worthy craving in my heart. Restores 300 HP.",
+      "flavor": "Its richly golden skin inspires a feast-worthy craving in my heart. Restores 300 HP."
     },
     {
       "id": "100920023",
@@ -2448,7 +4808,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "fish_potions",
-      "desc": "Possibly edible when cooked."
+      "desc": "Possibly edible when cooked.",
+      "flavor": "Possibly edible when cooked."
     },
     {
       "id": "100920024",
@@ -2457,7 +4818,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "fish_potions",
-      "desc": "Now that’s a feast! Restores 700 HP."
+      "desc": "Now that’s a feast! Restores 700 HP.",
+      "flavor": "Now that’s a feast! Restores 700 HP."
     },
     {
       "id": "100920025",
@@ -2466,7 +4828,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "fish_potions",
-      "desc": "Its radiant golden shine illuminates my soul."
+      "desc": "Its radiant golden shine illuminates my soul.",
+      "flavor": "Its radiant golden shine illuminates my soul."
     },
     {
       "id": "100920026",
@@ -2475,7 +4838,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "fish_potions",
-      "desc": "Its glorious golden radiance tantalizes my senses with delight. Restores 700 HP."
+      "desc": "Its glorious golden radiance tantalizes my senses with delight. Restores 700 HP.",
+      "flavor": "Its glorious golden radiance tantalizes my senses with delight. Restores 700 HP."
     },
     {
       "id": "100920027",
@@ -2529,7 +4893,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "fish_potions",
-      "desc": "Instantly replenishes 1 Energy point."
+      "desc": "Instantly replenishes 1 Energy point.",
+      "flavor": "Instantly replenishes 1 Energy point."
     },
     {
       "id": "101710002",
@@ -2538,7 +4903,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "fish_potions",
-      "desc": "I could mix a potion in here!"
+      "desc": "I could mix a potion in here!",
+      "flavor": "I could mix a potion in here!"
     },
     {
       "id": "101710009",
@@ -2547,7 +4913,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "fish_potions",
-      "desc": "I wonder who dropped this."
+      "desc": "I wonder who dropped this.",
+      "flavor": "I wonder who dropped this."
     },
     {
       "id": "101710012",
@@ -2556,7 +4923,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "fish_potions",
-      "desc": "It just needs something more!"
+      "desc": "It just needs something more!",
+      "flavor": "It just needs something more!"
     },
     {
       "id": "101710013",
@@ -2565,7 +4933,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "fish_potions",
-      "desc": "It just needs something more!"
+      "desc": "It just needs something more!",
+      "flavor": "It just needs something more!"
     },
     {
       "id": "101710014",
@@ -2574,7 +4943,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "fish_potions",
-      "desc": "It just needs something more!"
+      "desc": "It just needs something more!",
+      "flavor": "It just needs something more!"
     },
     {
       "id": "101710015",
@@ -2583,7 +4953,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "fish_potions",
-      "desc": "It just needs something more!"
+      "desc": "It just needs something more!",
+      "flavor": "It just needs something more!"
     },
     {
       "id": "101710016",
@@ -2592,7 +4963,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "fish_potions",
-      "desc": "Heals diseased plants!"
+      "desc": "Heals diseased plants!",
+      "flavor": "Heals diseased plants!"
     },
     {
       "id": "101710017",
@@ -2601,7 +4973,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "fish_potions",
-      "desc": "Increases DEF by 12%. Decreases over time."
+      "desc": "Increases DEF by 12%. Decreases over time.",
+      "flavor": "Increases DEF by 12%. Decreases over time."
     },
     {
       "id": "101710018",
@@ -2610,7 +4983,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "fish_potions",
-      "desc": "Increases CRT by 12%. Decreases over time."
+      "desc": "Increases CRT by 12%. Decreases over time.",
+      "flavor": "Increases CRT by 12%. Decreases over time."
     },
     {
       "id": "101710019",
@@ -2619,7 +4993,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "fish_potions",
-      "desc": "Increases DMG by 12%. Decreases over time."
+      "desc": "Increases DMG by 12%. Decreases over time.",
+      "flavor": "Increases DMG by 12%. Decreases over time."
     },
     {
       "id": "101710020",
@@ -2628,7 +5003,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "fish_potions",
-      "desc": "Increases SPD by 12%. Decreases over time."
+      "desc": "Increases SPD by 12%. Decreases over time.",
+      "flavor": "Increases SPD by 12%. Decreases over time."
     },
     {
       "id": "101710021",
@@ -2637,7 +5013,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "fish_potions",
-      "desc": "I should add water to this."
+      "desc": "I should add water to this.",
+      "flavor": "I should add water to this."
     },
     {
       "id": "101710034",
@@ -2673,7 +5050,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "fish_potions",
-      "desc": "Best picked at first light, or so they say."
+      "desc": "Best picked at first light, or so they say.",
+      "flavor": "Best picked at first light, or so they say."
     },
     {
       "id": "135400002",
@@ -2682,7 +5060,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "fish_potions",
-      "desc": "Tastes like the end of a long day."
+      "desc": "Tastes like the end of a long day.",
+      "flavor": "Tastes like the end of a long day."
     },
     {
       "id": "135400003",
@@ -2691,7 +5070,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "fish_potions",
-      "desc": "Smells better than it looks. Probably tastes fine."
+      "desc": "Smells better than it looks. Probably tastes fine.",
+      "flavor": "Smells better than it looks. Probably tastes fine."
     },
     {
       "id": "135400004",
@@ -2700,7 +5080,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "fish_potions",
-      "desc": "Eat it. Probably fine."
+      "desc": "Eat it. Probably fine.",
+      "flavor": "Eat it. Probably fine."
     },
     {
       "id": "135400006",
@@ -2709,7 +5090,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "fish_potions",
-      "desc": "An apple a day keeps the witchdoctor away!"
+      "desc": "An apple a day keeps the witchdoctor away!",
+      "flavor": "An apple a day keeps the witchdoctor away!"
     },
     {
       "id": "100710001",
@@ -2718,7 +5100,8 @@
       "type": "Consumable",
       "collection": "Mr. Block",
       "category": "materials",
-      "desc": "Essence of the desert is imbued in this gem. Used to unlock Fire-type evolution for Lapsa."
+      "desc": "Essence of the desert is imbued in this gem. Used to unlock Fire-type evolution for Lapsa.",
+      "flavor": "Essence of the desert is imbued in this gem. Used to unlock Fire-type evolution for Lapsa."
     },
     {
       "id": "100710002",
@@ -2727,7 +5110,8 @@
       "type": "Consumable",
       "collection": "Mr. Block",
       "category": "materials",
-      "desc": "Essence of the ocean is imbued in this gem. Used to unlock Water-type evolution for Lapsa."
+      "desc": "Essence of the ocean is imbued in this gem. Used to unlock Water-type evolution for Lapsa.",
+      "flavor": "Essence of the ocean is imbued in this gem. Used to unlock Water-type evolution for Lapsa."
     },
     {
       "id": "100710003",
@@ -2736,7 +5120,8 @@
       "type": "Consumable",
       "collection": "Mr. Block",
       "category": "materials",
-      "desc": "Essence of the forest is imbued in this gem. Used to unlock Grass-type evolution for Lapsa."
+      "desc": "Essence of the forest is imbued in this gem. Used to unlock Grass-type evolution for Lapsa.",
+      "flavor": "Essence of the forest is imbued in this gem. Used to unlock Grass-type evolution for Lapsa."
     },
     {
       "id": "100710004",
@@ -2745,7 +5130,8 @@
       "type": "Consumable",
       "collection": "Mr. Block",
       "category": "materials",
-      "desc": "Essence of the Sun is imbued in this gem. Used to unlock Radiant-type evolution for Lapsa."
+      "desc": "Essence of the Sun is imbued in this gem. Used to unlock Radiant-type evolution for Lapsa.",
+      "flavor": "Essence of the Sun is imbued in this gem. Used to unlock Radiant-type evolution for Lapsa."
     },
     {
       "id": "100710005",
@@ -2754,7 +5140,8 @@
       "type": "Consumable",
       "collection": "Mr. Block",
       "category": "materials",
-      "desc": "Essence of the Moon is imbued in this gem. Used to unlock Dark Matter-type evolution for Lapsa."
+      "desc": "Essence of the Moon is imbued in this gem. Used to unlock Dark Matter-type evolution for Lapsa.",
+      "flavor": "Essence of the Moon is imbued in this gem. Used to unlock Dark Matter-type evolution for Lapsa."
     },
     {
       "id": "100710006",
@@ -2763,7 +5150,8 @@
       "type": "Consumable",
       "collection": "Mr. Block",
       "category": "materials",
-      "desc": "Essence of the Cosmos is imbued in this gem. Used to unlock Astral-type evolution for Lapsa."
+      "desc": "Essence of the Cosmos is imbued in this gem. Used to unlock Astral-type evolution for Lapsa.",
+      "flavor": "Essence of the Cosmos is imbued in this gem. Used to unlock Astral-type evolution for Lapsa."
     },
     {
       "id": "100720000",
@@ -2772,7 +5160,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "materials",
-      "desc": "Once a radiant yellow shell, now a shimmering dust filled with untold promise. What hidden treasures will you uncover?"
+      "desc": "Once a radiant yellow shell, now a shimmering dust filled with untold promise. What hidden treasures will you uncover?",
+      "flavor": "Once a radiant yellow shell, now a shimmering dust filled with untold promise. What hidden treasures will you uncover?"
     },
     {
       "id": "100720001",
@@ -2781,7 +5170,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "materials",
-      "desc": "Transformed from a verdant shell, this green dust holds secrets of a lost forest. Unveil the gifts it gently whispers."
+      "desc": "Transformed from a verdant shell, this green dust holds secrets of a lost forest. Unveil the gifts it gently whispers.",
+      "flavor": "Transformed from a verdant shell, this green dust holds secrets of a lost forest. Unveil the gifts it gently whispers."
     },
     {
       "id": "100720002",
@@ -2790,7 +5180,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "materials",
-      "desc": "From a white shell to a dust of tranquility, its mysteries are serene. Discover what wonders it silently offers."
+      "desc": "From a white shell to a dust of tranquility, its mysteries are serene. Discover what wonders it silently offers.",
+      "flavor": "From a white shell to a dust of tranquility, its mysteries are serene. Discover what wonders it silently offers."
     },
     {
       "id": "100720003",
@@ -2799,7 +5190,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "materials",
-      "desc": "An earthly brown shell turned into a rich, grounding dust. Find what lies beneath its humble facade."
+      "desc": "An earthly brown shell turned into a rich, grounding dust. Find what lies beneath its humble facade.",
+      "flavor": "An earthly brown shell turned into a rich, grounding dust. Find what lies beneath its humble facade."
     },
     {
       "id": "100720004",
@@ -2808,7 +5200,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "materials",
-      "desc": "A fiery shell reborn as crimson dust, alive with unspoken potential. Await the surprises that are about to unfold."
+      "desc": "A fiery shell reborn as crimson dust, alive with unspoken potential. Await the surprises that are about to unfold.",
+      "flavor": "A fiery shell reborn as crimson dust, alive with unspoken potential. Await the surprises that are about to unfold."
     },
     {
       "id": "100720006",
@@ -2817,7 +5210,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "materials",
-      "desc": "A rare teal shell now an even rarer dust, sparkling as if enchanted. Anticipate the extraordinary it is set to reveal."
+      "desc": "A rare teal shell now an even rarer dust, sparkling as if enchanted. Anticipate the extraordinary it is set to reveal.",
+      "flavor": "A rare teal shell now an even rarer dust, sparkling as if enchanted. Anticipate the extraordinary it is set to reveal."
     },
     {
       "id": "101710007",
@@ -2826,7 +5220,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "materials",
-      "desc": "I wonder who dropped this."
+      "desc": "I wonder who dropped this.",
+      "flavor": "I wonder who dropped this."
     },
     {
       "id": "101710008",
@@ -2835,7 +5230,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "materials",
-      "desc": "I wonder who dropped this."
+      "desc": "I wonder who dropped this.",
+      "flavor": "I wonder who dropped this."
     },
     {
       "id": "101710010",
@@ -2844,7 +5240,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "materials",
-      "desc": "Vulcan probably dropped this."
+      "desc": "Vulcan probably dropped this.",
+      "flavor": "Vulcan probably dropped this."
     },
     {
       "id": "101710011",
@@ -2853,7 +5250,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "materials",
-      "desc": "It tickles!"
+      "desc": "It tickles!",
+      "flavor": "It tickles!"
     },
     {
       "id": "101710033",
@@ -2871,7 +5269,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "materials",
-      "desc": "A rustling heap of fallen leaves, still warm with Mulcher's presence."
+      "desc": "A rustling heap of fallen leaves, still warm with Mulcher's presence.",
+      "flavor": "A rustling heap of fallen leaves, still warm with Mulcher's presence."
     },
     {
       "id": "101810000",
@@ -2880,7 +5279,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "materials",
-      "desc": "Logs cut from a grown Spirit Tree."
+      "desc": "Logs cut from a grown Spirit Tree.",
+      "flavor": "Logs cut from a grown Spirit Tree."
     },
     {
       "id": "101810001",
@@ -2889,7 +5289,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "materials",
-      "desc": "Logs cut from a Prime Spirit Tree."
+      "desc": "Logs cut from a Prime Spirit Tree.",
+      "flavor": "Logs cut from a Prime Spirit Tree."
     },
     {
       "id": "101810002",
@@ -2898,7 +5299,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "materials",
-      "desc": "Logs cut from a Noble Spirit Tree."
+      "desc": "Logs cut from a Noble Spirit Tree.",
+      "flavor": "Logs cut from a Noble Spirit Tree."
     },
     {
       "id": "101810003",
@@ -2907,7 +5309,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "materials",
-      "desc": "Logs cut from an Elder Spirit Tree."
+      "desc": "Logs cut from an Elder Spirit Tree.",
+      "flavor": "Logs cut from an Elder Spirit Tree."
     },
     {
       "id": "101810004",
@@ -2925,7 +5328,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "materials",
-      "desc": "Logs cut from a Frost Tree."
+      "desc": "Logs cut from a Frost Tree.",
+      "flavor": "Logs cut from a Frost Tree."
     },
     {
       "id": "101810006",
@@ -2934,7 +5338,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "materials",
-      "desc": "Logs cut from a Coral Tree."
+      "desc": "Logs cut from a Coral Tree.",
+      "flavor": "Logs cut from a Coral Tree."
     },
     {
       "id": "103010000",
@@ -2943,7 +5348,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "materials",
-      "desc": "Grants access to the Well of the Plains."
+      "desc": "Grants access to the Well of the Plains.",
+      "flavor": "Grants access to the Well of the Plains."
     },
     {
       "id": "103010001",
@@ -2952,7 +5358,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "materials",
-      "desc": "Grants access to the Well of Mirages."
+      "desc": "Grants access to the Well of Mirages.",
+      "flavor": "Grants access to the Well of Mirages."
     },
     {
       "id": "103010002",
@@ -2961,7 +5368,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "materials",
-      "desc": "Grants access to the Well of Mire."
+      "desc": "Grants access to the Well of Mire.",
+      "flavor": "Grants access to the Well of Mire."
     },
     {
       "id": "103010003",
@@ -2970,7 +5378,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "materials",
-      "desc": "Grants access to the Well of the Plains."
+      "desc": "Grants access to the Well of the Plains.",
+      "flavor": "Grants access to the Well of the Plains."
     },
     {
       "id": "103010004",
@@ -2979,7 +5388,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "materials",
-      "desc": "Grants access to the Well of Mirages."
+      "desc": "Grants access to the Well of Mirages.",
+      "flavor": "Grants access to the Well of Mirages."
     },
     {
       "id": "103010005",
@@ -2988,7 +5398,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "materials",
-      "desc": "Grants access to the Well of Mire."
+      "desc": "Grants access to the Well of Mire.",
+      "flavor": "Grants access to the Well of Mire."
     },
     {
       "id": "103020000",
@@ -3006,7 +5417,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "materials",
-      "desc": "Imbued with earth essence."
+      "desc": "Imbued with earth essence.",
+      "flavor": "Imbued with earth essence."
     },
     {
       "id": "103020002",
@@ -3015,7 +5427,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "materials",
-      "desc": "Imbued with fire essence."
+      "desc": "Imbued with fire essence.",
+      "flavor": "Imbued with fire essence."
     },
     {
       "id": "103020003",
@@ -3024,7 +5437,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "materials",
-      "desc": "Imbued with water essence."
+      "desc": "Imbued with water essence.",
+      "flavor": "Imbued with water essence."
     },
     {
       "id": "103020004",
@@ -3033,7 +5447,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "materials",
-      "desc": "Used for offensive spells."
+      "desc": "Used for offensive spells.",
+      "flavor": "Used for offensive spells."
     },
     {
       "id": "103020005",
@@ -3042,7 +5457,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "materials",
-      "desc": "Used for teleportation."
+      "desc": "Used for teleportation.",
+      "flavor": "Used for teleportation."
     },
     {
       "id": "103020006",
@@ -3051,7 +5467,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "materials",
-      "desc": "Used for curses and transmutation."
+      "desc": "Used for curses and transmutation.",
+      "flavor": "Used for curses and transmutation."
     },
     {
       "id": "103040001",
@@ -3060,7 +5477,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "materials",
-      "desc": "I should refine this."
+      "desc": "I should refine this.",
+      "flavor": "I should refine this."
     },
     {
       "id": "103040002",
@@ -3069,7 +5487,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "materials",
-      "desc": "I should refine this."
+      "desc": "I should refine this.",
+      "flavor": "I should refine this."
     },
     {
       "id": "103040003",
@@ -3078,7 +5497,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "materials",
-      "desc": "I should refine this."
+      "desc": "I should refine this.",
+      "flavor": "I should refine this."
     },
     {
       "id": "103040004",
@@ -3087,7 +5507,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "materials",
-      "desc": "Used in refining ore."
+      "desc": "Used in refining ore.",
+      "flavor": "Used in refining ore."
     },
     {
       "id": "103060002",
@@ -3096,7 +5517,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "materials",
-      "desc": "Ready to take shape!"
+      "desc": "Ready to take shape!",
+      "flavor": "Ready to take shape!"
     },
     {
       "id": "103060003",
@@ -3105,7 +5527,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "materials",
-      "desc": "Ready to take shape!"
+      "desc": "Ready to take shape!",
+      "flavor": "Ready to take shape!"
     },
     {
       "id": "103060004",
@@ -3114,7 +5537,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "materials",
-      "desc": "Ready to take shape!"
+      "desc": "Ready to take shape!",
+      "flavor": "Ready to take shape!"
     },
     {
       "id": "103070012",
@@ -3123,7 +5547,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "materials",
-      "desc": "Good for rituals!"
+      "desc": "Good for rituals!",
+      "flavor": "Good for rituals!"
     },
     {
       "id": "135110008",
@@ -3132,7 +5557,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "materials",
-      "desc": "Ready to take shape!"
+      "desc": "Ready to take shape!",
+      "flavor": "Ready to take shape!"
     },
     {
       "id": "135110009",
@@ -3141,7 +5567,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "materials",
-      "desc": "Ready to take shape!"
+      "desc": "Ready to take shape!",
+      "flavor": "Ready to take shape!"
     },
     {
       "id": "135110010",
@@ -3150,7 +5577,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "materials",
-      "desc": "Ready to take shape!"
+      "desc": "Ready to take shape!",
+      "flavor": "Ready to take shape!"
     },
     {
       "id": "135200003",
@@ -3159,7 +5587,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "materials",
-      "desc": "I should refine this."
+      "desc": "I should refine this.",
+      "flavor": "I should refine this."
     },
     {
       "id": "135200004",
@@ -3168,7 +5597,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "materials",
-      "desc": "I should refine this."
+      "desc": "I should refine this.",
+      "flavor": "I should refine this."
     },
     {
       "id": "135200005",
@@ -3177,7 +5607,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "materials",
-      "desc": "I should refine this."
+      "desc": "I should refine this.",
+      "flavor": "I should refine this."
     },
     {
       "id": "100120002",
@@ -3186,7 +5617,8 @@
       "type": "Social",
       "collection": "Curve: The 4th Dimension",
       "category": "relics_misc",
-      "desc": "This item is part of the Curve Emote Set acquired from \"Curve: The 4th Dimension\" play2mint quest."
+      "desc": "This item is part of the Curve Emote Set acquired from \"Curve: The 4th Dimension\" play2mint quest.",
+      "flavor": "This item is part of the Curve Emote Set acquired from \"Curve: The 4th Dimension\" play2mint quest."
     },
     {
       "id": "100120003",
@@ -3195,7 +5627,8 @@
       "type": "Social",
       "collection": "Curve: The 4th Dimension",
       "category": "relics_misc",
-      "desc": "This item is part of the Curve Emote Set acquired from \"Curve: The 4th Dimension\" play2mint quest."
+      "desc": "This item is part of the Curve Emote Set acquired from \"Curve: The 4th Dimension\" play2mint quest.",
+      "flavor": "This item is part of the Curve Emote Set acquired from \"Curve: The 4th Dimension\" play2mint quest."
     },
     {
       "id": "100120007",
@@ -3204,7 +5637,8 @@
       "type": "Social",
       "collection": "Curve: The 4th Dimension",
       "category": "relics_misc",
-      "desc": "This item is part of the Curve Emote Set acquired from \"Curve: The 4th Dimension\" play2mint quest."
+      "desc": "This item is part of the Curve Emote Set acquired from \"Curve: The 4th Dimension\" play2mint quest.",
+      "flavor": "This item is part of the Curve Emote Set acquired from \"Curve: The 4th Dimension\" play2mint quest."
     },
     {
       "id": "100210001",
@@ -3213,7 +5647,8 @@
       "type": "Lootpod",
       "collection": "Genesis",
       "category": "relics_misc",
-      "desc": "Curious items lie within..."
+      "desc": "Curious items lie within...",
+      "flavor": "Curious items lie within..."
     },
     {
       "id": "100210002",
@@ -3222,7 +5657,8 @@
       "type": "Lootpod",
       "collection": "Genesis",
       "category": "relics_misc",
-      "desc": "Curious items lie within..."
+      "desc": "Curious items lie within...",
+      "flavor": "Curious items lie within..."
     },
     {
       "id": "100210003",
@@ -3231,7 +5667,8 @@
       "type": "Lootpod",
       "collection": "Genesis",
       "category": "relics_misc",
-      "desc": "Curious items lie within..."
+      "desc": "Curious items lie within...",
+      "flavor": "Curious items lie within..."
     },
     {
       "id": "100210004",
@@ -3240,7 +5677,8 @@
       "type": "Lootpod",
       "collection": "Genesis",
       "category": "relics_misc",
-      "desc": "Astonishing items lie within..."
+      "desc": "Astonishing items lie within...",
+      "flavor": "Astonishing items lie within..."
     },
     {
       "id": "100220020",
@@ -3249,7 +5687,8 @@
       "type": "Social",
       "collection": "Genesis",
       "category": "relics_misc",
-      "desc": "This item is part of the Zeeverse Genesis collection."
+      "desc": "This item is part of the Zeeverse Genesis collection.",
+      "flavor": "This item is part of the Zeeverse Genesis collection."
     },
     {
       "id": "100220021",
@@ -3258,7 +5697,8 @@
       "type": "Social",
       "collection": "Genesis",
       "category": "relics_misc",
-      "desc": "This item is part of the Zeeverse Genesis collection."
+      "desc": "This item is part of the Zeeverse Genesis collection.",
+      "flavor": "This item is part of the Zeeverse Genesis collection."
     },
     {
       "id": "100220022",
@@ -3267,7 +5707,8 @@
       "type": "Social",
       "collection": "Genesis",
       "category": "relics_misc",
-      "desc": "This item is part of the Zeeverse Genesis collection."
+      "desc": "This item is part of the Zeeverse Genesis collection.",
+      "flavor": "This item is part of the Zeeverse Genesis collection."
     },
     {
       "id": "100220023",
@@ -3276,7 +5717,8 @@
       "type": "Social",
       "collection": "Genesis",
       "category": "relics_misc",
-      "desc": "This item is part of the Zeeverse Genesis collection."
+      "desc": "This item is part of the Zeeverse Genesis collection.",
+      "flavor": "This item is part of the Zeeverse Genesis collection."
     },
     {
       "id": "100410000",
@@ -3285,7 +5727,8 @@
       "type": "Lootpod",
       "collection": "Corn",
       "category": "relics_misc",
-      "desc": "This item is part of the Weekly Harvest collection."
+      "desc": "This item is part of the Weekly Harvest collection.",
+      "flavor": "This item is part of the Weekly Harvest collection."
     },
     {
       "id": "100520000",
@@ -3294,7 +5737,8 @@
       "type": "Victory Emote",
       "collection": "Zee Items",
       "category": "relics_misc",
-      "desc": "Express the nature of your inner balance that led you to triumph in your spiritual conquest!"
+      "desc": "Express the nature of your inner balance that led you to triumph in your spiritual conquest!",
+      "flavor": "Express the nature of your inner balance that led you to triumph in your spiritual conquest!"
     },
     {
       "id": "100520001",
@@ -3303,7 +5747,8 @@
       "type": "Victory Emote",
       "collection": "Zee Items",
       "category": "relics_misc",
-      "desc": "Express the nature of your inner balance that led you to triumph in your spiritual conquest!"
+      "desc": "Express the nature of your inner balance that led you to triumph in your spiritual conquest!",
+      "flavor": "Express the nature of your inner balance that led you to triumph in your spiritual conquest!"
     },
     {
       "id": "100520002",
@@ -3312,7 +5757,8 @@
       "type": "Victory Emote",
       "collection": "Zee Items",
       "category": "relics_misc",
-      "desc": "Express the nature of your inner balance that led you to triumph in your spiritual conquest!"
+      "desc": "Express the nature of your inner balance that led you to triumph in your spiritual conquest!",
+      "flavor": "Express the nature of your inner balance that led you to triumph in your spiritual conquest!"
     },
     {
       "id": "100520003",
@@ -3321,7 +5767,8 @@
       "type": "Victory Emote",
       "collection": "Zee Items",
       "category": "relics_misc",
-      "desc": "Express the nature of your inner balance that led you to triumph in your spiritual conquest!"
+      "desc": "Express the nature of your inner balance that led you to triumph in your spiritual conquest!",
+      "flavor": "Express the nature of your inner balance that led you to triumph in your spiritual conquest!"
     },
     {
       "id": "100750004",
@@ -3330,7 +5777,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "relics_misc",
-      "desc": "For one to cut the path ahead."
+      "desc": "For one to cut the path ahead.",
+      "flavor": "For one to cut the path ahead."
     },
     {
       "id": "100820000",
@@ -3339,7 +5787,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "relics_misc",
-      "desc": "Heist Token"
+      "desc": "Heist Token",
+      "flavor": "Heist Token"
     },
     {
       "id": "100820001",
@@ -3348,7 +5797,8 @@
       "type": "Victory Emote",
       "collection": "Zee Items",
       "category": "relics_misc",
-      "desc": "Proves your triumphant conquest of the forge, a testament to your unwavering strength and mastery over challenges, a symbol of victory forged in fire."
+      "desc": "Proves your triumphant conquest of the forge, a testament to your unwavering strength and mastery over challenges, a symbol of victory forged in fire.",
+      "flavor": "Proves your triumphant conquest of the forge, a testament to your unwavering strength and mastery over challenges, a symbol of victory forged in fire."
     },
     {
       "id": "100910000",
@@ -3357,7 +5807,8 @@
       "type": "Lootpod",
       "collection": "Mr. Block",
       "category": "relics_misc",
-      "desc": "Mr. Block’s Chest of Wondrous Oddities, filled with peculiar artifacts, whispers tales of his extensive travels across the Zeeverse."
+      "desc": "Mr. Block’s Chest of Wondrous Oddities, filled with peculiar artifacts, whispers tales of his extensive travels across the Zeeverse.",
+      "flavor": "Mr. Block’s Chest of Wondrous Oddities, filled with peculiar artifacts, whispers tales of his extensive travels across the Zeeverse."
     },
     {
       "id": "101710001",
@@ -3366,7 +5817,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "relics_misc",
-      "desc": "Puffer is a decentralized native liquid restaking protocol (nLRP) built on Eigenlayer."
+      "desc": "Puffer is a decentralized native liquid restaking protocol (nLRP) built on Eigenlayer.",
+      "flavor": "Puffer is a decentralized native liquid restaking protocol (nLRP) built on Eigenlayer."
     },
     {
       "id": "103070000",
@@ -3375,7 +5827,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "relics_misc",
-      "desc": "Better than nothing!"
+      "desc": "Better than nothing!",
+      "flavor": "Better than nothing!"
     },
     {
       "id": "103070001",
@@ -3384,7 +5837,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "relics_misc",
-      "desc": "Better than nothing!"
+      "desc": "Better than nothing!",
+      "flavor": "Better than nothing!"
     },
     {
       "id": "103070002",
@@ -3393,7 +5847,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "relics_misc",
-      "desc": "Better than nothing!"
+      "desc": "Better than nothing!",
+      "flavor": "Better than nothing!"
     },
     {
       "id": "103070003",
@@ -3402,7 +5857,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "relics_misc",
-      "desc": "At least it’s not bronze!"
+      "desc": "At least it’s not bronze!",
+      "flavor": "At least it’s not bronze!"
     },
     {
       "id": "103070004",
@@ -3411,7 +5867,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "relics_misc",
-      "desc": "At least it’s not bronze!"
+      "desc": "At least it’s not bronze!",
+      "flavor": "At least it’s not bronze!"
     },
     {
       "id": "103070005",
@@ -3420,7 +5877,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "relics_misc",
-      "desc": "At least it’s not bronze!"
+      "desc": "At least it’s not bronze!",
+      "flavor": "At least it’s not bronze!"
     },
     {
       "id": "103070006",
@@ -3429,7 +5887,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "relics_misc",
-      "desc": "A sturdy mask."
+      "desc": "A sturdy mask.",
+      "flavor": "A sturdy mask."
     },
     {
       "id": "103070007",
@@ -3438,7 +5897,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "relics_misc",
-      "desc": "Some fine protection!"
+      "desc": "Some fine protection!",
+      "flavor": "Some fine protection!"
     },
     {
       "id": "103070008",
@@ -3447,7 +5907,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "relics_misc",
-      "desc": "Some fine protection!"
+      "desc": "Some fine protection!",
+      "flavor": "Some fine protection!"
     },
     {
       "id": "103070009",
@@ -3456,7 +5917,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "relics_misc",
-      "desc": "A spiky mace."
+      "desc": "A spiky mace.",
+      "flavor": "A spiky mace."
     },
     {
       "id": "103070010",
@@ -3465,7 +5927,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "relics_misc",
-      "desc": "Should survive a hit or two."
+      "desc": "Should survive a hit or two.",
+      "flavor": "Should survive a hit or two."
     },
     {
       "id": "103070011",
@@ -3474,7 +5937,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "relics_misc",
-      "desc": "A blunt mace."
+      "desc": "A blunt mace.",
+      "flavor": "A blunt mace."
     },
     {
       "id": "103070013",
@@ -3483,7 +5947,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "relics_misc",
-      "desc": "A blunt mace."
+      "desc": "A blunt mace.",
+      "flavor": "A blunt mace."
     },
     {
       "id": "103070014",
@@ -3492,7 +5957,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "relics_misc",
-      "desc": "A sturdy shield."
+      "desc": "A sturdy shield.",
+      "flavor": "A sturdy shield."
     },
     {
       "id": "133742069",
@@ -3501,7 +5967,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "relics_misc",
-      "desc": "Arcane token with gilded edges and a verdant core, featuring the Triadic Nexus and All-Seeing Visage, this coin embodies the esoteric mysteries and clandestine wisdom of ancient password keepers."
+      "desc": "Arcane token with gilded edges and a verdant core, featuring the Triadic Nexus and All-Seeing Visage, this coin embodies the esoteric mysteries and clandestine wisdom of ancient password keepers.",
+      "flavor": "Arcane token with gilded edges and a verdant core, featuring the Triadic Nexus and All-Seeing Visage, this coin embodies the esoteric mysteries and clandestine wisdom of ancient password keepers."
     },
     {
       "id": "133742070",
@@ -3672,7 +6139,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "relics_misc",
-      "desc": "lootpod"
+      "desc": "lootpod",
+      "flavor": "lootpod"
     },
     {
       "id": "135200009",
@@ -3690,7 +6158,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "relics_misc",
-      "desc": "Looks fixable"
+      "desc": "Looks fixable",
+      "flavor": "Looks fixable"
     },
     {
       "id": "135300083",
@@ -3699,7 +6168,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "relics_misc",
-      "desc": "Looks fixable"
+      "desc": "Looks fixable",
+      "flavor": "Looks fixable"
     },
     {
       "id": "135300084",
@@ -3708,7 +6178,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "relics_misc",
-      "desc": "Looks fixable"
+      "desc": "Looks fixable",
+      "flavor": "Looks fixable"
     },
     {
       "id": "135300085",
@@ -3717,7 +6188,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "relics_misc",
-      "desc": "Looks fixable"
+      "desc": "Looks fixable",
+      "flavor": "Looks fixable"
     },
     {
       "id": "135300086",
@@ -3726,7 +6198,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "relics_misc",
-      "desc": "Looks fixable"
+      "desc": "Looks fixable",
+      "flavor": "Looks fixable"
     },
     {
       "id": "135400005",
@@ -3735,7 +6208,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "relics_misc",
-      "desc": "Could make a campfire out of this."
+      "desc": "Could make a campfire out of this.",
+      "flavor": "Could make a campfire out of this."
     }
   ]
 }

@@ -676,6 +676,270 @@ _REBALANCED_SET_KEEP_STATS: dict[str, bool] = {
 }
 
 
+_STAT_TOKEN_RE = re.compile(
+    r"^(HP|ATK|DMG|DEF|SPD|Crit Chance)\s*([+-]\d+(?:\.\d+)?)(%?)$", re.I
+)
+
+_STAT_CANON_MAP = {
+    "hp": "hp",
+    "atk": "dmg",
+    "dmg": "dmg",
+    "def": "def",
+    "spd": "spd",
+    "crit chance": "crit",
+}
+
+_STAT_ORDER = {"hp": 0, "dmg": 1, "def": 2, "spd": 3, "crit": 4}
+
+# Live v1.21.2 verified stat overrides where in-game metadata tooltip lags behind or omits live values.
+_LIVE_ITEM_STATS_OVERRIDES: dict[str, list[dict]] = {
+    # Uwatsi Set (v1.21.0 rework: +24 DEF, +30% DEF, -10 SPD; ATK penalty removed)
+    "100220025": [{"stat": "def", "unit": "flat", "value": 24}, {"stat": "def", "unit": "pct", "value": 30}, {"stat": "spd", "unit": "flat", "value": -10}],
+    "100220026": [{"stat": "def", "unit": "flat", "value": 24}, {"stat": "def", "unit": "pct", "value": 30}, {"stat": "spd", "unit": "flat", "value": -10}],
+    "100220027": [{"stat": "def", "unit": "flat", "value": 24}, {"stat": "def", "unit": "pct", "value": 30}, {"stat": "spd", "unit": "flat", "value": -10}],
+    # Mainframe Set (live values: +24 DMG/-5% DMG, +24 DEF/-5% DEF, +8 SPD)
+    "100120008": [{"stat": "dmg", "unit": "flat", "value": 24}, {"stat": "dmg", "unit": "pct", "value": -5}],
+    "100120009": [{"stat": "def", "unit": "flat", "value": 24}, {"stat": "def", "unit": "pct", "value": -5}],
+    "100120006": [{"stat": "spd", "unit": "flat", "value": 8}],
+    # The Shield of Souls (v1.21.0 rework: +100 HP, +5% HP, +16 DMG, +5% DMG; DEF removed)
+    "100220041": [{"stat": "hp", "unit": "flat", "value": 100}, {"stat": "hp", "unit": "pct", "value": 5}, {"stat": "dmg", "unit": "flat", "value": 16}, {"stat": "dmg", "unit": "pct", "value": 5}],
+    # The Claw (v1.21.0 rework: +4% HP, +4% DMG, +4% DEF, +4 SPD; Crit removed)
+    "100420029": [{"stat": "hp", "unit": "pct", "value": 4}, {"stat": "dmg", "unit": "pct", "value": 4}, {"stat": "def", "unit": "pct", "value": 4}, {"stat": "spd", "unit": "flat", "value": 4}],
+    # Blossoming Wand of Huli Jing (Fox Staff)
+    "100740004": [{"stat": "hp", "unit": "flat", "value": 100}, {"stat": "hp", "unit": "pct", "value": 5}, {"stat": "dmg", "unit": "flat", "value": 16}, {"stat": "dmg", "unit": "pct", "value": 5}],
+    # Nina Wach'a (0 base stats)
+    "100620000": [],
+    # Decorated Bone, Twisted Gold Ring, Spiral Gold Necklace (live stats omitted from metadata desc)
+    "100730006": [{"stat": "hp", "unit": "flat", "value": 100}, {"stat": "spd", "unit": "flat", "value": 8}],
+    "103010009": [{"stat": "dmg", "unit": "flat", "value": 16}],
+    "103010010": [{"stat": "hp", "unit": "flat", "value": 100}],
+}
+
+# Bilingual piece-level special / legendary effects (shown at the bottom of cards & detail pages).
+_ITEM_SPECIAL_EFFECTS: dict[str, tuple[str, str]] = {
+    "100220042": (
+        "+60% DMG against targets below 50% HP (Burn ticks also benefit; enemy healing reduction removed in v1.21.0).",
+        "对生命值低于 50% 的目标伤害 +60%（灼烧同样受益；1.21.0 已移除减疗）。单目标世界 Boss 竞速最优主手。",
+    ),
+    "100220041": (
+        "Attacks cannot be naturally dodged (Blind and Stealth still apply).",
+        "普攻必中，消除敌方自然闪避（致盲与隐身仍照常生效）。长线 PvE 与世界 Boss 稳压副手。",
+    ),
+    "100740004": (
+        "Basic attacks have a 10% chance to deal a +20% bonus hit and bounce (~22% DMG) to another living enemy.",
+        "普攻有 10% 概率对主目标追加 20% 伤害，并在多目标存活时弹射至另一名敌人造成约 22% 伤害。",
+    ),
+    "100620000": (
+        "Alternates +25% DMG and +25% DEF each round (adjusted from 30% in v1.21.0).",
+        "每回合交替提供 +25% 攻击力或 +25% 防御力（1.21.0 由 30% 下调）。短回合爆发 PvP 价值更高。",
+    ),
+    "100220061": (
+        "Grants flat 20% Lifesteal (stacks independently with the Umbra Set bonus).",
+        "全队获得固定 20% 吸血（可与暗影套吸血独立叠加），世界 Boss 续航核心。",
+    ),
+    "100220063": (
+        "Caps HP lost from any single action at 40% of max HP.",
+        "单次行动承受的生命值损失封顶为最大生命值的 40%，防秒杀核心面具。",
+    ),
+    "100730004": (
+        "Equalizes HP% across all living teammates at the start of each round (reworked in v1.21.0).",
+        "每回合开始时平分/拉平己方存活全队的血量比例（1.21.0 重做）。",
+    ),
+    "100220040": (
+        "Basic attacks ignore 25% of target DEF (reworked in v1.21.0).",
+        "普攻无视目标 25% 防御力（1.21.0 重做，取代旧版破盾增伤）。",
+    ),
+    "100120011": (
+        "Increases combat XP gains by +50%.",
+        "战斗经验（XP）获取提升 +50%，刷 The Wicker 练级神器。",
+    ),
+    "100120010": (
+        "Increases direct dungeon Spirit/VEE drops by +20% (does not boost selling relics at The Hoarder).",
+        "提升地牢直接掉落的 Spirit 收益 +20%（不叠加 The Hoarder 卖遗物价格）。",
+    ),
+    "100220062": (
+        "Breaking an enemy shield boosts team DMG by +20% (up to 3 stacks) and triggers a 40% ATK AoE explosion (buffed from 20% in v1.21.0).",
+        "击破敌方护盾时全队获得 +20% 增伤（最多 3 层），并触发 40% 攻击力的全体爆炸伤害（1.21.0 由 20% 提升）。",
+    ),
+    "100220085": (
+        "Single-piece passive: +20% Healing received, and 50% of overhealing converts into a Shield.",
+        "单件特效：治疗效果 +20%，溢出治疗量的 50% 自动转化为护盾。",
+    ),
+    "100220086": (
+        "Single-piece passive: +20% Shield strength.",
+        "单件特效：护盾强度 +20%。",
+    ),
+    "100220084": (
+        "Single-piece passive: 8% chance at round start to reset skill cooldowns (separate from the v1.21.0 set bonus).",
+        "单件特效：每轮有 8% 概率重置技能冷却（独立于 1.21.0 套装免死机制）。",
+    ),
+    "100120008": (
+        "Single-piece passive: Gains +7% ATK each round (stacks up to 3x).",
+        "单件特效：每回合叠加 +7% 攻击力（最高 3 层）。",
+    ),
+    "100120009": (
+        "Single-piece passive: Gains +7% DEF each round (stacks up to 3x).",
+        "单件特效：每回合叠加 +7% 防御力（最高 3 层）。",
+    ),
+    "100120006": (
+        "Single-piece passive: Gains +8 SPD each round (stacks up to 3x).",
+        "单件特效：每回合叠加 +8 速度（最高 3 层）。",
+    ),
+    "100430000": (
+        "While equipped, defeating any Wild Zee of any level always drops 1 Empty Soul.",
+        "佩戴后击败任意等级野生 Zee 均固定掉落 1 个空虚的灵魂（Empty Soul）。",
+    ),
+}
+
+_ITEM_TEXT_LAG_NOTES: dict[str, tuple[str, str]] = {
+    "100220025": ("v1.21.0 reworked Uwatsi piece stats to +24 DEF, +30% DEF, -10 SPD (removed ATK penalty); in-game tooltips may still show legacy values.", "1.21.0 已重做为 +24 DEF、+30% DEF、-10 SPD（移除减攻惩罚），游戏内旧文案可能滞后。"),
+    "100220026": ("v1.21.0 reworked Uwatsi piece stats to +24 DEF, +30% DEF, -10 SPD (removed ATK penalty); in-game tooltips may still show legacy values.", "1.21.0 已重做为 +24 DEF、+30% DEF、-10 SPD（移除减攻惩罚），游戏内旧文案可能滞后。"),
+    "100220027": ("v1.21.0 reworked Uwatsi piece stats to +24 DEF, +30% DEF, -10 SPD (removed ATK penalty); in-game tooltips may still show legacy values.", "1.21.0 已重做为 +24 DEF、+30% DEF、-10 SPD（移除减攻惩罚），游戏内旧文案可能滞后。"),
+    "100220041": ("v1.21.0 reworked stats to +100 HP, +5% HP, +16 DMG, +5% DMG (DEF removed).", "1.21.0 已重做面板为 +100 HP、+5% HP、+16 DMG、+5% DMG（移除防御）。"),
+    "100220042": ("v1.21.0 buffed execute bonus to +60% DMG and removed enemy healing reduction.", "1.21.0 将低血增伤提升至 +60% 并移除敌方减疗。"),
+    "100220040": ("v1.21.0 reworked passive to basic attacks ignoring 25% target DEF.", "1.21.0 特效重做为普攻无视目标 25% 防御。"),
+    "100420029": ("v1.21.0 reworked stats to +4% HP, +4% DMG, +4% DEF, +4 SPD (Crit removed).", "1.21.0 已重做为 +4% HP、+4% DMG、+4% DEF、+4 SPD（移除暴击）。"),
+    "100620000": ("v1.21.0 adjusted rotating buff from +30% to +25% DMG/DEF.", "1.21.0 将交替攻防加成由 +30% 调整为 +25%。"),
+    "100730004": ("v1.21.0 reworked passive to equalize living team HP% at round start.", "1.21.0 特效重做为每回合初拉平己方全队血量比例。"),
+    "100220062": ("v1.21.0 buffed shield-break AoE explosion from 20% to 40% ATK.", "1.21.0 将破盾爆炸伤害由 20% 提升至 40% 攻击力。"),
+    "100220084": ("v1.21.0 set bonus restores 10% max HP (down from 50%) without resetting CDs; legacy tooltips may lag.", "1.21.0 套装免死回血下调至 10% 且不重置冷却，客户端旧文案可能滞后。"),
+    "100220085": ("v1.21.0 set bonus restores 10% max HP (down from 50%) without resetting CDs; legacy tooltips may lag.", "1.21.0 套装免死回血下调至 10% 且不重置冷却，客户端旧文案可能滞后。"),
+    "100220086": ("v1.21.0 set bonus restores 10% max HP (down from 50%) without resetting CDs; legacy tooltips may lag.", "1.21.0 套装免死回血下调至 10% 且不重置冷却，客户端旧文案可能滞后。"),
+    "100740001": ("v1.21.0 reworked set bonus to 10% chance to dodge enemy abilities; client text may still show legacy dodge CD reduction.", "1.21.0 套装特效已重做为 10% 概率闪避敌方技能，游戏内旧文案可能滞后。"),
+    "100740002": ("v1.21.0 reworked set bonus to 10% chance to dodge enemy abilities; client text may still show legacy dodge CD reduction.", "1.21.0 套装特效已重做为 10% 概率闪避敌方技能，游戏内旧文案可能滞后。"),
+    "100740003": ("v1.21.0 reworked set bonus to 10% chance to dodge enemy abilities; client text may still show legacy dodge CD reduction.", "1.21.0 套装特效已重做为 10% 概率闪避敌方技能，游戏内旧文案可能滞后。"),
+}
+
+_ITEM_ZH_NAMES: dict[str, str] = {
+    "100220042": "灵魂钉头锤",
+    "100220040": "宝藏法杖",
+    "100740004": "狐狸法杖",
+    "100420029": "利爪",
+    "100120010": "克莱因法杖",
+    "100220041": "灵魂之盾",
+    "100620000": "号角（Nina Wach'a）",
+    "100730004": "审判法杖",
+    "100730005": "暗影礼仪盾",
+    "100730006": "雕饰骨盾",
+    "100220061": "天体面具",
+    "100220062": "大脚怪面具",
+    "100220063": "阿努纳奇面具",
+    "100220085": "灵魂守望者面具",
+    "100220086": "灵魂守望者上衣",
+    "100220084": "灵魂守望者裤子",
+    "100220029": "帕查面具（火）",
+    "100220030": "帕查上衣（火）",
+    "100220028": "帕查裤子（火）",
+    "100220027": "乌瓦齐面具（水）",
+    "100220025": "乌瓦齐上衣（水）",
+    "100220026": "乌瓦齐裤子（水）",
+    "100220032": "乌鲁米面具（草）",
+    "100220033": "乌鲁米上衣（草）",
+    "100220031": "乌鲁米裤子（草）",
+    "100730001": "暗影面具",
+    "100730002": "暗影上衣",
+    "100730003": "暗影裤子",
+    "100740001": "狐花面具",
+    "100740002": "狐花上衣",
+    "100740003": "狐花裤子",
+    "100120008": "主机面具",
+    "100120009": "主机上衣",
+    "100120006": "主机裤子",
+    "100420026": "鸟人面具",
+    "100420027": "鸟人上衣",
+    "100420028": "鸟人裤子",
+    "100750001": "莫金面具",
+    "100750002": "莫金上衣",
+    "100750003": "莫金裤子",
+    "100120011": "曲线羊驼面具",
+    "100430000": "根须面具",
+    "103010009": "扭纹金戒",
+    "103010010": "螺旋金链",
+    "103010006": "金戒指",
+    "103010007": "金项链",
+    "103010008": "幸运戒指",
+    "100220065": "苏帕伊面具",
+    "100220036": "战士面具",
+    "100220078": "骨甲护胸",
+    "100220016": "冬日毛裤",
+    "100220012": "战士护腿",
+    "135200010": "守望者之牙",
+    "135200011": "守望者之光",
+}
+
+_SLOT_OVERRIDES: dict[str, str] = {
+    "100120001": "pants",
+    "100120004": "mask",
+    "100120005": "shirt",
+    "100220071": "shirt",
+    "100420013": "shirt",
+    "100620000": "offhand",
+    "100730004": "offhand",
+    "100730005": "offhand",
+    "100730006": "offhand",
+    "135200010": "weapon",
+    "135200011": "offhand",
+    "135300004": "weapon",
+}
+
+
+def _parse_stats_from_raw_desc(raw_desc: str) -> list[dict]:
+    sm = re.search(r"Stats:\s*([^.]+)\.", raw_desc)
+    if not sm:
+        return []
+    out: list[dict] = []
+    for tok in (t.strip() for t in sm.group(1).split(",") if t.strip()):
+        m = _STAT_TOKEN_RE.match(tok)
+        if not m:
+            continue
+        raw_stat, raw_val, pct_sign = m.groups()
+        stat = _STAT_CANON_MAP[raw_stat.lower()]
+        num = float(raw_val)
+        val: int | float = int(num) if num.is_integer() else num
+        out.append({"stat": stat, "unit": "pct" if pct_sign else "flat", "value": val})
+    out.sort(key=lambda r: (_STAT_ORDER.get(r["stat"], 99), 0 if r["unit"] == "flat" else 1))
+    return out
+
+
+def _extract_flavor_from_raw_desc(item_id: str, raw_desc: str) -> str:
+    if item_id in ITEM_DESC_OVERRIDES:
+        return ""
+    text = raw_desc
+    text = re.sub(r"\s*Set [Bb]onus:\s*.*$", "", text)
+    text = re.sub(r"\s*Special(?:\s*\([^)]*\))?:\s*.*$", "", text)
+    text = re.sub(r"\s*Stats:\s*[^.]+\.", "", text)
+    text = re.sub(r"\s*（1\.21\.2 实盘：.*?）", "", text)
+    text = re.sub(r"\s+", " ", text).strip()
+    if text in ("Zeeverse in-game item.", ""):
+        return ""
+    return text
+
+
+def _infer_equipment_slot(item_id: str, name: str, raw_gear_slots: dict[str, str]) -> str:
+    if item_id in _SLOT_OVERRIDES:
+        return _SLOT_OVERRIDES[item_id]
+    if item_id in raw_gear_slots:
+        return raw_gear_slots[item_id]
+    n = name.lower()
+    if any(w in n for w in ("mask", "hat", "plank", "the stomp")):
+        return "mask"
+    if any(w in n for w in ("top", "cape", "poncho", "jabot", "vest", "vines", "harness", "shell", "chestplate", "tunic", "shoulderpads", "ladder", "trim", "rope")):
+        return "shirt"
+    if any(w in n for w in ("bottom", "skirt", "shorts", "pants", "sack", "kilt", "legplates", "pads", "leggings", "woolies", "leaflet", "trousers", "sarong", "loincloth")):
+        return "pants"
+    if any(w in n for w in ("staff", "wand", "mace", "claw", "fang")):
+        return "weapon"
+    if any(w in n for w in ("shield", "bone", "light")):
+        return "offhand"
+    if "ring" in n:
+        return "ring"
+    if "necklace" in n or "neklace" in n:
+        return "necklace"
+    if "bag" in n:
+        return "bag"
+    return ""
+
+
 def _extract_stats_clause(raw_desc: str) -> str:
     m = re.search(r"(Stats:\s*[^.]+\.)", raw_desc)
     return m.group(1).strip() if m else ""
@@ -704,6 +968,29 @@ def _sync_live_item_desc(item_id: str, raw_desc: str, gear_data: dict) -> str:
 def export_items(source_root: Path, gear_data: dict) -> dict:
     src = source_root / "data" / "npc_kb" / "03_mechanics" / "official_items_encyclopedia.md"
     lines = src.read_text(encoding="utf-8-sig").splitlines()
+
+    slot_norm = {
+        "mask": "mask",
+        "shirt": "shirt",
+        "pants": "pants",
+        "rightHandItem": "weapon",
+        "leftHandItem": "offhand",
+        "ring": "ring",
+        "neckless": "necklace",
+    }
+    raw_gear_slots: dict[str, str] = {}
+    gear_catalog_path = source_root / "develop/sprint-0/doc/SAGE/Zee通用战斗策略/普攻拟合/技能覆盖/gear_catalog.json"
+    if gear_catalog_path.is_file():
+        raw_gear = json.loads(gear_catalog_path.read_text(encoding="utf-8"))
+        for code, row in raw_gear.items():
+            if row.get("slot"):
+                raw_gear_slots[str(code)] = slot_norm.get(row["slot"], row["slot"])
+
+    set_by_item_id: dict[str, dict] = {}
+    for s in gear_data.get("sets") or []:
+        for iid in s.get("item_ids") or []:
+            set_by_item_id[str(iid)] = s
+
     items: list[dict] = []
     cur_cat = ("other", "Other", "其他")
     categories_seen: dict[str, dict] = {}
@@ -720,9 +1007,9 @@ def export_items(source_root: Path, gear_data: dict) -> dict:
         m = ITEM_LINE.match(line.strip())
         if not m:
             continue
-        name, item_id, meta_raw, desc = (g.strip() for g in m.groups())
+        name, item_id, meta_raw, raw_desc = (g.strip() for g in m.groups())
         name = re.sub(r"\s*\(TREASURE_FRAGMENT_\d+\)", "", name).strip()
-        desc = _sync_live_item_desc(item_id, desc, gear_data)
+        desc = _sync_live_item_desc(item_id, raw_desc, gear_data)
         meta_parts = [p.strip() for p in meta_raw.split("|")]
         if len(meta_parts) >= 3:
             rarity, item_type, collection = meta_parts[0], meta_parts[1], meta_parts[2]
@@ -733,17 +1020,49 @@ def export_items(source_root: Path, gear_data: dict) -> dict:
         cat_id, cat_en, cat_zh = cur_cat
         categories_seen.setdefault(cat_id, {"id": cat_id, "en": cat_en, "zh": cat_zh, "count": 0})
         categories_seen[cat_id]["count"] += 1
-        items.append(
-            {
-                "id": item_id,
-                "name": name,
-                "rarity": rarity,
-                "type": item_type,
-                "collection": collection,
-                "category": cat_id,
-                "desc": desc,
-            }
+
+        entry: dict = {
+            "id": item_id,
+            "name": name,
+            "rarity": rarity,
+            "type": item_type,
+            "collection": collection,
+            "category": cat_id,
+            "desc": desc,
+        }
+        if item_id in _ITEM_ZH_NAMES:
+            entry["name_zh"] = _ITEM_ZH_NAMES[item_id]
+        if cat_id == "equipment":
+            slot = _infer_equipment_slot(item_id, name, raw_gear_slots)
+            if slot:
+                entry["slot"] = slot
+        stats = (
+            list(_LIVE_ITEM_STATS_OVERRIDES[item_id])
+            if item_id in _LIVE_ITEM_STATS_OVERRIDES
+            else _parse_stats_from_raw_desc(raw_desc)
         )
+        if stats:
+            entry["stats"] = stats
+        flavor = _extract_flavor_from_raw_desc(item_id, raw_desc)
+        if flavor:
+            entry["flavor"] = flavor
+        if item_id in _ITEM_SPECIAL_EFFECTS:
+            sp_en, sp_zh = _ITEM_SPECIAL_EFFECTS[item_id]
+            entry["special_en"] = sp_en
+            entry["special_zh"] = sp_zh
+        set_obj = set_by_item_id.get(item_id)
+        if set_obj:
+            entry["set_id"] = set_obj["id"]
+            entry["set_name"] = set_obj["name"]
+            entry["set_zh"] = set_obj["zh"]
+            entry["set_bonus_en"] = set_obj["effect_en"]
+            entry["set_bonus_zh"] = set_obj["effect_zh"]
+        if item_id in _ITEM_TEXT_LAG_NOTES:
+            lag_en, lag_zh = _ITEM_TEXT_LAG_NOTES[item_id]
+            entry["text_lag"] = True
+            entry["text_lag_note_en"] = lag_en
+            entry["text_lag_note_zh"] = lag_zh
+        items.append(entry)
     return {
         "verified_patch": "1.21.2",
         "verified_date": "2026-12-27",
@@ -817,7 +1136,7 @@ def export_gear() -> dict:
                 "effect_zh": "1.21.0 重做：己方 Zee 有 10% 概率闪避敌方技能（取代旧版闪避 20% 减冷却）。",
                 "text_lag": True,
                 "note_en": "In-game Chinese/English tooltip text still lagged behind the 1.21.0 rework.",
-                "note_zh": "游戏内部分文案仍显示旧版“闪避减 1 回合冷却”，实盘已按 1.21.0 生效。",
+                "note_zh": "游戏内部分文案仍显示旧版“闪避减 1 回合冷却”，当前版本已按 1.21.0 生效。",
             },
             {
                 "name": "Umbra Set",
@@ -966,8 +1285,8 @@ def export_gear() -> dict:
                 "slot": "Main Hand",
                 "slot_zh": "主手",
                 "patch": "1.21.0",
-                "effect_en": "Increases dungeon currency gains by +20% (farming focus).",
-                "effect_zh": "提升地牢货币收益 +20%，偏日常刷图配置。",
+                "effect_en": "Increases direct dungeon Spirit/VEE drops by +20% (does not boost selling relics at The Hoarder; farming focus).",
+                "effect_zh": "提升地牢直接掉落的 Spirit 收益 +20%（不叠加 The Hoarder 卖遗物价格；偏日常刷图配置）。",
             },
             {
                 "name": "The Claw",
@@ -3220,12 +3539,19 @@ def audit_consistency(payloads: dict[str, dict]) -> None:
     items_by_id = {it["id"]: it for it in payloads["items.json"]["items"]}
     zees_by_id = {z["id"]: z for z in payloads["zees.json"]["species"]}
 
-    # 1. Zero stale pre-1.21.0 rules in items.json
+    # 1. Zero stale pre-1.21.0 rules in items.json & structured stat integrity
     for it in items_by_id.values():
-        low = it["desc"].lower()
+        low = " ".join(
+            str(it.get(k) or "") for k in ("desc", "flavor", "special_en", "set_bonus_en")
+        ).lower()
         for pat in STALE_PRE_121_ITEM_PATTERNS:
             if pat in low:
                 errors.append(f"items.json #{it['id']} ({it['name']}): stale pre-1.21.0 text '{pat}'")
+        if it.get("category") == "equipment" and not it.get("slot"):
+            errors.append(f"items.json #{it['id']} ({it['name']}): equipment missing canonical slot")
+        for st in it.get("stats") or []:
+            if st.get("stat") not in ("hp", "dmg", "def", "spd", "crit") or st.get("unit") not in ("flat", "pct"):
+                errors.append(f"items.json #{it['id']} ({it['name']}): invalid structured stat {st}")
 
     # 2. All item_ids / zee_ids referenced in gear, builds, quests exist in canonical tables
     for s in payloads["gear.json"]["sets"]:
@@ -3639,6 +3965,11 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, default=DEFAULT_SOURCE)
     parser.add_argument("--out", type=Path, default=OUT_DIR)
+    parser.add_argument(
+        "--only",
+        nargs="*",
+        help="Optional subset of JSON filenames to write (e.g. items.json gear.json).",
+    )
     args = parser.parse_args()
 
     source_root = args.source.resolve()
@@ -3663,10 +3994,17 @@ def main() -> int:
     audit_sanitization(payloads)
     audit_consistency(payloads)
 
+    selected = set(args.only) if args.only else set(payloads.keys())
     args.out.mkdir(parents=True, exist_ok=True)
     for filename, data in payloads.items():
+        if filename not in selected:
+            continue
         target = args.out / filename
-        target.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        target.write_text(
+            json.dumps(data, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+            newline="\n",
+        )
         print(f"EXPORTED {target.name} ({target.stat().st_size:,} bytes)")
     print("SANITIZATION & CONSISTENCY GATES: PASSED (0 leaks, 0 stale pre-1.21.0 rules)")
     return 0

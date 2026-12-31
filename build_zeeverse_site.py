@@ -1468,13 +1468,13 @@ def items_db_page(locale: str, items_data: dict, gear_data: dict, media_manifest
 
   <section id="panel-catalog" class="portal-section" hidden>
     <div class="alert-banner info" style="margin-top:0">
-      {"ℹ️ 说明：本目录文本同步自官方物品说明，部分经过 v1.21.0 平衡重做的装备（如 Soulkeeper、Foxblossom、Uwatsi、灵魂钉头锤/盾等）请以「9 套套装与核心装备」页的实际效果为准。" if is_zh else "ℹ️ Note: Descriptions below sync from official item tooltips. For gear rebalanced in v1.21.0 (Soulkeeper, Foxblossom, Uwatsi, Mace/Shield of Souls, etc.), refer to the live-verified 'Sets & Key Gear' tab."}
+      {"ℹ️ 说明：装备属性已同步 v1.21.2 实装数值并按 Traits 逐行展示；悬停任意装备可快速预览加成，点击可进入专属详情页。" if is_zh else "ℹ️ Note: Equipment traits reflect live v1.21.2 stats line-by-line. Hover any item for quick stats, or click to open its full detail page."}
     </div>
     <div class="controls-panel">
       <div class="filter-row">
         <label class="search-field" style="max-width:24rem">
           <span class="magnifier" aria-hidden="true"></span>
-          <input id="item-search" type="search" placeholder="{"搜索英文物品名、ID 或描述…" if is_zh else "Search item name, ID, or description…"}">
+          <input id="item-search" type="search" placeholder="{"搜索中英文物品名、ID、属性或特效…" if is_zh else "Search item name, ID, stat, or effect…"}">
         </label>
         <select id="item-cat" aria-label="Category">{"".join(cat_opts)}</select>
         <select id="item-rarity" aria-label="Rarity">{"".join(rarity_opts)}</select>
@@ -1489,14 +1489,40 @@ def items_db_page(locale: str, items_data: dict, gear_data: dict, media_manifest
         <thead><tr>
           <th>{"物品名称 / ID" if is_zh else "Item Name / ID"}</th>
           <th>{"稀有度" if is_zh else "Rarity"}</th>
-          <th>{"分类" if is_zh else "Category"}</th>
-          <th>{"官方描述" if is_zh else "Official Description"}</th>
+          <th>{"分类 / 槽位" if is_zh else "Category / Slot"}</th>
+          <th>{"属性加成与特效" if is_zh else "Traits & Effects"}</th>
         </tr></thead>
         <tbody id="item-tbody"></tbody>
       </table>
     </div>
   </section>
 </div>
+<script id="page-data" type="application/json">{payload}</script>
+</main>"""
+
+
+def item_detail_page(locale: str, items_data: dict, gear_data: dict, battle_sim_data: dict, media_manifest: dict, rel_path: str) -> str:
+    is_zh = locale == "zh"
+    root = root_prefix_for(rel_path)
+    sim_eq_ids = [e["id"] for e in (battle_sim_data or {}).get("equipment") or [] if e.get("id")]
+    payload = json.dumps(
+        {
+            "items": items_data,
+            "gear": gear_data,
+            "sim_eq_ids": sim_eq_ids,
+            "media": {"items": media_manifest.get("items", {})},
+            "_root": root,
+        },
+        ensure_ascii=False,
+        separators=(",", ":"),
+    ).replace("<", r"\u003c")
+    return f"""<main class="wrap tool-page" id="main">
+<div id="item-detail-app" class="item-detail-shell">
+  <p class="status">{"正在加载物品详情…" if is_zh else "Loading item details…"}</p>
+</div>
+<noscript>
+  <div class="alert-banner">{"查看物品详情页需要启用 JavaScript。请返回 " if is_zh else "JavaScript is required to render item details. Return to "}<a href="items.html">{"装备与物品库" if is_zh else "Gear & Items DB"}</a>.</div>
+</noscript>
 <script id="page-data" type="application/json">{payload}</script>
 </main>"""
 
@@ -2520,25 +2546,32 @@ def build_global_search_index(datasets: dict, guides: dict, quest_guides: dict, 
             "search": f"{s['name']} {s['zh']} {s['effect_en']} {s['effect_zh']} {s['pieces']}",
         })
     for g in datasets["gear"]["key_items"]:
-        gear_frag = f"#{g['id']}" if g.get("id") else ""
+        key_path = f"db/item.html?id={quote(g['item_id'])}" if g.get("item_id") else f"db/items.html#{g['id']}"
         db_entries.append({
             "title_en": g["name"],
             "title_zh": f"{g['zh']} ({g['name']})",
             "sub_en": g["effect_en"],
             "sub_zh": g["effect_zh"],
             "badge": g["slot"],
-            "path": f"db/items.html{gear_frag}",
-            "search": f"{g['name']} {g['zh']} {g['effect_en']} {g['effect_zh']} {g['slot']}",
+            "path": key_path,
+            "search": f"{g['name']} {g['zh']} {g['effect_en']} {g['effect_zh']} {g['slot']} {g.get('item_id', '')}",
         })
     for it in datasets["items"]["items"]:
+        zh_title = f"{it['name_zh']} ({it['name']})" if it.get("name_zh") else it["name"]
+        sub_en = it.get("special_en") or it.get("set_bonus_en") or it["desc"]
+        sub_zh = it.get("special_zh") or it.get("set_bonus_zh") or it["desc"]
         db_entries.append({
             "title_en": it["name"],
-            "title_zh": it["name"],
-            "sub_en": f"{it['rarity']} · {it['desc']}",
-            "sub_zh": f"{it['rarity']} · {it['desc']}",
+            "title_zh": zh_title,
+            "sub_en": f"{it['rarity']} · {sub_en}",
+            "sub_zh": f"{it['rarity']} · {sub_zh}",
             "badge": f"#{it['id']}",
-            "path": f"db/items.html?q={quote(it['id'])}",
-            "search": f"{it['name']} {it['id']} {it['rarity']} {it['category']} {it['desc']}",
+            "path": f"db/item.html?id={quote(it['id'])}",
+            "search": " ".join(filter(None, [
+                it["name"], it.get("name_zh", ""), it["id"], it["rarity"], it["category"],
+                it.get("slot", ""), it.get("set_name", ""), it.get("set_zh", ""),
+                it["desc"], it.get("special_zh", ""), it.get("set_bonus_zh", ""),
+            ])),
         })
 
     for q in datasets["quests"]["quests"]:
@@ -2851,6 +2884,14 @@ def build(reports, output, embed_origin=None, media_base=None, image_base=None):
         files[rel_items] = html_page(
             locale, rel_items, f"{words['nav_items']} · {SITE_NAME}",
             items_db_page(locale, datasets["items"], datasets["gear"], datasets["media"], rel_items),
+            active_nav="items", include_tools_js=True,
+        )
+
+        rel_item = f"{prefix}db/item.html"
+        item_page_title = f"物品详情 · {SITE_NAME}" if locale == "zh" else f"Item Details · {SITE_NAME}"
+        files[rel_item] = html_page(
+            locale, rel_item, item_page_title,
+            item_detail_page(locale, datasets["items"], datasets["gear"], datasets["battle_sim"], datasets["media"], rel_item),
             active_nav="items", include_tools_js=True,
         )
 
