@@ -1426,75 +1426,88 @@ def items_db_page(locale: str, items_data: dict, gear_data: dict, media_manifest
         ensure_ascii=False,
         separators=(",", ":"),
     ).replace("<", r"\u003c")
-    cat_opts = ['<option value="all">' + ("全部分类" if is_zh else "All Categories") + "</option>"] + [
-        f'<option value="{escape(c["id"])}">{escape(c["zh"] if is_zh else c["en"])} ({c["count"]})</option>'
-        for c in items_data["categories"]
-    ]
-    rarity_order = ["Common", "Rare", "Epic", "Legendary", "Mythic"]
-    present_rarities = sorted(
-        {it["rarity"] for it in items_data["items"]},
+    eq_count = items_data.get("equipment_count") or sum(1 for it in items_data["items"] if it["category"] == "equipment")
+    props_count = items_data.get("props_count") or (items_data["count"] - eq_count)
+    n_items = items_data["count"]
+    rarity_order = ["Mythic", "Legendary", "Epic", "Rare", "Common"]
+    prop_rarities = sorted(
+        {it["rarity"] for it in items_data["items"] if it["category"] != "equipment"},
         key=lambda r: (rarity_order.index(r) if r in rarity_order else 99, r),
     )
-    rarity_opts = ['<option value="all">' + ("全部稀有度" if is_zh else "All Rarities") + "</option>"] + [
-        f'<option value="{escape(r)}">{escape(r)}</option>' for r in present_rarities
+    prop_rarity_opts = ['<option value="all">' + ("全部稀有度" if is_zh else "All Rarities") + "</option>"] + [
+        f'<option value="{escape(r)}">{escape(r)}</option>' for r in prop_rarities
     ]
-    n_items = items_data["count"]
     return f"""<main class="wrap tool-page" id="main">
 <section class="hero">
-  <div class="hero-top"><p class="kicker">Zeeverse · {"装备与全量物品库" if is_zh else "Gear Sets & Official Items DB"}</p>
+  <div class="hero-top"><p class="kicker">Zeeverse · {"套装、全装备与仓库道具图鉴" if is_zh else "Sets, All Equipment & Stash Items DB"}</p>
   <span class="patch-pill">v{CURRENT_PATCH} · {n_items} Items</span></div>
-  <h1>{f"9 大套装、1.21 核心装备与 {n_items} 官方物品速查" if is_zh else f"9 Official Sets, v1.21 Gear & {n_items} Official Items"}</h1>
-  <p class="intro">{f"集合 1.21.0 装备平衡实际效果（标出游戏内滞后文案）、萨满收藏家等级加成，以及 {n_items} 件官方目录物品精确检索。" if is_zh else f"Live v1.21.0+ set & weapon rules (flagging lagged client text), Shaman Collector Rank bonus, and searchable catalog of all {n_items} official items."}</p>
+  <h1>{"9 大套装、全品质装备筛选与仓库道具分类" if is_zh else "9 Official Sets, Tiered Equipment & Stash Items"}</h1>
+  <p class="intro">{f"按「套装」「装备（传奇 / 史诗 / 稀有 / 普通）」「其他道具（参考游戏内仓库分类）」三大独立页签浏览全量 {n_items} 件官方物品，支持按部位与属性快速筛选、悬停速览属性与点击跳转详情页。" if is_zh else f"Browse all {n_items} official items across three focused tabs: 9 Sets, Tiered Equipment (Legendary–Common with slot/stat filters), and Stash-grouped Utility Items—with instant hover previews and dedicated detail pages."}</p>
 </section>
 
 <div id="items-app">
   <div class="report-tabs" role="tablist">
-    <button type="button" role="tab" data-tab="sets" aria-selected="true">{"9 套套装与核心装备" if is_zh else "Sets & Key Gear"}</button>
-    <button type="button" role="tab" data-tab="catalog" aria-selected="false">{f"全部物品目录 ({items_data['count']})" if is_zh else f"All Items ({items_data['count']})"}</button>
+    <button type="button" role="tab" data-tab="sets" aria-selected="true">{"🛡️ 9 套官方套装" if is_zh else "🛡️ 9 Official Sets"}</button>
+    <button type="button" role="tab" data-tab="equipment" aria-selected="false">{f"⚔️ 全部装备 ({eq_count})" if is_zh else f"⚔️ Equipment ({eq_count})"}</button>
+    <button type="button" role="tab" data-tab="props" aria-selected="false">{f"📦 其他道具 ({props_count})" if is_zh else f"📦 Other Items ({props_count})"}</button>
   </div>
 
   <section id="panel-sets" class="portal-section">
     <div class="alert-banner info" style="margin-top:0">
       {"💡 平民配装与 Taming 门槛提示：Common 青铜/铁/钢装、戒指、项链与生活工具均无驯服等级（Taming）门槛；高阶装备需对应 Taming 等级（15–70 级），且升级 Taming 在 PvE 副本可为全队免费提供最高 +10% HP/DMG/DEF 加成！平民中期优先看 Bird Person 鸟人套 + The Claw + Ceremonial Shield（暗影礼仪盾）。" if is_zh else "💡 Budget Gear & Taming Rules: Common Bronze/Iron/Steel gear, rings, necklaces & tools have ZERO Taming requirement. Higher-tier gear requires Taming Lv.15–70, and leveling Taming grants up to +10% free HP/DMG/DEF across all PvE modes! Mid-game value picks: Bird Person Set + The Claw + Ceremonial Shield."}
     </div>
-    <h2>{"9 套官方套装当前效果（标出滞后文案）" if is_zh else "9 Official Equipment Sets (v1.21.0+)"}</h2>
+    <h2>{"9 套官方套装当前效果（悬停/点击单件看属性）" if is_zh else "9 Official Equipment Sets (Hover / Click Pieces for Traits)"}</h2>
     <div id="sets-grid" class="gear-grid" style="margin-top:.8rem"></div>
-    <h2 style="margin-top:2.2rem">{"1.21.0 核心武器、盾牌与特殊面具速查" if is_zh else "Key Weapons, Off-Hands & Masks (v1.21.0 Updated)"}</h2>
-    <div id="key-gear-grid" class="gear-grid" style="margin-top:.8rem"></div>
     <div class="alert-banner info" style="margin-top:1.5rem">
-      {f'🏅 <strong>萨满收藏家等级加成（Shaman Collector Rank）</strong>：持有 Genesis Mask、Land 等收藏品可同步提升战斗 XP 与 Spirit 获取，最高段位 Obsidian 可达 <strong>+100%</strong>。想查询 10 项随从生活副职业被动与对应 Zee？已迁至 <a href="zees.html#perks">Zee 全图鉴 · 随从被动 ↗</a>。' if is_zh else '🏅 <strong>Shaman Collector Rank Bonus</strong>: Holding Genesis Masks, Lands, and collectibles boosts both combat XP and Spirit gains—up to <strong>+100%</strong> at Obsidian rank. Looking for the 10 Follower Life-Skill Perks and which Zee grants each skill? Browse <a href="zees.html#perks">Zeedex · Follower Perks ↗</a>.'}
+      {f'🏅 <strong>萨满收藏家等级加成（Shaman Collector Rank）</strong>：持有 Genesis Mask、Land 等收藏品可同步提升战斗 XP 与 Spirit 获取，最高段位 Obsidian 可达 <strong>+100%</strong>。想查单件武器、面具、盾牌或按加攻/防/血筛选全部装备？切换上方 <a href="#equipment" data-jump-tab="equipment">⚔️ 全部装备 ({eq_count})</a> 页签；随从副职业被动见 <a href="zees.html#perks">Zee 全图鉴 · 随从被动 ↗</a>。' if is_zh else f'🏅 <strong>Shaman Collector Rank Bonus</strong>: Holding Genesis Masks, Lands, and collectibles boosts both combat XP and Spirit gains—up to <strong>+100%</strong> at Obsidian rank. Looking for individual weapons, masks, shields, or stat filters? Switch to <a href="#equipment" data-jump-tab="equipment">⚔️ Equipment ({eq_count})</a>; browse <a href="zees.html#perks">Zeedex · Follower Perks ↗</a> for life-skill perks.'}
     </div>
   </section>
 
-  <section id="panel-catalog" class="portal-section" hidden>
-    <div class="alert-banner info" style="margin-top:0">
-      {"ℹ️ 说明：装备属性已同步 v1.21.2 实装数值并按 Traits 逐行展示；悬停任意装备可快速预览加成，点击可进入专属详情页。" if is_zh else "ℹ️ Note: Equipment traits reflect live v1.21.2 stats line-by-line. Hover any item for quick stats, or click to open its full detail page."}
-    </div>
-    <div class="controls-panel">
+  <section id="panel-equipment" class="portal-section" hidden>
+    <div class="controls-panel gear-filter-panel">
       <div class="filter-row">
         <label class="search-field" style="max-width:24rem">
           <span class="magnifier" aria-hidden="true"></span>
-          <input id="item-search" type="search" placeholder="{"搜索中英文物品名、ID、属性或特效…" if is_zh else "Search item name, ID, stat, or effect…"}">
+          <input id="eq-search" type="search" placeholder="{"搜索装备中英文名、ID、套装或特效…" if is_zh else "Search gear name, ID, set, or passive…"}">
         </label>
-        <select id="item-cat" aria-label="Category">{"".join(cat_opts)}</select>
-        <select id="item-rarity" aria-label="Rarity">{"".join(rarity_opts)}</select>
-        <span id="item-count" class="status"></span>
+        <span id="eq-count" class="status"></span>
+        <button id="eq-reset" type="button" class="pill-btn eq-reset-btn" hidden>{"重置筛选" if is_zh else "Reset Filters"}</button>
+      </div>
+      <div class="filter-group-row">
+        <span class="filter-group-lbl">{"稀有度" if is_zh else "Rarity"}</span>
+        <div id="eq-rarity-pills" class="pill-strip" role="group" aria-label="{"按稀有度筛选" if is_zh else "Filter by rarity"}"></div>
+      </div>
+      <div class="filter-group-row">
+        <span class="filter-group-lbl">{"部位" if is_zh else "Slot"}</span>
+        <div id="eq-slot-pills" class="pill-strip" role="group" aria-label="{"按部位筛选" if is_zh else "Filter by slot"}"></div>
+      </div>
+      <div class="filter-group-row">
+        <span class="filter-group-lbl">{"属性/类别" if is_zh else "Stat Focus"}</span>
+        <div id="eq-stat-pills" class="pill-strip" role="group" aria-label="{"按属性方向筛选" if is_zh else "Filter by stat bonus"}"></div>
+      </div>
+    </div>
+    <div id="equipment-sections" class="tier-sections"></div>
+  </section>
+
+  <section id="panel-props" class="portal-section" hidden>
+    <div class="controls-panel gear-filter-panel">
+      <div class="filter-row">
+        <label class="search-field" style="max-width:24rem">
+          <span class="magnifier" aria-hidden="true"></span>
+          <input id="prop-search" type="search" placeholder="{"搜索道具名、ID 或用途描述…" if is_zh else "Search item name, ID, or usage…"}">
+        </label>
+        <select id="prop-rarity" aria-label="Rarity">{"".join(prop_rarity_opts)}</select>
+        <span id="prop-count" class="status"></span>
+      </div>
+      <div class="filter-group-row">
+        <span class="filter-group-lbl">{"仓库分类" if is_zh else "Stash Group"}</span>
+        <div id="prop-group-pills" class="pill-strip" role="group" aria-label="{"按用途分类筛选" if is_zh else "Filter by purpose"}"></div>
       </div>
     </div>
     <div id="rod-warning" class="alert-banner" hidden>
       {"⚠️ 防踩坑提醒：名字带 Wood Rod（如 Spirit Wood Rod）全部是木料合成组件，不能用来钓鱼！真正能钓鱼的是 Fishing Stick 与 Bamboo / Bronze / Iron / Steel / Enchanted Fishing Pole。" if is_zh else "⚠️ Common Trap: Items named 'Wood Rod' (e.g. Spirit Wood Rod) are crafting components, NOT fishing rods! Use Fishing Stick or Fishing Poles to fish."}
     </div>
-    <div class="table-scroll">
-      <table>
-        <thead><tr>
-          <th>{"物品名称 / ID" if is_zh else "Item Name / ID"}</th>
-          <th>{"稀有度" if is_zh else "Rarity"}</th>
-          <th>{"分类 / 槽位" if is_zh else "Category / Slot"}</th>
-          <th>{"属性加成与特效" if is_zh else "Traits & Effects"}</th>
-        </tr></thead>
-        <tbody id="item-tbody"></tbody>
-      </table>
-    </div>
+    <div id="props-sections" class="tier-sections"></div>
   </section>
 </div>
 <script id="page-data" type="application/json">{payload}</script>

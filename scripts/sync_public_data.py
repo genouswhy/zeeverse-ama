@@ -865,7 +865,82 @@ _ITEM_ZH_NAMES: dict[str, str] = {
     "100220012": "战士护腿",
     "135200010": "守望者之牙",
     "135200011": "守望者之光",
+    "100750004": "守望者弯月",
+    "103070000": "青铜面具",
+    "103070001": "青铜上衣",
+    "103070002": "青铜裤子",
+    "103070003": "铁质面具",
+    "103070004": "铁质上衣",
+    "103070005": "铁质裤子",
+    "103070006": "精钢面具",
+    "103070007": "精钢上衣",
+    "103070008": "精钢裤子",
+    "103070009": "青铜钉头锤",
+    "103070010": "青铜盾牌",
+    "103070011": "铁质钉头锤",
+    "103070013": "精钢法杖",
+    "103070014": "精钢盾牌",
 }
+
+# Wearable Bronze/Iron/Steel starter gear & Watcher's Crescent whose catalog type is "Item"
+# but belong in the Equipment tab with canonical slots.
+_EXTRA_EQUIPMENT_SLOTS: dict[str, str] = {
+    "100750004": "weapon",
+    "103070000": "mask",
+    "103070001": "shirt",
+    "103070002": "pants",
+    "103070003": "mask",
+    "103070004": "shirt",
+    "103070005": "pants",
+    "103070006": "mask",
+    "103070007": "shirt",
+    "103070008": "pants",
+    "103070009": "weapon",
+    "103070010": "offhand",
+    "103070011": "weapon",
+    "103070013": "weapon",
+    "103070014": "offhand",
+}
+
+# Stash-aligned purpose groups for non-equipment items ("Other Items" tab).
+_PROP_GROUPS_META: list[tuple[str, str, str, str]] = [
+    ("potions_food", "🧪", "药水、食物与鱼饵", "Potions, Food & Bait"),
+    ("tools", "⛏️", "采集工具与鱼竿", "Tools & Fishing Poles"),
+    ("souls_mats", "🔮", "灵魂、矿石、原木与素材", "Souls, Ores, Logs & Mats"),
+    ("farming", "🌱", "种子、农作与草药", "Seeds, Crops & Herbalism"),
+    ("eggs", "🥚", "宠物蛋与创世圣物", "Eggs & Awakening Relics"),
+    ("lootpods_relics", "🎁", "宝箱、盲盒与可售遗物", "Lootpods, Chests & Relics"),
+    ("recipes_quest", "📜", "图纸、石板与任务道具", "Recipes, Tablets & Quests"),
+    ("social_misc", "💃", "表情、代币与杂项", "Emotes, Tokens & Misc"),
+]
+
+
+def _classify_prop_group(item_id: str, cat_id: str, item_type: str, name: str, raw_desc: str) -> str:
+    if cat_id == "fish_potions":
+        return "potions_food"
+    if cat_id in ("fishing_poles", "tools"):
+        return "tools"
+    if cat_id in ("materials", "wood_components"):
+        return "souls_mats"
+    if cat_id == "farming_herbalism":
+        return "farming"
+    if cat_id == "eggs_relics":
+        return "eggs"
+    if cat_id == "recipes_keys":
+        return "recipes_quest"
+    # Sub-classify relics_misc by in-game Stash / usage purpose
+    low_name = name.lower()
+    low_type = item_type.lower()
+    if low_type == "lootpod" or "chest" in low_name or "lootpod" in low_name or "lootpod" in raw_desc.lower():
+        return "lootpods_relics"
+    if item_id.startswith("1338000") or item_id == "135200009":
+        # Hoarder sellable Relics (Chipped Mug .. Primordial Vessel, Cracked Bowl)
+        return "lootpods_relics"
+    if low_type in ("social", "victory emote"):
+        return "social_misc"
+    if any(k in low_name for k in ("broken ", "quest", "scent item", "spiritual item", "pink dye", "old pipe", "lost chaka", "odd stick")):
+        return "recipes_quest"
+    return "social_misc"
 
 _SLOT_OVERRIDES: dict[str, str] = {
     "100120001": "pants",
@@ -1018,6 +1093,8 @@ def export_items(source_root: Path, gear_data: dict) -> dict:
         else:
             rarity, item_type, collection = "Common", meta_parts[0], "Zee Items"
         cat_id, cat_en, cat_zh = cur_cat
+        if item_id in _EXTRA_EQUIPMENT_SLOTS:
+            cat_id, cat_en, cat_zh = ("equipment", "Equipment & Cosmetics", "穿戴装备与饰品")
         categories_seen.setdefault(cat_id, {"id": cat_id, "en": cat_en, "zh": cat_zh, "count": 0})
         categories_seen[cat_id]["count"] += 1
 
@@ -1033,9 +1110,11 @@ def export_items(source_root: Path, gear_data: dict) -> dict:
         if item_id in _ITEM_ZH_NAMES:
             entry["name_zh"] = _ITEM_ZH_NAMES[item_id]
         if cat_id == "equipment":
-            slot = _infer_equipment_slot(item_id, name, raw_gear_slots)
+            slot = _EXTRA_EQUIPMENT_SLOTS.get(item_id) or _infer_equipment_slot(item_id, name, raw_gear_slots)
             if slot:
                 entry["slot"] = slot
+        else:
+            entry["prop_group"] = _classify_prop_group(item_id, cat_id, item_type, name, raw_desc)
         stats = (
             list(_LIVE_ITEM_STATS_OVERRIDES[item_id])
             if item_id in _LIVE_ITEM_STATS_OVERRIDES
@@ -1063,11 +1142,26 @@ def export_items(source_root: Path, gear_data: dict) -> dict:
             entry["text_lag_note_en"] = lag_en
             entry["text_lag_note_zh"] = lag_zh
         items.append(entry)
+
+    prop_counts: dict[str, int] = {}
+    for it in items:
+        pg = it.get("prop_group")
+        if pg:
+            prop_counts[pg] = prop_counts.get(pg, 0) + 1
+    prop_groups = [
+        {"id": gid, "emoji": em, "zh": zh, "en": en, "count": prop_counts.get(gid, 0)}
+        for gid, em, zh, en in _PROP_GROUPS_META
+        if prop_counts.get(gid, 0) > 0
+    ]
+
     return {
         "verified_patch": "1.21.2",
         "verified_date": "2026-12-27",
         "count": len(items),
+        "equipment_count": sum(1 for it in items if it["category"] == "equipment"),
+        "props_count": sum(1 for it in items if it["category"] != "equipment"),
         "categories": list(categories_seen.values()),
+        "prop_groups": prop_groups,
         "items": items,
     }
 

@@ -2,6 +2,8 @@
   "verified_patch": "1.21.2",
   "verified_date": "2026-12-27",
   "count": 409,
+  "equipment_count": 167,
+  "props_count": 242,
   "categories": [
     {
       "id": "fishing_poles",
@@ -25,7 +27,7 @@
       "id": "equipment",
       "en": "Equipment & Cosmetics",
       "zh": "穿戴装备与饰品",
-      "count": 152
+      "count": 167
     },
     {
       "id": "eggs_relics",
@@ -61,7 +63,65 @@
       "id": "relics_misc",
       "en": "Chests, Relics & Emotes",
       "zh": "宝箱、遗物、表情与其他",
-      "count": 62
+      "count": 47
+    }
+  ],
+  "prop_groups": [
+    {
+      "id": "potions_food",
+      "emoji": "🧪",
+      "zh": "药水、食物与鱼饵",
+      "en": "Potions, Food & Bait",
+      "count": 51
+    },
+    {
+      "id": "tools",
+      "emoji": "⛏️",
+      "zh": "采集工具与鱼竿",
+      "en": "Tools & Fishing Poles",
+      "count": 28
+    },
+    {
+      "id": "souls_mats",
+      "emoji": "🔮",
+      "zh": "灵魂、矿石、原木与素材",
+      "en": "Souls, Ores, Logs & Mats",
+      "count": 71
+    },
+    {
+      "id": "farming",
+      "emoji": "🌱",
+      "zh": "种子、农作与草药",
+      "en": "Seeds, Crops & Herbalism",
+      "count": 15
+    },
+    {
+      "id": "eggs",
+      "emoji": "🥚",
+      "zh": "宠物蛋与创世圣物",
+      "en": "Eggs & Awakening Relics",
+      "count": 7
+    },
+    {
+      "id": "lootpods_relics",
+      "emoji": "🎁",
+      "zh": "宝箱、盲盒与可售遗物",
+      "en": "Lootpods, Chests & Relics",
+      "count": 16
+    },
+    {
+      "id": "recipes_quest",
+      "emoji": "📜",
+      "zh": "图纸、石板与任务道具",
+      "en": "Recipes, Tablets & Quests",
+      "count": 39
+    },
+    {
+      "id": "social_misc",
+      "emoji": "💃",
+      "zh": "表情、代币与杂项",
+      "en": "Emotes, Tokens & Misc",
+      "count": 15
     }
   ],
   "items": [
@@ -73,6 +133,7 @@
       "collection": "Zee Items",
       "category": "fishing_poles",
       "desc": "A fishing rod, useful for catching fish.",
+      "prop_group": "tools",
       "flavor": "A fishing rod, useful for catching fish."
     },
     {
@@ -83,6 +144,7 @@
       "collection": "Zee Items",
       "category": "fishing_poles",
       "desc": "A fishing rod, useful for catching fish.",
+      "prop_group": "tools",
       "flavor": "A fishing rod, useful for catching fish."
     },
     {
@@ -93,6 +155,7 @@
       "collection": "Zee Items",
       "category": "fishing_poles",
       "desc": "A fishing rod, useful for catching fish.",
+      "prop_group": "tools",
       "flavor": "A fishing rod, useful for catching fish."
     },
     {
@@ -103,6 +166,7 @@
       "collection": "Zee Items",
       "category": "fishing_poles",
       "desc": "A fishing rod, useful for catching fish.",
+      "prop_group": "tools",
       "flavor": "A fishing rod, useful for catching fish."
     },
     {
@@ -113,6 +177,7 @@
       "collection": "Zee Items",
       "category": "fishing_poles",
       "desc": "I can fish with this!",
+      "prop_group": "tools",
       "flavor": "I can fish with this!"
     },
     {
@@ -123,6 +188,7 @@
       "collection": "Zee Items",
       "category": "fishing_poles",
       "desc": "I can fish with this!",
+      "prop_group": "tools",
       "flavor": "I can fish with this!"
     },
     {
@@ -133,6 +199,7 @@
       "collection": "Zee Items",
       "category": "fishing_poles",
       "desc": "I can fish with this!",
+      "prop_group": "tools",
       "flavor": "I can fish with this!"
     },
     {
@@ -143,6 +210,7 @@
       "collection": "Zee Items",
       "category": "tools",
       "desc": "I can water my plants with this.",
+      "prop_group": "tools",
       "flavor": "I can water my plants with this."
     },
     {
@@ -153,6 +221,7 @@
       "collection": "Zee Items",
       "category": "tools",
       "desc": "Super efficient against weeds.",
+      "prop_group": "tools",
       "flavor": "Super efficient against weeds."
     },
     {
@@ -163,6 +232,7 @@
       "collection": "Zee Items",
       "category": "tools",
       "desc": "Provides 10% chance to receive an additional crop when harvesting.",
+      "prop_group": "tools",
       "flavor": "Provides 10% chance to receive an additional crop when harvesting."
     },
     {
@@ -173,6 +243,7 @@
       "collection": "Zee Items",
       "category": "tools",
       "desc": "Great for crushing things!",
+      "prop_group": "tools",
       "flavor": "Great for crushing things!"
     },
     {
@@ -183,6 +254,7 @@
       "collection": "Zee Items",
       "category": "tools",
       "desc": "Reliable in cutting down trees!",
+      "prop_group": "tools",
       "flavor": "Reliable in cutting down trees!"
     },
     {
@@ -193,6 +265,7 @@
       "collection": "Zee Items",
       "category": "tools",
       "desc": "Reliable in cutting down trees!",
+      "prop_group": "tools",
       "flavor": "Reliable in cutting down trees!"
     },
     {
@@ -203,6 +276,7 @@
       "collection": "Zee Items",
       "category": "tools",
       "desc": "Reliable in cutting down trees!",
+      "prop_group": "tools",
       "flavor": "Reliable in cutting down trees!"
     },
     {
@@ -213,6 +287,7 @@
       "collection": "Zee Items",
       "category": "tools",
       "desc": "Reliable in cutting down trees!",
+      "prop_group": "tools",
       "flavor": "Reliable in cutting down trees!"
     },
     {
@@ -223,6 +298,7 @@
       "collection": "Zee Items",
       "category": "tools",
       "desc": "Reliable in cutting down trees.",
+      "prop_group": "tools",
       "flavor": "Reliable in cutting down trees."
     },
     {
@@ -233,6 +309,7 @@
       "collection": "Zee Items",
       "category": "tools",
       "desc": "Reliable in cutting down trees.",
+      "prop_group": "tools",
       "flavor": "Reliable in cutting down trees."
     },
     {
@@ -243,6 +320,7 @@
       "collection": "Zee Items",
       "category": "tools",
       "desc": "Reliable in cutting down trees.",
+      "prop_group": "tools",
       "flavor": "Reliable in cutting down trees."
     },
     {
@@ -253,6 +331,7 @@
       "collection": "Zee Items",
       "category": "tools",
       "desc": "Ignites flames with ease.",
+      "prop_group": "tools",
       "flavor": "Ignites flames with ease."
     },
     {
@@ -263,6 +342,7 @@
       "collection": "Zee Items",
       "category": "tools",
       "desc": "Smashing!",
+      "prop_group": "tools",
       "flavor": "Smashing!"
     },
     {
@@ -273,6 +353,7 @@
       "collection": "Zee Items",
       "category": "tools",
       "desc": "Smashing!",
+      "prop_group": "tools",
       "flavor": "Smashing!"
     },
     {
@@ -283,6 +364,7 @@
       "collection": "Zee Items",
       "category": "tools",
       "desc": "Smashing!",
+      "prop_group": "tools",
       "flavor": "Smashing!"
     },
     {
@@ -293,6 +375,7 @@
       "collection": "Zee Items",
       "category": "tools",
       "desc": "Smashing!",
+      "prop_group": "tools",
       "flavor": "Smashing!"
     },
     {
@@ -303,6 +386,7 @@
       "collection": "Zee Items",
       "category": "tools",
       "desc": "Smashing!",
+      "prop_group": "tools",
       "flavor": "Smashing!"
     },
     {
@@ -313,6 +397,7 @@
       "collection": "Zee Items",
       "category": "tools",
       "desc": "Smashing!",
+      "prop_group": "tools",
       "flavor": "Smashing!"
     },
     {
@@ -323,6 +408,7 @@
       "collection": "Zee Items",
       "category": "tools",
       "desc": "A versatile tool!",
+      "prop_group": "tools",
       "flavor": "A versatile tool!"
     },
     {
@@ -332,7 +418,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "tools",
-      "desc": "Zeeverse in-game item."
+      "desc": "Zeeverse in-game item.",
+      "prop_group": "tools"
     },
     {
       "id": "135300098",
@@ -342,6 +429,7 @@
       "collection": "Zee Items",
       "category": "tools",
       "desc": "Good for digging!",
+      "prop_group": "tools",
       "flavor": "Good for digging!"
     },
     {
@@ -352,6 +440,7 @@
       "collection": "Zee Items",
       "category": "wood_components",
       "desc": "Something could be attached to this.",
+      "prop_group": "souls_mats",
       "flavor": "Something could be attached to this."
     },
     {
@@ -362,6 +451,7 @@
       "collection": "Zee Items",
       "category": "wood_components",
       "desc": "Something could be attached to this.",
+      "prop_group": "souls_mats",
       "flavor": "Something could be attached to this."
     },
     {
@@ -372,6 +462,7 @@
       "collection": "Zee Items",
       "category": "wood_components",
       "desc": "Something could be attached to this.",
+      "prop_group": "souls_mats",
       "flavor": "Something could be attached to this."
     },
     {
@@ -382,6 +473,7 @@
       "collection": "Zee Items",
       "category": "wood_components",
       "desc": "Something could be attached to this.",
+      "prop_group": "souls_mats",
       "flavor": "Something could be attached to this."
     },
     {
@@ -392,6 +484,7 @@
       "collection": "Zee Items",
       "category": "wood_components",
       "desc": "Something could be attached to this.",
+      "prop_group": "souls_mats",
       "flavor": "Something could be attached to this."
     },
     {
@@ -402,6 +495,7 @@
       "collection": "Zee Items",
       "category": "wood_components",
       "desc": "Something could be attached to this.",
+      "prop_group": "souls_mats",
       "flavor": "Something could be attached to this."
     },
     {
@@ -412,6 +506,7 @@
       "collection": "Zee Items",
       "category": "wood_components",
       "desc": "Something could be attached to this.",
+      "prop_group": "souls_mats",
       "flavor": "Something could be attached to this."
     },
     {
@@ -422,6 +517,7 @@
       "collection": "Zee Items",
       "category": "wood_components",
       "desc": "Something could be attached to this.",
+      "prop_group": "souls_mats",
       "flavor": "Something could be attached to this."
     },
     {
@@ -431,7 +527,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "wood_components",
-      "desc": "Zeeverse in-game item."
+      "desc": "Zeeverse in-game item.",
+      "prop_group": "souls_mats"
     },
     {
       "id": "103060012",
@@ -441,6 +538,7 @@
       "collection": "Zee Items",
       "category": "wood_components",
       "desc": "Something could be attached to this.",
+      "prop_group": "souls_mats",
       "flavor": "Something could be attached to this."
     },
     {
@@ -451,6 +549,7 @@
       "collection": "Zee Items",
       "category": "wood_components",
       "desc": "Something could be attached to this.",
+      "prop_group": "souls_mats",
       "flavor": "Something could be attached to this."
     },
     {
@@ -461,6 +560,7 @@
       "collection": "Zee Items",
       "category": "wood_components",
       "desc": "Something could be attached to this.",
+      "prop_group": "souls_mats",
       "flavor": "Something could be attached to this."
     },
     {
@@ -471,6 +571,7 @@
       "collection": "Zee Items",
       "category": "wood_components",
       "desc": "Something could be attached to this.",
+      "prop_group": "souls_mats",
       "flavor": "Something could be attached to this."
     },
     {
@@ -481,6 +582,7 @@
       "collection": "Zee Items",
       "category": "wood_components",
       "desc": "Something could be attached to this.",
+      "prop_group": "souls_mats",
       "flavor": "Something could be attached to this."
     },
     {
@@ -491,6 +593,7 @@
       "collection": "Zee Items",
       "category": "wood_components",
       "desc": "Something could be attached to this.",
+      "prop_group": "souls_mats",
       "flavor": "Something could be attached to this."
     },
     {
@@ -501,6 +604,7 @@
       "collection": "Zee Items",
       "category": "wood_components",
       "desc": "Something could be attached to this.",
+      "prop_group": "souls_mats",
       "flavor": "Something could be attached to this."
     },
     {
@@ -511,6 +615,7 @@
       "collection": "Zee Items",
       "category": "wood_components",
       "desc": "Something could be attached to this.",
+      "prop_group": "souls_mats",
       "flavor": "Something could be attached to this."
     },
     {
@@ -521,6 +626,7 @@
       "collection": "Zee Items",
       "category": "wood_components",
       "desc": "Something could be attached to this.",
+      "prop_group": "souls_mats",
       "flavor": "Something could be attached to this."
     },
     {
@@ -530,7 +636,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "wood_components",
-      "desc": "Zeeverse in-game item."
+      "desc": "Zeeverse in-game item.",
+      "prop_group": "souls_mats"
     },
     {
       "id": "100120001",
@@ -4166,6 +4273,7 @@
       "collection": "Genesis",
       "category": "eggs_relics",
       "desc": "A spark yearning for air, its fiery awakening long overdue.",
+      "prop_group": "eggs",
       "flavor": "A spark yearning for air, its fiery awakening long overdue."
     },
     {
@@ -4176,6 +4284,7 @@
       "collection": "Genesis",
       "category": "eggs_relics",
       "desc": "A glow harbored in silence, its radiant reveal long awaited.",
+      "prop_group": "eggs",
       "flavor": "A glow harbored in silence, its radiant reveal long awaited."
     },
     {
@@ -4186,6 +4295,7 @@
       "collection": "Genesis",
       "category": "eggs_relics",
       "desc": "A whisper among leaves, its grassy awakening long overdue.",
+      "prop_group": "eggs",
       "flavor": "A whisper among leaves, its grassy awakening long overdue."
     },
     {
@@ -4196,6 +4306,7 @@
       "collection": "Genesis",
       "category": "eggs_relics",
       "desc": "A shadow bound in mystery, its dark unveiling awaited.",
+      "prop_group": "eggs",
       "flavor": "A shadow bound in mystery, its dark unveiling awaited."
     },
     {
@@ -4206,6 +4317,7 @@
       "collection": "Genesis",
       "category": "eggs_relics",
       "desc": "A ripple awaiting the storm, its watery awakening long overdue.",
+      "prop_group": "eggs",
       "flavor": "A ripple awaiting the storm, its watery awakening long overdue."
     },
     {
@@ -4216,6 +4328,7 @@
       "collection": "Genesis",
       "category": "eggs_relics",
       "desc": "A cosmos in repose, its stellar awakening overdue.",
+      "prop_group": "eggs",
       "flavor": "A cosmos in repose, its stellar awakening overdue."
     },
     {
@@ -4226,6 +4339,7 @@
       "collection": "World Boss",
       "category": "eggs_relics",
       "desc": "Mulcher 世界 Boss 掉落的 1% 稀有宠物蛋，可孵化草系 Zee Moku（Lv.50 可进化为 Molko）。",
+      "prop_group": "eggs",
       "flavor": "Mulcher 世界 Boss 掉落的 1% 稀有宠物蛋，可孵化草系 Zee Moku（Lv.50 可进化为 Molko）。"
     },
     {
@@ -4235,7 +4349,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "recipes_keys",
-      "desc": "Zeeverse in-game item."
+      "desc": "Zeeverse in-game item.",
+      "prop_group": "recipes_quest"
     },
     {
       "id": "135110004",
@@ -4244,7 +4359,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "recipes_keys",
-      "desc": "Zeeverse in-game item."
+      "desc": "Zeeverse in-game item.",
+      "prop_group": "recipes_quest"
     },
     {
       "id": "135110005",
@@ -4253,7 +4369,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "recipes_keys",
-      "desc": "Zeeverse in-game item."
+      "desc": "Zeeverse in-game item.",
+      "prop_group": "recipes_quest"
     },
     {
       "id": "135110006",
@@ -4262,7 +4379,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "recipes_keys",
-      "desc": "Zeeverse in-game item."
+      "desc": "Zeeverse in-game item.",
+      "prop_group": "recipes_quest"
     },
     {
       "id": "135110007",
@@ -4271,7 +4389,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "recipes_keys",
-      "desc": "Zeeverse in-game item."
+      "desc": "Zeeverse in-game item.",
+      "prop_group": "recipes_quest"
     },
     {
       "id": "135110011",
@@ -4281,6 +4400,7 @@
       "collection": "Zee Items",
       "category": "recipes_keys",
       "desc": "A battered page showing how to craft a Decorated Bone. Falls apart after use.",
+      "prop_group": "recipes_quest",
       "flavor": "A battered page showing how to craft a Decorated Bone. Falls apart after use."
     },
     {
@@ -4291,6 +4411,7 @@
       "collection": "Zee Items",
       "category": "recipes_keys",
       "desc": "A battered page showing how to craft a Ceremonial Shield. Falls apart after use.",
+      "prop_group": "recipes_quest",
       "flavor": "A battered page showing how to craft a Ceremonial Shield. Falls apart after use."
     },
     {
@@ -4301,6 +4422,7 @@
       "collection": "Zee Items",
       "category": "recipes_keys",
       "desc": "A battered page showing how to craft a Simulacrum Umbra Mask. Falls apart after use.",
+      "prop_group": "recipes_quest",
       "flavor": "A battered page showing how to craft a Simulacrum Umbra Mask. Falls apart after use."
     },
     {
@@ -4311,6 +4433,7 @@
       "collection": "Zee Items",
       "category": "recipes_keys",
       "desc": "A battered page showing how to craft a Simulacrum Umbra Top. Falls apart after use.",
+      "prop_group": "recipes_quest",
       "flavor": "A battered page showing how to craft a Simulacrum Umbra Top. Falls apart after use."
     },
     {
@@ -4321,6 +4444,7 @@
       "collection": "Zee Items",
       "category": "recipes_keys",
       "desc": "A battered page showing how to craft a Simulacrum Umbra Bottom. Falls apart after use.",
+      "prop_group": "recipes_quest",
       "flavor": "A battered page showing how to craft a Simulacrum Umbra Bottom. Falls apart after use."
     },
     {
@@ -4331,6 +4455,7 @@
       "collection": "Zee Items",
       "category": "recipes_keys",
       "desc": "A battered page showing how to craft a Judicator’s Staff. Falls apart after use.",
+      "prop_group": "recipes_quest",
       "flavor": "A battered page showing how to craft a Judicator’s Staff. Falls apart after use."
     },
     {
@@ -4341,6 +4466,7 @@
       "collection": "Zee Items",
       "category": "recipes_keys",
       "desc": "An old tablet etched with battle runes. Consume to permanently unlock the Bloodthirst spell. The tablet is destroyed in the process.",
+      "prop_group": "recipes_quest",
       "flavor": "An old tablet etched with battle runes. Consume to permanently unlock the Bloodthirst spell. The tablet is destroyed in the process."
     },
     {
@@ -4351,6 +4477,7 @@
       "collection": "Zee Items",
       "category": "recipes_keys",
       "desc": "An old tablet marked with ritual symbols. Consume to permanently unlock the Ritual Site Teleport spell. The tablet is destroyed in the process.",
+      "prop_group": "recipes_quest",
       "flavor": "An old tablet marked with ritual symbols. Consume to permanently unlock the Ritual Site Teleport spell. The tablet is destroyed in the process."
     },
     {
@@ -4360,7 +4487,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "recipes_keys",
-      "desc": "Zeeverse in-game item."
+      "desc": "Zeeverse in-game item.",
+      "prop_group": "recipes_quest"
     },
     {
       "id": "135300071",
@@ -4369,7 +4497,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "recipes_keys",
-      "desc": "Zeeverse in-game item."
+      "desc": "Zeeverse in-game item.",
+      "prop_group": "recipes_quest"
     },
     {
       "id": "135300072",
@@ -4378,7 +4507,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "recipes_keys",
-      "desc": "Zeeverse in-game item."
+      "desc": "Zeeverse in-game item.",
+      "prop_group": "recipes_quest"
     },
     {
       "id": "135300075",
@@ -4387,7 +4517,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "recipes_keys",
-      "desc": "Zeeverse in-game item."
+      "desc": "Zeeverse in-game item.",
+      "prop_group": "recipes_quest"
     },
     {
       "id": "135300076",
@@ -4396,7 +4527,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "recipes_keys",
-      "desc": "Zeeverse in-game item."
+      "desc": "Zeeverse in-game item.",
+      "prop_group": "recipes_quest"
     },
     {
       "id": "135300077",
@@ -4405,7 +4537,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "recipes_keys",
-      "desc": "Zeeverse in-game item."
+      "desc": "Zeeverse in-game item.",
+      "prop_group": "recipes_quest"
     },
     {
       "id": "135300078",
@@ -4414,7 +4547,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "recipes_keys",
-      "desc": "Zeeverse in-game item."
+      "desc": "Zeeverse in-game item.",
+      "prop_group": "recipes_quest"
     },
     {
       "id": "135300079",
@@ -4423,7 +4557,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "recipes_keys",
-      "desc": "Zeeverse in-game item."
+      "desc": "Zeeverse in-game item.",
+      "prop_group": "recipes_quest"
     },
     {
       "id": "135300080",
@@ -4432,7 +4567,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "recipes_keys",
-      "desc": "Zeeverse in-game item."
+      "desc": "Zeeverse in-game item.",
+      "prop_group": "recipes_quest"
     },
     {
       "id": "135300081",
@@ -4441,7 +4577,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "recipes_keys",
-      "desc": "Zeeverse in-game item."
+      "desc": "Zeeverse in-game item.",
+      "prop_group": "recipes_quest"
     },
     {
       "id": "101310004",
@@ -4451,6 +4588,7 @@
       "collection": "Zee Items",
       "category": "farming_herbalism",
       "desc": "Enhances crop growth.",
+      "prop_group": "farming",
       "flavor": "Enhances crop growth."
     },
     {
@@ -4461,6 +4599,7 @@
       "collection": "Zee Items",
       "category": "farming_herbalism",
       "desc": "I should mix this in a Vial of Water.",
+      "prop_group": "farming",
       "flavor": "I should mix this in a Vial of Water."
     },
     {
@@ -4471,6 +4610,7 @@
       "collection": "Zee Items",
       "category": "farming_herbalism",
       "desc": "I should mix this in a Vial of Water.",
+      "prop_group": "farming",
       "flavor": "I should mix this in a Vial of Water."
     },
     {
@@ -4481,6 +4621,7 @@
       "collection": "Zee Items",
       "category": "farming_herbalism",
       "desc": "I should mix this in a Vial of Water.",
+      "prop_group": "farming",
       "flavor": "I should mix this in a Vial of Water."
     },
     {
@@ -4491,6 +4632,7 @@
       "collection": "Zee Items",
       "category": "farming_herbalism",
       "desc": "I should mix this in a Vial of Water.",
+      "prop_group": "farming",
       "flavor": "I should mix this in a Vial of Water."
     },
     {
@@ -4501,6 +4643,7 @@
       "collection": "Zee Items",
       "category": "farming_herbalism",
       "desc": "Warmth radiates from this crop.",
+      "prop_group": "farming",
       "flavor": "Warmth radiates from this crop."
     },
     {
@@ -4511,6 +4654,7 @@
       "collection": "Zee Items",
       "category": "farming_herbalism",
       "desc": "It is slightly cold to the touch.",
+      "prop_group": "farming",
       "flavor": "It is slightly cold to the touch."
     },
     {
@@ -4521,6 +4665,7 @@
       "collection": "Zee Items",
       "category": "farming_herbalism",
       "desc": "It does not look edible.",
+      "prop_group": "farming",
       "flavor": "It does not look edible."
     },
     {
@@ -4531,6 +4676,7 @@
       "collection": "Zee Items",
       "category": "farming_herbalism",
       "desc": "It is still moving!",
+      "prop_group": "farming",
       "flavor": "It is still moving!"
     },
     {
@@ -4541,6 +4687,7 @@
       "collection": "Zee Items",
       "category": "farming_herbalism",
       "desc": "I should plant this.",
+      "prop_group": "farming",
       "flavor": "I should plant this."
     },
     {
@@ -4551,6 +4698,7 @@
       "collection": "Zee Items",
       "category": "farming_herbalism",
       "desc": "I should plant this.",
+      "prop_group": "farming",
       "flavor": "I should plant this."
     },
     {
@@ -4561,6 +4709,7 @@
       "collection": "Zee Items",
       "category": "farming_herbalism",
       "desc": "I should plant this.",
+      "prop_group": "farming",
       "flavor": "I should plant this."
     },
     {
@@ -4571,6 +4720,7 @@
       "collection": "Zee Items",
       "category": "farming_herbalism",
       "desc": "I should plant this.",
+      "prop_group": "farming",
       "flavor": "I should plant this."
     },
     {
@@ -4580,7 +4730,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "farming_herbalism",
-      "desc": "Zeeverse in-game item."
+      "desc": "Zeeverse in-game item.",
+      "prop_group": "farming"
     },
     {
       "id": "101710032",
@@ -4589,7 +4740,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "farming_herbalism",
-      "desc": "Zeeverse in-game item."
+      "desc": "Zeeverse in-game item.",
+      "prop_group": "farming"
     },
     {
       "id": "100920000",
@@ -4599,6 +4751,7 @@
       "collection": "Zee Items",
       "category": "fish_potions",
       "desc": "This versatile bait is key for reeling in fish from any waters.",
+      "prop_group": "potions_food",
       "flavor": "This versatile bait is key for reeling in fish from any waters."
     },
     {
@@ -4609,6 +4762,7 @@
       "collection": "Zee Items",
       "category": "fish_potions",
       "desc": "Possibly edible when cooked.",
+      "prop_group": "potions_food",
       "flavor": "Possibly edible when cooked."
     },
     {
@@ -4619,6 +4773,7 @@
       "collection": "Zee Items",
       "category": "fish_potions",
       "desc": "Looks tasty! Restores 50 HP.",
+      "prop_group": "potions_food",
       "flavor": "Looks tasty! Restores 50 HP."
     },
     {
@@ -4629,6 +4784,7 @@
       "collection": "Zee Items",
       "category": "fish_potions",
       "desc": "Possibly edible when cooked.",
+      "prop_group": "potions_food",
       "flavor": "Possibly edible when cooked."
     },
     {
@@ -4639,6 +4795,7 @@
       "collection": "Zee Items",
       "category": "fish_potions",
       "desc": "Looks tasty-er! Restores 100 HP.",
+      "prop_group": "potions_food",
       "flavor": "Looks tasty-er! Restores 100 HP."
     },
     {
@@ -4649,6 +4806,7 @@
       "collection": "Zee Items",
       "category": "fish_potions",
       "desc": "Possibly edible when cooked.",
+      "prop_group": "potions_food",
       "flavor": "Possibly edible when cooked."
     },
     {
@@ -4659,6 +4817,7 @@
       "collection": "Zee Items",
       "category": "fish_potions",
       "desc": "Looks delicious! Restores 200 HP.",
+      "prop_group": "potions_food",
       "flavor": "Looks delicious! Restores 200 HP."
     },
     {
@@ -4669,6 +4828,7 @@
       "collection": "Zee Items",
       "category": "fish_potions",
       "desc": "Possibly edible when cooked. I hope.",
+      "prop_group": "potions_food",
       "flavor": "Possibly edible when cooked. I hope."
     },
     {
@@ -4679,6 +4839,7 @@
       "collection": "Zee Items",
       "category": "fish_potions",
       "desc": "Now that’s a feast! Restores 400 HP.",
+      "prop_group": "potions_food",
       "flavor": "Now that’s a feast! Restores 400 HP."
     },
     {
@@ -4689,6 +4850,7 @@
       "collection": "Zee Items",
       "category": "fish_potions",
       "desc": "Possibly edible when cooked.",
+      "prop_group": "potions_food",
       "flavor": "Possibly edible when cooked."
     },
     {
@@ -4699,6 +4861,7 @@
       "collection": "Zee Items",
       "category": "fish_potions",
       "desc": "Looks tasty! Restores 100 HP.",
+      "prop_group": "potions_food",
       "flavor": "Looks tasty! Restores 100 HP."
     },
     {
@@ -4709,6 +4872,7 @@
       "collection": "Zee Items",
       "category": "fish_potions",
       "desc": "Its subtle golden gleam brings a smile to my face.",
+      "prop_group": "potions_food",
       "flavor": "Its subtle golden gleam brings a smile to my face."
     },
     {
@@ -4719,6 +4883,7 @@
       "collection": "Zee Items",
       "category": "fish_potions",
       "desc": "Its golden-browned crust brings a smile to my face! Restores 100 HP.",
+      "prop_group": "potions_food",
       "flavor": "Its golden-browned crust brings a smile to my face! Restores 100 HP."
     },
     {
@@ -4729,6 +4894,7 @@
       "collection": "Zee Items",
       "category": "fish_potions",
       "desc": "Possibly edible when cooked.",
+      "prop_group": "potions_food",
       "flavor": "Possibly edible when cooked."
     },
     {
@@ -4739,6 +4905,7 @@
       "collection": "Zee Items",
       "category": "fish_potions",
       "desc": "Looks tastier! Restores 150 HP.",
+      "prop_group": "potions_food",
       "flavor": "Looks tastier! Restores 150 HP."
     },
     {
@@ -4749,6 +4916,7 @@
       "collection": "Zee Items",
       "category": "fish_potions",
       "desc": "Its shimmering golden scales fill me with wonder.",
+      "prop_group": "potions_food",
       "flavor": "Its shimmering golden scales fill me with wonder."
     },
     {
@@ -4759,6 +4927,7 @@
       "collection": "Zee Items",
       "category": "fish_potions",
       "desc": "Its mouth-watering golden glaze fills me with appetite! Restores 150 HP.",
+      "prop_group": "potions_food",
       "flavor": "Its mouth-watering golden glaze fills me with appetite! Restores 150 HP."
     },
     {
@@ -4769,6 +4938,7 @@
       "collection": "Zee Items",
       "category": "fish_potions",
       "desc": "Possibly edible when cooked.",
+      "prop_group": "potions_food",
       "flavor": "Possibly edible when cooked."
     },
     {
@@ -4779,6 +4949,7 @@
       "collection": "Zee Items",
       "category": "fish_potions",
       "desc": "Looks delicious! Restores 300 HP.",
+      "prop_group": "potions_food",
       "flavor": "Looks delicious! Restores 300 HP."
     },
     {
@@ -4789,6 +4960,7 @@
       "collection": "Zee Items",
       "category": "fish_potions",
       "desc": "Its brilliant golden hue inspires awe in my heart.",
+      "prop_group": "potions_food",
       "flavor": "Its brilliant golden hue inspires awe in my heart."
     },
     {
@@ -4799,6 +4971,7 @@
       "collection": "Zee Items",
       "category": "fish_potions",
       "desc": "Its richly golden skin inspires a feast-worthy craving in my heart. Restores 300 HP.",
+      "prop_group": "potions_food",
       "flavor": "Its richly golden skin inspires a feast-worthy craving in my heart. Restores 300 HP."
     },
     {
@@ -4809,6 +4982,7 @@
       "collection": "Zee Items",
       "category": "fish_potions",
       "desc": "Possibly edible when cooked.",
+      "prop_group": "potions_food",
       "flavor": "Possibly edible when cooked."
     },
     {
@@ -4819,6 +4993,7 @@
       "collection": "Zee Items",
       "category": "fish_potions",
       "desc": "Now that’s a feast! Restores 700 HP.",
+      "prop_group": "potions_food",
       "flavor": "Now that’s a feast! Restores 700 HP."
     },
     {
@@ -4829,6 +5004,7 @@
       "collection": "Zee Items",
       "category": "fish_potions",
       "desc": "Its radiant golden shine illuminates my soul.",
+      "prop_group": "potions_food",
       "flavor": "Its radiant golden shine illuminates my soul."
     },
     {
@@ -4839,6 +5015,7 @@
       "collection": "Zee Items",
       "category": "fish_potions",
       "desc": "Its glorious golden radiance tantalizes my senses with delight. Restores 700 HP.",
+      "prop_group": "potions_food",
       "flavor": "Its glorious golden radiance tantalizes my senses with delight. Restores 700 HP."
     },
     {
@@ -4848,7 +5025,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "fish_potions",
-      "desc": "Zeeverse in-game item."
+      "desc": "Zeeverse in-game item.",
+      "prop_group": "potions_food"
     },
     {
       "id": "100920028",
@@ -4857,7 +5035,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "fish_potions",
-      "desc": "Zeeverse in-game item."
+      "desc": "Zeeverse in-game item.",
+      "prop_group": "potions_food"
     },
     {
       "id": "100920029",
@@ -4866,7 +5045,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "fish_potions",
-      "desc": "Zeeverse in-game item."
+      "desc": "Zeeverse in-game item.",
+      "prop_group": "potions_food"
     },
     {
       "id": "100920030",
@@ -4875,7 +5055,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "fish_potions",
-      "desc": "Zeeverse in-game item."
+      "desc": "Zeeverse in-game item.",
+      "prop_group": "potions_food"
     },
     {
       "id": "100930000",
@@ -4884,7 +5065,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "fish_potions",
-      "desc": "Zeeverse in-game item."
+      "desc": "Zeeverse in-game item.",
+      "prop_group": "potions_food"
     },
     {
       "id": "101020001",
@@ -4894,6 +5076,7 @@
       "collection": "Zee Items",
       "category": "fish_potions",
       "desc": "Instantly replenishes 1 Energy point.",
+      "prop_group": "potions_food",
       "flavor": "Instantly replenishes 1 Energy point."
     },
     {
@@ -4904,6 +5087,7 @@
       "collection": "Zee Items",
       "category": "fish_potions",
       "desc": "I could mix a potion in here!",
+      "prop_group": "potions_food",
       "flavor": "I could mix a potion in here!"
     },
     {
@@ -4914,6 +5098,7 @@
       "collection": "Zee Items",
       "category": "fish_potions",
       "desc": "I wonder who dropped this.",
+      "prop_group": "potions_food",
       "flavor": "I wonder who dropped this."
     },
     {
@@ -4924,6 +5109,7 @@
       "collection": "Zee Items",
       "category": "fish_potions",
       "desc": "It just needs something more!",
+      "prop_group": "potions_food",
       "flavor": "It just needs something more!"
     },
     {
@@ -4934,6 +5120,7 @@
       "collection": "Zee Items",
       "category": "fish_potions",
       "desc": "It just needs something more!",
+      "prop_group": "potions_food",
       "flavor": "It just needs something more!"
     },
     {
@@ -4944,6 +5131,7 @@
       "collection": "Zee Items",
       "category": "fish_potions",
       "desc": "It just needs something more!",
+      "prop_group": "potions_food",
       "flavor": "It just needs something more!"
     },
     {
@@ -4954,6 +5142,7 @@
       "collection": "Zee Items",
       "category": "fish_potions",
       "desc": "It just needs something more!",
+      "prop_group": "potions_food",
       "flavor": "It just needs something more!"
     },
     {
@@ -4964,6 +5153,7 @@
       "collection": "Zee Items",
       "category": "fish_potions",
       "desc": "Heals diseased plants!",
+      "prop_group": "potions_food",
       "flavor": "Heals diseased plants!"
     },
     {
@@ -4974,6 +5164,7 @@
       "collection": "Zee Items",
       "category": "fish_potions",
       "desc": "Increases DEF by 12%. Decreases over time.",
+      "prop_group": "potions_food",
       "flavor": "Increases DEF by 12%. Decreases over time."
     },
     {
@@ -4984,6 +5175,7 @@
       "collection": "Zee Items",
       "category": "fish_potions",
       "desc": "Increases CRT by 12%. Decreases over time.",
+      "prop_group": "potions_food",
       "flavor": "Increases CRT by 12%. Decreases over time."
     },
     {
@@ -4994,6 +5186,7 @@
       "collection": "Zee Items",
       "category": "fish_potions",
       "desc": "Increases DMG by 12%. Decreases over time.",
+      "prop_group": "potions_food",
       "flavor": "Increases DMG by 12%. Decreases over time."
     },
     {
@@ -5004,6 +5197,7 @@
       "collection": "Zee Items",
       "category": "fish_potions",
       "desc": "Increases SPD by 12%. Decreases over time.",
+      "prop_group": "potions_food",
       "flavor": "Increases SPD by 12%. Decreases over time."
     },
     {
@@ -5014,6 +5208,7 @@
       "collection": "Zee Items",
       "category": "fish_potions",
       "desc": "I should add water to this.",
+      "prop_group": "potions_food",
       "flavor": "I should add water to this."
     },
     {
@@ -5023,7 +5218,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "fish_potions",
-      "desc": "Zeeverse in-game item."
+      "desc": "Zeeverse in-game item.",
+      "prop_group": "potions_food"
     },
     {
       "id": "101710035",
@@ -5032,7 +5228,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "fish_potions",
-      "desc": "Zeeverse in-game item."
+      "desc": "Zeeverse in-game item.",
+      "prop_group": "potions_food"
     },
     {
       "id": "135110003",
@@ -5041,7 +5238,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "fish_potions",
-      "desc": "Zeeverse in-game item."
+      "desc": "Zeeverse in-game item.",
+      "prop_group": "potions_food"
     },
     {
       "id": "135400001",
@@ -5051,6 +5249,7 @@
       "collection": "Zee Items",
       "category": "fish_potions",
       "desc": "Best picked at first light, or so they say.",
+      "prop_group": "potions_food",
       "flavor": "Best picked at first light, or so they say."
     },
     {
@@ -5061,6 +5260,7 @@
       "collection": "Zee Items",
       "category": "fish_potions",
       "desc": "Tastes like the end of a long day.",
+      "prop_group": "potions_food",
       "flavor": "Tastes like the end of a long day."
     },
     {
@@ -5071,6 +5271,7 @@
       "collection": "Zee Items",
       "category": "fish_potions",
       "desc": "Smells better than it looks. Probably tastes fine.",
+      "prop_group": "potions_food",
       "flavor": "Smells better than it looks. Probably tastes fine."
     },
     {
@@ -5081,6 +5282,7 @@
       "collection": "Zee Items",
       "category": "fish_potions",
       "desc": "Eat it. Probably fine.",
+      "prop_group": "potions_food",
       "flavor": "Eat it. Probably fine."
     },
     {
@@ -5091,6 +5293,7 @@
       "collection": "Zee Items",
       "category": "fish_potions",
       "desc": "An apple a day keeps the witchdoctor away!",
+      "prop_group": "potions_food",
       "flavor": "An apple a day keeps the witchdoctor away!"
     },
     {
@@ -5101,6 +5304,7 @@
       "collection": "Mr. Block",
       "category": "materials",
       "desc": "Essence of the desert is imbued in this gem. Used to unlock Fire-type evolution for Lapsa.",
+      "prop_group": "souls_mats",
       "flavor": "Essence of the desert is imbued in this gem. Used to unlock Fire-type evolution for Lapsa."
     },
     {
@@ -5111,6 +5315,7 @@
       "collection": "Mr. Block",
       "category": "materials",
       "desc": "Essence of the ocean is imbued in this gem. Used to unlock Water-type evolution for Lapsa.",
+      "prop_group": "souls_mats",
       "flavor": "Essence of the ocean is imbued in this gem. Used to unlock Water-type evolution for Lapsa."
     },
     {
@@ -5121,6 +5326,7 @@
       "collection": "Mr. Block",
       "category": "materials",
       "desc": "Essence of the forest is imbued in this gem. Used to unlock Grass-type evolution for Lapsa.",
+      "prop_group": "souls_mats",
       "flavor": "Essence of the forest is imbued in this gem. Used to unlock Grass-type evolution for Lapsa."
     },
     {
@@ -5131,6 +5337,7 @@
       "collection": "Mr. Block",
       "category": "materials",
       "desc": "Essence of the Sun is imbued in this gem. Used to unlock Radiant-type evolution for Lapsa.",
+      "prop_group": "souls_mats",
       "flavor": "Essence of the Sun is imbued in this gem. Used to unlock Radiant-type evolution for Lapsa."
     },
     {
@@ -5141,6 +5348,7 @@
       "collection": "Mr. Block",
       "category": "materials",
       "desc": "Essence of the Moon is imbued in this gem. Used to unlock Dark Matter-type evolution for Lapsa.",
+      "prop_group": "souls_mats",
       "flavor": "Essence of the Moon is imbued in this gem. Used to unlock Dark Matter-type evolution for Lapsa."
     },
     {
@@ -5151,6 +5359,7 @@
       "collection": "Mr. Block",
       "category": "materials",
       "desc": "Essence of the Cosmos is imbued in this gem. Used to unlock Astral-type evolution for Lapsa.",
+      "prop_group": "souls_mats",
       "flavor": "Essence of the Cosmos is imbued in this gem. Used to unlock Astral-type evolution for Lapsa."
     },
     {
@@ -5161,6 +5370,7 @@
       "collection": "Zee Items",
       "category": "materials",
       "desc": "Once a radiant yellow shell, now a shimmering dust filled with untold promise. What hidden treasures will you uncover?",
+      "prop_group": "souls_mats",
       "flavor": "Once a radiant yellow shell, now a shimmering dust filled with untold promise. What hidden treasures will you uncover?"
     },
     {
@@ -5171,6 +5381,7 @@
       "collection": "Zee Items",
       "category": "materials",
       "desc": "Transformed from a verdant shell, this green dust holds secrets of a lost forest. Unveil the gifts it gently whispers.",
+      "prop_group": "souls_mats",
       "flavor": "Transformed from a verdant shell, this green dust holds secrets of a lost forest. Unveil the gifts it gently whispers."
     },
     {
@@ -5181,6 +5392,7 @@
       "collection": "Zee Items",
       "category": "materials",
       "desc": "From a white shell to a dust of tranquility, its mysteries are serene. Discover what wonders it silently offers.",
+      "prop_group": "souls_mats",
       "flavor": "From a white shell to a dust of tranquility, its mysteries are serene. Discover what wonders it silently offers."
     },
     {
@@ -5191,6 +5403,7 @@
       "collection": "Zee Items",
       "category": "materials",
       "desc": "An earthly brown shell turned into a rich, grounding dust. Find what lies beneath its humble facade.",
+      "prop_group": "souls_mats",
       "flavor": "An earthly brown shell turned into a rich, grounding dust. Find what lies beneath its humble facade."
     },
     {
@@ -5201,6 +5414,7 @@
       "collection": "Zee Items",
       "category": "materials",
       "desc": "A fiery shell reborn as crimson dust, alive with unspoken potential. Await the surprises that are about to unfold.",
+      "prop_group": "souls_mats",
       "flavor": "A fiery shell reborn as crimson dust, alive with unspoken potential. Await the surprises that are about to unfold."
     },
     {
@@ -5211,6 +5425,7 @@
       "collection": "Zee Items",
       "category": "materials",
       "desc": "A rare teal shell now an even rarer dust, sparkling as if enchanted. Anticipate the extraordinary it is set to reveal.",
+      "prop_group": "souls_mats",
       "flavor": "A rare teal shell now an even rarer dust, sparkling as if enchanted. Anticipate the extraordinary it is set to reveal."
     },
     {
@@ -5221,6 +5436,7 @@
       "collection": "Zee Items",
       "category": "materials",
       "desc": "I wonder who dropped this.",
+      "prop_group": "souls_mats",
       "flavor": "I wonder who dropped this."
     },
     {
@@ -5231,6 +5447,7 @@
       "collection": "Zee Items",
       "category": "materials",
       "desc": "I wonder who dropped this.",
+      "prop_group": "souls_mats",
       "flavor": "I wonder who dropped this."
     },
     {
@@ -5241,6 +5458,7 @@
       "collection": "Zee Items",
       "category": "materials",
       "desc": "Vulcan probably dropped this.",
+      "prop_group": "souls_mats",
       "flavor": "Vulcan probably dropped this."
     },
     {
@@ -5251,6 +5469,7 @@
       "collection": "Zee Items",
       "category": "materials",
       "desc": "It tickles!",
+      "prop_group": "souls_mats",
       "flavor": "It tickles!"
     },
     {
@@ -5260,7 +5479,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "materials",
-      "desc": "Zeeverse in-game item."
+      "desc": "Zeeverse in-game item.",
+      "prop_group": "souls_mats"
     },
     {
       "id": "101710036",
@@ -5270,6 +5490,7 @@
       "collection": "Zee Items",
       "category": "materials",
       "desc": "A rustling heap of fallen leaves, still warm with Mulcher's presence.",
+      "prop_group": "souls_mats",
       "flavor": "A rustling heap of fallen leaves, still warm with Mulcher's presence."
     },
     {
@@ -5280,6 +5501,7 @@
       "collection": "Zee Items",
       "category": "materials",
       "desc": "Logs cut from a grown Spirit Tree.",
+      "prop_group": "souls_mats",
       "flavor": "Logs cut from a grown Spirit Tree."
     },
     {
@@ -5290,6 +5512,7 @@
       "collection": "Zee Items",
       "category": "materials",
       "desc": "Logs cut from a Prime Spirit Tree.",
+      "prop_group": "souls_mats",
       "flavor": "Logs cut from a Prime Spirit Tree."
     },
     {
@@ -5300,6 +5523,7 @@
       "collection": "Zee Items",
       "category": "materials",
       "desc": "Logs cut from a Noble Spirit Tree.",
+      "prop_group": "souls_mats",
       "flavor": "Logs cut from a Noble Spirit Tree."
     },
     {
@@ -5310,6 +5534,7 @@
       "collection": "Zee Items",
       "category": "materials",
       "desc": "Logs cut from an Elder Spirit Tree.",
+      "prop_group": "souls_mats",
       "flavor": "Logs cut from an Elder Spirit Tree."
     },
     {
@@ -5319,7 +5544,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "materials",
-      "desc": "Zeeverse in-game item."
+      "desc": "Zeeverse in-game item.",
+      "prop_group": "souls_mats"
     },
     {
       "id": "101810005",
@@ -5329,6 +5555,7 @@
       "collection": "Zee Items",
       "category": "materials",
       "desc": "Logs cut from a Frost Tree.",
+      "prop_group": "souls_mats",
       "flavor": "Logs cut from a Frost Tree."
     },
     {
@@ -5339,6 +5566,7 @@
       "collection": "Zee Items",
       "category": "materials",
       "desc": "Logs cut from a Coral Tree.",
+      "prop_group": "souls_mats",
       "flavor": "Logs cut from a Coral Tree."
     },
     {
@@ -5349,6 +5577,7 @@
       "collection": "Zee Items",
       "category": "materials",
       "desc": "Grants access to the Well of the Plains.",
+      "prop_group": "souls_mats",
       "flavor": "Grants access to the Well of the Plains."
     },
     {
@@ -5359,6 +5588,7 @@
       "collection": "Zee Items",
       "category": "materials",
       "desc": "Grants access to the Well of Mirages.",
+      "prop_group": "souls_mats",
       "flavor": "Grants access to the Well of Mirages."
     },
     {
@@ -5369,6 +5599,7 @@
       "collection": "Zee Items",
       "category": "materials",
       "desc": "Grants access to the Well of Mire.",
+      "prop_group": "souls_mats",
       "flavor": "Grants access to the Well of Mire."
     },
     {
@@ -5379,6 +5610,7 @@
       "collection": "Zee Items",
       "category": "materials",
       "desc": "Grants access to the Well of the Plains.",
+      "prop_group": "souls_mats",
       "flavor": "Grants access to the Well of the Plains."
     },
     {
@@ -5389,6 +5621,7 @@
       "collection": "Zee Items",
       "category": "materials",
       "desc": "Grants access to the Well of Mirages.",
+      "prop_group": "souls_mats",
       "flavor": "Grants access to the Well of Mirages."
     },
     {
@@ -5399,6 +5632,7 @@
       "collection": "Zee Items",
       "category": "materials",
       "desc": "Grants access to the Well of Mire.",
+      "prop_group": "souls_mats",
       "flavor": "Grants access to the Well of Mire."
     },
     {
@@ -5408,7 +5642,8 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "materials",
-      "desc": "A soul with no attunement. Defeating any Wild Zee while wearing Mask of Roots always drops 1."
+      "desc": "A soul with no attunement. Defeating any Wild Zee while wearing Mask of Roots always drops 1.",
+      "prop_group": "souls_mats"
     },
     {
       "id": "103020001",
@@ -5418,6 +5653,7 @@
       "collection": "Zee Items",
       "category": "materials",
       "desc": "Imbued with earth essence.",
+      "prop_group": "souls_mats",
       "flavor": "Imbued with earth essence."
     },
     {
@@ -5428,6 +5664,7 @@
       "collection": "Zee Items",
       "category": "materials",
       "desc": "Imbued with fire essence.",
+      "prop_group": "souls_mats",
       "flavor": "Imbued with fire essence."
     },
     {
@@ -5438,6 +5675,7 @@
       "collection": "Zee Items",
       "category": "materials",
       "desc": "Imbued with water essence.",
+      "prop_group": "souls_mats",
       "flavor": "Imbued with water essence."
     },
     {
@@ -5448,6 +5686,7 @@
       "collection": "Zee Items",
       "category": "materials",
       "desc": "Used for offensive spells.",
+      "prop_group": "souls_mats",
       "flavor": "Used for offensive spells."
     },
     {
@@ -5458,6 +5697,7 @@
       "collection": "Zee Items",
       "category": "materials",
       "desc": "Used for teleportation.",
+      "prop_group": "souls_mats",
       "flavor": "Used for teleportation."
     },
     {
@@ -5468,6 +5708,7 @@
       "collection": "Zee Items",
       "category": "materials",
       "desc": "Used for curses and transmutation.",
+      "prop_group": "souls_mats",
       "flavor": "Used for curses and transmutation."
     },
     {
@@ -5478,6 +5719,7 @@
       "collection": "Zee Items",
       "category": "materials",
       "desc": "I should refine this.",
+      "prop_group": "souls_mats",
       "flavor": "I should refine this."
     },
     {
@@ -5488,6 +5730,7 @@
       "collection": "Zee Items",
       "category": "materials",
       "desc": "I should refine this.",
+      "prop_group": "souls_mats",
       "flavor": "I should refine this."
     },
     {
@@ -5498,6 +5741,7 @@
       "collection": "Zee Items",
       "category": "materials",
       "desc": "I should refine this.",
+      "prop_group": "souls_mats",
       "flavor": "I should refine this."
     },
     {
@@ -5508,6 +5752,7 @@
       "collection": "Zee Items",
       "category": "materials",
       "desc": "Used in refining ore.",
+      "prop_group": "souls_mats",
       "flavor": "Used in refining ore."
     },
     {
@@ -5518,6 +5763,7 @@
       "collection": "Zee Items",
       "category": "materials",
       "desc": "Ready to take shape!",
+      "prop_group": "souls_mats",
       "flavor": "Ready to take shape!"
     },
     {
@@ -5528,6 +5774,7 @@
       "collection": "Zee Items",
       "category": "materials",
       "desc": "Ready to take shape!",
+      "prop_group": "souls_mats",
       "flavor": "Ready to take shape!"
     },
     {
@@ -5538,6 +5785,7 @@
       "collection": "Zee Items",
       "category": "materials",
       "desc": "Ready to take shape!",
+      "prop_group": "souls_mats",
       "flavor": "Ready to take shape!"
     },
     {
@@ -5548,6 +5796,7 @@
       "collection": "Zee Items",
       "category": "materials",
       "desc": "Good for rituals!",
+      "prop_group": "souls_mats",
       "flavor": "Good for rituals!"
     },
     {
@@ -5558,6 +5807,7 @@
       "collection": "Zee Items",
       "category": "materials",
       "desc": "Ready to take shape!",
+      "prop_group": "souls_mats",
       "flavor": "Ready to take shape!"
     },
     {
@@ -5568,6 +5818,7 @@
       "collection": "Zee Items",
       "category": "materials",
       "desc": "Ready to take shape!",
+      "prop_group": "souls_mats",
       "flavor": "Ready to take shape!"
     },
     {
@@ -5578,6 +5829,7 @@
       "collection": "Zee Items",
       "category": "materials",
       "desc": "Ready to take shape!",
+      "prop_group": "souls_mats",
       "flavor": "Ready to take shape!"
     },
     {
@@ -5588,6 +5840,7 @@
       "collection": "Zee Items",
       "category": "materials",
       "desc": "I should refine this.",
+      "prop_group": "souls_mats",
       "flavor": "I should refine this."
     },
     {
@@ -5598,6 +5851,7 @@
       "collection": "Zee Items",
       "category": "materials",
       "desc": "I should refine this.",
+      "prop_group": "souls_mats",
       "flavor": "I should refine this."
     },
     {
@@ -5608,6 +5862,7 @@
       "collection": "Zee Items",
       "category": "materials",
       "desc": "I should refine this.",
+      "prop_group": "souls_mats",
       "flavor": "I should refine this."
     },
     {
@@ -5618,6 +5873,7 @@
       "collection": "Curve: The 4th Dimension",
       "category": "relics_misc",
       "desc": "This item is part of the Curve Emote Set acquired from \"Curve: The 4th Dimension\" play2mint quest.",
+      "prop_group": "social_misc",
       "flavor": "This item is part of the Curve Emote Set acquired from \"Curve: The 4th Dimension\" play2mint quest."
     },
     {
@@ -5628,6 +5884,7 @@
       "collection": "Curve: The 4th Dimension",
       "category": "relics_misc",
       "desc": "This item is part of the Curve Emote Set acquired from \"Curve: The 4th Dimension\" play2mint quest.",
+      "prop_group": "social_misc",
       "flavor": "This item is part of the Curve Emote Set acquired from \"Curve: The 4th Dimension\" play2mint quest."
     },
     {
@@ -5638,6 +5895,7 @@
       "collection": "Curve: The 4th Dimension",
       "category": "relics_misc",
       "desc": "This item is part of the Curve Emote Set acquired from \"Curve: The 4th Dimension\" play2mint quest.",
+      "prop_group": "social_misc",
       "flavor": "This item is part of the Curve Emote Set acquired from \"Curve: The 4th Dimension\" play2mint quest."
     },
     {
@@ -5648,6 +5906,7 @@
       "collection": "Genesis",
       "category": "relics_misc",
       "desc": "Curious items lie within...",
+      "prop_group": "lootpods_relics",
       "flavor": "Curious items lie within..."
     },
     {
@@ -5658,6 +5917,7 @@
       "collection": "Genesis",
       "category": "relics_misc",
       "desc": "Curious items lie within...",
+      "prop_group": "lootpods_relics",
       "flavor": "Curious items lie within..."
     },
     {
@@ -5668,6 +5928,7 @@
       "collection": "Genesis",
       "category": "relics_misc",
       "desc": "Curious items lie within...",
+      "prop_group": "lootpods_relics",
       "flavor": "Curious items lie within..."
     },
     {
@@ -5678,6 +5939,7 @@
       "collection": "Genesis",
       "category": "relics_misc",
       "desc": "Astonishing items lie within...",
+      "prop_group": "lootpods_relics",
       "flavor": "Astonishing items lie within..."
     },
     {
@@ -5688,6 +5950,7 @@
       "collection": "Genesis",
       "category": "relics_misc",
       "desc": "This item is part of the Zeeverse Genesis collection.",
+      "prop_group": "social_misc",
       "flavor": "This item is part of the Zeeverse Genesis collection."
     },
     {
@@ -5698,6 +5961,7 @@
       "collection": "Genesis",
       "category": "relics_misc",
       "desc": "This item is part of the Zeeverse Genesis collection.",
+      "prop_group": "social_misc",
       "flavor": "This item is part of the Zeeverse Genesis collection."
     },
     {
@@ -5708,6 +5972,7 @@
       "collection": "Genesis",
       "category": "relics_misc",
       "desc": "This item is part of the Zeeverse Genesis collection.",
+      "prop_group": "social_misc",
       "flavor": "This item is part of the Zeeverse Genesis collection."
     },
     {
@@ -5718,6 +5983,7 @@
       "collection": "Genesis",
       "category": "relics_misc",
       "desc": "This item is part of the Zeeverse Genesis collection.",
+      "prop_group": "social_misc",
       "flavor": "This item is part of the Zeeverse Genesis collection."
     },
     {
@@ -5728,6 +5994,7 @@
       "collection": "Corn",
       "category": "relics_misc",
       "desc": "This item is part of the Weekly Harvest collection.",
+      "prop_group": "lootpods_relics",
       "flavor": "This item is part of the Weekly Harvest collection."
     },
     {
@@ -5738,6 +6005,7 @@
       "collection": "Zee Items",
       "category": "relics_misc",
       "desc": "Express the nature of your inner balance that led you to triumph in your spiritual conquest!",
+      "prop_group": "social_misc",
       "flavor": "Express the nature of your inner balance that led you to triumph in your spiritual conquest!"
     },
     {
@@ -5748,6 +6016,7 @@
       "collection": "Zee Items",
       "category": "relics_misc",
       "desc": "Express the nature of your inner balance that led you to triumph in your spiritual conquest!",
+      "prop_group": "social_misc",
       "flavor": "Express the nature of your inner balance that led you to triumph in your spiritual conquest!"
     },
     {
@@ -5758,6 +6027,7 @@
       "collection": "Zee Items",
       "category": "relics_misc",
       "desc": "Express the nature of your inner balance that led you to triumph in your spiritual conquest!",
+      "prop_group": "social_misc",
       "flavor": "Express the nature of your inner balance that led you to triumph in your spiritual conquest!"
     },
     {
@@ -5768,6 +6038,7 @@
       "collection": "Zee Items",
       "category": "relics_misc",
       "desc": "Express the nature of your inner balance that led you to triumph in your spiritual conquest!",
+      "prop_group": "social_misc",
       "flavor": "Express the nature of your inner balance that led you to triumph in your spiritual conquest!"
     },
     {
@@ -5776,8 +6047,10 @@
       "rarity": "Legendary",
       "type": "Item",
       "collection": "Zee Items",
-      "category": "relics_misc",
+      "category": "equipment",
       "desc": "For one to cut the path ahead.",
+      "name_zh": "守望者弯月",
+      "slot": "weapon",
       "flavor": "For one to cut the path ahead."
     },
     {
@@ -5788,6 +6061,7 @@
       "collection": "Zee Items",
       "category": "relics_misc",
       "desc": "Heist Token",
+      "prop_group": "social_misc",
       "flavor": "Heist Token"
     },
     {
@@ -5798,6 +6072,7 @@
       "collection": "Zee Items",
       "category": "relics_misc",
       "desc": "Proves your triumphant conquest of the forge, a testament to your unwavering strength and mastery over challenges, a symbol of victory forged in fire.",
+      "prop_group": "social_misc",
       "flavor": "Proves your triumphant conquest of the forge, a testament to your unwavering strength and mastery over challenges, a symbol of victory forged in fire."
     },
     {
@@ -5808,6 +6083,7 @@
       "collection": "Mr. Block",
       "category": "relics_misc",
       "desc": "Mr. Block’s Chest of Wondrous Oddities, filled with peculiar artifacts, whispers tales of his extensive travels across the Zeeverse.",
+      "prop_group": "lootpods_relics",
       "flavor": "Mr. Block’s Chest of Wondrous Oddities, filled with peculiar artifacts, whispers tales of his extensive travels across the Zeeverse."
     },
     {
@@ -5818,6 +6094,7 @@
       "collection": "Zee Items",
       "category": "relics_misc",
       "desc": "Puffer is a decentralized native liquid restaking protocol (nLRP) built on Eigenlayer.",
+      "prop_group": "social_misc",
       "flavor": "Puffer is a decentralized native liquid restaking protocol (nLRP) built on Eigenlayer."
     },
     {
@@ -5826,8 +6103,10 @@
       "rarity": "Common",
       "type": "Item",
       "collection": "Zee Items",
-      "category": "relics_misc",
+      "category": "equipment",
       "desc": "Better than nothing!",
+      "name_zh": "青铜面具",
+      "slot": "mask",
       "flavor": "Better than nothing!"
     },
     {
@@ -5836,8 +6115,10 @@
       "rarity": "Common",
       "type": "Item",
       "collection": "Zee Items",
-      "category": "relics_misc",
+      "category": "equipment",
       "desc": "Better than nothing!",
+      "name_zh": "青铜上衣",
+      "slot": "shirt",
       "flavor": "Better than nothing!"
     },
     {
@@ -5846,8 +6127,10 @@
       "rarity": "Common",
       "type": "Item",
       "collection": "Zee Items",
-      "category": "relics_misc",
+      "category": "equipment",
       "desc": "Better than nothing!",
+      "name_zh": "青铜裤子",
+      "slot": "pants",
       "flavor": "Better than nothing!"
     },
     {
@@ -5856,8 +6139,10 @@
       "rarity": "Common",
       "type": "Item",
       "collection": "Zee Items",
-      "category": "relics_misc",
+      "category": "equipment",
       "desc": "At least it’s not bronze!",
+      "name_zh": "铁质面具",
+      "slot": "mask",
       "flavor": "At least it’s not bronze!"
     },
     {
@@ -5866,8 +6151,10 @@
       "rarity": "Common",
       "type": "Item",
       "collection": "Zee Items",
-      "category": "relics_misc",
+      "category": "equipment",
       "desc": "At least it’s not bronze!",
+      "name_zh": "铁质上衣",
+      "slot": "shirt",
       "flavor": "At least it’s not bronze!"
     },
     {
@@ -5876,8 +6163,10 @@
       "rarity": "Common",
       "type": "Item",
       "collection": "Zee Items",
-      "category": "relics_misc",
+      "category": "equipment",
       "desc": "At least it’s not bronze!",
+      "name_zh": "铁质裤子",
+      "slot": "pants",
       "flavor": "At least it’s not bronze!"
     },
     {
@@ -5886,8 +6175,10 @@
       "rarity": "Common",
       "type": "Item",
       "collection": "Zee Items",
-      "category": "relics_misc",
+      "category": "equipment",
       "desc": "A sturdy mask.",
+      "name_zh": "精钢面具",
+      "slot": "mask",
       "flavor": "A sturdy mask."
     },
     {
@@ -5896,8 +6187,10 @@
       "rarity": "Common",
       "type": "Item",
       "collection": "Zee Items",
-      "category": "relics_misc",
+      "category": "equipment",
       "desc": "Some fine protection!",
+      "name_zh": "精钢上衣",
+      "slot": "shirt",
       "flavor": "Some fine protection!"
     },
     {
@@ -5906,8 +6199,10 @@
       "rarity": "Common",
       "type": "Item",
       "collection": "Zee Items",
-      "category": "relics_misc",
+      "category": "equipment",
       "desc": "Some fine protection!",
+      "name_zh": "精钢裤子",
+      "slot": "pants",
       "flavor": "Some fine protection!"
     },
     {
@@ -5916,8 +6211,10 @@
       "rarity": "Common",
       "type": "Item",
       "collection": "Zee Items",
-      "category": "relics_misc",
+      "category": "equipment",
       "desc": "A spiky mace.",
+      "name_zh": "青铜钉头锤",
+      "slot": "weapon",
       "flavor": "A spiky mace."
     },
     {
@@ -5926,8 +6223,10 @@
       "rarity": "Common",
       "type": "Item",
       "collection": "Zee Items",
-      "category": "relics_misc",
+      "category": "equipment",
       "desc": "Should survive a hit or two.",
+      "name_zh": "青铜盾牌",
+      "slot": "offhand",
       "flavor": "Should survive a hit or two."
     },
     {
@@ -5936,8 +6235,10 @@
       "rarity": "Common",
       "type": "Item",
       "collection": "Zee Items",
-      "category": "relics_misc",
+      "category": "equipment",
       "desc": "A blunt mace.",
+      "name_zh": "铁质钉头锤",
+      "slot": "weapon",
       "flavor": "A blunt mace."
     },
     {
@@ -5946,8 +6247,10 @@
       "rarity": "Common",
       "type": "Item",
       "collection": "Zee Items",
-      "category": "relics_misc",
+      "category": "equipment",
       "desc": "A blunt mace.",
+      "name_zh": "精钢法杖",
+      "slot": "weapon",
       "flavor": "A blunt mace."
     },
     {
@@ -5956,8 +6259,10 @@
       "rarity": "Common",
       "type": "Item",
       "collection": "Zee Items",
-      "category": "relics_misc",
+      "category": "equipment",
       "desc": "A sturdy shield.",
+      "name_zh": "精钢盾牌",
+      "slot": "offhand",
       "flavor": "A sturdy shield."
     },
     {
@@ -5968,6 +6273,7 @@
       "collection": "Zee Items",
       "category": "relics_misc",
       "desc": "Arcane token with gilded edges and a verdant core, featuring the Triadic Nexus and All-Seeing Visage, this coin embodies the esoteric mysteries and clandestine wisdom of ancient password keepers.",
+      "prop_group": "social_misc",
       "flavor": "Arcane token with gilded edges and a verdant core, featuring the Triadic Nexus and All-Seeing Visage, this coin embodies the esoteric mysteries and clandestine wisdom of ancient password keepers."
     },
     {
@@ -5977,7 +6283,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "relics_misc",
-      "desc": "Zeeverse in-game item."
+      "desc": "Zeeverse in-game item.",
+      "prop_group": "recipes_quest"
     },
     {
       "id": "133800000",
@@ -5986,7 +6293,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "relics_misc",
-      "desc": "Zeeverse in-game item."
+      "desc": "Zeeverse in-game item.",
+      "prop_group": "lootpods_relics"
     },
     {
       "id": "133800001",
@@ -5995,7 +6303,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "relics_misc",
-      "desc": "Zeeverse in-game item."
+      "desc": "Zeeverse in-game item.",
+      "prop_group": "lootpods_relics"
     },
     {
       "id": "133800002",
@@ -6004,7 +6313,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "relics_misc",
-      "desc": "Zeeverse in-game item."
+      "desc": "Zeeverse in-game item.",
+      "prop_group": "lootpods_relics"
     },
     {
       "id": "133800003",
@@ -6013,7 +6323,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "relics_misc",
-      "desc": "Zeeverse in-game item."
+      "desc": "Zeeverse in-game item.",
+      "prop_group": "lootpods_relics"
     },
     {
       "id": "133800004",
@@ -6022,7 +6333,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "relics_misc",
-      "desc": "Zeeverse in-game item."
+      "desc": "Zeeverse in-game item.",
+      "prop_group": "lootpods_relics"
     },
     {
       "id": "133800005",
@@ -6031,7 +6343,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "relics_misc",
-      "desc": "Zeeverse in-game item."
+      "desc": "Zeeverse in-game item.",
+      "prop_group": "lootpods_relics"
     },
     {
       "id": "133800006",
@@ -6040,7 +6353,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "relics_misc",
-      "desc": "Zeeverse in-game item."
+      "desc": "Zeeverse in-game item.",
+      "prop_group": "lootpods_relics"
     },
     {
       "id": "133800007",
@@ -6049,7 +6363,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "relics_misc",
-      "desc": "Zeeverse in-game item."
+      "desc": "Zeeverse in-game item.",
+      "prop_group": "lootpods_relics"
     },
     {
       "id": "134000000",
@@ -6058,7 +6373,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "relics_misc",
-      "desc": "Zeeverse in-game item."
+      "desc": "Zeeverse in-game item.",
+      "prop_group": "recipes_quest"
     },
     {
       "id": "134000001",
@@ -6067,7 +6383,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "relics_misc",
-      "desc": "Zeeverse in-game item."
+      "desc": "Zeeverse in-game item.",
+      "prop_group": "recipes_quest"
     },
     {
       "id": "134000002",
@@ -6076,7 +6393,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "relics_misc",
-      "desc": "Zeeverse in-game item."
+      "desc": "Zeeverse in-game item.",
+      "prop_group": "recipes_quest"
     },
     {
       "id": "134000003",
@@ -6085,7 +6403,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "relics_misc",
-      "desc": "Zeeverse in-game item."
+      "desc": "Zeeverse in-game item.",
+      "prop_group": "recipes_quest"
     },
     {
       "id": "135000000",
@@ -6094,7 +6413,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "relics_misc",
-      "desc": "Zeeverse in-game item."
+      "desc": "Zeeverse in-game item.",
+      "prop_group": "recipes_quest"
     },
     {
       "id": "135100000",
@@ -6103,7 +6423,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "relics_misc",
-      "desc": "Zeeverse in-game item."
+      "desc": "Zeeverse in-game item.",
+      "prop_group": "recipes_quest"
     },
     {
       "id": "135100001",
@@ -6112,7 +6433,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "relics_misc",
-      "desc": "Zeeverse in-game item."
+      "desc": "Zeeverse in-game item.",
+      "prop_group": "recipes_quest"
     },
     {
       "id": "135110002",
@@ -6121,7 +6443,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "relics_misc",
-      "desc": "Zeeverse in-game item."
+      "desc": "Zeeverse in-game item.",
+      "prop_group": "recipes_quest"
     },
     {
       "id": "135200002",
@@ -6130,7 +6453,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "relics_misc",
-      "desc": "Zeeverse in-game item."
+      "desc": "Zeeverse in-game item.",
+      "prop_group": "recipes_quest"
     },
     {
       "id": "135200006",
@@ -6140,6 +6464,7 @@
       "collection": "Zee Items",
       "category": "relics_misc",
       "desc": "lootpod",
+      "prop_group": "lootpods_relics",
       "flavor": "lootpod"
     },
     {
@@ -6149,7 +6474,8 @@
       "type": "Item",
       "collection": "Zee Items",
       "category": "relics_misc",
-      "desc": "Zeeverse in-game item."
+      "desc": "Zeeverse in-game item.",
+      "prop_group": "lootpods_relics"
     },
     {
       "id": "135300082",
@@ -6159,6 +6485,7 @@
       "collection": "Zee Items",
       "category": "relics_misc",
       "desc": "Looks fixable",
+      "prop_group": "recipes_quest",
       "flavor": "Looks fixable"
     },
     {
@@ -6169,6 +6496,7 @@
       "collection": "Zee Items",
       "category": "relics_misc",
       "desc": "Looks fixable",
+      "prop_group": "recipes_quest",
       "flavor": "Looks fixable"
     },
     {
@@ -6179,6 +6507,7 @@
       "collection": "Zee Items",
       "category": "relics_misc",
       "desc": "Looks fixable",
+      "prop_group": "recipes_quest",
       "flavor": "Looks fixable"
     },
     {
@@ -6189,6 +6518,7 @@
       "collection": "Zee Items",
       "category": "relics_misc",
       "desc": "Looks fixable",
+      "prop_group": "recipes_quest",
       "flavor": "Looks fixable"
     },
     {
@@ -6199,6 +6529,7 @@
       "collection": "Zee Items",
       "category": "relics_misc",
       "desc": "Looks fixable",
+      "prop_group": "recipes_quest",
       "flavor": "Looks fixable"
     },
     {
@@ -6209,6 +6540,7 @@
       "collection": "Zee Items",
       "category": "relics_misc",
       "desc": "Could make a campfire out of this.",
+      "prop_group": "recipes_quest",
       "flavor": "Could make a campfire out of this."
     }
   ]

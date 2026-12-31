@@ -800,11 +800,17 @@
   }
 
   /* ============================================================
-   * 2. GEAR SETS, 408 OFFICIAL ITEMS & ITEM DETAIL PAGE
+   * 2. SETS, TIERED EQUIPMENT, STASH PROPS & ITEM DETAIL PAGE
    * ============================================================ */
   const itemsApp = document.getElementById("items-app");
   const itemDetailApp = document.getElementById("item-detail-app");
   if ((itemsApp || itemDetailApp) && DATA.items && DATA.gear) {
+    const setChildren = (node, list) => {
+      if (!node) return;
+      const arr = (Array.isArray(list) ? list : [list]).filter((x) => x != null && x !== false);
+      node.replaceChildren(...arr);
+    };
+
     const TRAIT_META = {
       hp: { emoji: "❤️", zh: "生命值", en: "HP" },
       dmg: { emoji: "⚔️", zh: "攻击力", en: "DMG" },
@@ -813,20 +819,37 @@
       crit: { emoji: "🎯", zh: "暴击率", en: "Crit Chance" },
     };
     const SLOT_META = {
-      mask: { emoji: "🎭", zh: "面具", en: "Mask" },
-      shirt: { emoji: "👕", zh: "上衣", en: "Top" },
-      pants: { emoji: "👖", zh: "裤子", en: "Bottoms" },
-      weapon: { emoji: "⚔️", zh: "主手", en: "Main Hand" },
-      offhand: { emoji: "🛡️", zh: "副手", en: "Off-Hand" },
-      ring: { emoji: "💍", zh: "戒指", en: "Ring" },
-      necklace: { emoji: "📿", zh: "项链", en: "Necklace" },
-      bag: { emoji: "🎒", zh: "背包", en: "Bag" },
+      mask: { emoji: "🎭", zh: "面具", en: "Mask", order: 2 },
+      shirt: { emoji: "👕", zh: "上衣", en: "Top", order: 3 },
+      pants: { emoji: "👖", zh: "裤子", en: "Bottoms", order: 4 },
+      weapon: { emoji: "⚔️", zh: "主手", en: "Main Hand", order: 0 },
+      offhand: { emoji: "🛡️", zh: "副手", en: "Off-Hand", order: 1 },
+      ring: { emoji: "💍", zh: "戒指", en: "Ring", order: 5 },
+      necklace: { emoji: "📿", zh: "项链", en: "Necklace", order: 6 },
+      bag: { emoji: "🎒", zh: "背包", en: "Bag", order: 7 },
     };
+    const RARITY_TIERS = [
+      { id: "Legendary", emoji: "🌟", zh: "传奇装备 · Legendary", en: "Legendary Equipment" },
+      { id: "Epic", emoji: "💜", zh: "史诗装备 · Epic", en: "Epic Equipment" },
+      { id: "Rare", emoji: "💙", zh: "稀有装备 · Rare", en: "Rare Equipment" },
+      { id: "Common", emoji: "⚪", zh: "普通装备 · Common", en: "Common Equipment" },
+    ];
+    const STAT_FOCUS_OPTIONS = [
+      { id: "dmg", zh: "⚔️ 加攻击", en: "⚔️ +DMG" },
+      { id: "def", zh: "🛡️ 加防御", en: "🛡️ +DEF" },
+      { id: "hp", zh: "❤️ 加血量", en: "❤️ +HP" },
+      { id: "spd", zh: "⚡ 加速度", en: "⚡ +SPD" },
+      { id: "crit", zh: "🎯 加暴击", en: "🎯 +CRIT" },
+      { id: "special", zh: "✨ 带特效", en: "✨ Special" },
+      { id: "set", zh: "🧩 套装单件", en: "🧩 Set Piece" },
+    ];
 
     const itemsById = Object.fromEntries(DATA.items.items.map((it) => [String(it.id), it]));
     const setsById = Object.fromEntries((DATA.gear.sets || []).map((s) => [s.id, s]));
     const keyItemById = Object.fromEntries((DATA.gear.key_items || []).map((g) => [String(g.item_id), g]));
     const catLabels = Object.fromEntries(DATA.items.categories.map((c) => [c.id, isZh ? c.zh : c.en]));
+    const propGroups = Array.isArray(DATA.items.prop_groups) ? DATA.items.prop_groups : [];
+    const propGroupById = Object.fromEntries(propGroups.map((g) => [g.id, g]));
 
     const itemDetailHref = (id) => `item.html?id=${encodeURIComponent(String(id))}`;
     const itemDisplayName = (it) => (isZh && it.name_zh ? `${it.name_zh} · ${it.name}` : it.name);
@@ -841,6 +864,8 @@
       const sign = st.value > 0 ? "+" : "";
       return `${sign}${st.value}${st.unit === "pct" ? "%" : ""}`;
     };
+    const hasPositiveStat = (it, statKey) =>
+      Array.isArray(it.stats) && it.stats.some((st) => st.stat === statKey && Number(st.value) > 0);
 
     const renderTraitList = (stats, cls = "") => {
       if (!Array.isArray(stats) || !stats.length) return null;
@@ -937,12 +962,16 @@
       activeTrigger = anchor;
       const src = itemImg(it.id);
       const setObj = it.set_id ? setsById[it.set_id] : null;
+      const pg = it.prop_group ? propGroupById[it.prop_group] : null;
       const traitsNode = renderTraitList(it.stats, "compact");
       const specialNode = renderSpecialBox(it, true);
       const setNode = setObj ? renderSetBonusBox(setObj, true) : null;
+      const fallbackText = it.category === "equipment"
+        ? (isZh ? "无基础面板加成（功能 / 特效 / 外观装）" : "No base stat modifiers")
+        : (it.flavor || it.desc || "");
 
       tipEl.className = `item-hover-card rarity-frame-${it.rarity || "Common"}`;
-      tipEl.replaceChildren(
+      setChildren(tipEl, [
         el("div", { class: "hover-card-head" }, [
           src ? el("img", { class: `item-icon sm rarity-ring-${it.rarity}`, src, alt: it.name, width: "38", height: "38" }) : null,
           el("div", { class: "hover-card-titles" }, [
@@ -951,6 +980,7 @@
             el("div", { class: "hover-card-meta" }, [
               el("span", { class: `rarity-pill rarity-${it.rarity}`, text: it.rarity }),
               it.slot ? el("span", { class: "slot-pill", text: slotLabel(it.slot) }) : null,
+              !it.slot && pg ? el("span", { class: "slot-pill", text: `${pg.emoji} ${isZh ? pg.zh : pg.en}` }) : null,
             ]),
           ]),
         ]),
@@ -959,16 +989,11 @@
               el("div", { class: "hover-card-sec-lbl", text: isZh ? "属性加成 · Traits" : "Traits" }),
               traitsNode,
             ])
-          : el("p", {
-              class: "hover-card-empty",
-              text: it.category === "equipment"
-                ? (isZh ? "无基础面板加成（功能 / 特效 / 外观装）" : "No base stat modifiers")
-                : (it.flavor || it.desc || ""),
-            }),
+          : (fallbackText ? el("p", { class: "hover-card-empty", text: fallbackText }) : null),
         specialNode,
         setNode,
-        el("div", { class: "hover-card-foot", text: isZh ? "点击查看完整详情页 →" : "Click to open full detail page →" })
-      );
+        el("div", { class: "hover-card-foot", text: isZh ? "点击查看完整详情页 →" : "Click to open full detail page →" }),
+      ]);
       tipEl.hidden = false;
       positionTooltip(anchor);
     };
@@ -1003,31 +1028,41 @@
       if (e.key === "Escape") hideTooltip();
     });
 
-    /* --- 2A. SETS & 408 ITEMS PAGE (db/items.html) --- */
+    /* --- 2A. 3-TAB SETS / TIERED EQUIPMENT / STASH PROPS PAGE (db/items.html) --- */
     if (itemsApp) {
       const tabButtons = Array.from(itemsApp.querySelectorAll("[data-tab]"));
       const tabPanels = {
         sets: document.getElementById("panel-sets"),
-        catalog: document.getElementById("panel-catalog"),
+        equipment: document.getElementById("panel-equipment"),
+        props: document.getElementById("panel-props"),
       };
       const showTab = (name) => {
+        const target = tabPanels[name] ? name : "sets";
         hideTooltip();
-        for (const b of tabButtons) b.setAttribute("aria-selected", String(b.dataset.tab === name));
-        for (const [k, p] of Object.entries(tabPanels)) if (p) p.hidden = k !== name;
+        for (const b of tabButtons) b.setAttribute("aria-selected", String(b.dataset.tab === target));
+        for (const [k, p] of Object.entries(tabPanels)) if (p) p.hidden = k !== target;
       };
       tabButtons.forEach((b) => b.addEventListener("click", () => showTab(b.dataset.tab)));
-
-      const params = new URLSearchParams(location.search);
-      if (params.get("q") || location.hash === "#catalog") showTab("catalog");
+      itemsApp.addEventListener("click", (e) => {
+        const jump = e.target.closest("[data-jump-tab]");
+        if (!jump) return;
+        e.preventDefault();
+        showTab(jump.dataset.jumpTab);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
 
       const normSearch = (s) =>
         String(s || "").normalize("NFKC").replace(/[‘’]/g, "'").replace(/[–—]/g, "-").replace(/\s+/g, " ").trim().toLowerCase();
 
-      // Render 9 Official Sets (clickable + hoverable pieces, emoji trait rows, bottom set bonus)
+      const allEquipment = DATA.items.items.filter((it) => it.category === "equipment");
+      const allProps = DATA.items.items.filter((it) => it.category !== "equipment");
+
+      // ---- TAB 1: 9 OFFICIAL SETS ----
       const setsGrid = document.getElementById("sets-grid");
       if (setsGrid) {
-        setsGrid.replaceChildren(
-          ...DATA.gear.sets.map((s) => {
+        setChildren(
+          setsGrid,
+          DATA.gear.sets.map((s) => {
             const pieces = (s.item_ids || []).map((iid) => itemsById[String(iid)]).filter(Boolean);
             const pieceChips = pieces.map((it) => {
               const src = itemImg(it.id);
@@ -1043,7 +1078,6 @@
               ]);
             });
 
-            // Check if all pieces share uniform stats (e.g. Pacha, Uwatsi, Ullumi, Umbra, Foxblossom)
             const nonEmptyStats = pieces.filter((p) => Array.isArray(p.stats) && p.stats.length > 0);
             const uniformStats =
               pieces.length > 0 &&
@@ -1095,163 +1129,431 @@
         );
       }
 
-      // Render Key Weapons, Off-Hands & Masks (clickable + hoverable, emoji trait lines, bottom legendary effect!)
-      const keyGearGrid = document.getElementById("key-gear-grid");
-      if (keyGearGrid) {
-        keyGearGrid.replaceChildren(
-          ...DATA.gear.key_items.map((g) => {
-            const it = g.item_id ? itemsById[String(g.item_id)] : null;
-            const src = g.item_id ? itemImg(g.item_id) : "";
-            const href = g.item_id ? itemDetailHref(g.item_id) : "#";
-            const rarity = it?.rarity || "Legendary";
-            const traitsNode = it?.stats?.length ? renderTraitList(it.stats, "card-compact") : null;
-            const specialNode = it ? renderSpecialBox(it, false) : null;
+      // ---- TAB 2: ALL EQUIPMENT GROUPED BY RARITY + MULTI-FILTER ----
+      const eqSearch = document.getElementById("eq-search");
+      const eqCount = document.getElementById("eq-count");
+      const eqReset = document.getElementById("eq-reset");
+      const eqRarityHost = document.getElementById("eq-rarity-pills");
+      const eqSlotHost = document.getElementById("eq-slot-pills");
+      const eqStatHost = document.getElementById("eq-stat-pills");
+      const eqSections = document.getElementById("equipment-sections");
 
-            return el("article", { class: `gear-card key-gear-card rarity-accent-${rarity}`, id: g.id || undefined }, [
-              el("div", { class: "gear-card-head" }, [
-                src
-                  ? el("a", {
-                      class: `gear-icon-link rarity-chip-${rarity}`,
-                      href,
-                      "data-item-id": g.item_id,
-                      "aria-label": isZh ? `${g.zh} · ${g.name}` : g.name,
-                    }, el("img", { class: "item-icon lg", src, alt: g.name, width: "54", height: "54", loading: "lazy" }))
-                  : null,
-                el("div", { class: "gear-head-main" }, [
-                  el("h3", {}, [
-                    el("a", {
-                      class: `gear-title-link rarity-${rarity}`,
-                      href,
-                      "data-item-id": g.item_id,
-                      text: isZh ? `${g.zh} · ${g.name}` : g.name,
-                    }),
-                  ]),
-                  el("div", { class: "gear-badge-row" }, [
-                    el("span", { class: `rarity-pill rarity-${rarity}`, text: rarity }),
-                    el("span", { class: "badge badge-mono", text: it?.slot ? slotLabel(it.slot) : (isZh ? g.slot_zh : g.slot) }),
-                    el("span", { class: "badge badge-verified", text: `v${g.patch}` }),
-                    el("a", { class: "gear-detail-cta", href, text: isZh ? "详情 →" : "Details →" }),
-                  ]),
-                ]),
-              ]),
-              traitsNode
-                ? el("div", { class: "gear-traits-block" }, [
-                    el("div", { class: "gear-traits-lbl", text: isZh ? "属性加成 · Traits" : "Traits" }),
-                    traitsNode,
-                  ])
-                : el("p", {
-                    class: "gear-zero-stats",
-                    text: isZh ? "无基础属性加成（纯传奇特效装备）" : "No base stat modifiers (pure passive gear)",
-                  }),
-              el("div", { class: "gear-card-bottom" }, [
-                specialNode || el("p", { class: "gear-note-muted", text: isZh ? g.effect_zh : g.effect_en }),
-              ]),
-            ]);
-          })
-        );
-      }
+      const eqState = {
+        q: "",
+        rarity: "all",
+        slot: "all",
+        focus: new Set(),
+      };
 
-      if (location.hash && (location.hash.startsWith("#set-") || location.hash.startsWith("#gear-"))) {
-        showTab("sets");
-        const targetCard = document.getElementById(location.hash.slice(1));
-        if (targetCard) {
-          targetCard.classList.add("is-targeted");
-          targetCard.scrollIntoView({ behavior: "smooth", block: "center" });
+      const renderEquipmentFilters = () => {
+        if (eqRarityHost) {
+          const rarCounts = {};
+          for (const it of allEquipment) rarCounts[it.rarity] = (rarCounts[it.rarity] || 0) + 1;
+          const pills = [
+            { id: "all", label: isZh ? `全部 (${allEquipment.length})` : `All (${allEquipment.length})`, cls: "" },
+            ...RARITY_TIERS.filter((t) => rarCounts[t.id]).map((t) => ({
+              id: t.id,
+              label: `${t.emoji} ${t.id} (${rarCounts[t.id]})`,
+              cls: `rarity-${t.id}`,
+            })),
+          ];
+          setChildren(
+            eqRarityHost,
+            pills.map((p) =>
+              el("button", {
+                type: "button",
+                class: `pill-btn filter-chip${p.cls ? " " + p.cls : ""}${eqState.rarity === p.id ? " active" : ""}`,
+                "aria-pressed": String(eqState.rarity === p.id),
+                text: p.label,
+                onclick: () => {
+                  eqState.rarity = p.id;
+                  renderEquipmentFilters();
+                  renderEquipment();
+                },
+              })
+            )
+          );
         }
-      }
 
-      // 408 Items Filterable Table (clickable links + hover tooltips + structured emoji traits + bottom effects)
-      const itemSearch = document.getElementById("item-search");
-      const itemCatSelect = document.getElementById("item-cat");
-      const itemRaritySelect = document.getElementById("item-rarity");
-      const itemCount = document.getElementById("item-count");
-      const itemBody = document.getElementById("item-tbody");
-      const rodWarn = document.getElementById("rod-warning");
+        if (eqSlotHost) {
+          const slotCounts = {};
+          for (const it of allEquipment) if (it.slot) slotCounts[it.slot] = (slotCounts[it.slot] || 0) + 1;
+          const orderedSlots = Object.keys(SLOT_META)
+            .filter((k) => slotCounts[k])
+            .sort((a, b) => SLOT_META[a].order - SLOT_META[b].order);
+          const pills = [
+            { id: "all", label: isZh ? "全部部位" : "All Slots" },
+            ...orderedSlots.map((k) => ({ id: k, label: `${slotLabel(k)} (${slotCounts[k]})` })),
+          ];
+          setChildren(
+            eqSlotHost,
+            pills.map((p) =>
+              el("button", {
+                type: "button",
+                class: `pill-btn filter-chip${eqState.slot === p.id ? " active" : ""}`,
+                "aria-pressed": String(eqState.slot === p.id),
+                text: p.label,
+                onclick: () => {
+                  eqState.slot = p.id;
+                  renderEquipmentFilters();
+                  renderEquipment();
+                },
+              })
+            )
+          );
+        }
 
-      if (params.get("q") && itemSearch) itemSearch.value = params.get("q");
+        if (eqStatHost) {
+          setChildren(
+            eqStatHost,
+            STAT_FOCUS_OPTIONS.map((opt) => {
+              const active = eqState.focus.has(opt.id);
+              return el("button", {
+                type: "button",
+                class: `pill-btn filter-chip${active ? " active" : ""}`,
+                "aria-pressed": String(active),
+                text: isZh ? opt.zh : opt.en,
+                onclick: () => {
+                  if (eqState.focus.has(opt.id)) eqState.focus.delete(opt.id);
+                  else eqState.focus.add(opt.id);
+                  renderEquipmentFilters();
+                  renderEquipment();
+                },
+              });
+            })
+          );
+        }
+      };
 
-      function renderItems() {
-        const rawQ = normSearch(itemSearch?.value || "");
+      const renderEquipmentCard = (it) => {
+        const src = itemImg(it.id);
+        const href = itemDetailHref(it.id);
+        const keyObj = keyItemById[it.id] || null;
+        const setObj = it.set_id ? setsById[it.set_id] : null;
+        const traitsNode = it.stats?.length ? renderTraitList(it.stats, "card-compact") : null;
+        const specialNode = renderSpecialBox(it, false);
+        const setNode = setObj ? renderSetBonusBox(setObj, true) : null;
+        const hasBottom = Boolean(specialNode || setNode || it.flavor);
+
+        return el("article", {
+          class: `gear-card key-gear-card rarity-accent-${it.rarity || "Common"}`,
+          id: keyObj?.id || `item-${it.id}`,
+        }, [
+          el("div", { class: "gear-card-head" }, [
+            src
+              ? el("a", {
+                  class: `gear-icon-link rarity-chip-${it.rarity || "Common"}`,
+                  href,
+                  "data-item-id": it.id,
+                  "aria-label": itemDisplayName(it),
+                }, el("img", { class: "item-icon lg", src, alt: it.name, width: "54", height: "54", loading: "lazy" }))
+              : null,
+            el("div", { class: "gear-head-main" }, [
+              el("h3", {}, [
+                el("a", {
+                  class: `gear-title-link rarity-${it.rarity || "Common"}`,
+                  href,
+                  "data-item-id": it.id,
+                  text: itemDisplayName(it),
+                }),
+              ]),
+              el("div", { class: "gear-badge-row" }, [
+                el("span", { class: `rarity-pill rarity-${it.rarity}`, text: it.rarity }),
+                it.slot ? el("span", { class: "slot-pill", text: slotLabel(it.slot) }) : null,
+                setObj ? el("span", { class: "badge badge-official", text: isZh ? setObj.zh : setObj.name }) : null,
+                it.text_lag ? el("span", { class: "badge badge-warn", text: isZh ? "⚠️ 实装校对" : "⚠️ Live" }) : null,
+                el("a", { class: "gear-detail-cta", href, text: isZh ? "详情 →" : "Details →" }),
+              ]),
+            ]),
+          ]),
+          traitsNode
+            ? el("div", { class: "gear-traits-block" }, [
+                el("div", { class: "gear-traits-lbl", text: isZh ? "属性加成 · Traits" : "Traits" }),
+                traitsNode,
+              ])
+            : el("p", {
+                class: "gear-zero-stats",
+                text: specialNode
+                  ? (isZh ? "无基础面板加成（纯特效装备）" : "No base stat modifiers (pure passive gear)")
+                  : (isZh ? "基础/外观装备（无战斗面板词条）" : "Starter / cosmetic piece (no combat trait modifiers)"),
+              }),
+          hasBottom
+            ? el("div", { class: "gear-card-bottom" }, [
+                specialNode,
+                setNode,
+                !specialNode && !setNode && it.flavor
+                  ? el("p", { class: "gear-note-muted", text: it.flavor })
+                  : null,
+              ])
+            : null,
+        ]);
+      };
+
+      const renderEquipment = () => {
+        if (!eqSections) return;
+        const rawQ = normSearch(eqState.q);
         const q = rawQ.replace(/^#(?=\d+$)/, "");
-        const cat = itemCatSelect?.value || "all";
-        const rar = itemRaritySelect?.value || "all";
-        const list = DATA.items.items.filter((it) => {
-          if (cat !== "all" && it.category !== cat) return false;
-          if (rar !== "all" && it.rarity !== rar) return false;
+        const filtered = allEquipment.filter((it) => {
+          if (eqState.rarity !== "all" && it.rarity !== eqState.rarity) return false;
+          if (eqState.slot !== "all" && it.slot !== eqState.slot) return false;
+          for (const fk of eqState.focus) {
+            if (fk === "special") {
+              if (!it.special_en && !it.special_zh) return false;
+            } else if (fk === "set") {
+              if (!it.set_id) return false;
+            } else if (!hasPositiveStat(it, fk)) {
+              return false;
+            }
+          }
           if (q) {
             const hay = normSearch([
-              it.name, it.name_zh || "", it.id, it.rarity, it.desc,
-              it.flavor || "", it.special_en || "", it.special_zh || "",
-              it.set_name || "", it.set_zh || "", it.slot ? slotLabel(it.slot, false) : "",
-              it.collection, catLabels[it.category] || "",
+              it.name, it.name_zh || "", it.id, it.rarity,
+              it.slot ? slotLabel(it.slot, false) : "",
+              it.set_name || "", it.set_zh || "",
+              it.special_en || "", it.special_zh || "",
+              it.set_bonus_en || "", it.set_bonus_zh || "",
+              it.flavor || "", it.collection || "",
             ].join(" "));
             if (!hay.includes(q)) return false;
           }
           return true;
         });
+
+        const hasActiveFilter = Boolean(q || eqState.rarity !== "all" || eqState.slot !== "all" || eqState.focus.size > 0);
+        if (eqReset) eqReset.hidden = !hasActiveFilter;
+        if (eqCount) {
+          eqCount.textContent = isZh
+            ? `命中 ${filtered.length} / ${allEquipment.length} 件装备`
+            : `Showing ${filtered.length} / ${allEquipment.length} equipment`;
+        }
+
+        if (!filtered.length) {
+          setChildren(eqSections, [
+            el("div", { class: "empty-filter-box" }, [
+              el("p", { text: isZh ? "当前筛选条件下暂无匹配装备，试试放宽属性条件或点击重置筛选。" : "No equipment matches the active filters. Try clearing one or more filters." }),
+            ]),
+          ]);
+          return;
+        }
+
+        const sections = [];
+        for (const tier of RARITY_TIERS) {
+          const group = filtered.filter((it) => it.rarity === tier.id);
+          if (!group.length) continue;
+          group.sort((a, b) => {
+            const aSpec = (a.special_en || a.set_id) ? 0 : 1;
+            const bSpec = (b.special_en || b.set_id) ? 0 : 1;
+            if (aSpec !== bSpec) return aSpec - bSpec;
+            const aStats = (a.stats?.length || 0) > 0 ? 0 : 1;
+            const bStats = (b.stats?.length || 0) > 0 ? 0 : 1;
+            if (aStats !== bStats) return aStats - bStats;
+            const aSlot = SLOT_META[a.slot]?.order ?? 99;
+            const bSlot = SLOT_META[b.slot]?.order ?? 99;
+            if (aSlot !== bSlot) return aSlot - bSlot;
+            return a.name.localeCompare(b.name);
+          });
+          sections.push(
+            el("section", { class: "tier-group" }, [
+              el("div", { class: `tier-group-head rarity-head-${tier.id}` }, [
+                el("h2", { class: `tier-group-title rarity-${tier.id}`, text: `${tier.emoji} ${isZh ? tier.zh : tier.en}` }),
+                el("span", { class: "badge badge-mono", text: isZh ? `${group.length} 件` : `${group.length} items` }),
+              ]),
+              el("div", { class: "gear-grid" }, group.map(renderEquipmentCard)),
+            ])
+          );
+        }
+        setChildren(eqSections, sections);
+      };
+
+      eqSearch?.addEventListener("input", () => {
+        eqState.q = eqSearch.value;
+        renderEquipment();
+      });
+      eqReset?.addEventListener("click", () => {
+        eqState.q = "";
+        eqState.rarity = "all";
+        eqState.slot = "all";
+        eqState.focus.clear();
+        if (eqSearch) eqSearch.value = "";
+        renderEquipmentFilters();
+        renderEquipment();
+      });
+
+      // ---- TAB 3: OTHER ITEMS (STASH-ALIGNED PURPOSE GROUPS) ----
+      const propSearch = document.getElementById("prop-search");
+      const propRarity = document.getElementById("prop-rarity");
+      const propCount = document.getElementById("prop-count");
+      const propGroupHost = document.getElementById("prop-group-pills");
+      const propSections = document.getElementById("props-sections");
+      const rodWarn = document.getElementById("rod-warning");
+
+      const propState = {
+        q: "",
+        rarity: "all",
+        group: "all",
+      };
+
+      const renderPropGroupPills = () => {
+        if (!propGroupHost) return;
+        const pills = [
+          { id: "all", label: isZh ? `📦 全部道具 (${allProps.length})` : `📦 All Items (${allProps.length})` },
+          ...propGroups.map((g) => ({
+            id: g.id,
+            label: `${g.emoji} ${isZh ? g.zh : g.en} (${g.count})`,
+          })),
+        ];
+        setChildren(
+          propGroupHost,
+          pills.map((p) =>
+            el("button", {
+              type: "button",
+              class: `pill-btn filter-chip${propState.group === p.id ? " active" : ""}`,
+              "aria-pressed": String(propState.group === p.id),
+              text: p.label,
+              onclick: () => {
+                propState.group = p.id;
+                renderPropGroupPills();
+                renderProps();
+              },
+            })
+          )
+        );
+      };
+
+      const renderPropCard = (it) => {
+        const src = itemImg(it.id);
+        const href = itemDetailHref(it.id);
+        const pg = it.prop_group ? propGroupById[it.prop_group] : null;
+        const desc = it.desc && it.desc !== "Zeeverse in-game item." ? it.desc : (isZh ? "游戏内道具（点击查看完整信息）" : "In-game item (click for details)");
+        return el("a", {
+          class: `prop-card rarity-chip-${it.rarity || "Common"}`,
+          href,
+          "data-item-id": it.id,
+        }, [
+          src ? el("img", { class: `item-icon rarity-ring-${it.rarity}`, src, alt: it.name, width: "44", height: "44", loading: "lazy" }) : null,
+          el("div", { class: "prop-card-body" }, [
+            el("div", { class: "prop-card-head" }, [
+              el("strong", { class: `prop-card-name rarity-${it.rarity}`, text: itemShortName(it) }),
+              el("span", { class: `rarity-pill rarity-${it.rarity}`, text: it.rarity }),
+              el("span", { class: "prop-card-id", text: `#${it.id}` }),
+            ]),
+            isZh && it.name_zh ? el("div", { class: "item-sub-en", text: it.name }) : null,
+            el("p", { class: "prop-card-desc", text: desc }),
+            pg ? el("div", { class: "prop-card-meta", text: `${pg.emoji} ${isZh ? pg.zh : pg.en}` }) : null,
+          ]),
+        ]);
+      };
+
+      const renderProps = () => {
+        if (!propSections) return;
+        const rawQ = normSearch(propState.q);
+        const q = rawQ.replace(/^#(?=\d+$)/, "");
+        const filtered = allProps.filter((it) => {
+          if (propState.group !== "all" && it.prop_group !== propState.group) return false;
+          if (propState.rarity !== "all" && it.rarity !== propState.rarity) return false;
+          if (q) {
+            const pg = it.prop_group ? propGroupById[it.prop_group] : null;
+            const hay = normSearch([
+              it.name, it.name_zh || "", it.id, it.rarity, it.type,
+              it.desc, it.collection,
+              catLabels[it.category] || "",
+              pg ? `${pg.zh} ${pg.en}` : "",
+            ].join(" "));
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
         if (rodWarn) {
-          const hitsWoodComponent = q && list.some((it) => it.category === "wood_components");
+          const hitsWoodComponent = q && filtered.some((it) => it.category === "wood_components");
           rodWarn.hidden = !(
             q.includes("rod") ||
             q.includes("wood") ||
             q.includes("鱼竿") ||
             q.includes("钓") ||
-            cat === "wood_components" ||
             hitsWoodComponent
           );
         }
-        itemCount.textContent = isZh
-          ? `命中 ${list.length} / ${DATA.items.count} 件官方物品`
-          : `Showing ${list.length} / ${DATA.items.count} official items`;
+        if (propCount) {
+          propCount.textContent = isZh
+            ? `命中 ${filtered.length} / ${allProps.length} 件其他道具`
+            : `Showing ${filtered.length} / ${allProps.length} other items`;
+        }
 
-        const shown = list.slice(0, 200);
-        itemBody.replaceChildren(
-          ...shown.map((it) => {
-            const src = itemImg(it.id);
-            const href = itemDetailHref(it.id);
-            const traitsNode = renderTraitList(it.stats, "compact inline-table");
-            const specialNode = renderSpecialBox(it, true);
-            const setObj = it.set_id ? setsById[it.set_id] : null;
-            const setNode = setObj ? renderSetBonusBox(setObj, true) : null;
-            const descText = traitsNode || specialNode || setNode
-              ? (it.flavor || "")
-              : it.desc;
+        if (!filtered.length) {
+          setChildren(propSections, [
+            el("div", { class: "empty-filter-box" }, [
+              el("p", { text: isZh ? "未找到匹配的道具，试试清空搜索词或切换仓库分类。" : "No items match your filter. Try clearing the search or choosing another group." }),
+            ]),
+          ]);
+          return;
+        }
 
-            return el("tr", {}, [
-              el("td", {}, el("a", { class: "item-name-cell item-row-link", href, "data-item-id": it.id }, [
-                src ? el("img", { class: `item-icon rarity-ring-${it.rarity}`, src, alt: it.name, width: "44", height: "44", loading: "lazy" }) : null,
-                el("div", {}, [
-                  el("strong", { text: isZh && it.name_zh ? it.name_zh : it.name }),
-                  isZh && it.name_zh
-                    ? el("div", { class: "item-sub-en", text: it.name })
-                    : null,
-                  el("div", { style: "font:500 .74rem var(--mono);color:var(--muted)", text: `#${it.id}` }),
-                ]),
-              ])),
-              el("td", { class: `item-row-rarity rarity-${it.rarity}`, text: it.rarity }),
-              el("td", {}, [
-                el("div", { text: catLabels[it.category] || it.category }),
-                it.slot ? el("span", { class: "slot-pill", style: "margin-top:.28rem", text: slotLabel(it.slot) }) : null,
+        const sections = [];
+        for (const g of propGroups) {
+          const itemsInGroup = filtered.filter((it) => it.prop_group === g.id);
+          if (!itemsInGroup.length) continue;
+          sections.push(
+            el("section", { class: "tier-group" }, [
+              el("div", { class: "tier-group-head" }, [
+                el("h2", { class: "tier-group-title", text: `${g.emoji} ${isZh ? g.zh : g.en}` }),
+                el("span", { class: "badge badge-mono", text: isZh ? `${itemsInGroup.length} 件` : `${itemsInGroup.length} items` }),
               ]),
-              el("td", { class: "item-traits-cell" }, [
-                traitsNode,
-                descText ? el("p", { class: "catalog-flavor", text: descText }) : null,
-                specialNode,
-                setNode,
-              ]),
-            ]);
-          })
-        );
-        if (list.length > 200) {
-          itemBody.append(
-            el("tr", {}, el("td", { colspan: "4", style: "text-align:center;color:var(--muted)", text: isZh ? `仅展示前 200 条，请输入更精确的关键词或切换分类筛选（共 ${list.length} 条）。` : `Showing first 200 of ${list.length} matches. Narrow your search or category filter.` }))
+              el("div", { class: "prop-grid" }, itemsInGroup.map(renderPropCard)),
+            ])
           );
         }
+        setChildren(propSections, sections);
+      };
+
+      propSearch?.addEventListener("input", () => {
+        propState.q = propSearch.value;
+        renderProps();
+      });
+      propRarity?.addEventListener("change", () => {
+        propState.rarity = propRarity.value;
+        renderProps();
+      });
+
+      // Initialize filters & handle URL query/hash routing cleanly
+      const params = new URLSearchParams(location.search);
+      const qParam = (params.get("q") || "").trim();
+      const hash = location.hash || "";
+
+      renderEquipmentFilters();
+      renderPropGroupPills();
+
+      if (qParam) {
+        const cleanQ = normSearch(qParam).replace(/^#(?=\d+$)/, "");
+        const exactItem = itemsById[cleanQ];
+        const eqMatch = exactItem
+          ? exactItem.category === "equipment"
+          : (hash === "#equipment" || (hash !== "#props" && allEquipment.some((it) => normSearch(`${it.name} ${it.name_zh || ""} ${it.id}`).includes(cleanQ)) && !allProps.some((it) => normSearch(`${it.name} ${it.name_zh || ""} ${it.id}`).includes(cleanQ))));
+        if (eqMatch) {
+          eqState.q = qParam;
+          if (eqSearch) eqSearch.value = qParam;
+          showTab("equipment");
+        } else {
+          propState.q = qParam;
+          if (propSearch) propSearch.value = qParam;
+          showTab("props");
+        }
+      } else if (hash === "#equipment" || hash.startsWith("#gear-") || hash.startsWith("#item-")) {
+        showTab("equipment");
+      } else if (hash === "#props" || hash === "#catalog") {
+        showTab("props");
       }
-      itemSearch?.addEventListener("input", renderItems);
-      itemCatSelect?.addEventListener("change", renderItems);
-      itemRaritySelect?.addEventListener("change", renderItems);
-      renderItems();
+
+      renderEquipment();
+      renderProps();
+
+      if (hash && (hash.startsWith("#set-") || hash.startsWith("#gear-") || hash.startsWith("#item-"))) {
+        const targetCard = document.getElementById(hash.slice(1));
+        if (targetCard) {
+          targetCard.classList.add("is-targeted");
+          targetCard.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      }
     }
 
     /* --- 2B. DEDICATED ITEM DETAIL PAGE (db/item.html?id=...) --- */
@@ -1262,38 +1564,45 @@
       const simSet = new Set((DATA.sim_eq_ids || []).map(String));
 
       if (!it) {
-        itemDetailApp.replaceChildren(
+        setChildren(itemDetailApp, [
           el("section", { class: "item-detail-empty" }, [
             el("h1", { text: isZh ? "未找到对应物品" : "Item Not Found" }),
             el("p", {
               text: reqId
-                ? (isZh ? `未能匹配物品编号 #${reqId}，请从装备与物品库中重新选择。` : `No official item matches ID #${reqId}. Pick an item from the Gear & Items catalog.`)
-                : (isZh ? "请从装备与物品库中点击任意装备查看完整属性与特效。" : "Click any item from the Gear & Items DB to view its full traits and effects."),
+                ? (isZh ? `未能匹配物品编号 #${reqId}，请从装备与道具图鉴中重新选择。` : `No official item matches ID #${reqId}. Pick an item from the Gear & Items DB.`)
+                : (isZh ? "请从装备与道具图鉴中点击任意物品查看完整属性与特效。" : "Click any item from the Gear & Items DB to view its full traits and effects."),
             }),
-            el("a", { class: "pill-btn active", href: "items.html", text: isZh ? "← 返回装备与物品库" : "← Back to Gear & Items DB" }),
-          ])
-        );
+            el("a", { class: "pill-btn active", href: "items.html", text: isZh ? "← 返回套装与装备图鉴" : "← Back to Gear & Items DB" }),
+          ]),
+        ]);
       } else {
         const displayTitle = itemDisplayName(it);
         document.title = `${displayTitle} · ${isZh ? "Zeeverse 玩家攻略站" : "Zeeverse Guide"}`;
         const src = itemImg(it.id);
         const setObj = it.set_id ? setsById[it.set_id] : null;
         const keyObj = keyItemById[it.id] || null;
+        const pg = it.prop_group ? propGroupById[it.prop_group] : null;
+        const isEquip = it.category === "equipment";
         const traitsNode = renderTraitList(it.stats, "detail");
         const specialNode = renderSpecialBox(it, false);
         const setNode = setObj ? renderSetBonusBox(setObj, false) : null;
-        const backHref = setObj ? `items.html#${setObj.id}` : (keyObj ? `items.html#${keyObj.id}` : "items.html#catalog");
+        const backHref = setObj
+          ? `items.html#${setObj.id}`
+          : (keyObj ? `items.html#${keyObj.id}` : (isEquip ? "items.html#equipment" : "items.html#props"));
+        const locateHref = isEquip
+          ? `items.html?q=${encodeURIComponent(it.id)}#equipment`
+          : `items.html?q=${encodeURIComponent(it.id)}#props`;
 
         const siblingPieces = setObj
           ? (setObj.item_ids || []).map((sid) => itemsById[String(sid)]).filter(Boolean)
           : [];
 
-        itemDetailApp.replaceChildren(
+        setChildren(itemDetailApp, [
           el("nav", { class: "detail-breadcrumb", "aria-label": "Breadcrumb" }, [
-            el("a", { href: backHref, text: isZh ? "← 返回装备与物品库" : "← Back to Gear & Items DB" }),
+            el("a", { href: backHref, text: isZh ? "← 返回装备与道具图鉴" : "← Back to Gear & Items DB" }),
             setObj
               ? el("a", { class: "breadcrumb-chip", href: `items.html#${setObj.id}`, text: isZh ? `所属套装：${setObj.zh}` : `Set: ${setObj.name}` })
-              : null,
+              : (pg ? el("a", { class: "breadcrumb-chip", href: "items.html#props", text: `${pg.emoji} ${isZh ? pg.zh : pg.en}` }) : null),
           ]),
 
           el("article", { class: `item-detail-card rarity-frame-${it.rarity || "Common"}` }, [
@@ -1305,6 +1614,7 @@
                 el("div", { class: "gear-badge-row" }, [
                   el("span", { class: `rarity-pill rarity-${it.rarity}`, text: it.rarity }),
                   it.slot ? el("span", { class: "slot-pill", text: slotLabel(it.slot) }) : null,
+                  !it.slot && pg ? el("span", { class: "slot-pill", text: `${pg.emoji} ${isZh ? pg.zh : pg.en}` }) : null,
                   el("span", { class: "badge badge-mono", text: `#${it.id}` }),
                   it.collection ? el("span", { class: "badge badge-official", text: it.collection }) : null,
                   it.text_lag
@@ -1317,27 +1627,27 @@
               ]),
             ]),
 
-            el("section", { class: "detail-section" }, [
-              el("h2", { class: "detail-sec-title", text: isZh ? "属性加成 · Traits" : "Traits / Stat Modifiers" }),
-              traitsNode || el("p", {
-                class: "gear-zero-stats",
-                text: it.category === "equipment"
-                  ? (isZh ? "该装备无基础数值面板加成（属于纯特效 / 功能 / 外观部件）。" : "This piece has no base stat modifiers (effect / utility / cosmetic item).")
-                  : (isZh ? "该物品为非穿戴道具，无基础战斗面板加成。" : "Non-equipment item — no base combat stat modifiers."),
-              }),
-              it.text_lag && (it.text_lag_note_zh || it.text_lag_note_en)
-                ? el("div", {
-                    class: "alert-banner",
-                    style: "margin:.75rem 0 0",
-                    text: `⚠️ ${isZh ? (it.text_lag_note_zh || it.text_lag_note_en) : (it.text_lag_note_en || it.text_lag_note_zh)}`,
-                  })
-                : null,
-            ]),
+            isEquip
+              ? el("section", { class: "detail-section" }, [
+                  el("h2", { class: "detail-sec-title", text: isZh ? "属性加成 · Traits" : "Traits / Stat Modifiers" }),
+                  traitsNode || el("p", {
+                    class: "gear-zero-stats",
+                    text: isZh ? "该装备无基础数值面板加成（属于纯特效 / 功能 / 外观部件）。" : "This piece has no base stat modifiers (effect / utility / cosmetic item).",
+                  }),
+                  it.text_lag && (it.text_lag_note_zh || it.text_lag_note_en)
+                    ? el("div", {
+                        class: "alert-banner",
+                        style: "margin:.75rem 0 0",
+                        text: `⚠️ ${isZh ? (it.text_lag_note_zh || it.text_lag_note_en) : (it.text_lag_note_en || it.text_lag_note_zh)}`,
+                      })
+                    : null,
+                ])
+              : null,
 
-            (it.flavor || (it.category !== "equipment" && it.desc))
+            (it.flavor || (!isEquip && it.desc))
               ? el("section", { class: "detail-section" }, [
                   el("h2", { class: "detail-sec-title", text: isZh ? "物品说明" : "Description" }),
-                  el("p", { class: "detail-flavor-text", text: it.category === "equipment" ? it.flavor : it.desc }),
+                  el("p", { class: "detail-flavor-text", text: isEquip ? it.flavor : it.desc }),
                 ])
               : null,
 
@@ -1387,16 +1697,18 @@
               el("a", {
                 class: "pill-btn",
                 href: backHref,
-                text: isZh ? "← 返回套装与装备页" : "← Back to Gear & Sets",
+                text: isZh ? "← 返回套装与装备图鉴" : "← Back to Gear & Items",
               }),
               el("a", {
                 class: "pill-btn",
-                href: `items.html?q=${encodeURIComponent(it.id)}#catalog`,
-                text: isZh ? `📋 在 ${DATA.items.count} 物品目录中定位` : `📋 Locate in ${DATA.items.count} Catalog`,
+                href: locateHref,
+                text: isEquip
+                  ? (isZh ? "⚔️ 在装备页中筛选定位" : "⚔️ Locate in Equipment Tab")
+                  : (isZh ? "📦 在其他道具页中定位" : "📦 Locate in Other Items Tab"),
               }),
             ]),
-          ])
-        );
+          ]),
+        ]);
       }
     }
   }
