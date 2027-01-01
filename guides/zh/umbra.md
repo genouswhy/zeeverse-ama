@@ -48,7 +48,7 @@ summary: 完整梳理 5v5 暗影地牢 Stronghold of Umbra：解锁与一键传�
 | --- | --- | --- |
 | **暗影自制 3 件套图纸** | `Simulacrum Umbra Mask / Top / Bottom Recipe` | 成品自带 **`+750 HP / +15% HP`** 且按失血递增吸血（每掉 20% 血量额外 `+5%` 吸血），是**零传奇玩家通吃暗影 5v5、世界 Boss Mulcher 单杀与 Heist 攻防的平民终局装天花板** |
 | **高性价比副手盾** | `Ceremonial Shield`（图纸/自制） | 提供高额血量（`+150 HP / +5% HP`），在拿到稀缺传奇副手前是全模式通用最佳过渡与主力副手 |
-| **高阶生活工具木料** | **`Frost Wood`** / **`Coral Wood`** | 制作 **Crafting Lv.40 `Adamantite`** 与 **Lv.50 `Oceanite`** 顶级矿镐与伐木斧的必备核心木料（见 [生活技能全指南](guide:life-skills)） |
+| **高阶生活工具木料** | **`Frost Log`** / **`Coral Log`** | 目前仅在暗影 Boss 层（3 的整数倍层，关底有暗影萨满）以极低概率掉落，大世界暂未开放对应树木可砍；用于制作 **Crafting Lv.40 `Adamantite`** 与 **Lv.50 `Oceanite`** 顶级矿镐与伐木斧（见 [生活技能全指南](guide:life-skills)） |
 | **传送解锁石板** | **`Tablet of Ritual Site Teleport`** | 解锁萨满 Lv.35 传送法术，永久省去跑图去西北 `RUINS` 的脚力 |
 | **藏宝图** | **`Treasure Map`** | 暗影 Boss 同样概率掉落藏宝图（上限 **1 张**，挖完再刷；开箱 **5%** 概率再出一张，见 [2026-11-05 AMA](ama:2026-11-05)；传奇戒指 `Ring of Fortune` 目标掉率约 **1 / 5,000（0.02%）**，见 [藏宝图点位](tool:treasure-maps)） |
 

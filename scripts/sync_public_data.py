@@ -652,6 +652,8 @@ def export_zees(source_root: Path) -> dict:
 ITEM_DESC_OVERRIDES = {
     "100430000": "While equipped, defeating any Wild Zee of any level always drops 1 Empty Soul.",
     "103020000": "A soul with no attunement. Defeating any Wild Zee while wearing Mask of Roots always drops 1.",
+    "101810005": "Very rare drop from 5v5 Stronghold of Umbra Boss floors (every multiple of 3, featuring an Umbra Shaman boss). Frost Trees are not yet available to chop in the open world.",
+    "101810006": "Very rare drop from 5v5 Stronghold of Umbra Boss floors (every multiple of 3, featuring an Umbra Shaman boss). Coral Trees are not yet available to chop in the open world.",
 }
 
 # Rebalanced v1.21.0+ items whose descriptions in items.json are derived directly from
@@ -1218,6 +1220,14 @@ def _resolve_item_source(
             "通关 The Wicker 等地牢概率掉落；放入背包后长按（右键）选择 Open 开启，可开出各类道具与奖励。",
             "Drops from dungeons such as The Wicker. Long-press / right-click in Backpack and select Open.",
             "../guides/dungeons.html", "查看全地牢攻略 →", "Dungeons Guide →",
+        )
+    if item_id in ("101810005", "101810006"):
+        tree_name = "Frost Tree" if item_id == "101810005" else "Coral Tree"
+        return (
+            "5v5 暗影 Boss 层极低概率掉落", "Very Rare 5v5 Umbra Boss Drop",
+            f"目前仅在 5v5 暗影地牢（Stronghold of Umbra）的 Boss 层（3 的整数倍层，即关底有暗影萨满的楼层）以极低概率掉落；大世界目前尚未开放对应的 {tree_name} 可供砍伐。可用于打造 Adamantite（Lv.40）与 Oceanite（Lv.50）高阶工具。",
+            f"Currently only drops at a very low rate from 5v5 Stronghold of Umbra Boss floors (every multiple of 3, featuring an Umbra Shaman boss). The corresponding {tree_name} is not yet available to chop in the open world. Used to craft Adamantite (Lv.40) and Oceanite (Lv.50) tools.",
+            "../guides/umbra.html", "查看 5v5 暗影地牢攻略 →", "5v5 Umbra Dungeon Guide →",
         )
     if item_id in ("135200007", "135200008"):
         return (

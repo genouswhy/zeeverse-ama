@@ -72,7 +72,7 @@ Instead of leveling every skill blindly, hit these exact quest milestones first 
 | **Spirit Logs (Prime)** | Lv.15 | `40` | `1–3` | `180s` | Lv.15 | `35` | Road to Lv.20 `Soul Searching` |
 | **Spirit Logs (Noble)** | Lv.30 | `70` | `2–6` | `300s` | Lv.30 | `55` | Road to Lv.30 `A Cut Made` |
 | **Spirit Logs (Elder)** | Lv.50 | `105` | `3–7` | `360s` | Lv.50 | `80` | Required for `Mithril` tools |
-| **Frost Log** / **Coral Log** | Boss Drop | — | — | — | — | — | Drop from **5v5 Umbra Bosses**; needed for `Adamantite` (Lv.40) & `Oceanite` (Lv.50) tools |
+| **Frost Log** / **Coral Log** | Very Rare Boss Drop | — | — | — | — | — | Currently only drops at a very low rate from **5v5 Umbra Boss floors** (every multiple of 3, Umbra Shaman boss); Frost/Coral Trees are not yet choppable in the open world. Needed for `Adamantite` (Lv.40) & `Oceanite` (Lv.50) tools |
 
 > **Same-Log Level Trap**: Quest logs like `Weeping Logs` show **Lv.10** under **Woodcutting → Quest** but **Lv.1** under **Firemaking**—always verify which skill tab you are reading.
 

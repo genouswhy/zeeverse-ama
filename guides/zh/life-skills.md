@@ -72,7 +72,7 @@ summary: 一页查全 Fishing / Cooking / Woodcutting / Firemaking / Mining / Cr
 | **Spirit Logs (Prime)** | Lv.15 | `40` | `1–3` 根 | `180s` | Lv.15 | `35` | 冲伐木 Lv.20 解锁寻魂任务 |
 | **Spirit Logs (Noble)** | Lv.30 | `70` | `2–6` 根 | `300s` | Lv.30 | `55` | 冲生火 Lv.30 备战 `A Cut Made` |
 | **Spirit Logs (Elder)** | Lv.50 | `105` | `3–7` 根 | `360s` | Lv.50 | `80` | 兼作 `Mithril` 镐/斧合成原料 |
-| **Frost Log** / **Coral Log** | 副本掉落 | — | — | — | — | — | 产自 **5v5 Umbra Boss**，用于打造 `Adamantite`（Lv.40）与 `Oceanite`（Lv.50）工具 |
+| **Frost Log** / **Coral Log** | 副本极低概率掉落 | — | — | — | — | — | 目前仅在 **5v5 暗影地牢 Boss 层**（3 的整数倍层，关底有暗影萨满）以极低概率掉落；大世界尚未开放对应树木可砍。用于打造 `Adamantite`（Lv.40）与 `Oceanite`（Lv.50）工具 |
 
 > **同名木头等级避坑**：任务木材（如 `Weeping Logs`）在 **Woodcutting → Quest** 显示 **Lv.10**，在 **Firemaking** 显示 **Lv.1**——看等级门槛时务必确认自己点在哪个技能页签。
 
