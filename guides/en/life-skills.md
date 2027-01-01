@@ -90,7 +90,7 @@ Keep any Pickaxe in your inventory to mine ore rocks (better pickaxes boost succ
 | **Iron Ore** | Lv.20 | `8` | `13` (`PEAK` / `MEADOW` / `WILDS`) | Smelt Iron Bars & Steel Bars |
 | **Coal Ore** | Lv.30 | `11` | `7` (`PEAK` / `MEADOW`, etc.) | Smelt Steel & high-tier bars |
 | **Mine Clay** | Quest / Daily | — | `4` | Craft `Clay Masks` at Throwing Wheel for `Spirit` |
-| **Mithril / Adamantite / Oceanite Ore** | High-Tier / Drops | — | High-tier / GEX | Craft Lv.30 / Lv.40 / Lv.50 endgame tools |
+| **Mithril / Adamantite / Oceanite Ore & Ingot** | 5v5 Umbra Boss Floors Only | — | Only Umbra Boss floors (every multiple of 3) | Craft Lv.30 / Lv.40 / Lv.50 endgame tools |
 
 *Verification Note: Legacy Game Docs intro text had an old typo ("Iron 10 / Coal 20"); the item cards and live `v1.21.2` `SKILLS → Mining` panel confirm **Iron Lv.20** and **Coal Lv.30**.*
 

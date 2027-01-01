@@ -9098,17 +9098,16 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "materials",
-      "desc": "Ready to take shape!",
+      "desc": "Only drops from 5v5 Stronghold of Umbra Boss floors (every multiple of 3, featuring an Umbra Shaman boss).",
       "prop_group": "souls_mats",
-      "flavor": "Ready to take shape!",
-      "source_short_zh": "熔炉 Furnace 冶炼矿石",
-      "source_short_en": "Furnace Smelting",
-      "source_zh": "在熔炉（Furnace）使用对应矿石冶炼而成，用于 Crafting 制作装备与高级采集工具。",
-      "source_en": "Smelted from ores at a Furnace; used in Crafting for gear and upgraded tools.",
+      "source_short_zh": "仅 5v5 暗影 Boss 层掉落",
+      "source_short_en": "5v5 Umbra Boss Floors Only",
+      "source_zh": "目前仅在 5v5 暗影地牢（Stronghold of Umbra）的 Boss 层（3 的整数倍层，即关底有暗影萨满的楼层）掉落；可用于打造 Mithril（Crafting Lv.30）高阶工具。",
+      "source_en": "Currently only drops from 5v5 Stronghold of Umbra Boss floors (every multiple of 3, featuring an Umbra Shaman boss). Used to craft Mithril (Crafting Lv.30) tools.",
       "source_guide": {
-        "href": "../guides/life-skills.html",
-        "zh": "查看采矿与制作指南 →",
-        "en": "Smelting & Crafting Guide →"
+        "href": "../guides/umbra.html",
+        "zh": "查看 5v5 暗影地牢攻略 →",
+        "en": "5v5 Umbra Dungeon Guide →"
       }
     },
     {
@@ -9118,17 +9117,16 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "materials",
-      "desc": "Ready to take shape!",
+      "desc": "Only drops from 5v5 Stronghold of Umbra Boss floors (every multiple of 3, featuring an Umbra Shaman boss).",
       "prop_group": "souls_mats",
-      "flavor": "Ready to take shape!",
-      "source_short_zh": "熔炉 Furnace 冶炼矿石",
-      "source_short_en": "Furnace Smelting",
-      "source_zh": "在熔炉（Furnace）使用对应矿石冶炼而成，用于 Crafting 制作装备与高级采集工具。",
-      "source_en": "Smelted from ores at a Furnace; used in Crafting for gear and upgraded tools.",
+      "source_short_zh": "仅 5v5 暗影 Boss 层掉落",
+      "source_short_en": "5v5 Umbra Boss Floors Only",
+      "source_zh": "目前仅在 5v5 暗影地牢（Stronghold of Umbra）的 Boss 层（3 的整数倍层，即关底有暗影萨满的楼层）掉落；可用于打造 Adamantite（Crafting Lv.40）高阶工具。",
+      "source_en": "Currently only drops from 5v5 Stronghold of Umbra Boss floors (every multiple of 3, featuring an Umbra Shaman boss). Used to craft Adamantite (Crafting Lv.40) tools.",
       "source_guide": {
-        "href": "../guides/life-skills.html",
-        "zh": "查看采矿与制作指南 →",
-        "en": "Smelting & Crafting Guide →"
+        "href": "../guides/umbra.html",
+        "zh": "查看 5v5 暗影地牢攻略 →",
+        "en": "5v5 Umbra Dungeon Guide →"
       }
     },
     {
@@ -9138,17 +9136,16 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "materials",
-      "desc": "Ready to take shape!",
+      "desc": "Only drops from 5v5 Stronghold of Umbra Boss floors (every multiple of 3, featuring an Umbra Shaman boss).",
       "prop_group": "souls_mats",
-      "flavor": "Ready to take shape!",
-      "source_short_zh": "熔炉 Furnace 冶炼矿石",
-      "source_short_en": "Furnace Smelting",
-      "source_zh": "在熔炉（Furnace）使用对应矿石冶炼而成，用于 Crafting 制作装备与高级采集工具。",
-      "source_en": "Smelted from ores at a Furnace; used in Crafting for gear and upgraded tools.",
+      "source_short_zh": "仅 5v5 暗影 Boss 层掉落",
+      "source_short_en": "5v5 Umbra Boss Floors Only",
+      "source_zh": "目前仅在 5v5 暗影地牢（Stronghold of Umbra）的 Boss 层（3 的整数倍层，即关底有暗影萨满的楼层）掉落；可用于打造 Oceanite（Crafting Lv.50）高阶工具。",
+      "source_en": "Currently only drops from 5v5 Stronghold of Umbra Boss floors (every multiple of 3, featuring an Umbra Shaman boss). Used to craft Oceanite (Crafting Lv.50) tools.",
       "source_guide": {
-        "href": "../guides/life-skills.html",
-        "zh": "查看采矿与制作指南 →",
-        "en": "Smelting & Crafting Guide →"
+        "href": "../guides/umbra.html",
+        "zh": "查看 5v5 暗影地牢攻略 →",
+        "en": "5v5 Umbra Dungeon Guide →"
       }
     },
     {
@@ -9158,17 +9155,16 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "materials",
-      "desc": "I should refine this.",
+      "desc": "Only drops from 5v5 Stronghold of Umbra Boss floors (every multiple of 3, featuring an Umbra Shaman boss).",
       "prop_group": "souls_mats",
-      "flavor": "I should refine this.",
-      "source_short_zh": "采矿 Mining 挖掘",
-      "source_short_en": "Mining",
-      "source_zh": "使用矿镐在矿点采矿（Mining）获得，可送入熔炉（Furnace）冶炼为金属锭。",
-      "source_en": "Mined from ore veins via Mining; smelt at a Furnace into metal ingots.",
+      "source_short_zh": "仅 5v5 暗影 Boss 层掉落",
+      "source_short_en": "5v5 Umbra Boss Floors Only",
+      "source_zh": "目前仅在 5v5 暗影地牢（Stronghold of Umbra）的 Boss 层（3 的整数倍层，即关底有暗影萨满的楼层）掉落；可用于打造 Mithril（Crafting Lv.30）高阶工具。",
+      "source_en": "Currently only drops from 5v5 Stronghold of Umbra Boss floors (every multiple of 3, featuring an Umbra Shaman boss). Used to craft Mithril (Crafting Lv.30) tools.",
       "source_guide": {
-        "href": "../guides/life-skills.html",
-        "zh": "查看采矿与冶炼指南 →",
-        "en": "Mining & Smelting Guide →"
+        "href": "../guides/umbra.html",
+        "zh": "查看 5v5 暗影地牢攻略 →",
+        "en": "5v5 Umbra Dungeon Guide →"
       }
     },
     {
@@ -9178,17 +9174,16 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "materials",
-      "desc": "I should refine this.",
+      "desc": "Only drops from 5v5 Stronghold of Umbra Boss floors (every multiple of 3, featuring an Umbra Shaman boss).",
       "prop_group": "souls_mats",
-      "flavor": "I should refine this.",
-      "source_short_zh": "采矿 Mining 挖掘",
-      "source_short_en": "Mining",
-      "source_zh": "使用矿镐在矿点采矿（Mining）获得，可送入熔炉（Furnace）冶炼为金属锭。",
-      "source_en": "Mined from ore veins via Mining; smelt at a Furnace into metal ingots.",
+      "source_short_zh": "仅 5v5 暗影 Boss 层掉落",
+      "source_short_en": "5v5 Umbra Boss Floors Only",
+      "source_zh": "目前仅在 5v5 暗影地牢（Stronghold of Umbra）的 Boss 层（3 的整数倍层，即关底有暗影萨满的楼层）掉落；可用于打造 Adamantite（Crafting Lv.40）高阶工具。",
+      "source_en": "Currently only drops from 5v5 Stronghold of Umbra Boss floors (every multiple of 3, featuring an Umbra Shaman boss). Used to craft Adamantite (Crafting Lv.40) tools.",
       "source_guide": {
-        "href": "../guides/life-skills.html",
-        "zh": "查看采矿与冶炼指南 →",
-        "en": "Mining & Smelting Guide →"
+        "href": "../guides/umbra.html",
+        "zh": "查看 5v5 暗影地牢攻略 →",
+        "en": "5v5 Umbra Dungeon Guide →"
       }
     },
     {
@@ -9198,17 +9193,16 @@
       "type": "Consumable",
       "collection": "Zee Items",
       "category": "materials",
-      "desc": "I should refine this.",
+      "desc": "Only drops from 5v5 Stronghold of Umbra Boss floors (every multiple of 3, featuring an Umbra Shaman boss).",
       "prop_group": "souls_mats",
-      "flavor": "I should refine this.",
-      "source_short_zh": "采矿 Mining 挖掘",
-      "source_short_en": "Mining",
-      "source_zh": "使用矿镐在矿点采矿（Mining）获得，可送入熔炉（Furnace）冶炼为金属锭。",
-      "source_en": "Mined from ore veins via Mining; smelt at a Furnace into metal ingots.",
+      "source_short_zh": "仅 5v5 暗影 Boss 层掉落",
+      "source_short_en": "5v5 Umbra Boss Floors Only",
+      "source_zh": "目前仅在 5v5 暗影地牢（Stronghold of Umbra）的 Boss 层（3 的整数倍层，即关底有暗影萨满的楼层）掉落；可用于打造 Oceanite（Crafting Lv.50）高阶工具。",
+      "source_en": "Currently only drops from 5v5 Stronghold of Umbra Boss floors (every multiple of 3, featuring an Umbra Shaman boss). Used to craft Oceanite (Crafting Lv.50) tools.",
       "source_guide": {
-        "href": "../guides/life-skills.html",
-        "zh": "查看采矿与冶炼指南 →",
-        "en": "Mining & Smelting Guide →"
+        "href": "../guides/umbra.html",
+        "zh": "查看 5v5 暗影地牢攻略 →",
+        "en": "5v5 Umbra Dungeon Guide →"
       }
     },
     {

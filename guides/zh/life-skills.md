@@ -90,7 +90,7 @@ summary: 一页查全 Fishing / Cooking / Woodcutting / Firemaking / Mining / Cr
 | **Iron Ore（铁矿）** | Lv.20 | `8` | `13` 处（`PEAK` / `MEADOW` / `WILDS`） | 炼铁锭 / 与煤合炼钢锭 |
 | **Coal Ore（煤矿）** | Lv.30 | `11` | `7` 处（`PEAK` / `MEADOW` 等） | 炼钢与高阶金属核心辅料 |
 | **Mine Clay（黏土）** | 任务 / 日常 | — | `4` 处 | 制陶轮做 `Clay Masks` 卖 `The Hoarder` 赚 Spirit |
-| **Mithril / Adamantite / Oceanite Ore** | 高阶矿 / 副本 | — | 高阶产出 / GEX | 打造 Lv.30 / Lv.40 / Lv.50 顶级工具 |
+| **Mithril / Adamantite / Oceanite Ore & Ingot** | 仅暗影 Boss 层掉落 | — | 仅 5v5 暗影 Boss 层（3 的整数倍层） | 打造 Lv.30 / Lv.40 / Lv.50 顶级工具 |
 
 *核验提示：旧版官方文档文字段曾误写「铁 Lv.10 / 煤 Lv.20」，以游戏内 `SKILLS → Mining` 卡片及 v1.21.2 实机为准——**铁矿为 Lv.20、煤矿为 Lv.30**。*
 

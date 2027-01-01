@@ -654,6 +654,12 @@ ITEM_DESC_OVERRIDES = {
     "103020000": "A soul with no attunement. Defeating any Wild Zee while wearing Mask of Roots always drops 1.",
     "101810005": "Very rare drop from 5v5 Stronghold of Umbra Boss floors (every multiple of 3, featuring an Umbra Shaman boss). Frost Trees are not yet available to chop in the open world.",
     "101810006": "Very rare drop from 5v5 Stronghold of Umbra Boss floors (every multiple of 3, featuring an Umbra Shaman boss). Coral Trees are not yet available to chop in the open world.",
+    "135110008": "Only drops from 5v5 Stronghold of Umbra Boss floors (every multiple of 3, featuring an Umbra Shaman boss).",
+    "135110009": "Only drops from 5v5 Stronghold of Umbra Boss floors (every multiple of 3, featuring an Umbra Shaman boss).",
+    "135110010": "Only drops from 5v5 Stronghold of Umbra Boss floors (every multiple of 3, featuring an Umbra Shaman boss).",
+    "135200003": "Only drops from 5v5 Stronghold of Umbra Boss floors (every multiple of 3, featuring an Umbra Shaman boss).",
+    "135200004": "Only drops from 5v5 Stronghold of Umbra Boss floors (every multiple of 3, featuring an Umbra Shaman boss).",
+    "135200005": "Only drops from 5v5 Stronghold of Umbra Boss floors (every multiple of 3, featuring an Umbra Shaman boss).",
 }
 
 # Rebalanced v1.21.0+ items whose descriptions in items.json are derived directly from
@@ -1227,6 +1233,22 @@ def _resolve_item_source(
             "5v5 暗影 Boss 层极低概率掉落", "Very Rare 5v5 Umbra Boss Drop",
             f"目前仅在 5v5 暗影地牢（Stronghold of Umbra）的 Boss 层（3 的整数倍层，即关底有暗影萨满的楼层）以极低概率掉落；大世界目前尚未开放对应的 {tree_name} 可供砍伐。可用于打造 Adamantite（Lv.40）与 Oceanite（Lv.50）高阶工具。",
             f"Currently only drops at a very low rate from 5v5 Stronghold of Umbra Boss floors (every multiple of 3, featuring an Umbra Shaman boss). The corresponding {tree_name} is not yet available to chop in the open world. Used to craft Adamantite (Lv.40) and Oceanite (Lv.50) tools.",
+            "../guides/umbra.html", "查看 5v5 暗影地牢攻略 →", "5v5 Umbra Dungeon Guide →",
+        )
+    if item_id in ("135110008", "135110009", "135110010", "135200003", "135200004", "135200005"):
+        tier_map = {
+            "135110008": ("Mithril", 30),
+            "135200003": ("Mithril", 30),
+            "135110009": ("Adamantite", 40),
+            "135200004": ("Adamantite", 40),
+            "135110010": ("Oceanite", 50),
+            "135200005": ("Oceanite", 50),
+        }
+        tier_name, craft_lv = tier_map[item_id]
+        return (
+            "仅 5v5 暗影 Boss 层掉落", "5v5 Umbra Boss Floors Only",
+            f"目前仅在 5v5 暗影地牢（Stronghold of Umbra）的 Boss 层（3 的整数倍层，即关底有暗影萨满的楼层）掉落；可用于打造 {tier_name}（Crafting Lv.{craft_lv}）高阶工具。",
+            f"Currently only drops from 5v5 Stronghold of Umbra Boss floors (every multiple of 3, featuring an Umbra Shaman boss). Used to craft {tier_name} (Crafting Lv.{craft_lv}) tools.",
             "../guides/umbra.html", "查看 5v5 暗影地牢攻略 →", "5v5 Umbra Dungeon Guide →",
         )
     if item_id in ("135200007", "135200008"):
