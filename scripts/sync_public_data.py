@@ -702,6 +702,19 @@ _LIVE_ITEM_TYPE_OVERRIDES: dict[str, str] = {
     "103010008": "Equipment",
 }
 
+# Equipment known to carry in-game combat stats not yet recorded in this repo (never fabricate numbers;
+# renders a neutral "stats pending" message instead of falsely claiming zero base stats).
+_STATS_PENDING_IDS: frozenset[str] = frozenset({
+    "103010006",  # Gold Ring
+    "103010007",  # Gold Necklace
+    "103070000", "103070001", "103070002",  # Bronze Mask / Top / Pants
+    "103070003", "103070004", "103070005",  # Iron Mask / Top / Bottoms
+    "103070006", "103070007", "103070008",  # Steel Mask / Top / Bottoms
+    "103070009", "103070010",  # Bronze Mace / Shield
+    "103070011",  # Iron Mace
+    "103070013", "103070014",  # Steel Staff / Shield
+})
+
 # Structured AMA-disclosed item drop rates (single source of truth for item detail pages & audits).
 # status: "active" (live drop table), "ama_target" (target odds cited in AMA), "ended_event" (historical limited-supply event).
 def _mulcher_drop_row(rate_zh: str, rate_en: str, note_zh: str = "", note_en: str = "") -> list[dict]:
@@ -1680,6 +1693,8 @@ def export_items(source_root: Path, gear_data: dict) -> dict:
         )
         if stats:
             entry["stats"] = stats
+        elif item_id in _STATS_PENDING_IDS:
+            entry["stats_pending"] = True
         flavor = _extract_flavor_from_raw_desc(item_id, raw_desc)
         if flavor:
             entry["flavor"] = flavor

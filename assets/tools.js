@@ -968,7 +968,9 @@
       const setNode = setObj ? renderSetBonusBox(setObj, true) : null;
       const srcShort = isZh ? (it.source_short_zh || "") : (it.source_short_en || "");
       const fallbackText = it.category === "equipment"
-        ? (isZh ? "无基础面板加成（功能 / 特效 / 外观装）" : "No base stat modifiers")
+        ? (it.stats_pending
+            ? (isZh ? "基础属性数值待补充（以游戏内预览为准）" : "Base stats pending (check in-game preview)")
+            : (isZh ? "无基础面板加成（功能 / 特效 / 外观装）" : "No base stat modifiers"))
         : (it.desc && it.desc !== "Zeeverse in-game item." ? it.desc : (isZh ? "游戏内常用道具" : "In-game utility item"));
 
       tipEl.className = `item-hover-card rarity-frame-${it.rarity || "Common"}`;
@@ -1664,7 +1666,9 @@
                   el("h2", { class: "detail-sec-title", text: isZh ? "属性加成 · Traits" : "Traits / Stat Modifiers" }),
                   traitsNode || el("p", {
                     class: "gear-zero-stats",
-                    text: isZh ? "该装备无基础数值面板加成（属于纯特效 / 功能 / 外观部件）。" : "This piece has no base stat modifiers (effect / utility / cosmetic item).",
+                    text: it.stats_pending
+                      ? (isZh ? "基础属性数值待补充，请以游戏内装备面板预览为准。" : "Base stat modifiers pending; check the in-game equipment preview.")
+                      : (isZh ? "该装备无基础数值面板加成（属于纯特效 / 功能 / 外观部件）。" : "This piece has no base stat modifiers (effect / utility / cosmetic item)."),
                   }),
                   (it.balance_note_zh || it.balance_note_en)
                     ? el("p", {
