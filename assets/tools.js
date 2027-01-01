@@ -1293,6 +1293,7 @@
               it.special_en || "", it.special_zh || "",
               it.set_bonus_en || "", it.set_bonus_zh || "",
               it.source_short_zh || "", it.source_short_en || "",
+              (it.drop_rates || []).map((r) => `${r.source_zh || ""} ${r.source_en || ""} ${r.rate_zh || ""} ${r.rate_en || ""}`).join(" "),
               it.flavor || "", it.collection || "",
             ].join(" "));
             if (!hay.includes(q)) return false;
@@ -1435,6 +1436,7 @@
               it.name, it.name_zh || "", it.id, it.rarity, it.type,
               it.desc, it.collection,
               it.source_short_zh || "", it.source_short_en || "",
+              (it.drop_rates || []).map((r) => `${r.source_zh || ""} ${r.source_en || ""} ${r.rate_zh || ""} ${r.rate_en || ""}`).join(" "),
               catLabels[it.category] || "",
               pg ? `${pg.zh} ${pg.en}` : "",
             ].join(" "));
@@ -1598,6 +1600,38 @@
 
         const srcDetail = isZh ? (it.source_zh || it.source_short_zh || "") : (it.source_en || it.source_short_en || "");
         const srcGuide = it.source_guide || null;
+        const dropRates = Array.isArray(it.drop_rates) ? it.drop_rates : [];
+        const statusMeta = {
+          active: { cls: "is-active", zh: "实装掉落表", en: "Live Drop Table" },
+          ama_target: { cls: "is-target", zh: "AMA 公布目标", en: "AMA Target Odds" },
+          ended_event: { cls: "is-ended", zh: "历史限定活动", en: "Ended Event" },
+        };
+        const dropRatesNode = dropRates.length
+          ? el("div", { class: "drop-rate-list" }, [
+              el("div", { class: "drop-rate-head", text: isZh ? "📊 AMA / 官方公布掉率" : "📊 Disclosed Drop Rates (AMA / Official)" }),
+              ...dropRates.map((dr) => {
+                const sm = statusMeta[dr.status] || statusMeta.ama_target;
+                const note = isZh ? (dr.note_zh || dr.note_en || "") : (dr.note_en || dr.note_zh || "");
+                return el("div", { class: "drop-rate-row" }, [
+                  el("div", { class: "drop-rate-main" }, [
+                    el("div", { class: "drop-rate-src" }, [
+                      el("strong", { text: isZh ? (dr.source_zh || dr.source_en) : (dr.source_en || dr.source_zh) }),
+                      el("span", { class: `drop-rate-status ${sm.cls}`, text: isZh ? sm.zh : sm.en }),
+                    ]),
+                    el("span", { class: "drop-rate-val", text: isZh ? (dr.rate_zh || dr.rate_en) : (dr.rate_en || dr.rate_zh) }),
+                  ]),
+                  note ? el("p", { class: "drop-rate-note", text: note }) : null,
+                  dr.ama_href
+                    ? el("a", {
+                        class: "drop-rate-ref",
+                        href: dr.ama_href,
+                        text: isZh ? `来源：${dr.ama_date} AMA 纪要 →` : `Source: ${dr.ama_date} AMA Recap →`,
+                      })
+                    : null,
+                ]);
+              }),
+            ])
+          : null;
 
         setChildren(itemDetailApp, [
           el("nav", { class: "detail-breadcrumb", "aria-label": "Breadcrumb" }, [
@@ -1660,6 +1694,7 @@
               ? el("section", { class: "detail-section detail-source-box" }, [
                   el("h2", { class: "detail-sec-title", text: isZh ? "📍 获取来源与途径" : "📍 How to Obtain" }),
                   el("p", { class: "detail-flavor-text", text: srcDetail }),
+                  dropRatesNode,
                   srcGuide
                     ? el("div", { class: "detail-source-links" }, [
                         el("a", {

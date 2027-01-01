@@ -50,7 +50,7 @@ summary: 完整梳理 5v5 暗影地牢 Stronghold of Umbra：解锁与一键传�
 | **高性价比副手盾** | `Ceremonial Shield`（图纸/自制） | 提供高额血量（`+150 HP / +5% HP`），在拿到稀缺传奇副手前是全模式通用最佳过渡与主力副手 |
 | **高阶生活工具木料** | **`Frost Wood`** / **`Coral Wood`** | 制作 **Crafting Lv.40 `Adamantite`** 与 **Lv.50 `Oceanite`** 顶级矿镐与伐木斧的必备核心木料（见 [生活技能全指南](guide:life-skills)） |
 | **传送解锁石板** | **`Tablet of Ritual Site Teleport`** | 解锁萨满 Lv.35 传送法术，永久省去跑图去西北 `RUINS` 的脚力 |
-| **藏宝图** | **`Treasure Map`** | 暗影 Boss 同样概率掉落藏宝图（单次最多持有 **1 张**，出了记得先去 [藏宝图实拍点位](tool:treasure-maps) 挖掉再刷） |
+| **藏宝图** | **`Treasure Map`** | 暗影 Boss 同样概率掉落藏宝图（上限 **1 张**，挖完再刷；开箱 **5%** 概率再出一张，见 [2026-11-05 AMA](ama:2026-11-05)；传奇戒指 `Ring of Fortune` 目标掉率约 **1 / 5,000（0.02%）**，见 [藏宝图点位](tool:treasure-maps)） |
 
 ---
 

@@ -50,7 +50,7 @@ summary: Dedicated endgame guide to 5v5 Stronghold of Umbra: unlock & fast trave
 | **Core Off-Hand Shield** | `Ceremonial Shield` | Generous `+150 HP / +5% HP` bulk—best all-purpose farmable shield prior to scarce Legendaries |
 | **Endgame Tool Wood** | **`Frost Wood`** / **`Coral Wood`** | Required materials to craft **Crafting Lv.40 `Adamantite`** and **Lv.50 `Oceanite`** axes & pickaxes (see [Life Skills Guide](guide:life-skills)) |
 | **Teleport Unlock Tablet** | **`Tablet of Ritual Site Teleport`** | Permanently unlocks Shamanism Lv.35 `Ritual Site Teleport` straight to `RUINS` |
-| **Treasure Maps** | **`Treasure Map`** | Umbra bosses also drop Treasure Maps (remember the **1 held map cap**—dig it via [Treasure Map Dig Spots](tool:treasure-maps) right away!) |
+| **Treasure Maps** | **`Treasure Map`** | Umbra bosses also drop Treasure Maps (**1 held cap**; **5%** chance to re-drop another map per [Nov 5, 2026 AMA](ama:2026-11-05); Legendary `Ring of Fortune` target odds **~1 in 5,000 / 0.02%** — [Dig Spots](tool:treasure-maps)) |
 
 ---
 

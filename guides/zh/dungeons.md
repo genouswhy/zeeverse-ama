@@ -39,7 +39,7 @@ summary: 梳理 Zeeverse 经典 3v3 地牢与主线 5 座洞窟的解锁顺序�
      - **`The Wicker` 14 层（0 阶基础 590 XP / 场，2 阶 708 / 9 阶 1,120 XP，约 15–20 秒）**：**全版本综合最优练级与攒资副本**——5 只存活宠物各自拿满全额经验（队友不平分，且按萨满收藏家段位 I–X 等比加成），后排低级宠存活率极高，且同步稳定产出 `Ornate Bottle`、`Ancient Jug`（卖给 The Hoarder 换 `Spirit`）、`Raw Snork`、常规蛋（`Zoomba` / `Hotpot` / `Chaka`）、`Spiral Gold Necklace` 与藏宝图。
 3. **三条刷本小细节**：
    - **每级达线立刻点升级**：升级时会把当前溢出经验直接清零，切忌攒一大堆经验连升（详查 [快速升级与经验表](guide:leveling)）。
-   - **藏宝图上限 1 张**：`The Ship`、`The Wicker` 与暗影 Boss 掉落的 `Treasure Map` 同时最多持有 **1 张**，出了记得立刻去挖（看 [藏宝图实拍点位](tool:treasure-maps)）才会再掉下一张。
+   - **藏宝图上限 1 张**：`The Ship`、`The Wicker` 与暗影 Boss 掉落的 `Treasure Map` 同时最多持有 **1 张**，出了记得立刻去挖（看 [藏宝图实拍点位](tool:treasure-maps)）才会再掉下一张；开箱有 **5%** 概率再出一张藏宝图（[2026-11-05 AMA](ama:2026-11-05)），稀有传奇戒指 `Ring of Fortune`（20% 重骰掉落表）AMA 目标掉率约 **1 / 5,000（0.02%）**（[2026-09-24 AMA](ama:2026-09-24)）。
    - **吃满免费 PvE 加成**：Taming 等级提供最高 `+10%` 全队 HP/DMG/DEF，Spell Book 拖入 **Auto-Cast** 槽位边刷本边练萨满经验，Travel Bag 放烤鱼应急回血。
 
 ---

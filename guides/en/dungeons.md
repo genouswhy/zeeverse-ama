@@ -39,7 +39,7 @@ Before spending your daily Energy, map out where each dungeon fits: spend Energy
      - **`The Wicker` F14 (590 Rank 0 base XP/run, 708 at II Bone / 1,120 at IX Jade, ~15–20s)**: **Best all-around XP & resource farm in v1.21.2**—every surviving Zee receives full XP (no XP split; scales with Shaman Collector Ranks I–X), back-row trainees stay safe, and runs steadily drop `Ornate Bottle`, `Ancient Jug` (sell to The Hoarder for `Spirit`), `Raw Snork`, standard eggs (`Zoomba` / `Hotpot` / `Chaka`), `Spiral Gold Necklace`, and Treasure Maps.
 3. **Three Daily Farming Habits**:
    - **Level up immediately at each threshold**: Leveling up resets any overflow XP to `0`—never stockpile excess XP before upgrading (see [Fast Leveling & XP Table](guide:leveling)).
-   - **Dig Treasure Maps right away**: You can hold at most **1 `Treasure Map` at a time**; dig it using [Treasure Map Dig Spots](tool:treasure-maps) so the next one can drop.
+   - **Dig Treasure Maps right away**: You can hold at most **1 `Treasure Map` at a time**; dig it using [Treasure Map Dig Spots](tool:treasure-maps) so the next one can drop. Dug chests have a **5%** chance to grant another map ([Nov 5, 2026 AMA](ama:2026-11-05)), and the exclusive Legendary `Ring of Fortune` (20% loot-table reroll) carries **~1 in 5,000 (0.02%)** AMA target odds ([Sep 24, 2026 AMA](ama:2026-09-24)).
    - **Use free PvE boosts**: Taming grants up to `+10%` free HP/DMG/DEF, Spell Book **Auto-Cast** trains Shamanism passively, and cooked fish in Travel Bag keeps trainees alive.
 
 ---

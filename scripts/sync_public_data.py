@@ -691,6 +691,148 @@ _STAT_CANON_MAP = {
 
 _STAT_ORDER = {"hp": 0, "dmg": 1, "def": 2, "spd": 3, "crit": 4}
 
+# Live rarity overrides where official metadata API still carries legacy placeholder tags.
+_LIVE_ITEM_RARITY_OVERRIDES: dict[str, str] = {
+    # Ring of Fortune: May 28 / Jul 16 / Sep 24 / Nov 5 / Nov 19, 2026 AMAs and Nov 6 official summary
+    # all confirm it is the only Legendary ring; metadata API still returns Common / Cosmetic.
+    "103010008": "Legendary",
+}
+
+# Structured AMA-disclosed item drop rates (single source of truth for item detail pages & audits).
+# status: "active" (live drop table), "ama_target" (target odds cited in AMA), "ended_event" (historical limited-supply event).
+def _mulcher_drop_row(rate_zh: str, rate_en: str, note_zh: str = "", note_en: str = "") -> list[dict]:
+    return [
+        {
+            "source_zh": "世界 Boss Mulcher 掉落箱（伤害第一名独享）",
+            "source_en": "World Boss Mulcher Loot Chest (Top Damage)",
+            "rate_zh": rate_zh,
+            "rate_en": rate_en,
+            "status": "active",
+            "ama_date": "2026-12-17",
+            "ama_href": "../2026-12-17.html",
+            **({"note_zh": note_zh, "note_en": note_en} if (note_zh or note_en) else {}),
+        }
+    ]
+
+
+_AMA_ITEM_DROP_RATES: dict[str, list[dict]] = {
+    "103010008": [
+        {
+            "source_zh": "藏宝图挖宝宝箱（主线首箱固定金戒，不含此戒）",
+            "source_en": "Treasure Map Dig Chest (excl. fixed 1st story chest)",
+            "rate_zh": "~1 / 5,000（0.02%）",
+            "rate_en": "~1 in 5,000 (0.02%)",
+            "status": "ama_target",
+            "ama_date": "2026-09-24",
+            "ama_href": "../2026-09-24.html",
+            "note_zh": "2026-05-28、07-16、09-24 三期 AMA 均提及约 1/5,000 目标掉率（单局总概率还取决于藏宝图掉率，且 05-28 曾说明上线后仍可能微调）。截至 2026-12-18 社区暂未见实测掉落反馈。",
+            "note_en": "Target odds cited across the May 28, Jul 16 & Sep 24, 2026 AMAs (actual per-run odds also depend on map drop rate; May 28 noted rates could change). No confirmed community drop as of Dec 18, 2026.",
+        }
+    ],
+    # Full 12-item Mulcher drop table (sums to 100.00%, posted in Discord chat during 2026-12-17 AMA).
+    "101710027": _mulcher_drop_row("17.98%（×3–5）", "17.98% (×3–5)"),
+    "101710031": _mulcher_drop_row(
+        "17.98%（×3–5）",
+        "17.98% (×3–5)",
+        "与 #101710027 为官方目录同名条目，Mulcher 掉落表合计 100%。",
+        "Same official name as #101710027 in the item catalog; Mulcher table sums to 100%.",
+    ),
+    "101710028": _mulcher_drop_row("17.97%（×3–5）", "17.97% (×3–5)"),
+    "101710002": _mulcher_drop_row("11.20%（×1–2）", "11.20% (×1–2)"),
+    "101710007": _mulcher_drop_row("11.20%", "11.20%"),
+    "101710033": _mulcher_drop_row(
+        "11.20%",
+        "11.20%",
+        "与 #101710007 为官方目录同名条目，Mulcher 掉落表合计 100%。",
+        "Same official name as #101710007 in the item catalog; Mulcher table sums to 100%.",
+    ),
+    "101710008": _mulcher_drop_row("11.20%", "11.20%"),
+    "101710009": _mulcher_drop_row("11.20%", "11.20%"),
+    "101710011": _mulcher_drop_row("8.75%", "8.75%"),
+    "101710029": _mulcher_drop_row("6.12%", "6.12%"),
+    "101710010": _mulcher_drop_row("1.75%", "1.75%"),
+    "101120010": _mulcher_drop_row(
+        "1.00%",
+        "1.00%",
+        "可孵化草系坦克 Moku（Lv.50 可用任意 2 只 Lv.50 草系 Zee 进化为 Molko）。",
+        "Hatches Grass tank Moku (evolves into Molko at Lv.50 using any 2 Lv.50 Grass Zees).",
+    ),
+    "101710030": _mulcher_drop_row("0.88%", "0.88%"),
+    "101710036": _mulcher_drop_row(
+        "0.75%",
+        "0.75%",
+        "可用于提前召唤世界 Boss Mulcher。",
+        "Used to summon World Boss Mulcher ahead of respawn.",
+    ),
+    # 2026 Halloween limited-supply event (referenced in 2026-10-22 AMA, citing Oct 21 announcement).
+    "100750004": [
+        {
+            "source_zh": "2026 万圣节活动 · 野外 Zee（限量 50 把）",
+            "source_en": "Halloween 2026 · Wild Zees (50 total supply)",
+            "rate_zh": "0.03%（传奇池）",
+            "rate_en": "0.03% (Legendary pool)",
+            "status": "ended_event",
+            "ama_date": "2026-10-22",
+            "ama_href": "../2026-10-22.html",
+            "note_zh": "仅在活动库存耗尽前有效；伐木性能等同秘银斧（Mithril Axe）。",
+            "note_en": "Active only while limited supply lasted; matches Mithril Axe for logging.",
+        },
+        {
+            "source_zh": "2026 万圣节活动 · 幽灵马车（首到必得 1 件，2h 刷新）",
+            "source_en": "Halloween 2026 · Event Carriage (1 guaranteed, 2h respawn)",
+            "rate_zh": "10%（传奇池）",
+            "rate_en": "10% (Legendary pool)",
+            "status": "ended_event",
+            "ama_date": "2026-10-22",
+            "ama_href": "../2026-10-22.html",
+            "note_zh": "活动库存售罄/掉完后不再产出，现仅限二级市场流通。",
+            "note_en": "No longer drops once event supply ran out; secondary market only.",
+        },
+    ],
+    **{
+        mid: [
+            {
+                "source_zh": "2026 万圣节活动 · 野外 Zee（每部位限量 150 件）",
+                "source_en": "Halloween 2026 · Wild Zees (150 each)",
+                "rate_zh": "0.09%（史诗池）",
+                "rate_en": "0.09% (Epic pool)",
+                "status": "ended_event",
+                "ama_date": "2026-10-22",
+                "ama_href": "../2026-10-22.html",
+                "note_zh": "仅在活动库存耗尽前有效；1.18.0 起穿戴 2 件即可免灵魂传送 Giant Candle。",
+                "note_en": "Active only while limited supply lasted; v1.18.0 lowered Giant Candle Teleport to 2 pieces.",
+            },
+            {
+                "source_zh": "2026 万圣节活动 · 幽灵马车（首到必得 1 件，2h 刷新）",
+                "source_en": "Halloween 2026 · Event Carriage (1 guaranteed, 2h respawn)",
+                "rate_zh": "90%（史诗池）",
+                "rate_en": "90% (Epic pool)",
+                "status": "ended_event",
+                "ama_date": "2026-10-22",
+                "ama_href": "../2026-10-22.html",
+                "note_zh": "活动库存掉完后不再产出，现仅限二级市场流通。",
+                "note_en": "No longer drops once event supply ran out; secondary market only.",
+            },
+        ]
+        for mid in ("100750001", "100750002", "100750003")
+    },
+}
+
+_MULCHER_SHARED_SOURCES: dict[str, tuple[str, str, str, str, str]] = {
+    "101710027": ("种植 / Mulcher 17.98%", "Farming / Mulcher 17.98%", "通过 Farming 农田种植收获、商店购买，或击败世界 Boss Mulcher（17.98%，×3–5）及 GEX 市场获取。", "Harvested via Farming, bought at shops/GEX, or dropped by World Boss Mulcher (17.98%, ×3–5).", "17.98%"),
+    "101710031": ("种植 / Mulcher 17.98%", "Farming / Mulcher 17.98%", "官方目录中与 #101710027 同名的 Sunflare Seed 条目；可通过 Farming、商店或世界 Boss Mulcher（17.98%，×3–5）获取。", "Catalog entry sharing the name Sunflare Seed with #101710027; obtained via Farming, shops, or World Boss Mulcher (17.98%, ×3–5).", "17.98%"),
+    "101710028": ("种植 / Mulcher 17.97%", "Farming / Mulcher 17.97%", "通过 Farming 农田种植收获、商店购买，或击败世界 Boss Mulcher（17.97%，×3–5）及 GEX 市场获取。", "Harvested via Farming, bought at shops/GEX, or dropped by World Boss Mulcher (17.97%, ×3–5).", "17.97%"),
+    "101710029": ("种植 / Mulcher 6.12%", "Farming / Mulcher 6.12%", "通过 Farming 农田种植收获，或击败世界 Boss Mulcher（6.12%）及 GEX 市场获取。", "Harvested via Farming, dropped by World Boss Mulcher (6.12%), or traded on GEX.", "6.12%"),
+    "101710030": ("种植 / Mulcher 0.88%", "Farming / Mulcher 0.88%", "通过 Farming 农田种植收获，或击败世界 Boss Mulcher（0.88%）及 GEX 市场获取。", "Harvested via Farming, dropped by World Boss Mulcher (0.88%), or traded on GEX.", "0.88%"),
+    "101710002": ("炼制 / Mulcher 11.20%", "Herbalism / Mulcher 11.20%", "将空瓶拖至任意水域装水制作，或击败世界 Boss Mulcher（11.20%，×1–2）及 GEX 市场获取。", "Filled from Empty Vial at any water source, dropped by World Boss Mulcher (11.20%, ×1–2), or bought on GEX.", "11.20%"),
+    "101710009": ("掉落 / Mulcher 11.20%", "Drop / Mulcher 11.20%", "可通过副本/大世界掉落、世界 Boss Mulcher（11.20%）或 GEX 市场获取。", "Obtained from dungeon/open-world drops, World Boss Mulcher (11.20%), or GEX.", "11.20%"),
+    "101710007": ("野外 / 副本 / Mulcher 11.20%", "Wild / Dungeon / Mulcher 11.20%", "击败野外 Zee、通关副本，或击败世界 Boss Mulcher（11.20%）概率掉落，多用于草药学炼药副料或任务提交。", "Dropped by wild Zees, dungeons, or World Boss Mulcher (11.20%); used in Herbalism brewing and quests.", "11.20%"),
+    "101710033": ("野外 / 副本 / Mulcher 11.20%", "Wild / Dungeon / Mulcher 11.20%", "官方目录中与 #101710007 同名的 Stray Teeth 条目；可通过野外 Zee、副本或世界 Boss Mulcher（11.20%）掉落。", "Catalog entry sharing the name Stray Teeth with #101710007; dropped by wild Zees, dungeons, or World Boss Mulcher (11.20%).", "11.20%"),
+    "101710008": ("野外 / 副本 / Mulcher 11.20%", "Wild / Dungeon / Mulcher 11.20%", "击败野外 Zee、通关副本，或击败世界 Boss Mulcher（11.20%）概率掉落，用于炼制防御药水等副料。", "Dropped by wild Zees, dungeons, or World Boss Mulcher (11.20%); used in Herbalism brewing.", "11.20%"),
+    "101710010": ("野外 / 副本 / Mulcher 1.75%", "Wild / Dungeon / Mulcher 1.75%", "击败野外 Zee、通关副本，或击败世界 Boss Mulcher（1.75%）概率掉落，用于炼制力量药水等高阶副料。", "Dropped by wild Zees, dungeons, or World Boss Mulcher (1.75%); used in Potion of Power brewing.", "1.75%"),
+    "101710011": ("野外 / 副本 / Mulcher 8.75%", "Wild / Dungeon / Mulcher 8.75%", "击败野外 Zee、通关副本，或击败世界 Boss Mulcher（8.75%）概率掉落，多用于草药学炼药副料。", "Dropped by wild Zees, dungeons, or World Boss Mulcher (8.75%); used in Herbalism brewing.", "8.75%"),
+}
+
 # Live v1.21.2 verified stat overrides where in-game metadata tooltip lags behind or omits live values.
 _LIVE_ITEM_STATS_OVERRIDES: dict[str, list[dict]] = {
     # Uwatsi Set (v1.21.0 rework: +24 DEF, +30% DEF, -10 SPD; ATK penalty removed)
@@ -789,6 +931,10 @@ _ITEM_SPECIAL_EFFECTS: dict[str, tuple[str, str]] = {
         "While equipped, defeating any Wild Zee of any level always drops 1 Empty Soul.",
         "佩戴后击败任意等级野生 Zee 均固定掉落 1 个空虚的灵魂（Empty Soul）。",
     ),
+    "103010008": (
+        "20% chance to roll the entire loot table again for an extra set of drops (e.g., dungeons & wild Zees; Genesis Loot Pods excluded; Hollow Trials eligibility and final scope pending official patch notes). Tradeable; Treasure Maps are untradeable.",
+        "有 20% 概率再 roll 一次完整掉落表、额外获得一组战利品（官方举例如地牢与野外 Zee 掉落，Genesis 创世宝箱不适用；Hollow Trials 是否生效及完整范围待官方补丁确认）。戒指可交易，藏宝图不可交易。",
+    ),
 }
 
 _ITEM_TEXT_LAG_NOTES: dict[str, tuple[str, str]] = {
@@ -808,6 +954,7 @@ _ITEM_TEXT_LAG_NOTES: dict[str, tuple[str, str]] = {
     "100740001": ("v1.21.0 reworked set bonus to 10% chance to dodge enemy abilities; client text may still show legacy dodge CD reduction.", "1.21.0 套装特效已重做为 10% 概率闪避敌方技能，游戏内旧文案可能滞后。"),
     "100740002": ("v1.21.0 reworked set bonus to 10% chance to dodge enemy abilities; client text may still show legacy dodge CD reduction.", "1.21.0 套装特效已重做为 10% 概率闪避敌方技能，游戏内旧文案可能滞后。"),
     "100740003": ("v1.21.0 reworked set bonus to 10% chance to dodge enemy abilities; client text may still show legacy dodge CD reduction.", "1.21.0 套装特效已重做为 10% 概率闪避敌方技能，游戏内旧文案可能滞后。"),
+    "103010008": ("Official metadata API still lists legacy tags Common / Cosmetic; May 28, Jul 16, Sep 24 & Nov 5, 2026 AMAs and the Nov 6 official summary confirm it is the only Legendary ring, with a 20% loot-table reroll effect.", "官方元数据接口仍显示旧标签 Common / Cosmetic；2026-05-28、07-16、09-24、11-05 AMA 及 11-06 官方公告均明确其为唯一传奇（Legendary）戒指，并具 20% 重骰掉落表特效。"),
 }
 
 _ITEM_ZH_NAMES: dict[str, str] = {
@@ -960,17 +1107,23 @@ def _resolve_item_source(
     # 1. Specific verified items
     if item_id == "101120010":
         return (
-            "世界 Boss Mulcher (1%)", "World Boss Mulcher (1%)",
-            "击败世界 Boss Mulcher 概率掉落（1.00% 蛋掉率），可孵化草系坦克 Moku；亦可从玩家市场购入。",
-            "Drops from World Boss Mulcher (1.00% egg drop rate) to hatch Grass tank Moku; also tradeable on player markets.",
+            "世界 Boss Mulcher (1.00%)", "World Boss Mulcher (1.00%)",
+            "击败世界 Boss Mulcher（伤害第一独享掉落箱）概率掉落，2026-12-17 AMA 公布掉率为 1.00%，可孵化草系坦克 Moku；亦可从玩家市场购入。",
+            "Drops from World Boss Mulcher's Top-Damage loot chest (1.00% rate published in the Dec 17, 2026 AMA) to hatch Grass tank Moku; also tradeable on player markets.",
             "../guides/mulcher.html", "查看 Mulcher 世界 Boss 攻略 →", "World Boss Mulcher Guide →",
         )
     if item_id == "101710036":
         return (
-            "世界 Boss Mulcher 掉落", "World Boss Mulcher Drop",
-            "参与并击败世界 Boss Mulcher 掉落的专属 Boss 素材。",
-            "Boss material dropped by World Boss Mulcher.",
+            "世界 Boss Mulcher (0.75%)", "World Boss Mulcher (0.75%)",
+            "击败世界 Boss Mulcher（伤害第一独享掉落箱）概率掉落，2026-12-17 AMA 公布掉率为 0.75%；可用于提前召唤 Mulcher。",
+            "Drops from World Boss Mulcher's Top-Damage loot chest (0.75% rate published in the Dec 17, 2026 AMA); used to summon Mulcher ahead of respawn.",
             "../guides/mulcher.html", "查看 Mulcher 世界 Boss 攻略 →", "World Boss Mulcher Guide →",
+        )
+    if item_id in _MULCHER_SHARED_SOURCES:
+        s_zh, s_en, d_zh, d_en, _ = _MULCHER_SHARED_SOURCES[item_id]
+        return (
+            s_zh, s_en, d_zh, d_en,
+            "../guides/mulcher.html", "查看 Mulcher 100% 掉落表 →", "Mulcher 100% Drop Table →",
         )
     if item_id == "100430000":
         return (
@@ -988,9 +1141,9 @@ def _resolve_item_source(
         )
     if item_id == "103010008":
         return (
-            "藏宝图挖宝宝箱 (极稀有)", "Treasure Map Chest (Rare)",
-            "由 5v5 暗影等副本掉落的藏宝图（Treasure Map）挖宝宝箱概率开出，亦可从玩家市场交易获取。",
-            "Rare drop from Treasure Map dig chests (maps drop in Stronghold of Umbra & dungeons); also tradeable.",
+            "藏宝图挖宝宝箱 (~1/5,000 · 0.02%)", "Treasure Map Chest (~1/5,000 · 0.02%)",
+            "由 The Ship、The Wicker 及 5v5 暗影 Boss（Umbra）掉落的藏宝图挖宝宝箱产出。2026-05-28、07-16、09-24 AMA 公布目标掉率约 1/5,000（0.02%）；主线首个宝箱固定出金戒、不会出此戒，实际单局概率还取决于藏宝图掉率。戒指本身可交易，藏宝图不可交易（上限 1 张）。截至 2026-12-18 社区暂未见实测掉落反馈（属社区存疑，非官方确认未实装）。",
+            "From Treasure Map dig chests (maps drop from The Ship, The Wicker & 5v5 Umbra bosses). May 28, Jul 16 & Sep 24, 2026 AMAs cited ~1 in 5,000 (0.02%) target odds per rare chest (the fixed first story chest excludes it; actual per-run odds also depend on map drop rate). Ring is tradeable; maps are untradeable (cap 1). Note: no confirmed community drop as of Dec 18, 2026 (unverified, not officially confirmed disabled).",
             "../tools/treasure-maps.html", "查看藏宝图挖宝点位图鉴 →", "Treasure Map Dig Spots →",
         )
     if item_id in ("103010009", "103010010"):
@@ -1067,7 +1220,14 @@ def _resolve_item_source(
                 "Forged in SKILLS → Crafting using smelted Bronze, Iron, or Steel ingots; requires zero Taming level.",
                 "../guides/life-skills.html", "查看生活技能与制作指南 →", "Life Skills & Crafting Guide →",
             )
-        if item_id in ("135200010", "135200011", "100750004"):
+        if item_id == "100750004":
+            return (
+                "2026 万圣节限量 (野怪 0.03% / 马车 10%)", "Halloween '26 (Wild 0.03% / Carriage 10%)",
+                "2026 万圣节限时限量活动斧头（共 50 把，伐木性能等同 Mithril Axe）。活动库存耗尽前：野外 Zee 掉率 0.03%，每 2 小时刷新的幽灵马车首到必得 1 件（传奇池 10%）；现仅限二级市场流通（2026-10-22 AMA 引述官方公告）。",
+                "2026 Halloween limited-supply Legendary axe (50 total supply; matches Mithril Axe for logging). While event supply lasted: 0.03% from Wild Zees and 10% from the guaranteed-drop Carriage (2h respawn); now secondary market only (cited in Oct 22, 2026 AMA).",
+                "../2026-10-22.html", "查看 2026-10-22 AMA 纪要 →", "Oct 22, 2026 AMA Recap →",
+            )
+        if item_id in ("135200010", "135200011"):
             return (
                 "地牢极稀有外观掉落", "Rare Dungeon Cosmetic Drop",
                 "地牢通关极稀有外观掉落（如 The Wicker 等高阶本），可作收藏展示或市场交易。",
@@ -1076,10 +1236,10 @@ def _resolve_item_source(
             )
         if set_id == "set-mawkin-set":
             return (
-                "限定活动套装 / 市场", "Event Utility Set / Market",
-                "限定活动功能性套装（穿戴解锁前往 Giant Candle 巨型蜡烛的传送），可通过活动或官方市场获取。",
-                "Event utility set unlocking teleportation to the Giant Candle; obtainable via events or secondary market.",
-                "../economy/index.html", "查看市场与交易指南 →", "Market & Economy Guide →",
+                "2026 万圣节限量 (野怪 0.09% / 马车 90%)", "Halloween '26 (Wild 0.09% / Carriage 90%)",
+                "2026 万圣节限时限量功能套装（每部位 150 件；1.18.0 起穿戴 2 件即可免灵魂传送 Giant Candle）。活动库存耗尽前：野外 Zee 掉率 0.09%，幽灵马车首到必得 1 件（史诗池 90%）；现仅限二级市场流通（2026-10-22 AMA 引述官方公告）。",
+                "2026 Halloween limited-supply utility set (150 each; v1.18.0 lowered Giant Candle Teleport to 2 pieces). While supply lasted: 0.09% from Wild Zees and 90% from the guaranteed-drop Carriage; now secondary market only (cited in Oct 22, 2026 AMA).",
+                "../2026-10-22.html", "查看 2026-10-22 AMA 纪要 →", "Oct 22, 2026 AMA Recap →",
             )
         if item_id.startswith("1353000"):
             return (
@@ -1492,6 +1652,7 @@ def export_items(source_root: Path, gear_data: dict) -> dict:
         categories_seen.setdefault(cat_id, {"id": cat_id, "en": cat_en, "zh": cat_zh, "count": 0})
         categories_seen[cat_id]["count"] += 1
 
+        rarity = _LIVE_ITEM_RARITY_OVERRIDES.get(item_id, rarity)
         entry: dict = {
             "id": item_id,
             "name": name,
@@ -1544,6 +1705,8 @@ def export_items(source_root: Path, gear_data: dict) -> dict:
         entry["source_en"] = src_en
         if g_href:
             entry["source_guide"] = {"href": g_href, "zh": g_zh, "en": g_en}
+        if item_id in _AMA_ITEM_DROP_RATES:
+            entry["drop_rates"] = _AMA_ITEM_DROP_RATES[item_id]
         items.append(entry)
 
     prop_counts: dict[str, int] = {}
@@ -1559,7 +1722,7 @@ def export_items(source_root: Path, gear_data: dict) -> dict:
 
     return {
         "verified_patch": "1.21.2",
-        "verified_date": "2026-12-27",
+        "verified_date": "2027-01-01",
         "count": len(items),
         "equipment_count": sum(1 for it in items if it["category"] == "equipment"),
         "props_count": sum(1 for it in items if it["category"] != "equipment"),
@@ -4049,6 +4212,25 @@ def audit_consistency(payloads: dict[str, dict]) -> None:
         for st in it.get("stats") or []:
             if st.get("stat") not in ("hp", "dmg", "def", "spd", "crit") or st.get("unit") not in ("flat", "pct"):
                 errors.append(f"items.json #{it['id']} ({it['name']}): invalid structured stat {st}")
+
+    # 1b. AMA-disclosed drop-rate invariants (Ring of Fortune, Watcher's Crescent, Mulcher 100% table)
+    rof = items_by_id.get("103010008")
+    if not rof or rof.get("rarity") != "Legendary" or not rof.get("special_en") or not rof.get("drop_rates"):
+        errors.append("items.json #103010008 (Ring of Fortune): must be Legendary with special_en and drop_rates")
+    wc = items_by_id.get("100750004")
+    if not wc or not wc.get("drop_rates") or "dungeon cosmetic" in str(wc.get("source_short_en") or "").lower():
+        errors.append("items.json #100750004 (Watcher's Crescent): must carry Halloween 2026 drop_rates and not dungeon cosmetic label")
+    if "mulcher.json" in payloads:
+        norm_name = lambda s: re.sub(r"\s*[×(].*$", "", s.replace("’", "'")).strip().lower()
+        for d in payloads["mulcher.json"].get("drops") or []:
+            target = norm_name(d["item"])
+            matched = [
+                it for it in items_by_id.values()
+                if norm_name(it["name"]) == target
+                and any("mulcher" in str(r.get("source_en") or "").lower() for r in (it.get("drop_rates") or []))
+            ]
+            if not matched:
+                errors.append(f"mulcher.json drop '{d['item']}': missing Mulcher drop_rates entry in items.json")
 
     # 2. All item_ids / zee_ids referenced in gear, builds, quests exist in canonical tables
     for s in payloads["gear.json"]["sets"]:

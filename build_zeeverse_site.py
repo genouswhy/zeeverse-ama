@@ -1902,7 +1902,7 @@ def treasure_maps_page(locale: str, treasure_data: dict, rel_path: str) -> str:
 <section class="tm-mech-grid" aria-label="{"挖宝核心规则" if is_zh else "Treasure Hunting Rules"}">
   <article class="tm-mech-card">
     <h3>{"🎁 获取来源" if is_zh else "🎁 How to Obtain"}</h3>
-    <p>{"主线第三章（Third Time's the Charm）必送首张藏宝图；后续刷 The Ship、The Wicker 及 Umbra Boss 均有概率掉落，挖宝开箱也有约 5% 概率再出一张。" if is_zh else "Main Quest Part 3 grants your 1st map; additional maps drop from The Ship, The Wicker, and Umbra bosses, plus ~5% chance for a dug chest to yield another map."}</p>
+    <p>{f'主线第三章（Third Time\'s the Charm）必送首张藏宝图；后续刷 The Ship、The Wicker 及 Umbra Boss 均有概率掉落，挖宝开箱也有 <strong>5%</strong> 概率再出一张（<a href="{root}{locale_prefix_for(locale)}2026-11-05.html">2026-11-05 AMA</a>，奖励不变）。' if is_zh else f'Main Quest Part 3 grants your 1st map; additional maps drop from The Ship, The Wicker, and Umbra bosses, plus a <strong>5%</strong> chance for a dug chest to yield another map (<a href="{root}{locale_prefix_for(locale)}2026-11-05.html">Nov 5, 2026 AMA</a>, same rewards).'}</p>
   </article>
   <article class="tm-mech-card warn">
     <h3>{"⚠️ 最多持有 1 张（随打随挖！）" if is_zh else "⚠️ Hold Cap: 1 Map at a Time!"}</h3>
@@ -1914,7 +1914,7 @@ def treasure_maps_page(locale: str, treasure_data: dict, rel_path: str) -> str:
   </article>
   <article class="tm-mech-card">
     <h3>{"💍 产出与稀有传奇戒指" if is_zh else "💍 Rewards & Legendary Ring"}</h3>
-    <p>{"藏宝图宝箱是顶级「传奇戒指」（20% 概率重掷副本掉落表）的唯一来源；日常亦产出烤鱼、遗物、力量药水与稀有种子/花。其余未收录点位将持续同步补充。" if is_zh else "Treasure Chests are the exclusive source of the mega-rare Legendary Ring (20% chance to re-roll dungeon loot tables), plus cooked fish, relics, Power Potions & rare seeds."}</p>
+    <p>{f'藏宝图宝箱是传奇戒指 <a href="{root}{locale_prefix_for(locale)}db/item.html?id=103010008">Ring of Fortune（#103010008）</a>（20% 概率重骰掉落表）的唯一来源，AMA 公布目标掉率约 <strong>1 / 5,000（0.02%）</strong>（<a href="{root}{locale_prefix_for(locale)}2026-09-24.html">2026-09-24 AMA</a>，主线首箱除外；截至 2026-12-18 社区暂未见实测掉落）；日常亦产出烤鱼、遗物、力量药水与稀有种子/花。' if is_zh else f'Treasure Chests are the exclusive source of the Legendary ring <a href="{root}{locale_prefix_for(locale)}db/item.html?id=103010008">Ring of Fortune (#103010008)</a> (20% chance to re-roll the loot table; target odds <strong>~1 in 5,000 / 0.02%</strong> per <a href="{root}{locale_prefix_for(locale)}2026-09-24.html">Sep 24, 2026 AMA</a>, excl. the 1st story chest; no confirmed drop reported by Dec 18, 2026), plus cooked fish, relics, Power Potions & rare seeds.'}</p>
   </article>
 </section>
 

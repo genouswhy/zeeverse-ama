@@ -1,6 +1,6 @@
 {
   "verified_patch": "1.21.2",
-  "verified_date": "2026-12-27",
+  "verified_date": "2027-01-01",
   "count": 409,
   "equipment_count": 167,
   "props_count": 242,
@@ -5543,15 +5543,39 @@
       "set_zh": "莫金套",
       "set_bonus_en": "Unlocks teleportation to the Giant Candle.",
       "set_bonus_zh": "解锁通往巨型蜡烛（Giant Candle）的传送功能。",
-      "source_short_zh": "限定活动套装 / 市场",
-      "source_short_en": "Event Utility Set / Market",
-      "source_zh": "限定活动功能性套装（穿戴解锁前往 Giant Candle 巨型蜡烛的传送），可通过活动或官方市场获取。",
-      "source_en": "Event utility set unlocking teleportation to the Giant Candle; obtainable via events or secondary market.",
+      "source_short_zh": "2026 万圣节限量 (野怪 0.09% / 马车 90%)",
+      "source_short_en": "Halloween '26 (Wild 0.09% / Carriage 90%)",
+      "source_zh": "2026 万圣节限时限量功能套装（每部位 150 件；1.18.0 起穿戴 2 件即可免灵魂传送 Giant Candle）。活动库存耗尽前：野外 Zee 掉率 0.09%，幽灵马车首到必得 1 件（史诗池 90%）；现仅限二级市场流通（2026-10-22 AMA 引述官方公告）。",
+      "source_en": "2026 Halloween limited-supply utility set (150 each; v1.18.0 lowered Giant Candle Teleport to 2 pieces). While supply lasted: 0.09% from Wild Zees and 90% from the guaranteed-drop Carriage; now secondary market only (cited in Oct 22, 2026 AMA).",
       "source_guide": {
-        "href": "../economy/index.html",
-        "zh": "查看市场与交易指南 →",
-        "en": "Market & Economy Guide →"
-      }
+        "href": "../2026-10-22.html",
+        "zh": "查看 2026-10-22 AMA 纪要 →",
+        "en": "Oct 22, 2026 AMA Recap →"
+      },
+      "drop_rates": [
+        {
+          "source_zh": "2026 万圣节活动 · 野外 Zee（每部位限量 150 件）",
+          "source_en": "Halloween 2026 · Wild Zees (150 each)",
+          "rate_zh": "0.09%（史诗池）",
+          "rate_en": "0.09% (Epic pool)",
+          "status": "ended_event",
+          "ama_date": "2026-10-22",
+          "ama_href": "../2026-10-22.html",
+          "note_zh": "仅在活动库存耗尽前有效；1.18.0 起穿戴 2 件即可免灵魂传送 Giant Candle。",
+          "note_en": "Active only while limited supply lasted; v1.18.0 lowered Giant Candle Teleport to 2 pieces."
+        },
+        {
+          "source_zh": "2026 万圣节活动 · 幽灵马车（首到必得 1 件，2h 刷新）",
+          "source_en": "Halloween 2026 · Event Carriage (1 guaranteed, 2h respawn)",
+          "rate_zh": "90%（史诗池）",
+          "rate_en": "90% (Epic pool)",
+          "status": "ended_event",
+          "ama_date": "2026-10-22",
+          "ama_href": "../2026-10-22.html",
+          "note_zh": "活动库存掉完后不再产出，现仅限二级市场流通。",
+          "note_en": "No longer drops once event supply ran out; secondary market only."
+        }
+      ]
     },
     {
       "id": "100750002",
@@ -5569,15 +5593,39 @@
       "set_zh": "莫金套",
       "set_bonus_en": "Unlocks teleportation to the Giant Candle.",
       "set_bonus_zh": "解锁通往巨型蜡烛（Giant Candle）的传送功能。",
-      "source_short_zh": "限定活动套装 / 市场",
-      "source_short_en": "Event Utility Set / Market",
-      "source_zh": "限定活动功能性套装（穿戴解锁前往 Giant Candle 巨型蜡烛的传送），可通过活动或官方市场获取。",
-      "source_en": "Event utility set unlocking teleportation to the Giant Candle; obtainable via events or secondary market.",
+      "source_short_zh": "2026 万圣节限量 (野怪 0.09% / 马车 90%)",
+      "source_short_en": "Halloween '26 (Wild 0.09% / Carriage 90%)",
+      "source_zh": "2026 万圣节限时限量功能套装（每部位 150 件；1.18.0 起穿戴 2 件即可免灵魂传送 Giant Candle）。活动库存耗尽前：野外 Zee 掉率 0.09%，幽灵马车首到必得 1 件（史诗池 90%）；现仅限二级市场流通（2026-10-22 AMA 引述官方公告）。",
+      "source_en": "2026 Halloween limited-supply utility set (150 each; v1.18.0 lowered Giant Candle Teleport to 2 pieces). While supply lasted: 0.09% from Wild Zees and 90% from the guaranteed-drop Carriage; now secondary market only (cited in Oct 22, 2026 AMA).",
       "source_guide": {
-        "href": "../economy/index.html",
-        "zh": "查看市场与交易指南 →",
-        "en": "Market & Economy Guide →"
-      }
+        "href": "../2026-10-22.html",
+        "zh": "查看 2026-10-22 AMA 纪要 →",
+        "en": "Oct 22, 2026 AMA Recap →"
+      },
+      "drop_rates": [
+        {
+          "source_zh": "2026 万圣节活动 · 野外 Zee（每部位限量 150 件）",
+          "source_en": "Halloween 2026 · Wild Zees (150 each)",
+          "rate_zh": "0.09%（史诗池）",
+          "rate_en": "0.09% (Epic pool)",
+          "status": "ended_event",
+          "ama_date": "2026-10-22",
+          "ama_href": "../2026-10-22.html",
+          "note_zh": "仅在活动库存耗尽前有效；1.18.0 起穿戴 2 件即可免灵魂传送 Giant Candle。",
+          "note_en": "Active only while limited supply lasted; v1.18.0 lowered Giant Candle Teleport to 2 pieces."
+        },
+        {
+          "source_zh": "2026 万圣节活动 · 幽灵马车（首到必得 1 件，2h 刷新）",
+          "source_en": "Halloween 2026 · Event Carriage (1 guaranteed, 2h respawn)",
+          "rate_zh": "90%（史诗池）",
+          "rate_en": "90% (Epic pool)",
+          "status": "ended_event",
+          "ama_date": "2026-10-22",
+          "ama_href": "../2026-10-22.html",
+          "note_zh": "活动库存掉完后不再产出，现仅限二级市场流通。",
+          "note_en": "No longer drops once event supply ran out; secondary market only."
+        }
+      ]
     },
     {
       "id": "100750003",
@@ -5595,15 +5643,39 @@
       "set_zh": "莫金套",
       "set_bonus_en": "Unlocks teleportation to the Giant Candle.",
       "set_bonus_zh": "解锁通往巨型蜡烛（Giant Candle）的传送功能。",
-      "source_short_zh": "限定活动套装 / 市场",
-      "source_short_en": "Event Utility Set / Market",
-      "source_zh": "限定活动功能性套装（穿戴解锁前往 Giant Candle 巨型蜡烛的传送），可通过活动或官方市场获取。",
-      "source_en": "Event utility set unlocking teleportation to the Giant Candle; obtainable via events or secondary market.",
+      "source_short_zh": "2026 万圣节限量 (野怪 0.09% / 马车 90%)",
+      "source_short_en": "Halloween '26 (Wild 0.09% / Carriage 90%)",
+      "source_zh": "2026 万圣节限时限量功能套装（每部位 150 件；1.18.0 起穿戴 2 件即可免灵魂传送 Giant Candle）。活动库存耗尽前：野外 Zee 掉率 0.09%，幽灵马车首到必得 1 件（史诗池 90%）；现仅限二级市场流通（2026-10-22 AMA 引述官方公告）。",
+      "source_en": "2026 Halloween limited-supply utility set (150 each; v1.18.0 lowered Giant Candle Teleport to 2 pieces). While supply lasted: 0.09% from Wild Zees and 90% from the guaranteed-drop Carriage; now secondary market only (cited in Oct 22, 2026 AMA).",
       "source_guide": {
-        "href": "../economy/index.html",
-        "zh": "查看市场与交易指南 →",
-        "en": "Market & Economy Guide →"
-      }
+        "href": "../2026-10-22.html",
+        "zh": "查看 2026-10-22 AMA 纪要 →",
+        "en": "Oct 22, 2026 AMA Recap →"
+      },
+      "drop_rates": [
+        {
+          "source_zh": "2026 万圣节活动 · 野外 Zee（每部位限量 150 件）",
+          "source_en": "Halloween 2026 · Wild Zees (150 each)",
+          "rate_zh": "0.09%（史诗池）",
+          "rate_en": "0.09% (Epic pool)",
+          "status": "ended_event",
+          "ama_date": "2026-10-22",
+          "ama_href": "../2026-10-22.html",
+          "note_zh": "仅在活动库存耗尽前有效；1.18.0 起穿戴 2 件即可免灵魂传送 Giant Candle。",
+          "note_en": "Active only while limited supply lasted; v1.18.0 lowered Giant Candle Teleport to 2 pieces."
+        },
+        {
+          "source_zh": "2026 万圣节活动 · 幽灵马车（首到必得 1 件，2h 刷新）",
+          "source_en": "Halloween 2026 · Event Carriage (1 guaranteed, 2h respawn)",
+          "rate_zh": "90%（史诗池）",
+          "rate_en": "90% (Epic pool)",
+          "status": "ended_event",
+          "ama_date": "2026-10-22",
+          "ama_href": "../2026-10-22.html",
+          "note_zh": "活动库存掉完后不再产出，现仅限二级市场流通。",
+          "note_en": "No longer drops once event supply ran out; secondary market only."
+        }
+      ]
     },
     {
       "id": "100920009",
@@ -5715,7 +5787,7 @@
     {
       "id": "103010008",
       "name": "Ring of Fortune",
-      "rarity": "Common",
+      "rarity": "Legendary",
       "type": "Cosmetic",
       "collection": "Zee Items",
       "category": "equipment",
@@ -5723,15 +5795,33 @@
       "name_zh": "幸运戒指",
       "slot": "ring",
       "flavor": "Good things come to those who wear it.",
-      "source_short_zh": "藏宝图挖宝宝箱 (极稀有)",
-      "source_short_en": "Treasure Map Chest (Rare)",
-      "source_zh": "由 5v5 暗影等副本掉落的藏宝图（Treasure Map）挖宝宝箱概率开出，亦可从玩家市场交易获取。",
-      "source_en": "Rare drop from Treasure Map dig chests (maps drop in Stronghold of Umbra & dungeons); also tradeable.",
+      "special_en": "20% chance to roll the entire loot table again for an extra set of drops (e.g., dungeons & wild Zees; Genesis Loot Pods excluded; Hollow Trials eligibility and final scope pending official patch notes). Tradeable; Treasure Maps are untradeable.",
+      "special_zh": "有 20% 概率再 roll 一次完整掉落表、额外获得一组战利品（官方举例如地牢与野外 Zee 掉落，Genesis 创世宝箱不适用；Hollow Trials 是否生效及完整范围待官方补丁确认）。戒指可交易，藏宝图不可交易。",
+      "text_lag": true,
+      "text_lag_note_en": "Official metadata API still lists legacy tags Common / Cosmetic; May 28, Jul 16, Sep 24 & Nov 5, 2026 AMAs and the Nov 6 official summary confirm it is the only Legendary ring, with a 20% loot-table reroll effect.",
+      "text_lag_note_zh": "官方元数据接口仍显示旧标签 Common / Cosmetic；2026-05-28、07-16、09-24、11-05 AMA 及 11-06 官方公告均明确其为唯一传奇（Legendary）戒指，并具 20% 重骰掉落表特效。",
+      "source_short_zh": "藏宝图挖宝宝箱 (~1/5,000 · 0.02%)",
+      "source_short_en": "Treasure Map Chest (~1/5,000 · 0.02%)",
+      "source_zh": "由 The Ship、The Wicker 及 5v5 暗影 Boss（Umbra）掉落的藏宝图挖宝宝箱产出。2026-05-28、07-16、09-24 AMA 公布目标掉率约 1/5,000（0.02%）；主线首个宝箱固定出金戒、不会出此戒，实际单局概率还取决于藏宝图掉率。戒指本身可交易，藏宝图不可交易（上限 1 张）。截至 2026-12-18 社区暂未见实测掉落反馈（属社区存疑，非官方确认未实装）。",
+      "source_en": "From Treasure Map dig chests (maps drop from The Ship, The Wicker & 5v5 Umbra bosses). May 28, Jul 16 & Sep 24, 2026 AMAs cited ~1 in 5,000 (0.02%) target odds per rare chest (the fixed first story chest excludes it; actual per-run odds also depend on map drop rate). Ring is tradeable; maps are untradeable (cap 1). Note: no confirmed community drop as of Dec 18, 2026 (unverified, not officially confirmed disabled).",
       "source_guide": {
         "href": "../tools/treasure-maps.html",
         "zh": "查看藏宝图挖宝点位图鉴 →",
         "en": "Treasure Map Dig Spots →"
-      }
+      },
+      "drop_rates": [
+        {
+          "source_zh": "藏宝图挖宝宝箱（主线首箱固定金戒，不含此戒）",
+          "source_en": "Treasure Map Dig Chest (excl. fixed 1st story chest)",
+          "rate_zh": "~1 / 5,000（0.02%）",
+          "rate_en": "~1 in 5,000 (0.02%)",
+          "status": "ama_target",
+          "ama_date": "2026-09-24",
+          "ama_href": "../2026-09-24.html",
+          "note_zh": "2026-05-28、07-16、09-24 三期 AMA 均提及约 1/5,000 目标掉率（单局总概率还取决于藏宝图掉率，且 05-28 曾说明上线后仍可能微调）。截至 2026-12-18 社区暂未见实测掉落反馈。",
+          "note_en": "Target odds cited across the May 28, Jul 16 & Sep 24, 2026 AMAs (actual per-run odds also depend on map drop rate; May 28 noted rates could change). No confirmed community drop as of Dec 18, 2026."
+        }
+      ]
     },
     {
       "id": "103010009",
@@ -6156,15 +6246,28 @@
       "desc": "Mulcher 世界 Boss 掉落的 1% 稀有宠物蛋，可孵化草系 Zee Moku（Lv.50 可进化为 Molko）。",
       "prop_group": "eggs",
       "flavor": "Mulcher 世界 Boss 掉落的 1% 稀有宠物蛋，可孵化草系 Zee Moku（Lv.50 可进化为 Molko）。",
-      "source_short_zh": "世界 Boss Mulcher (1%)",
-      "source_short_en": "World Boss Mulcher (1%)",
-      "source_zh": "击败世界 Boss Mulcher 概率掉落（1.00% 蛋掉率），可孵化草系坦克 Moku；亦可从玩家市场购入。",
-      "source_en": "Drops from World Boss Mulcher (1.00% egg drop rate) to hatch Grass tank Moku; also tradeable on player markets.",
+      "source_short_zh": "世界 Boss Mulcher (1.00%)",
+      "source_short_en": "World Boss Mulcher (1.00%)",
+      "source_zh": "击败世界 Boss Mulcher（伤害第一独享掉落箱）概率掉落，2026-12-17 AMA 公布掉率为 1.00%，可孵化草系坦克 Moku；亦可从玩家市场购入。",
+      "source_en": "Drops from World Boss Mulcher's Top-Damage loot chest (1.00% rate published in the Dec 17, 2026 AMA) to hatch Grass tank Moku; also tradeable on player markets.",
       "source_guide": {
         "href": "../guides/mulcher.html",
         "zh": "查看 Mulcher 世界 Boss 攻略 →",
         "en": "World Boss Mulcher Guide →"
-      }
+      },
+      "drop_rates": [
+        {
+          "source_zh": "世界 Boss Mulcher 掉落箱（伤害第一名独享）",
+          "source_en": "World Boss Mulcher Loot Chest (Top Damage)",
+          "rate_zh": "1.00%",
+          "rate_en": "1.00%",
+          "status": "active",
+          "ama_date": "2026-12-17",
+          "ama_href": "../2026-12-17.html",
+          "note_zh": "可孵化草系坦克 Moku（Lv.50 可用任意 2 只 Lv.50 草系 Zee 进化为 Molko）。",
+          "note_en": "Hatches Grass tank Moku (evolves into Molko at Lv.50 using any 2 Lv.50 Grass Zees)."
+        }
+      ]
     },
     {
       "id": "135000001",
@@ -6801,15 +6904,26 @@
       "desc": "I should plant this.",
       "prop_group": "farming",
       "flavor": "I should plant this.",
-      "source_short_zh": "种植 Farming / 商店购买",
-      "source_short_en": "Farming / NPC Shop",
-      "source_zh": "通过 Farming 农田种植收获，种子与堆肥可在商店购买、掉落或通过 GEX 交易获取。",
-      "source_en": "Harvested via Farming plots; seeds and compost can be bought, dropped, or traded on GEX.",
+      "source_short_zh": "种植 / Mulcher 17.98%",
+      "source_short_en": "Farming / Mulcher 17.98%",
+      "source_zh": "通过 Farming 农田种植收获、商店购买，或击败世界 Boss Mulcher（17.98%，×3–5）及 GEX 市场获取。",
+      "source_en": "Harvested via Farming, bought at shops/GEX, or dropped by World Boss Mulcher (17.98%, ×3–5).",
       "source_guide": {
-        "href": "../guides/life-skills.html",
-        "zh": "查看种植与草药学指南 →",
-        "en": "Farming & Herbalism Guide →"
-      }
+        "href": "../guides/mulcher.html",
+        "zh": "查看 Mulcher 100% 掉落表 →",
+        "en": "Mulcher 100% Drop Table →"
+      },
+      "drop_rates": [
+        {
+          "source_zh": "世界 Boss Mulcher 掉落箱（伤害第一名独享）",
+          "source_en": "World Boss Mulcher Loot Chest (Top Damage)",
+          "rate_zh": "17.98%（×3–5）",
+          "rate_en": "17.98% (×3–5)",
+          "status": "active",
+          "ama_date": "2026-12-17",
+          "ama_href": "../2026-12-17.html"
+        }
+      ]
     },
     {
       "id": "101710028",
@@ -6821,15 +6935,26 @@
       "desc": "I should plant this.",
       "prop_group": "farming",
       "flavor": "I should plant this.",
-      "source_short_zh": "种植 Farming / 商店购买",
-      "source_short_en": "Farming / NPC Shop",
-      "source_zh": "通过 Farming 农田种植收获，种子与堆肥可在商店购买、掉落或通过 GEX 交易获取。",
-      "source_en": "Harvested via Farming plots; seeds and compost can be bought, dropped, or traded on GEX.",
+      "source_short_zh": "种植 / Mulcher 17.97%",
+      "source_short_en": "Farming / Mulcher 17.97%",
+      "source_zh": "通过 Farming 农田种植收获、商店购买，或击败世界 Boss Mulcher（17.97%，×3–5）及 GEX 市场获取。",
+      "source_en": "Harvested via Farming, bought at shops/GEX, or dropped by World Boss Mulcher (17.97%, ×3–5).",
       "source_guide": {
-        "href": "../guides/life-skills.html",
-        "zh": "查看种植与草药学指南 →",
-        "en": "Farming & Herbalism Guide →"
-      }
+        "href": "../guides/mulcher.html",
+        "zh": "查看 Mulcher 100% 掉落表 →",
+        "en": "Mulcher 100% Drop Table →"
+      },
+      "drop_rates": [
+        {
+          "source_zh": "世界 Boss Mulcher 掉落箱（伤害第一名独享）",
+          "source_en": "World Boss Mulcher Loot Chest (Top Damage)",
+          "rate_zh": "17.97%（×3–5）",
+          "rate_en": "17.97% (×3–5)",
+          "status": "active",
+          "ama_date": "2026-12-17",
+          "ama_href": "../2026-12-17.html"
+        }
+      ]
     },
     {
       "id": "101710029",
@@ -6841,15 +6966,26 @@
       "desc": "I should plant this.",
       "prop_group": "farming",
       "flavor": "I should plant this.",
-      "source_short_zh": "种植 Farming / 商店购买",
-      "source_short_en": "Farming / NPC Shop",
-      "source_zh": "通过 Farming 农田种植收获，种子与堆肥可在商店购买、掉落或通过 GEX 交易获取。",
-      "source_en": "Harvested via Farming plots; seeds and compost can be bought, dropped, or traded on GEX.",
+      "source_short_zh": "种植 / Mulcher 6.12%",
+      "source_short_en": "Farming / Mulcher 6.12%",
+      "source_zh": "通过 Farming 农田种植收获，或击败世界 Boss Mulcher（6.12%）及 GEX 市场获取。",
+      "source_en": "Harvested via Farming, dropped by World Boss Mulcher (6.12%), or traded on GEX.",
       "source_guide": {
-        "href": "../guides/life-skills.html",
-        "zh": "查看种植与草药学指南 →",
-        "en": "Farming & Herbalism Guide →"
-      }
+        "href": "../guides/mulcher.html",
+        "zh": "查看 Mulcher 100% 掉落表 →",
+        "en": "Mulcher 100% Drop Table →"
+      },
+      "drop_rates": [
+        {
+          "source_zh": "世界 Boss Mulcher 掉落箱（伤害第一名独享）",
+          "source_en": "World Boss Mulcher Loot Chest (Top Damage)",
+          "rate_zh": "6.12%",
+          "rate_en": "6.12%",
+          "status": "active",
+          "ama_date": "2026-12-17",
+          "ama_href": "../2026-12-17.html"
+        }
+      ]
     },
     {
       "id": "101710030",
@@ -6861,15 +6997,26 @@
       "desc": "I should plant this.",
       "prop_group": "farming",
       "flavor": "I should plant this.",
-      "source_short_zh": "种植 Farming / 商店购买",
-      "source_short_en": "Farming / NPC Shop",
-      "source_zh": "通过 Farming 农田种植收获，种子与堆肥可在商店购买、掉落或通过 GEX 交易获取。",
-      "source_en": "Harvested via Farming plots; seeds and compost can be bought, dropped, or traded on GEX.",
+      "source_short_zh": "种植 / Mulcher 0.88%",
+      "source_short_en": "Farming / Mulcher 0.88%",
+      "source_zh": "通过 Farming 农田种植收获，或击败世界 Boss Mulcher（0.88%）及 GEX 市场获取。",
+      "source_en": "Harvested via Farming, dropped by World Boss Mulcher (0.88%), or traded on GEX.",
       "source_guide": {
-        "href": "../guides/life-skills.html",
-        "zh": "查看种植与草药学指南 →",
-        "en": "Farming & Herbalism Guide →"
-      }
+        "href": "../guides/mulcher.html",
+        "zh": "查看 Mulcher 100% 掉落表 →",
+        "en": "Mulcher 100% Drop Table →"
+      },
+      "drop_rates": [
+        {
+          "source_zh": "世界 Boss Mulcher 掉落箱（伤害第一名独享）",
+          "source_en": "World Boss Mulcher Loot Chest (Top Damage)",
+          "rate_zh": "0.88%",
+          "rate_en": "0.88%",
+          "status": "active",
+          "ama_date": "2026-12-17",
+          "ama_href": "../2026-12-17.html"
+        }
+      ]
     },
     {
       "id": "101710031",
@@ -6880,15 +7027,28 @@
       "category": "farming_herbalism",
       "desc": "Zeeverse in-game item.",
       "prop_group": "farming",
-      "source_short_zh": "种植 Farming / 商店购买",
-      "source_short_en": "Farming / NPC Shop",
-      "source_zh": "通过 Farming 农田种植收获，种子与堆肥可在商店购买、掉落或通过 GEX 交易获取。",
-      "source_en": "Harvested via Farming plots; seeds and compost can be bought, dropped, or traded on GEX.",
+      "source_short_zh": "种植 / Mulcher 17.98%",
+      "source_short_en": "Farming / Mulcher 17.98%",
+      "source_zh": "官方目录中与 #101710027 同名的 Sunflare Seed 条目；可通过 Farming、商店或世界 Boss Mulcher（17.98%，×3–5）获取。",
+      "source_en": "Catalog entry sharing the name Sunflare Seed with #101710027; obtained via Farming, shops, or World Boss Mulcher (17.98%, ×3–5).",
       "source_guide": {
-        "href": "../guides/life-skills.html",
-        "zh": "查看种植与草药学指南 →",
-        "en": "Farming & Herbalism Guide →"
-      }
+        "href": "../guides/mulcher.html",
+        "zh": "查看 Mulcher 100% 掉落表 →",
+        "en": "Mulcher 100% Drop Table →"
+      },
+      "drop_rates": [
+        {
+          "source_zh": "世界 Boss Mulcher 掉落箱（伤害第一名独享）",
+          "source_en": "World Boss Mulcher Loot Chest (Top Damage)",
+          "rate_zh": "17.98%（×3–5）",
+          "rate_en": "17.98% (×3–5)",
+          "status": "active",
+          "ama_date": "2026-12-17",
+          "ama_href": "../2026-12-17.html",
+          "note_zh": "与 #101710027 为官方目录同名条目，Mulcher 掉落表合计 100%。",
+          "note_en": "Same official name as #101710027 in the item catalog; Mulcher table sums to 100%."
+        }
+      ]
     },
     {
       "id": "101710032",
@@ -7534,15 +7694,26 @@
       "desc": "I could mix a potion in here!",
       "prop_group": "potions_food",
       "flavor": "I could mix a potion in here!",
-      "source_short_zh": "草药学 Herbalism 炼制 / GEX",
-      "source_short_en": "Herbalism Brewing / GEX",
-      "source_zh": "通过草药学 Herbalism 依次合成（空瓶装水 → 加研磨草药 → 加副料），亦可直接在 GEX 交易所购入成品药水。",
-      "source_en": "Brewed via Herbalism (Empty Vial → water → crushed herb → secondary mat), or purchased directly on GEX.",
+      "source_short_zh": "炼制 / Mulcher 11.20%",
+      "source_short_en": "Herbalism / Mulcher 11.20%",
+      "source_zh": "将空瓶拖至任意水域装水制作，或击败世界 Boss Mulcher（11.20%，×1–2）及 GEX 市场获取。",
+      "source_en": "Filled from Empty Vial at any water source, dropped by World Boss Mulcher (11.20%, ×1–2), or bought on GEX.",
       "source_guide": {
-        "href": "../guides/life-skills.html",
-        "zh": "查看草药学与炼药指南 →",
-        "en": "Herbalism Brewing Guide →"
-      }
+        "href": "../guides/mulcher.html",
+        "zh": "查看 Mulcher 100% 掉落表 →",
+        "en": "Mulcher 100% Drop Table →"
+      },
+      "drop_rates": [
+        {
+          "source_zh": "世界 Boss Mulcher 掉落箱（伤害第一名独享）",
+          "source_en": "World Boss Mulcher Loot Chest (Top Damage)",
+          "rate_zh": "11.20%（×1–2）",
+          "rate_en": "11.20% (×1–2)",
+          "status": "active",
+          "ama_date": "2026-12-17",
+          "ama_href": "../2026-12-17.html"
+        }
+      ]
     },
     {
       "id": "101710009",
@@ -7554,15 +7725,26 @@
       "desc": "I wonder who dropped this.",
       "prop_group": "potions_food",
       "flavor": "I wonder who dropped this.",
-      "source_short_zh": "大世界采集 / 掉落",
-      "source_short_en": "World Foraging / Drops",
-      "source_zh": "大世界探索采集、任务或野外怪物掉落的食物类消耗品。",
-      "source_en": "Food consumable gathered in the open world, quests, or wild drops.",
+      "source_short_zh": "掉落 / Mulcher 11.20%",
+      "source_short_en": "Drop / Mulcher 11.20%",
+      "source_zh": "可通过副本/大世界掉落、世界 Boss Mulcher（11.20%）或 GEX 市场获取。",
+      "source_en": "Obtained from dungeon/open-world drops, World Boss Mulcher (11.20%), or GEX.",
       "source_guide": {
-        "href": "../guides/life-skills.html",
-        "zh": "查看生活技能指南 →",
-        "en": "Life Skills Guide →"
-      }
+        "href": "../guides/mulcher.html",
+        "zh": "查看 Mulcher 100% 掉落表 →",
+        "en": "Mulcher 100% Drop Table →"
+      },
+      "drop_rates": [
+        {
+          "source_zh": "世界 Boss Mulcher 掉落箱（伤害第一名独享）",
+          "source_en": "World Boss Mulcher Loot Chest (Top Damage)",
+          "rate_zh": "11.20%",
+          "rate_en": "11.20%",
+          "status": "active",
+          "ama_date": "2026-12-17",
+          "ama_href": "../2026-12-17.html"
+        }
+      ]
     },
     {
       "id": "101710012",
@@ -8171,15 +8353,26 @@
       "desc": "I wonder who dropped this.",
       "prop_group": "souls_mats",
       "flavor": "I wonder who dropped this.",
-      "source_short_zh": "野外 Zee / 副本素材掉落",
-      "source_short_en": "Wild Zee / Dungeon Material",
-      "source_zh": "击败野外 Zee 或通关副本概率掉落的素材，多用于草药学（Herbalism）炼药副料或任务提交。",
-      "source_en": "Material dropped by wild Zees or dungeons, commonly used as secondary Herbalism brewing ingredients or quest items.",
+      "source_short_zh": "野外 / 副本 / Mulcher 11.20%",
+      "source_short_en": "Wild / Dungeon / Mulcher 11.20%",
+      "source_zh": "击败野外 Zee、通关副本，或击败世界 Boss Mulcher（11.20%）概率掉落，多用于草药学炼药副料或任务提交。",
+      "source_en": "Dropped by wild Zees, dungeons, or World Boss Mulcher (11.20%); used in Herbalism brewing and quests.",
       "source_guide": {
-        "href": "../guides/life-skills.html",
-        "zh": "查看炼药与生活技能指南 →",
-        "en": "Herbalism & Life Skills Guide →"
-      }
+        "href": "../guides/mulcher.html",
+        "zh": "查看 Mulcher 100% 掉落表 →",
+        "en": "Mulcher 100% Drop Table →"
+      },
+      "drop_rates": [
+        {
+          "source_zh": "世界 Boss Mulcher 掉落箱（伤害第一名独享）",
+          "source_en": "World Boss Mulcher Loot Chest (Top Damage)",
+          "rate_zh": "11.20%",
+          "rate_en": "11.20%",
+          "status": "active",
+          "ama_date": "2026-12-17",
+          "ama_href": "../2026-12-17.html"
+        }
+      ]
     },
     {
       "id": "101710008",
@@ -8191,15 +8384,26 @@
       "desc": "I wonder who dropped this.",
       "prop_group": "souls_mats",
       "flavor": "I wonder who dropped this.",
-      "source_short_zh": "野外 Zee / 副本素材掉落",
-      "source_short_en": "Wild Zee / Dungeon Material",
-      "source_zh": "击败野外 Zee 或通关副本概率掉落的素材，多用于草药学（Herbalism）炼药副料或任务提交。",
-      "source_en": "Material dropped by wild Zees or dungeons, commonly used as secondary Herbalism brewing ingredients or quest items.",
+      "source_short_zh": "野外 / 副本 / Mulcher 11.20%",
+      "source_short_en": "Wild / Dungeon / Mulcher 11.20%",
+      "source_zh": "击败野外 Zee、通关副本，或击败世界 Boss Mulcher（11.20%）概率掉落，用于炼制防御药水等副料。",
+      "source_en": "Dropped by wild Zees, dungeons, or World Boss Mulcher (11.20%); used in Herbalism brewing.",
       "source_guide": {
-        "href": "../guides/life-skills.html",
-        "zh": "查看炼药与生活技能指南 →",
-        "en": "Herbalism & Life Skills Guide →"
-      }
+        "href": "../guides/mulcher.html",
+        "zh": "查看 Mulcher 100% 掉落表 →",
+        "en": "Mulcher 100% Drop Table →"
+      },
+      "drop_rates": [
+        {
+          "source_zh": "世界 Boss Mulcher 掉落箱（伤害第一名独享）",
+          "source_en": "World Boss Mulcher Loot Chest (Top Damage)",
+          "rate_zh": "11.20%",
+          "rate_en": "11.20%",
+          "status": "active",
+          "ama_date": "2026-12-17",
+          "ama_href": "../2026-12-17.html"
+        }
+      ]
     },
     {
       "id": "101710010",
@@ -8211,15 +8415,26 @@
       "desc": "Vulcan probably dropped this.",
       "prop_group": "souls_mats",
       "flavor": "Vulcan probably dropped this.",
-      "source_short_zh": "野外 Zee / 副本素材掉落",
-      "source_short_en": "Wild Zee / Dungeon Material",
-      "source_zh": "击败野外 Zee 或通关副本概率掉落的素材，多用于草药学（Herbalism）炼药副料或任务提交。",
-      "source_en": "Material dropped by wild Zees or dungeons, commonly used as secondary Herbalism brewing ingredients or quest items.",
+      "source_short_zh": "野外 / 副本 / Mulcher 1.75%",
+      "source_short_en": "Wild / Dungeon / Mulcher 1.75%",
+      "source_zh": "击败野外 Zee、通关副本，或击败世界 Boss Mulcher（1.75%）概率掉落，用于炼制力量药水等高阶副料。",
+      "source_en": "Dropped by wild Zees, dungeons, or World Boss Mulcher (1.75%); used in Potion of Power brewing.",
       "source_guide": {
-        "href": "../guides/life-skills.html",
-        "zh": "查看炼药与生活技能指南 →",
-        "en": "Herbalism & Life Skills Guide →"
-      }
+        "href": "../guides/mulcher.html",
+        "zh": "查看 Mulcher 100% 掉落表 →",
+        "en": "Mulcher 100% Drop Table →"
+      },
+      "drop_rates": [
+        {
+          "source_zh": "世界 Boss Mulcher 掉落箱（伤害第一名独享）",
+          "source_en": "World Boss Mulcher Loot Chest (Top Damage)",
+          "rate_zh": "1.75%",
+          "rate_en": "1.75%",
+          "status": "active",
+          "ama_date": "2026-12-17",
+          "ama_href": "../2026-12-17.html"
+        }
+      ]
     },
     {
       "id": "101710011",
@@ -8231,15 +8446,26 @@
       "desc": "It tickles!",
       "prop_group": "souls_mats",
       "flavor": "It tickles!",
-      "source_short_zh": "野外 Zee / 副本素材掉落",
-      "source_short_en": "Wild Zee / Dungeon Material",
-      "source_zh": "击败野外 Zee 或通关副本概率掉落的素材，多用于草药学（Herbalism）炼药副料或任务提交。",
-      "source_en": "Material dropped by wild Zees or dungeons, commonly used as secondary Herbalism brewing ingredients or quest items.",
+      "source_short_zh": "野外 / 副本 / Mulcher 8.75%",
+      "source_short_en": "Wild / Dungeon / Mulcher 8.75%",
+      "source_zh": "击败野外 Zee、通关副本，或击败世界 Boss Mulcher（8.75%）概率掉落，多用于草药学炼药副料。",
+      "source_en": "Dropped by wild Zees, dungeons, or World Boss Mulcher (8.75%); used in Herbalism brewing.",
       "source_guide": {
-        "href": "../guides/life-skills.html",
-        "zh": "查看炼药与生活技能指南 →",
-        "en": "Herbalism & Life Skills Guide →"
-      }
+        "href": "../guides/mulcher.html",
+        "zh": "查看 Mulcher 100% 掉落表 →",
+        "en": "Mulcher 100% Drop Table →"
+      },
+      "drop_rates": [
+        {
+          "source_zh": "世界 Boss Mulcher 掉落箱（伤害第一名独享）",
+          "source_en": "World Boss Mulcher Loot Chest (Top Damage)",
+          "rate_zh": "8.75%",
+          "rate_en": "8.75%",
+          "status": "active",
+          "ama_date": "2026-12-17",
+          "ama_href": "../2026-12-17.html"
+        }
+      ]
     },
     {
       "id": "101710033",
@@ -8250,15 +8476,28 @@
       "category": "materials",
       "desc": "Zeeverse in-game item.",
       "prop_group": "souls_mats",
-      "source_short_zh": "野外 Zee / 副本素材掉落",
-      "source_short_en": "Wild Zee / Dungeon Material",
-      "source_zh": "击败野外 Zee 或通关副本概率掉落的素材，多用于草药学（Herbalism）炼药副料或任务提交。",
-      "source_en": "Material dropped by wild Zees or dungeons, commonly used as secondary Herbalism brewing ingredients or quest items.",
+      "source_short_zh": "野外 / 副本 / Mulcher 11.20%",
+      "source_short_en": "Wild / Dungeon / Mulcher 11.20%",
+      "source_zh": "官方目录中与 #101710007 同名的 Stray Teeth 条目；可通过野外 Zee、副本或世界 Boss Mulcher（11.20%）掉落。",
+      "source_en": "Catalog entry sharing the name Stray Teeth with #101710007; dropped by wild Zees, dungeons, or World Boss Mulcher (11.20%).",
       "source_guide": {
-        "href": "../guides/life-skills.html",
-        "zh": "查看炼药与生活技能指南 →",
-        "en": "Herbalism & Life Skills Guide →"
-      }
+        "href": "../guides/mulcher.html",
+        "zh": "查看 Mulcher 100% 掉落表 →",
+        "en": "Mulcher 100% Drop Table →"
+      },
+      "drop_rates": [
+        {
+          "source_zh": "世界 Boss Mulcher 掉落箱（伤害第一名独享）",
+          "source_en": "World Boss Mulcher Loot Chest (Top Damage)",
+          "rate_zh": "11.20%",
+          "rate_en": "11.20%",
+          "status": "active",
+          "ama_date": "2026-12-17",
+          "ama_href": "../2026-12-17.html",
+          "note_zh": "与 #101710007 为官方目录同名条目，Mulcher 掉落表合计 100%。",
+          "note_en": "Same official name as #101710007 in the item catalog; Mulcher table sums to 100%."
+        }
+      ]
     },
     {
       "id": "101710036",
@@ -8270,15 +8509,28 @@
       "desc": "A rustling heap of fallen leaves, still warm with Mulcher's presence.",
       "prop_group": "souls_mats",
       "flavor": "A rustling heap of fallen leaves, still warm with Mulcher's presence.",
-      "source_short_zh": "世界 Boss Mulcher 掉落",
-      "source_short_en": "World Boss Mulcher Drop",
-      "source_zh": "参与并击败世界 Boss Mulcher 掉落的专属 Boss 素材。",
-      "source_en": "Boss material dropped by World Boss Mulcher.",
+      "source_short_zh": "世界 Boss Mulcher (0.75%)",
+      "source_short_en": "World Boss Mulcher (0.75%)",
+      "source_zh": "击败世界 Boss Mulcher（伤害第一独享掉落箱）概率掉落，2026-12-17 AMA 公布掉率为 0.75%；可用于提前召唤 Mulcher。",
+      "source_en": "Drops from World Boss Mulcher's Top-Damage loot chest (0.75% rate published in the Dec 17, 2026 AMA); used to summon Mulcher ahead of respawn.",
       "source_guide": {
         "href": "../guides/mulcher.html",
         "zh": "查看 Mulcher 世界 Boss 攻略 →",
         "en": "World Boss Mulcher Guide →"
-      }
+      },
+      "drop_rates": [
+        {
+          "source_zh": "世界 Boss Mulcher 掉落箱（伤害第一名独享）",
+          "source_en": "World Boss Mulcher Loot Chest (Top Damage)",
+          "rate_zh": "0.75%",
+          "rate_en": "0.75%",
+          "status": "active",
+          "ama_date": "2026-12-17",
+          "ama_href": "../2026-12-17.html",
+          "note_zh": "可用于提前召唤世界 Boss Mulcher。",
+          "note_en": "Used to summon World Boss Mulcher ahead of respawn."
+        }
+      ]
     },
     {
       "id": "101810000",
@@ -9289,15 +9541,39 @@
       "name_zh": "守望者弯月",
       "slot": "weapon",
       "flavor": "For one to cut the path ahead.",
-      "source_short_zh": "地牢极稀有外观掉落",
-      "source_short_en": "Rare Dungeon Cosmetic Drop",
-      "source_zh": "地牢通关极稀有外观掉落（如 The Wicker 等高阶本），可作收藏展示或市场交易。",
-      "source_en": "Ultra-rare cosmetic weapon drop from dungeons (such as The Wicker); tradeable or collectible.",
+      "source_short_zh": "2026 万圣节限量 (野怪 0.03% / 马车 10%)",
+      "source_short_en": "Halloween '26 (Wild 0.03% / Carriage 10%)",
+      "source_zh": "2026 万圣节限时限量活动斧头（共 50 把，伐木性能等同 Mithril Axe）。活动库存耗尽前：野外 Zee 掉率 0.03%，每 2 小时刷新的幽灵马车首到必得 1 件（传奇池 10%）；现仅限二级市场流通（2026-10-22 AMA 引述官方公告）。",
+      "source_en": "2026 Halloween limited-supply Legendary axe (50 total supply; matches Mithril Axe for logging). While event supply lasted: 0.03% from Wild Zees and 10% from the guaranteed-drop Carriage (2h respawn); now secondary market only (cited in Oct 22, 2026 AMA).",
       "source_guide": {
-        "href": "../guides/dungeons.html",
-        "zh": "查看全地牢掉落攻略 →",
-        "en": "Dungeons Loot Guide →"
-      }
+        "href": "../2026-10-22.html",
+        "zh": "查看 2026-10-22 AMA 纪要 →",
+        "en": "Oct 22, 2026 AMA Recap →"
+      },
+      "drop_rates": [
+        {
+          "source_zh": "2026 万圣节活动 · 野外 Zee（限量 50 把）",
+          "source_en": "Halloween 2026 · Wild Zees (50 total supply)",
+          "rate_zh": "0.03%（传奇池）",
+          "rate_en": "0.03% (Legendary pool)",
+          "status": "ended_event",
+          "ama_date": "2026-10-22",
+          "ama_href": "../2026-10-22.html",
+          "note_zh": "仅在活动库存耗尽前有效；伐木性能等同秘银斧（Mithril Axe）。",
+          "note_en": "Active only while limited supply lasted; matches Mithril Axe for logging."
+        },
+        {
+          "source_zh": "2026 万圣节活动 · 幽灵马车（首到必得 1 件，2h 刷新）",
+          "source_en": "Halloween 2026 · Event Carriage (1 guaranteed, 2h respawn)",
+          "rate_zh": "10%（传奇池）",
+          "rate_en": "10% (Legendary pool)",
+          "status": "ended_event",
+          "ama_date": "2026-10-22",
+          "ama_href": "../2026-10-22.html",
+          "note_zh": "活动库存售罄/掉完后不再产出，现仅限二级市场流通。",
+          "note_en": "No longer drops once event supply ran out; secondary market only."
+        }
+      ]
     },
     {
       "id": "100820000",
