@@ -2,8 +2,8 @@
   "verified_patch": "1.21.2",
   "verified_date": "2027-01-01",
   "count": 409,
-  "equipment_count": 167,
-  "props_count": 242,
+  "equipment_count": 168,
+  "props_count": 241,
   "categories": [
     {
       "id": "fishing_poles",
@@ -27,7 +27,7 @@
       "id": "equipment",
       "en": "Equipment & Cosmetics",
       "zh": "穿戴装备与饰品",
-      "count": 167
+      "count": 168
     },
     {
       "id": "eggs_relics",
@@ -57,7 +57,7 @@
       "id": "materials",
       "en": "Ores, Logs, Souls & Gems",
       "zh": "矿石、原木、灵魂与材料",
-      "count": 52
+      "count": 51
     },
     {
       "id": "relics_misc",
@@ -86,7 +86,7 @@
       "emoji": "🔮",
       "zh": "灵魂、矿石、原木与素材",
       "en": "Souls, Ores, Logs & Mats",
-      "count": 71
+      "count": 70
     },
     {
       "id": "farming",
@@ -9071,18 +9071,26 @@
       "rarity": "Common",
       "type": "Item",
       "collection": "Zee Items",
-      "category": "materials",
+      "category": "equipment",
       "desc": "Good for rituals!",
-      "prop_group": "souls_mats",
+      "name_zh": "铁质护符",
+      "slot": "offhand",
+      "stats": [
+        {
+          "stat": "dmg",
+          "unit": "flat",
+          "value": 8
+        }
+      ],
       "flavor": "Good for rituals!",
-      "source_short_zh": "元素秘境前置 / 制作与掉落",
-      "source_short_en": "Elemental Well / Craft & Drop",
-      "source_zh": "用于解锁或进入对应属性秘境（Well of Plains / Mirages / Mire）与仪式玩法的消耗/通行道具。",
-      "source_en": "Entry/ritual item used to access elemental Wells (Plains, Mirages, Mire) and rituals.",
+      "source_short_zh": "Crafting 锻造 (无驯服门槛)",
+      "source_short_en": "Crafting (Zero Taming Req)",
+      "source_zh": "使用采矿熔炼得到的青铜/铁/精钢锭，在 SKILLS → Crafting 面板直接锻造制作，无 Taming 等级门槛。",
+      "source_en": "Forged in SKILLS → Crafting using smelted Bronze, Iron, or Steel ingots; requires zero Taming level.",
       "source_guide": {
-        "href": "../guides/dungeons.html",
-        "zh": "查看地牢与秘境攻略 →",
-        "en": "Dungeons Guide →"
+        "href": "../guides/life-skills.html",
+        "zh": "查看生活技能与制作指南 →",
+        "en": "Life Skills & Crafting Guide →"
       }
     },
     {
@@ -9677,7 +9685,18 @@
       "desc": "Better than nothing!",
       "name_zh": "青铜上衣",
       "slot": "shirt",
-      "stats_pending": true,
+      "stats": [
+        {
+          "stat": "hp",
+          "unit": "flat",
+          "value": 25
+        },
+        {
+          "stat": "def",
+          "unit": "flat",
+          "value": 4
+        }
+      ],
       "flavor": "Better than nothing!",
       "source_short_zh": "Crafting 锻造 (无驯服门槛)",
       "source_short_en": "Crafting (Zero Taming Req)",
@@ -9691,7 +9710,7 @@
     },
     {
       "id": "103070002",
-      "name": "Bronze Pants",
+      "name": "Bronze Bottoms",
       "rarity": "Common",
       "type": "Item",
       "collection": "Zee Items",
@@ -9699,7 +9718,13 @@
       "desc": "Better than nothing!",
       "name_zh": "青铜裤子",
       "slot": "pants",
-      "stats_pending": true,
+      "stats": [
+        {
+          "stat": "hp",
+          "unit": "flat",
+          "value": 25
+        }
+      ],
       "flavor": "Better than nothing!",
       "source_short_zh": "Crafting 锻造 (无驯服门槛)",
       "source_short_en": "Crafting (Zero Taming Req)",
@@ -9721,7 +9746,13 @@
       "desc": "At least it’s not bronze!",
       "name_zh": "铁质面具",
       "slot": "mask",
-      "stats_pending": true,
+      "stats": [
+        {
+          "stat": "hp",
+          "unit": "flat",
+          "value": 50
+        }
+      ],
       "flavor": "At least it’s not bronze!",
       "source_short_zh": "Crafting 锻造 (无驯服门槛)",
       "source_short_en": "Crafting (Zero Taming Req)",
@@ -9743,7 +9774,18 @@
       "desc": "At least it’s not bronze!",
       "name_zh": "铁质上衣",
       "slot": "shirt",
-      "stats_pending": true,
+      "stats": [
+        {
+          "stat": "hp",
+          "unit": "flat",
+          "value": 50
+        },
+        {
+          "stat": "def",
+          "unit": "flat",
+          "value": 8
+        }
+      ],
       "flavor": "At least it’s not bronze!",
       "source_short_zh": "Crafting 锻造 (无驯服门槛)",
       "source_short_en": "Crafting (Zero Taming Req)",
@@ -9765,7 +9807,13 @@
       "desc": "At least it’s not bronze!",
       "name_zh": "铁质裤子",
       "slot": "pants",
-      "stats_pending": true,
+      "stats": [
+        {
+          "stat": "hp",
+          "unit": "flat",
+          "value": 50
+        }
+      ],
       "flavor": "At least it’s not bronze!",
       "source_short_zh": "Crafting 锻造 (无驯服门槛)",
       "source_short_en": "Crafting (Zero Taming Req)",
@@ -9787,7 +9835,13 @@
       "desc": "A sturdy mask.",
       "name_zh": "精钢面具",
       "slot": "mask",
-      "stats_pending": true,
+      "stats": [
+        {
+          "stat": "hp",
+          "unit": "flat",
+          "value": 75
+        }
+      ],
       "flavor": "A sturdy mask.",
       "source_short_zh": "Crafting 锻造 (无驯服门槛)",
       "source_short_en": "Crafting (Zero Taming Req)",
@@ -9809,7 +9863,18 @@
       "desc": "Some fine protection!",
       "name_zh": "精钢上衣",
       "slot": "shirt",
-      "stats_pending": true,
+      "stats": [
+        {
+          "stat": "hp",
+          "unit": "flat",
+          "value": 75
+        },
+        {
+          "stat": "def",
+          "unit": "flat",
+          "value": 12
+        }
+      ],
       "flavor": "Some fine protection!",
       "source_short_zh": "Crafting 锻造 (无驯服门槛)",
       "source_short_en": "Crafting (Zero Taming Req)",
@@ -9831,7 +9896,13 @@
       "desc": "Some fine protection!",
       "name_zh": "精钢裤子",
       "slot": "pants",
-      "stats_pending": true,
+      "stats": [
+        {
+          "stat": "hp",
+          "unit": "flat",
+          "value": 75
+        }
+      ],
       "flavor": "Some fine protection!",
       "source_short_zh": "Crafting 锻造 (无驯服门槛)",
       "source_short_en": "Crafting (Zero Taming Req)",
@@ -9853,7 +9924,13 @@
       "desc": "A spiky mace.",
       "name_zh": "青铜钉头锤",
       "slot": "weapon",
-      "stats_pending": true,
+      "stats": [
+        {
+          "stat": "dmg",
+          "unit": "flat",
+          "value": 8
+        }
+      ],
       "flavor": "A spiky mace.",
       "source_short_zh": "Crafting 锻造 (无驯服门槛)",
       "source_short_en": "Crafting (Zero Taming Req)",
@@ -9897,7 +9974,13 @@
       "desc": "A blunt mace.",
       "name_zh": "铁质钉头锤",
       "slot": "weapon",
-      "stats_pending": true,
+      "stats": [
+        {
+          "stat": "dmg",
+          "unit": "flat",
+          "value": 16
+        }
+      ],
       "flavor": "A blunt mace.",
       "source_short_zh": "Crafting 锻造 (无驯服门槛)",
       "source_short_en": "Crafting (Zero Taming Req)",
@@ -9911,15 +9994,21 @@
     },
     {
       "id": "103070013",
-      "name": "Steel Staff",
+      "name": "Steel Mace",
       "rarity": "Common",
       "type": "Item",
       "collection": "Zee Items",
       "category": "equipment",
       "desc": "A blunt mace.",
-      "name_zh": "精钢法杖",
+      "name_zh": "精钢钉头锤",
       "slot": "weapon",
-      "stats_pending": true,
+      "stats": [
+        {
+          "stat": "dmg",
+          "unit": "flat",
+          "value": 24
+        }
+      ],
       "flavor": "A blunt mace.",
       "source_short_zh": "Crafting 锻造 (无驯服门槛)",
       "source_short_en": "Crafting (Zero Taming Req)",
@@ -9941,7 +10030,13 @@
       "desc": "A sturdy shield.",
       "name_zh": "精钢盾牌",
       "slot": "offhand",
-      "stats_pending": true,
+      "stats": [
+        {
+          "stat": "dmg",
+          "unit": "flat",
+          "value": 16
+        }
+      ],
       "flavor": "A sturdy shield.",
       "source_short_zh": "Crafting 锻造 (无驯服门槛)",
       "source_short_en": "Crafting (Zero Taming Req)",

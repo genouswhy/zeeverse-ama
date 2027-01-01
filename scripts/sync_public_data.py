@@ -702,15 +702,16 @@ _LIVE_ITEM_TYPE_OVERRIDES: dict[str, str] = {
     "103010008": "Equipment",
 }
 
+_LIVE_ITEM_NAME_OVERRIDES: dict[str, str] = {
+    "103070002": "Bronze Bottoms",
+    "103070013": "Steel Mace",
+}
+
 # Equipment known to carry in-game combat stats not yet recorded in this repo (never fabricate numbers;
 # renders a neutral "stats pending" message instead of falsely claiming zero base stats).
 _STATS_PENDING_IDS: frozenset[str] = frozenset({
-    "103070000", "103070001", "103070002",  # Bronze Mask / Top / Pants
-    "103070003", "103070004", "103070005",  # Iron Mask / Top / Bottoms
-    "103070006", "103070007", "103070008",  # Steel Mask / Top / Bottoms
-    "103070009", "103070010",  # Bronze Mace / Shield
-    "103070011",  # Iron Mace
-    "103070013", "103070014",  # Steel Staff / Shield
+    "103070000",  # Bronze Mask
+    "103070010",  # Bronze Shield
 })
 
 # Structured AMA-disclosed item drop rates (single source of truth for item detail pages & audits).
@@ -872,6 +873,20 @@ _LIVE_ITEM_STATS_OVERRIDES: dict[str, list[dict]] = {
     "103010007": [{"stat": "hp", "unit": "flat", "value": 50}],
     "103010009": [{"stat": "dmg", "unit": "flat", "value": 16}],
     "103010010": [{"stat": "hp", "unit": "flat", "value": 100}],
+    # Bronze / Iron / Steel forged gear (verified from live in-game item cards, 2027-01-01)
+    "103070001": [{"stat": "hp", "unit": "flat", "value": 25}, {"stat": "def", "unit": "flat", "value": 4}],
+    "103070002": [{"stat": "hp", "unit": "flat", "value": 25}],
+    "103070003": [{"stat": "hp", "unit": "flat", "value": 50}],
+    "103070004": [{"stat": "hp", "unit": "flat", "value": 50}, {"stat": "def", "unit": "flat", "value": 8}],
+    "103070005": [{"stat": "hp", "unit": "flat", "value": 50}],
+    "103070006": [{"stat": "hp", "unit": "flat", "value": 75}],
+    "103070007": [{"stat": "hp", "unit": "flat", "value": 75}, {"stat": "def", "unit": "flat", "value": 12}],
+    "103070008": [{"stat": "hp", "unit": "flat", "value": 75}],
+    "103070009": [{"stat": "dmg", "unit": "flat", "value": 8}],
+    "103070011": [{"stat": "dmg", "unit": "flat", "value": 16}],
+    "103070012": [{"stat": "dmg", "unit": "flat", "value": 8}],
+    "103070013": [{"stat": "dmg", "unit": "flat", "value": 24}],
+    "103070014": [{"stat": "dmg", "unit": "flat", "value": 16}],
 }
 
 # Bilingual piece-level special / legendary effects (shown at the bottom of cards & detail pages).
@@ -1041,7 +1056,8 @@ _ITEM_ZH_NAMES: dict[str, str] = {
     "103070009": "青铜钉头锤",
     "103070010": "青铜盾牌",
     "103070011": "铁质钉头锤",
-    "103070013": "精钢法杖",
+    "103070012": "铁质护符",
+    "103070013": "精钢钉头锤",
     "103070014": "精钢盾牌",
 }
 
@@ -1061,6 +1077,7 @@ _EXTRA_EQUIPMENT_SLOTS: dict[str, str] = {
     "103070009": "weapon",
     "103070010": "offhand",
     "103070011": "weapon",
+    "103070012": "offhand",
     "103070013": "weapon",
     "103070014": "offhand",
 }
@@ -1667,6 +1684,7 @@ def export_items(source_root: Path, gear_data: dict) -> dict:
         categories_seen.setdefault(cat_id, {"id": cat_id, "en": cat_en, "zh": cat_zh, "count": 0})
         categories_seen[cat_id]["count"] += 1
 
+        name = _LIVE_ITEM_NAME_OVERRIDES.get(item_id, name)
         rarity = _LIVE_ITEM_RARITY_OVERRIDES.get(item_id, rarity)
         item_type = _LIVE_ITEM_TYPE_OVERRIDES.get(item_id, item_type)
         entry: dict = {
