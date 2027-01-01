@@ -954,7 +954,6 @@ _ITEM_TEXT_LAG_NOTES: dict[str, tuple[str, str]] = {
     "100740001": ("v1.21.0 reworked set bonus to 10% chance to dodge enemy abilities; client text may still show legacy dodge CD reduction.", "1.21.0 套装特效已重做为 10% 概率闪避敌方技能，游戏内旧文案可能滞后。"),
     "100740002": ("v1.21.0 reworked set bonus to 10% chance to dodge enemy abilities; client text may still show legacy dodge CD reduction.", "1.21.0 套装特效已重做为 10% 概率闪避敌方技能，游戏内旧文案可能滞后。"),
     "100740003": ("v1.21.0 reworked set bonus to 10% chance to dodge enemy abilities; client text may still show legacy dodge CD reduction.", "1.21.0 套装特效已重做为 10% 概率闪避敌方技能，游戏内旧文案可能滞后。"),
-    "103010008": ("Official metadata API still lists legacy tags Common / Cosmetic; May 28, Jul 16, Sep 24 & Nov 5, 2026 AMAs and the Nov 6 official summary confirm it is the only Legendary ring, with a 20% loot-table reroll effect.", "官方元数据接口仍显示旧标签 Common / Cosmetic；2026-05-28、07-16、09-24、11-05 AMA 及 11-06 官方公告均明确其为唯一传奇（Legendary）戒指，并具 20% 重骰掉落表特效。"),
 }
 
 _ITEM_ZH_NAMES: dict[str, str] = {
