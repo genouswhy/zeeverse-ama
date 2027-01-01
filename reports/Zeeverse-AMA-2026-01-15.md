@@ -12,7 +12,7 @@
 
 开场时，Jackal 邀请玩家在社区频道晒出 **Arcane** 和 **Reef** 的 Land Generator 生成结果。他随后展示了通过工具生成的示例，并说明当时持有 Mask 的玩家可以在网站试用。公开工具当前支持 **Rare Land** 的尺寸。Epic Land 大得多，生成需要更多资源，团队暂时把工具范围放在 Rare。常规生态还缺 **Tundra**。两个 1-of-1 生态 **Celestial 和 Corrupted** 则计划单独设计，不提供通用生成器。
 
-2025 年 11 月的公开介绍列出首批开放的 Grasslands 与 Desert，并把工具定位为正式 Land 开放前的布局预览，当时的发行目标是 2026 年第二季度。1 月会上多出来的是可试的生态和示例，生成图里个别资源与未完成的区块仍属预览。Jackal 另提到过桥、爬梯以及任务完成后也许能建梯子，方便村庄与山区往返。桥和梯子体现团队尝试的垂直移动，任务后可建梯子是例子，落地条件待定。 [Land Generator 官方介绍（2025-11-28）](https://zeeverse.com/news/zeeverse-worlds-from-words) · [Land 生态文档](https://whitepaper.zee-verse.com/lands/biomes) · [本期转录，开场与 Arcane / Reef 展示](transcription/2026-01-15.txt)
+2025 年 11 月的公开介绍列出首批开放的 Grasslands 与 Desert，并把工具定位为正式 Land 开放前的布局预览，当时的发行目标是 2026 年第二季度。1 月会上多出来的是可试的生态和示例，生成图里个别资源与未完成的区块仍属预览。Jackal 另提到过桥、爬梯以及任务完成后也许能建梯子，方便村庄与山区往返。桥和梯子体现团队尝试的垂直移动，任务后可建梯子是例子，落地条件待定。 [Land Generator 官方介绍（2025-11-28）](https://zeeverse.com/news/zeeverse-worlds-from-words) · [Land 生态文档](https://gamedocs.zeeverse.com/lands/biomes) · [本期转录，开场与 Arcane / Reef 展示](transcription/2026-01-15.txt)
 
 ## 二、Great Tree 要先走任务，世界 Boss 要同场合作争取掉落
 
@@ -30,7 +30,7 @@ Jackal 展示的是 Great Tree 旧版白盒图。树下有可探索入口，任�
 >
 > “这个对手会相当庞大，大家都能进去攻击。\[…\] 你可以进入战斗，进度不会不同步。Boss 也会同时攻击所有人。”
 
-社区同时问了传奇钓鱼点和传奇树。Jackal 表示**传奇钓鱼点往 Grove 放**。传奇树是否也放进 Grove 还在争论，原因是当时这种木料主要拿来燃烧，缺少有价值的制作消耗。老玩家怀念高经验的采集点，团队希望资源投放时也有后续用途。另有一处已经实装的便利：1 月 14 日 1.7.7 在 **Oru 的锻炉**旁添加两棵可采集的 Spirit Wood 树。Mask of Roots 要求伐木 10 级，玩家接到寻找 Weeping Log 的步骤时，可以在附近看见这类树。 [1.7.7 更新日志（2026-01-14）](https://zeeverse.com/news/1-7-7-release-notes) · [Mask of Roots 任务说明](https://whitepaper.zee-verse.com/gameplay/quests) · [本期转录，Spirit Wood 与传奇资源问答](transcription/2026-01-15.txt)
+社区同时问了传奇钓鱼点和传奇树。Jackal 表示**传奇钓鱼点往 Grove 放**。传奇树是否也放进 Grove 还在争论，原因是当时这种木料主要拿来燃烧，缺少有价值的制作消耗。老玩家怀念高经验的采集点，团队希望资源投放时也有后续用途。另有一处已经实装的便利：1 月 14 日 1.7.7 在 **Oru 的锻炉**旁添加两棵可采集的 Spirit Wood 树。Mask of Roots 要求伐木 10 级，玩家接到寻找 Weeping Log 的步骤时，可以在附近看见这类树。 [1.7.7 更新日志（2026-01-14）](https://zeeverse.com/news/1-7-7-release-notes) · [Mask of Roots 任务说明](https://gamedocs.zeeverse.com/gameplay/quests) · [本期转录，Spirit Wood 与传奇资源问答](transcription/2026-01-15.txt)
 
 ## 三、The Forge 接近内容完工，正式开放还要接任务与测回归
 
@@ -46,7 +46,7 @@ Jackal 展示的是 Great Tree 旧版白盒图。树下有可探索入口，任�
 >
 > “这两项任务都快完成了。\[…\] 还需要把它们接入主游戏。\[…\] 这些更新可能会影响很多现有功能。”
 
-这次预告的 Forge 任务奖励包括一只火系 Zee。Jackal 描述它从小恶魔逐步长成更大的恶魔，机器稿把名称写作 Zeeko，正式拼法待确认。其他元素的 Zee 也有构想，制作涉及模型、动作和投放节奏，团队希望避免短时间集中塞给玩家过多选择。该任务还计划给两块新法术石板，会上展开其中一张，暂称 **Superheat**。它消耗施法材料，逐个把背包里的矿石变成金属锭，并给 **Shamanism 与 Crafting** 经验，省下往返熔炼设施的时间。官方 Shamanism 文档列有 Element Souls 与 Action Souls 等施法资源。这张新法术具体用哪种、每次多少，以及另一张石板的效果，会上均未详述。 [The Forge 文档，供 Vulcan 名称对照](https://whitepaper.zee-verse.com/gameplay/pve/the-forge-locked) · [Shamanism 文档](https://whitepaper.zee-verse.com/gameplay/skills/shamanism) · [本期转录，Forge 奖励与法术石板问答](transcription/2026-01-15.txt)
+这次预告的 Forge 任务奖励包括一只火系 Zee。Jackal 描述它从小恶魔逐步长成更大的恶魔，机器稿把名称写作 Zeeko，正式拼法待确认。其他元素的 Zee 也有构想，制作涉及模型、动作和投放节奏，团队希望避免短时间集中塞给玩家过多选择。该任务还计划给两块新法术石板，会上展开其中一张，暂称 **Superheat**。它消耗施法材料，逐个把背包里的矿石变成金属锭，并给 **Shamanism 与 Crafting** 经验，省下往返熔炼设施的时间。官方 Shamanism 文档列有 Element Souls 与 Action Souls 等施法资源。这张新法术具体用哪种、每次多少，以及另一张石板的效果，会上均未详述。 [The Forge 文档，供 Vulcan 名称对照](https://gamedocs.zeeverse.com/gameplay/pve/the-forge-locked) · [Shamanism 文档](https://gamedocs.zeeverse.com/gameplay/skills/shamanism) · [本期转录，Forge 奖励与法术石板问答](transcription/2026-01-15.txt)
 
 ## 四、副本首通增加探索和抉择，复刷继续直接选层
 
@@ -78,9 +78,9 @@ Jackal 提议让副本至少在初次通关时可以在场景内移动。原来�
 
 [27:57](#t=1677)
 
-- **第三阶段进化。** Jackal 建议先看官方 Zeedex 里的九只初始 Zee 能力构想。新 Zee、能量系统和装备改变了平衡前提，他预计部分技能面板要重审，希望投入进化的玩家拿到合适的强度。会上没有给出新一轮完整进化条件表。 [官方 Zeedex](https://whitepaper.zee-verse.com/gameplay/zee/zeedex) · [本期转录，evolve three 问答](transcription/2026-01-15.txt)
-- **现有 Zee。** Lapsa 的六个进化方向里，Jackal 点名 Tumsa 的强化技能偏弱，Fipsa 和 Wapsa 显得更强，Grapsa 的技能则有面向未来内容的用途。团队也要看 Chaka / Chakari 的进化技能，尤其是社区较少使用的那个，还有 Zoomba、Squill 的现有效果。这些是排查方向，具体改动尚待定。 [官方 Zeedex](https://whitepaper.zee-verse.com/gameplay/zee/zeedex) · [本期转录，Lapsa 与 Zee 平衡段](transcription/2026-01-15.txt)
-- **Genesis 装备。** Jackal 提到把现有 Genesis Legendary 装备提高到 Mythic 稀有度，配合小幅属性上调，给后续 Legendary 装备留出数值空间，也照顾初代持有者。他以 **The Staff of Treasure** 为例，认为其强度也应体现稀有度。新增 Legendary Zee 当时没有计划，他提到 **Inaji, The Sacred** 作为最近一只数值接近这一档的例子。 [官方 Genesis 传奇装备](https://whitepaper.zee-verse.com/economy/nft-assets/items-erc-1155/collection-genesis/legendary-items) · [Inaji, The Sacred 官方 Zeedex 条目](https://whitepaper.zee-verse.com/gameplay/zee/zeedex#inaji-the-sacred) · [本期转录，Genesis Legendary 与新 Legendary Zee 问答](transcription/2026-01-15.txt)
+- **第三阶段进化。** Jackal 建议先看官方 Zeedex 里的九只初始 Zee 能力构想。新 Zee、能量系统和装备改变了平衡前提，他预计部分技能面板要重审，希望投入进化的玩家拿到合适的强度。会上没有给出新一轮完整进化条件表。 [官方 Zeedex](https://gamedocs.zeeverse.com/gameplay/zee/zeedex) · [本期转录，evolve three 问答](transcription/2026-01-15.txt)
+- **现有 Zee。** Lapsa 的六个进化方向里，Jackal 点名 Tumsa 的强化技能偏弱，Fipsa 和 Wapsa 显得更强，Grapsa 的技能则有面向未来内容的用途。团队也要看 Chaka / Chakari 的进化技能，尤其是社区较少使用的那个，还有 Zoomba、Squill 的现有效果。这些是排查方向，具体改动尚待定。 [官方 Zeedex](https://gamedocs.zeeverse.com/gameplay/zee/zeedex) · [本期转录，Lapsa 与 Zee 平衡段](transcription/2026-01-15.txt)
+- **Genesis 装备。** Jackal 提到把现有 Genesis Legendary 装备提高到 Mythic 稀有度，配合小幅属性上调，给后续 Legendary 装备留出数值空间，也照顾初代持有者。他以 **The Staff of Treasure** 为例，认为其强度也应体现稀有度。新增 Legendary Zee 当时没有计划，他提到 **Inaji, The Sacred** 作为最近一只数值接近这一档的例子。 [官方 Genesis 传奇装备](https://gamedocs.zeeverse.com/economy/nft-assets/items-erc-1155/collection-genesis/legendary-items) · [Inaji, The Sacred 官方 Zeedex 条目](https://gamedocs.zeeverse.com/gameplay/zee/zeedex#inaji-the-sacred) · [本期转录，Genesis Legendary 与新 Legendary Zee 问答](transcription/2026-01-15.txt)
 
 ## 七、GEX 与移动端继续分工，链上池手续费随头寸退出
 
@@ -88,7 +88,7 @@ Jackal 提议让副本至少在初次通关时可以在场景内移动。原来�
 
 移动端钱包连接的提问得到明确答复。Jackal 表示手机渠道为了应用商店发布继续保持无链上功能，**WebGL 和 Epic Games 版本**保留相关入口。这个口径也能在 2025 年 12 月 1.7.5 更新找到。该版同时加入 GEX 链下市场，公告写明链下 $VEE 可来自卖出物品或在网站存入链上 $VEE。Euler 将这次分工解释为给普通游玩和交易减少钱包签名与 gas 摩擦，资产有对应的链上转移路径。团队希望玩家先留下来，随后自然了解市场和 Mask。会上提到的「玩家扩大十倍」只是说明潜在需求如何增长的假设，没有对应的获客或资产价格承诺。 [1.7.5 更新日志（2025-12-15）](https://zeeverse.com/news/1-7-5-release-notes) · [本期转录，移动端钱包与 Web2 / Web3 问答](transcription/2026-01-15.txt)
 
-链上流动性问答里，提问者说的是 GEX 橙色版。Euler 描述，当时界面不显示 APY，交易累积的手续费进入流动性头寸，**取出流动性时随头寸结算**。Jackal 随即提醒有无常损失，尤其需要理解清淡池子的风险。会中这段解释讲的是费用入账方式，没有给出某个币对的费率、回报或以原币种原数量赎回的保证。 [GEX 官方文档，供交易渠道背景对照](https://whitepaper.zee-verse.com/economy/game-exchange-gex) · [本期转录，GEX 流动性及 APY 问答](transcription/2026-01-15.txt)
+链上流动性问答里，提问者说的是 GEX 橙色版。Euler 描述，当时界面不显示 APY，交易累积的手续费进入流动性头寸，**取出流动性时随头寸结算**。Jackal 随即提醒有无常损失，尤其需要理解清淡池子的风险。会中这段解释讲的是费用入账方式，没有给出某个币对的费率、回报或以原币种原数量赎回的保证。 [GEX 官方文档，供交易渠道背景对照](https://gamedocs.zeeverse.com/economy/game-exchange-gex) · [本期转录，GEX 流动性及 APY 问答](transcription/2026-01-15.txt)
 
 有玩家看到橙色版 GEX 的流动性手续费不能单独领取，追问这些费用如何入账、什么时候能收到。
 

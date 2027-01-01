@@ -16,6 +16,7 @@ from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile
 
 try:
     from markdown_it import MarkdownIt
+    from markdown_it.token import Token
 except ModuleNotFoundError as error:
     raise SystemExit("Install the Markdown renderer once: python -m pip install markdown-it-py==4.0.0") from error
 
@@ -468,7 +469,7 @@ def html_page(
     footer = f"""<footer class="site-footer"><div class="wrap">
 <span>{escape(words["footer_note"])} · v{CURRENT_PATCH}</span>
 <span class="footer-links">
-  <a href="https://zee-verse.com/" target="_blank" rel="noopener">Official Site</a>
+  <a href="https://zeeverse.com/" target="_blank" rel="noopener">Official Site</a>
   <a href="https://zeeverse.com/news/" target="_blank" rel="noopener">Release Notes</a>
   <a href="https://gamedocs.zeeverse.com/" target="_blank" rel="noopener">Game Docs</a>
   <a href="{root}{loc}ama/index.html">{escape(words["nav_ama"])}</a>
@@ -579,12 +580,71 @@ def normalize_links(tokens, dates, locale, report_path, transcript_dates, transc
                     child.content = child.content or ("Image" if locale == "en" else "图片")
 
 
+LEADING_LINK_ICON = re.compile(
+    r"^(?:📜|🏰|🌑|♾️?|⚔️?|🐉|🛡️?|💰|🎣|🔮|⚡|🗺️?|🌳|🎮|🧭|🗝️?|🌿|✨)\s*"
+)
+
+
+def _icon_key_for_internal_link(base: str, query: str) -> str | None:
+    if base == "quests:" or base.startswith("quests:"):
+        return "quests"
+    if base == "builds:":
+        return "builds"
+    if base == "economy:":
+        return "economy"
+    if base.startswith("guide:"):
+        slug = base[6:].strip()
+        return slug if slug in GAME_ICONS else None
+    if base == "db:zees":
+        return "zees"
+    if base == "db:items":
+        return "items"
+    if base == "tool:xp-calculator":
+        return "xp"
+    if base == "tool:treasure-maps":
+        return "treasure"
+    if base == "tool:battle-simulator":
+        return "mulcher" if "mode=world_boss" in query else "sim"
+    if base.startswith("ama:"):
+        return "ama"
+    return None
+
+
+def _make_inline_game_icon_token(root: str, key: str) -> Token | None:
+    rel = GAME_ICONS.get(key)
+    if not rel:
+        return None
+    is_ui = rel.startswith("media/ui/")
+    cls = "game-icon xs is-ui" if is_ui else "game-icon xs"
+    sz = "19" if is_ui else "18"
+    img = Token("image", "img", 0)
+    img.children = []
+    img.attrs = {
+        "src": f"{root}{rel}",
+        "alt": "",
+        "class": cls,
+        "width": sz,
+        "height": sz,
+        "loading": "lazy",
+        "aria-hidden": "true",
+    }
+    return img
+
+
 def resolve_guide_links(tokens, locale: str, rel_path: str):
     root = root_prefix_for(rel_path)
     loc = locale_prefix_for(locale)
     for token in tokens:
-        for child in token.children or []:
+        if not token.children:
+            continue
+        children = token.children
+        new_children = []
+        i = 0
+        while i < len(children):
+            child = children[i]
+            new_children.append(child)
             if child.type != "link_open":
+                i += 1
                 continue
             href = child.attrGet("href") or ""
             frag = ""
@@ -623,6 +683,17 @@ def resolve_guide_links(tokens, locale: str, rel_path: str):
                 child.attrSet("href", f"{root}{loc}builds/index.html{suffix}")
             elif base == "economy:":
                 child.attrSet("href", f"{root}{loc}economy/index.html{suffix}")
+
+            icon_key = _icon_key_for_internal_link(base, query)
+            if icon_key and i + 1 < len(children) and children[i + 1].type == "text":
+                m_emoji = LEADING_LINK_ICON.match(children[i + 1].content)
+                if m_emoji:
+                    children[i + 1].content = children[i + 1].content[m_emoji.end():]
+                    img_tok = _make_inline_game_icon_token(root, icon_key)
+                    if img_tok is not None:
+                        new_children.append(img_tok)
+            i += 1
+        token.children = new_children
 
 
 def parse_front_matter(text: str) -> tuple[dict[str, str], str]:
@@ -1640,7 +1711,7 @@ def links_page(locale: str, rel_path: str) -> str:
     official_cards = [
         ("🌐", "Zeeverse 官网主页" if is_zh else "Official Website", "Official",
          "官方门户、游戏介绍、世界观与活动入口。" if is_zh else "Main official Zeeverse portal, lore, events, and ecosystem links.",
-         "https://zee-verse.com/", "zee-verse.com"),
+         "https://zeeverse.com/", "zeeverse.com"),
         ("🎮", "网页版直接游玩" if is_zh else "Play in Browser", "Web Client",
          "官方网页版客户端，无需下载即可直连大世界。" if is_zh else "Official browser client—jump straight into Zeme with no download.",
          "https://play.zeeverse.com/", "play.zeeverse.com"),
@@ -1683,14 +1754,14 @@ def links_page(locale: str, rel_path: str) -> str:
   <h1>{"官方链接、社区攻略作者与站长主页" if is_zh else "Official Links, Community Creators & Maintainer"}</h1>
   <p class="intro">{"一站汇总 Zeeverse 官方主页、游戏入口、文档与社媒频道，致谢核心社区攻略作者与线索贡献者（關關、Jayden、Spotlight），并附上本站维护者主页。建议收藏本页防钓鱼。" if is_zh else "Verified directory of official Zeeverse portals, social channels, download stores, community creators & contributors (GuanGuan, Jayden & Spotlight), and the site maintainer—bookmark safely to avoid phishing lookalikes."}</p>
   <div class="alert-banner info" style="margin-top:.9rem;margin-bottom:0">
-    {"🔒 安全防钓鱼提醒：官方网页客户端仅认准 play.zeeverse.com，官网为 zee-verse.com / zeeverse.com，官方文档为 gamedocs.zeeverse.com。本站为纯静态玩家攻略站，绝不索要钱包连接、签名或私钥。" if is_zh else "🔒 Anti-Phishing Notice: The only official web client is play.zeeverse.com, official portals are zee-verse.com / zeeverse.com, and official docs are gamedocs.zeeverse.com. This static community hub never asks to connect a wallet or sign transactions."}
+    {"🔒 安全防钓鱼提醒：官方网页客户端仅认准 play.zeeverse.com，官网为 zeeverse.com，官方文档为 gamedocs.zeeverse.com。本站为纯静态玩家攻略站，绝不索要钱包连接、签名或私钥。" if is_zh else "🔒 Anti-Phishing Notice: The only official web client is play.zeeverse.com, the official website is zeeverse.com, and official docs are gamedocs.zeeverse.com. This static community hub never asks to connect a wallet or sign transactions."}
   </div>
 </section>
 
 <section class="portal-section">
   <div class="section-head">
     <h2>{"一、Zeeverse 官方主页、文档与社交媒体" if is_zh else "1. Official Zeeverse Portals & Socials"}</h2>
-    <span style="color:var(--muted);font-size:.84rem">{"均核验自官网 zee-verse.com 与 gamedocs.zeeverse.com" if is_zh else "Verified directly from zee-verse.com & gamedocs.zeeverse.com"}</span>
+    <span style="color:var(--muted);font-size:.84rem">{"均核验自官网 zeeverse.com 与 gamedocs.zeeverse.com" if is_zh else "Verified directly from zeeverse.com & gamedocs.zeeverse.com"}</span>
   </div>
   <div class="link-grid">{official_html}</div>
   <div class="link-strip">
@@ -1814,7 +1885,7 @@ def treasure_maps_page(locale: str, treasure_data: dict, rel_path: str) -> str:
   <p class="intro">{f"1.21.0 新世界已重绘全图约 {approx_cnt} 处藏宝图挖掘点。打开背包看清手里的羊皮纸红叉线索，在下方线索墙一键点选即可直达对应的大地图标点与游戏内 3D 精确站位（全部图片支持点击放大）。" if is_zh else f"v1.21.0 redrew all ~{approx_cnt} treasure dig locations on the new map. Match your in-game parchment red-X clue in the visual wall below to jump straight to the exact world map pin and 3D standing spot (click any image to zoom)."}</p>
   <div class="spotlight-links" style="margin-top:.85rem">
     <a class="btn-link" href="{notion_url}" target="_blank" rel="noopener">{"📌 查看站主原始 Notion 藏宝图合集 ↗" if is_zh else "📌 Open Original Notion Tracker ↗"}</a>
-    <a class="btn-link" href="{root}{locale_prefix_for(locale)}guides/world-map.html">{"🗺️ 1.21 大世界地图与传送网 →" if is_zh else "🗺️ v1.21 World Map & Fast Travel →"}</a>
+    <a class="btn-link" href="{root}{locale_prefix_for(locale)}guides/world-map.html">{game_icon_img(root, "world-map", "game-icon xs")}{"1.21 大世界地图与传送网 →" if is_zh else "v1.21 World Map & Fast Travel →"}</a>
   </div>
   <aside class="credit-banner" aria-label="{"特别致谢 Spotlight" if is_zh else "Special Thanks to Spotlight"}">
     <p class="credit-banner-title">{"🙏 特别致谢：社区线索贡献者 Spotlight（Discord：SNK [LABS]）" if is_zh else "🙏 Special Thanks: Community Clue Contributor Spotlight (Discord: SNK [LABS])"}</p>
@@ -2181,8 +2252,8 @@ def builds_hub_page(locale: str, builds_data: dict, zees_data: dict, media_manif
     </article>
   </div>
   <div class="spotlight-links" style="margin-top:1.1rem">
-    <a class="btn-link primary" href="{root}{loc}tools/battle-simulator.html">🎮 {"打开 3v3 / 5v5 战斗模拟器" if is_zh else "Open 3v3 / 5v5 Battle Simulator"}</a>
-    <a class="btn-link" href="{root}{loc}tools/battle-simulator.html?mode=world_boss">🌳 {"单刷世界 BOSS (Mulcher) 模拟器" if is_zh else "Solo World Boss (Mulcher) Sim"}</a>
+    <a class="btn-link primary" href="{root}{loc}tools/battle-simulator.html">{game_icon_img(root, "sim", "game-icon xs")}{"打开 3v3 / 5v5 战斗模拟器" if is_zh else "Open 3v3 / 5v5 Battle Simulator"}</a>
+    <a class="btn-link" href="{root}{loc}tools/battle-simulator.html?mode=world_boss">{game_icon_img(root, "mulcher", "game-icon xs")}{"单刷世界 BOSS (Mulcher) 模拟器" if is_zh else "Solo World Boss (Mulcher) Sim"}</a>
     <a class="btn-link" href="{root}{loc}db/zees.html#matchups">{"打开 7 属性克制盘 & 鸟人套检测" if is_zh else "Open Element Wheel & Bird Set Checker"}</a>
     <a class="btn-link" href="{root}{loc}guides/dungeons.html">{"普通地牢与首领机制" if is_zh else "Classic & Campaign Dungeons"}</a>
     <a class="btn-link" href="{root}{loc}guides/umbra.html">{"暗影 5v5 进阶攻略" if is_zh else "5v5 Stronghold of Umbra"}</a>
@@ -2681,7 +2752,7 @@ def build_global_search_index(datasets: dict, guides: dict, quest_guides: dict, 
     db_entries.append({
         "title_en": "Official Links, Community Creators (GuanGuan / Jayden / Spotlight) & Maintainer (@genouswhy)",
         "title_zh": "官方主页、推特、Discord、關關 / Jayden / Spotlight 致谢与站长 @genouswhy 导航",
-        "sub_en": "Verified zee-verse.com, play.zeeverse.com, gamedocs, @ZeeverseGame X/Discord/YouTube, App Store/Epic, GuanGuan, Jayden, Spotlight & @genouswhy.",
+        "sub_en": "Verified zeeverse.com, play.zeeverse.com, gamedocs, @ZeeverseGame X/Discord/YouTube, App Store/Epic, GuanGuan, Jayden, Spotlight & @genouswhy.",
         "sub_zh": "核验版 Zeeverse 官网、网页游玩、官方文档、官推/Discord/下载入口、關關 Notion、Jayden YouTube、Spotlight 致谢与站长 @genouswhy 推特主页。",
         "badge": "Links",
         "path": "links/index.html",

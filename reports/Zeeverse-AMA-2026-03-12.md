@@ -34,7 +34,7 @@ Jackal 开场问大家是否亲自走过新版教程，再解释为什么团队�
 | 第三座副本 | 入口无法直接看见，要做 Mask of Roots 相关任务并借助面具找到。途中可把村民的纪念物带回去换小奖励。 |
 | 第四、第五座及之后 | 解锁条件与世界互动会渐渐变复杂。团队希望像 Umbra 一样让各副本内部也有辨识度，从入口、美术到层内场景都会做区分。 |
 
-设计原则是开头少设阻拦，等玩家会战斗、制作、读地图后再加谜题。游戏文档可核实 Mask of Roots 的任务拼写与它原有的伐木要求。本场的副本连接和最终触发条件仍属预览。 [任务游戏文档](https://whitepaper.zee-verse.com/gameplay/quests)
+设计原则是开头少设阻拦，等玩家会战斗、制作、读地图后再加谜题。游戏文档可核实 Mask of Roots 的任务拼写与它原有的伐木要求。本场的副本连接和最终触发条件仍属预览。 [任务游戏文档](https://gamedocs.zeeverse.com/gameplay/quests)
 
 讲完第二座副本的钥匙和第三座副本的面具，Jackal 把这两种门槛放进整个新手主线的难度安排里。
 
@@ -48,7 +48,7 @@ Jackal 开场问大家是否亲自走过新版教程，再解释为什么团队�
 
 [08:50](#t=530)
 
-Jackal 设想玩家在后段与 **Aka 的 Avatar** 交战，并有一只 Radiant Zee 并肩作战，战后能获得它的蛋。可反复挑战意味着能再拿蛋、凑齐进化素材，完整掉落规则未定。另一只 Dark Matter Zee 计划由 Umbra 引入，有可能先于 Radiant 发布。两只都偏辅助，也讨论过兼顾输出。暗物质的特殊方向是吸血、牺牲血量发动技能的血魔法，尚未公布技能取值和正式名称。 [Zee 属性与进化文档](https://whitepaper.zee-verse.com/gameplay/zee)
+Jackal 设想玩家在后段与 **Aka 的 Avatar** 交战，并有一只 Radiant Zee 并肩作战，战后能获得它的蛋。可反复挑战意味着能再拿蛋、凑齐进化素材，完整掉落规则未定。另一只 Dark Matter Zee 计划由 Umbra 引入，有可能先于 Radiant 发布。两只都偏辅助，也讨论过兼顾输出。暗物质的特殊方向是吸血、牺牲血量发动技能的血魔法，尚未公布技能取值和正式名称。 [Zee 属性与进化文档](https://gamedocs.zeeverse.com/gameplay/zee)
 
 Jackal 的设想是让一只光耀 Zee 在最终战与玩家并肩，再通过第一次和重复通关拿到的蛋培养自己的 Zee。
 
@@ -72,8 +72,8 @@ Jackal 的设想是让一只光耀 Zee 在最终战与玩家并肩，再通过�
 
 [10:32](#t=632)
 
-- **公共 Land 入口。** 玩家问转录称作「Binance」的地图什么时候进得去。Jackal 认为入口按理能用，会检查若打不开的情形。区内拟提供限时 Buff 的池子由于人手优先放引导，暂缓。入口状态和 Buff 投放不能用同一个日期推断。游戏文档的 Land 概览只作机制背景。 [Land 游戏文档](https://whitepaper.zee-verse.com/lands/overview)
-- **同速出手。** 当战斗速度相等时，现行出手顺序随机。玩家提议同队按位置决胜，Jackal 认可这个用意，举了自己的 Matoka 与 Niska 同速时影响刷图节奏的例子。会上没有确定采用。 [Zeedex](https://whitepaper.zee-verse.com/gameplay/zee/zeedex)
+- **公共 Land 入口。** 玩家问转录称作「Binance」的地图什么时候进得去。Jackal 认为入口按理能用，会检查若打不开的情形。区内拟提供限时 Buff 的池子由于人手优先放引导，暂缓。入口状态和 Buff 投放不能用同一个日期推断。游戏文档的 Land 概览只作机制背景。 [Land 游戏文档](https://gamedocs.zeeverse.com/lands/overview)
+- **同速出手。** 当战斗速度相等时，现行出手顺序随机。玩家提议同队按位置决胜，Jackal 认可这个用意，举了自己的 Matoka 与 Niska 同速时影响刷图节奏的例子。会上没有确定采用。 [Zeedex](https://gamedocs.zeeverse.com/gameplay/zee/zeedex)
 - **地图再缩小一点。** 更大视野会加重设备开销，团队此时更看重优化，现场未计划立刻加缩放。
 - **生活技能。** Jackal 回应操作本来支持点按，当前训练路径还早，暂时主要围绕相对基础的材料。举例说未来 Land 能产出 Adamantite、Oceanite 一类资源，用更高阶锭做同类物品有望给更多制作经验。没有公布倍率、配方或 Land 上线日期。
 - **访客数据与片尾。** 项目刚发热修、首批获客活动准备开始，Jackal 预计之后分享真实数据和留存。现场抽出三张一个月的 Premium Pass，获奖者开工单领码；有人想把奖励给同伴，Jackal 请他先领出兑换码再转交。片尾的「为一百万玩家做好准备」是动员表达，本场没有给实际用户数。

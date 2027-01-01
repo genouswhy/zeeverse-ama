@@ -10,7 +10,7 @@
 
 Jackal 在开场提到最近任务收到了不错的反馈，上线初期的几处问题出现在正式环境，按他的说法团队已处理，后续几项 Quest 与 Campaign 收尾也开始做。**11 月 2 日**的 1.18.0 记录主线第三章 **Third Time’s the Charm**、第三图腾、**The Ship**、**The Wicker** 和 20 处挖宝位置。**11 月 4 日**的 1.18.1 记载了 Umbra 入场、地块操作、村庄寻路及 The Wicker 画面相关修复。[Zeeverse 1.18.0 发布说明](https://zeeverse.com/news/1-18-0-release-notes) · [Zeeverse 1.18.1 发布说明](https://zeeverse.com/news/1-18-1-release-notes)
 
-Jackal 说通过藏宝图挖出的宝箱里有当时唯一的传奇戒指，其效果是 **20% 概率再掷一次掉落表**。他的例子是打完一层 Umbra，如果第一次掉 **Judicator’s Staff**，第二次运气好也可能掉一把。只有触发后才会有第二次抽取，抽取的物品仍由掉落表决定。片尾有玩家问重复拿到相同的“卡片”为什么没见到宝箱，Jackal 提到藏宝流程里还有 **5% 概率额外拿到另一张 Treasure Map** 的机制。两项数字都来自本场解释，前者是佩戴戒指触发再抽，后者是地图额外奖励。本场没有复述宝箱开出传奇戒指的概率。[本期转录｜开场戒指说明与片尾藏宝问答](transcription/2026-11-05.txt) · [Judicator’s Staff 官方装备文档](https://whitepaper.zee-verse.com/economy/nft-assets/items-erc-1155/collection-simulacrum-umbra)
+Jackal 说通过藏宝图挖出的宝箱里有当时唯一的传奇戒指，其效果是 **20% 概率再掷一次掉落表**。他的例子是打完一层 Umbra，如果第一次掉 **Judicator’s Staff**，第二次运气好也可能掉一把。只有触发后才会有第二次抽取，抽取的物品仍由掉落表决定。片尾有玩家问重复拿到相同的“卡片”为什么没见到宝箱，Jackal 提到藏宝流程里还有 **5% 概率额外拿到另一张 Treasure Map** 的机制。两项数字都来自本场解释，前者是佩戴戒指触发再抽，后者是地图额外奖励。本场没有复述宝箱开出传奇戒指的概率。[本期转录｜开场戒指说明与片尾藏宝问答](transcription/2026-11-05.txt) · [Judicator’s Staff 官方装备文档](https://gamedocs.zeeverse.com/economy/nft-assets/items-erc-1155/collection-simulacrum-umbra)
 
 Jackal 用 Umbra 的结算举例解释戒指如何触发第二次抽取。即使触发，第二次也要按掉落表独立抽。原转录把 Umbra 写成了 Uber。
 
@@ -34,7 +34,7 @@ Jackal 先提到伐木、采矿、钓鱼和烹饪，再用木头说明随行被�
 >
 > “比如你带了有伐木被动的 Zee，砍下一棵树时，就有机会额外获得一根木头。随着等级提高，这个概率也会提高。”
 
-**会后**，11 月 10 日的 1.18.2 日志以 **follower Zee** 和 **skill perks** 描述实装规格。它写的是多数 Zee 有一个 Perk，进化后获得第二个，触发概率每十级提高，99 级可达 **25%**。奖励可以是多一份木材、矿或鱼、同时烹两条鱼、获得双倍 Souls，或节省种子、木料、食材与法术消耗。额外物品仍给技能 XP。这里的 25% 是会后日志补充，本场口头未报数值。[1.18.2 发布说明｜会后，11 月 10 日](https://zeeverse.com/news/1-18-2-release-notes) · [Zeeverse 技能文档](https://whitepaper.zee-verse.com/gameplay/skills)
+**会后**，11 月 10 日的 1.18.2 日志以 **follower Zee** 和 **skill perks** 描述实装规格。它写的是多数 Zee 有一个 Perk，进化后获得第二个，触发概率每十级提高，99 级可达 **25%**。奖励可以是多一份木材、矿或鱼、同时烹两条鱼、获得双倍 Souls，或节省种子、木料、食材与法术消耗。额外物品仍给技能 XP。这里的 25% 是会后日志补充，本场口头未报数值。[1.18.2 发布说明｜会后，11 月 10 日](https://zeeverse.com/news/1-18-2-release-notes) · [Zeeverse 技能文档](https://gamedocs.zeeverse.com/gameplay/skills)
 
 ## 三、野生 Zee 拟掉自己的蛋，Lobster 维持既有供应口径
 
@@ -48,7 +48,7 @@ Monk 问 Zee 数量膨胀怎么处理，Euler 说团队有一套拟议方案，�
 
 [04:48](#t=288)
 
-Jackal 预告再后一个更新加 **Mithril、Adamantite、Oceanite** 三档斧与镐，共六种工具。Mithril Axe 的伐木效率与当年万圣节的 **Watcher’s Crescent** 对标，后面两个档位更强。材料方面，会上说 Elder Logs 当时可从 GEX 买，Great Tree Quest 关联的 **Grove** 计划开放 Elder Tree 和一处传奇鱼类资源点。准确的鱼点专名在机器稿里不清楚。还要在 Umbra 加 Frost 和 Coral 木材。玩家要自行到所需 Crafting 等级、凑材料，团队想让 Land 已有产出的资源继续有用。[Halloween 2026 活动说明｜Watcher’s Crescent 的采集效率](https://zeeverse.com/news/halloween-2026-the-hunt-is-on) · [Land 资源背景](https://whitepaper.zee-verse.com/lands/resources)
+Jackal 预告再后一个更新加 **Mithril、Adamantite、Oceanite** 三档斧与镐，共六种工具。Mithril Axe 的伐木效率与当年万圣节的 **Watcher’s Crescent** 对标，后面两个档位更强。材料方面，会上说 Elder Logs 当时可从 GEX 买，Great Tree Quest 关联的 **Grove** 计划开放 Elder Tree 和一处传奇鱼类资源点。准确的鱼点专名在机器稿里不清楚。还要在 Umbra 加 Frost 和 Coral 木材。玩家要自行到所需 Crafting 等级、凑材料，团队想让 Land 已有产出的资源继续有用。[Halloween 2026 活动说明｜Watcher’s Crescent 的采集效率](https://zeeverse.com/news/halloween-2026-the-hunt-is-on) · [Land 资源背景](https://gamedocs.zeeverse.com/lands/resources)
 
 **会后** 11 月 16 日的 1.18.3 确认六件工具可以制作，三档分别要求 Crafting **30、40、50 级**，Adamantite 和 Oceanite 工具需新 Frost、Coral 木材，木材由 Umbra Boss 掉落。会上没有明确制作等级，这份日志也没有确认 Great Tree 资源点随工具一起打开。[1.18.3 发布说明｜会后，11 月 16 日](https://zeeverse.com/news/1-18-3-release-notes)
 
@@ -78,7 +78,7 @@ Euler 说旧地图上的几类路看起来差不多。把主路做得一眼能�
 
 [29:08](#t=1748)
 
-社区问还会不会有更强的戒指和项链。Jackal 说已恢复 **Mr. Block 宝箱第二轮内容**开发，里面会有首饰，具体清单没透露。后续更多装备将服务移动、采集或其他游戏收益，万圣节套装的传送已经是实例。有人借话题猜首饰会不会自带传送，当场是试探性的玩笑。现有物品文档里有早期 Mr. Block 收藏的介绍，可用于理解这个名字，第二轮宝箱规则待正式清单。[Mr. Block 收藏的早期官方文档](https://whitepaper.zee-verse.com/economy/nft-assets/items-erc-1155/collection-mr.-block) · [本期转录｜首饰与宝箱问答](transcription/2026-11-05.txt)
+社区问还会不会有更强的戒指和项链。Jackal 说已恢复 **Mr. Block 宝箱第二轮内容**开发，里面会有首饰，具体清单没透露。后续更多装备将服务移动、采集或其他游戏收益，万圣节套装的传送已经是实例。有人借话题猜首饰会不会自带传送，当场是试探性的玩笑。现有物品文档里有早期 Mr. Block 收藏的介绍，可用于理解这个名字，第二轮宝箱规则待正式清单。[Mr. Block 收藏的早期官方文档](https://gamedocs.zeeverse.com/economy/nft-assets/items-erc-1155/collection-mr.-block) · [本期转录｜首饰与宝箱问答](transcription/2026-11-05.txt)
 
 问到公共 **Finance Land**，Euler 说主题或许会变，想补 **Buff Pools**，整体需要重做。会上没有给池子的加成数值、门槛、收费与开放日期。[本期转录｜公共 Land 问答](transcription/2026-11-05.txt)
 
@@ -86,7 +86,7 @@ Euler 说旧地图上的几类路看起来差不多。把主路做得一眼能�
 
 [38:39](#t=2319)
 
-Jackal 说团队多年没做这种规模的平衡补丁，这次会同时调强和调弱现有的装备与 Zee。他自己搭了 **Battle Simulator**，用来模拟数百万场不同战况。在其测试和判断中，容易取得的 **Judicator’s Staff** 目前表现出乎意料地强，计划小幅削弱并重做 Ability，**Nina Wach’a** 也拟削弱。本场没有公布数值和完整名单。Nina Wach’a 在官方早期 Forge 文章里写作传奇副手战角，机器稿的 “Nina Watcher” 是误识。[Simulacrum Umbra 装备文档](https://whitepaper.zee-verse.com/economy/nft-assets/items-erc-1155/collection-simulacrum-umbra) · [The Forge 官方文章](https://zeeverse.medium.com/zeeverse-the-forge-916c8c8d8f2a)
+Jackal 说团队多年没做这种规模的平衡补丁，这次会同时调强和调弱现有的装备与 Zee。他自己搭了 **Battle Simulator**，用来模拟数百万场不同战况。在其测试和判断中，容易取得的 **Judicator’s Staff** 目前表现出乎意料地强，计划小幅削弱并重做 Ability，**Nina Wach’a** 也拟削弱。本场没有公布数值和完整名单。Nina Wach’a 在官方早期 Forge 文章里写作传奇副手战角，机器稿的 “Nina Watcher” 是误识。[Simulacrum Umbra 装备文档](https://gamedocs.zeeverse.com/economy/nft-assets/items-erc-1155/collection-simulacrum-umbra) · [The Forge 官方文章](https://zeeverse.medium.com/zeeverse-the-forge-916c8c8d8f2a)
 
 Jackal 用这把容易获得、在内部模拟中表现也很强的副手，说明为什么团队考虑下调它。会上未公布完整调整表。
 
@@ -96,7 +96,7 @@ Jackal 用这把容易获得、在内部模拟中表现也很强的副手，说�
 >
 > “我做了一个战斗模拟器，可以把各种情况跑上几百万场。有意思的是，Judicator’s Staff 是表现最好的副手，也是最好拿到的一把。”
 
-有人问哪一只 Zee 最强，Jackal 说要看阵容，Matoka 配合他口述的 Celestial Hymn 有续航，提到 **Zoomba／Zuulu** 系也能兼顾辅助和 Burn。官方 Zeedex 对后者列有群体治疗和解除减益，进化后又有 Blind 与 Burn。机翻中的部分配装或阵容名没法用文档确认，这段评价也不是已公布的 Zee 调整数值。[Zeedex｜Zoomba 和 Zuulu](https://whitepaper.zee-verse.com/gameplay/zee/zeedex#zoomba) · [本期转录｜平衡与阵容问答](transcription/2026-11-05.txt)
+有人问哪一只 Zee 最强，Jackal 说要看阵容，Matoka 配合他口述的 Celestial Hymn 有续航，提到 **Zoomba／Zuulu** 系也能兼顾辅助和 Burn。官方 Zeedex 对后者列有群体治疗和解除减益，进化后又有 Blind 与 Burn。机翻中的部分配装或阵容名没法用文档确认，这段评价也不是已公布的 Zee 调整数值。[Zeedex｜Zoomba 和 Zuulu](https://gamedocs.zeeverse.com/gameplay/zee/zeedex#zoomba) · [本期转录｜平衡与阵容问答](transcription/2026-11-05.txt)
 
 ## 八、FOREST Windows 版已交付，下一步用实际广告素材检验 Harness
 

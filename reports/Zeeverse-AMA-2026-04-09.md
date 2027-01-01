@@ -48,7 +48,7 @@ Jackal 回应的是玩家把这次要出价的 Vault 和先前的持有人分发
 
 [14:14](#t=854)
 
-玩家要求别再用「快了」描述 Land。Euler 给出的顺序是**不会在游戏完整发行前推出，目标是全球发行同期或更晚**。团队说 Land Generator 和相关美术已经完成许多准备，用「约九成」形容生成器覆盖的部分；资源正式摆放、进入和托管、系统打磨仍待做。采矿、伐木这类资源节点预期与主世界相近，部族 PvP 和 Tribe Wars 尚未就绪。Land 会提供大量中后期资源，团队不想在软启动时一次放出。Euler 口述约 85% 的开发资源投向 Zeeverse，当时仍先做游戏前段。Jackal 也承认老玩家缺少新内容，他担心当前引导留不住人，Land 即使开放也未必有足够的访客。 [Land Generator 官方介绍](https://zeeverse.medium.com/zeeverse-worlds-from-words-159920ecb2f3) · [Land 游戏文档](https://whitepaper.zee-verse.com/lands/overview)
+玩家要求别再用「快了」描述 Land。Euler 给出的顺序是**不会在游戏完整发行前推出，目标是全球发行同期或更晚**。团队说 Land Generator 和相关美术已经完成许多准备，用「约九成」形容生成器覆盖的部分；资源正式摆放、进入和托管、系统打磨仍待做。采矿、伐木这类资源节点预期与主世界相近，部族 PvP 和 Tribe Wars 尚未就绪。Land 会提供大量中后期资源，团队不想在软启动时一次放出。Euler 口述约 85% 的开发资源投向 Zeeverse，当时仍先做游戏前段。Jackal 也承认老玩家缺少新内容，他担心当前引导留不住人，Land 即使开放也未必有足够的访客。 [Land Generator 官方介绍](https://zeeverse.medium.com/zeeverse-worlds-from-words-159920ecb2f3) · [Land 游戏文档](https://gamedocs.zeeverse.com/lands/overview)
 
 一位持有人要求给出能追踪的交付时间。Euler 把生成器取得的进展和面向全体开放资源玩法的时机分开讲。
 

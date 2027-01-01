@@ -12,9 +12,9 @@
 
 **会前已经实装了两层基础。** 11 月 10 日公布的 1.18.2 加入随行 Zee 的技能被动。多数 Zee 有一个被动，进化后多一个。砍树、采矿或钓鱼时可以额外拿到一份材料，额外产出也给技能经验。公告称触发率每 10 级提高，99 级最高 25%，具体按什么等级计算尚未说明。同一版还加入了按物种区分的 Zee 蛋，野生 Gongo 有机会掉 Gongo Egg，Boss 也会掉蛋。旧火、水、草属性蛋已转换为相同元素的某一种 Zee 蛋。 [1.18.2 更新日志](https://zeeverse.com/news/1-18-2-release-notes)
 
-11 月 16 日公布的 1.18.3 开放制作 **Mithril、Adamantite、Oceanite** 的斧和镐，Crafting 门槛分别是 **30、40、50 级**。后两档涉及新的 Frost、Coral 木材，由 Umbra Boss 掉落。玩家已能准备工具和材料，下一步才是充分体现工具间的强度差。 [1.18.3 更新日志](https://zeeverse.com/news/1-18-3-release-notes) · [Stronghold of Umbra 游戏文档](https://whitepaper.zee-verse.com/gameplay/pve/stronghold-of-umbra)
+11 月 16 日公布的 1.18.3 开放制作 **Mithril、Adamantite、Oceanite** 的斧和镐，Crafting 门槛分别是 **30、40、50 级**。后两档涉及新的 Frost、Coral 木材，由 Umbra Boss 掉落。玩家已能准备工具和材料，下一步才是充分体现工具间的强度差。 [1.18.3 更新日志](https://zeeverse.com/news/1-18-3-release-notes) · [Stronghold of Umbra 游戏文档](https://gamedocs.zeeverse.com/gameplay/pve/stronghold-of-umbra)
 
-**会上预告的下一次更新**会重做 Fishing、Mining、Woodcutting。按会前 1.18.3 的版本序列，下文暂称 1.18.4。Jackal 说现行版本里高阶工具的优势体感偏小，然后用斧子解释新公式。斧子本身越好，随行 Zee 的伐木被动就越能放大工具强度，进而提高成功率。成长到条件后，**前两档树**的砍伐判定可以做到必成，其余树仍是提高成功机会。会上建议挖矿时换出有挖矿被动、练度最高的随行 Zee。具体公式、各档树的门槛和三项技能的各自参数还有待版本说明。（[00:31–02:27](#t=31)） [伐木游戏文档](https://whitepaper.zee-verse.com/gameplay/skills/woodcutting) · [采矿游戏文档](https://whitepaper.zee-verse.com/gameplay/skills/mining)
+**会上预告的下一次更新**会重做 Fishing、Mining、Woodcutting。按会前 1.18.3 的版本序列，下文暂称 1.18.4。Jackal 说现行版本里高阶工具的优势体感偏小，然后用斧子解释新公式。斧子本身越好，随行 Zee 的伐木被动就越能放大工具强度，进而提高成功率。成长到条件后，**前两档树**的砍伐判定可以做到必成，其余树仍是提高成功机会。会上建议挖矿时换出有挖矿被动、练度最高的随行 Zee。具体公式、各档树的门槛和三项技能的各自参数还有待版本说明。（[00:31–02:27](#t=31)） [伐木游戏文档](https://gamedocs.zeeverse.com/gameplay/skills/woodcutting) · [采矿游戏文档](https://gamedocs.zeeverse.com/gameplay/skills/mining)
 
 Jackal 用砍树讲工具和随行 Zee 如何一起影响成功率，随后限定了他所说的「必成」适用在哪两档树。
 
@@ -30,7 +30,7 @@ Jackal 用砍树讲工具和随行 Zee 如何一起影响成功率，随后限�
 
 [02:30](#t=150)
 
-Auto Travel 的设计目标是减少所有玩家的移动操作。社区有人提议把它做成坐骑权益，Jackal 随即想到很多新玩家连 Llama 都没有，提出免费玩家也能获取的坐骑作为讨论方向。Llama 租赁也曾被考虑，会上对获取方案没有作承诺。（[02:30–04:04](#t=150)） [Zeedex 的 Curve Llama 条目](https://whitepaper.zee-verse.com/gameplay/zee/zeedex#curve-llama)
+Auto Travel 的设计目标是减少所有玩家的移动操作。社区有人提议把它做成坐骑权益，Jackal 随即想到很多新玩家连 Llama 都没有，提出免费玩家也能获取的坐骑作为讨论方向。Llama 租赁也曾被考虑，会上对获取方案没有作承诺。（[02:30–04:04](#t=150)） [Zeedex 的 Curve Llama 条目](https://gamedocs.zeeverse.com/gameplay/zee/zeedex#curve-llama)
 
 Jackal 先说明玩家怎样设路标，接着回应社区关于坐骑专享的建议，解释为什么想让所有人使用。
 
@@ -68,7 +68,7 @@ Euler 道别后，Jackal 在准备抽奖时补讲了原型的核心机制。**Bo
 
 [16:57](#t=1017)
 
-1.18.0 已开放第三段主线 **Third Time’s the Charm**。玩家修复第三座图腾，途中要打 **The Ship** 和 **The Wicker** 两个新副本。会上说第一章最后一段及最终战正在设计，团队预期这会收束第一座岛上的主线。Jackal 也在寻找机会改善已有任务。会上另提到一项涉及现有地图小区域的任务，名称疑指 **Great Tree**。对第二章的初步想法是走向全新地图与区域。（[16:57–19:34](#t=1017)、[38:39–39:09](#t=2319)） [1.18.0 更新日志](https://zeeverse.com/news/1-18-0-release-notes) · [任务游戏文档](https://whitepaper.zee-verse.com/gameplay/quests)
+1.18.0 已开放第三段主线 **Third Time’s the Charm**。玩家修复第三座图腾，途中要打 **The Ship** 和 **The Wicker** 两个新副本。会上说第一章最后一段及最终战正在设计，团队预期这会收束第一座岛上的主线。Jackal 也在寻找机会改善已有任务。会上另提到一项涉及现有地图小区域的任务，名称疑指 **Great Tree**。对第二章的初步想法是走向全新地图与区域。（[16:57–19:34](#t=1017)、[38:39–39:09](#t=2319)） [1.18.0 更新日志](https://zeeverse.com/news/1-18-0-release-notes) · [任务游戏文档](https://gamedocs.zeeverse.com/gameplay/quests)
 
 这个后续模式叫 **Prestige**。触发点是玩家完成第一章。它为已经打通旧副本的人提供再次挑战的理由，会上还没有公开战斗规则、奖励清单和开放日期。
 
@@ -80,7 +80,7 @@ Euler 讲完第一座岛主线的收尾战，接着交代哪一批玩家能重�
 >
 > “那段任务发布、玩家完成之后，也会引入 Prestige 模式。打完整段战役的玩家可以回到现有副本，遇到全新的挑战，也会有新的奖励。”
 
-新手侧已经有一轮改动。1.18.3 让玩家在神龛直接从 **Chaka、Taka、Chomp** 选第一只 Zee，取到 Waka’s Mask 后，在 Inti、Karu、Yutu 协助下和 Aka 交手，第二只 Zee 的蛋来自海边第一场野生战斗。Jackal 另外提到，选第一只 Zee 前，教程已经能看到 Taka、Chaka、Chomp 三条进化线的 EVO3 形态在场上行动。最初的九只 Zee 也在做外观调整。可供玩家培养的 EVO3 还离近期开发范围很远。对龙系的提问，团队说尚未考虑把龙设为独立属性，龙形外观仍可搭配火系等现有属性。双属性只讨论了数值复杂度。（[13:39–16:44](#t=819)） [1.18.3 更新日志](https://zeeverse.com/news/1-18-3-release-notes) · [Zeedex](https://whitepaper.zee-verse.com/gameplay/zee/zeedex)
+新手侧已经有一轮改动。1.18.3 让玩家在神龛直接从 **Chaka、Taka、Chomp** 选第一只 Zee，取到 Waka’s Mask 后，在 Inti、Karu、Yutu 协助下和 Aka 交手，第二只 Zee 的蛋来自海边第一场野生战斗。Jackal 另外提到，选第一只 Zee 前，教程已经能看到 Taka、Chaka、Chomp 三条进化线的 EVO3 形态在场上行动。最初的九只 Zee 也在做外观调整。可供玩家培养的 EVO3 还离近期开发范围很远。对龙系的提问，团队说尚未考虑把龙设为独立属性，龙形外观仍可搭配火系等现有属性。双属性只讨论了数值复杂度。（[13:39–16:44](#t=819)） [1.18.3 更新日志](https://zeeverse.com/news/1-18-3-release-notes) · [Zeedex](https://gamedocs.zeeverse.com/gameplay/zee/zeedex)
 
 ## 五、链上 Zee 拟限供，游戏内集齐图鉴后仍会掉蛋
 
@@ -88,7 +88,7 @@ Euler 讲完第一座岛主线的收尾战，接着交代哪一批玩家能重�
 
 玩家问的核心是，既然要限制链上铸造，为什么还允许在游戏内继续获得 Zee？Euler 回顾，开放铸造曾经让训练有了交易回报，但也奖励了批量刷等级后抛售。他以当时约 **5–10 美元就能买到一只 50 级 Zee** 为例，解释新玩家可能觉得亲手培养没有价值。他举的 **每获一名用户花 5 美元**是用于说明投放与潜在收入关系的假设。团队担心推广带来的需求越大，批量刷卖的激励就越强，最后可能让获客活动难以持续。（[20:12–22:57](#t=1212)）
 
-Euler 回顾当时估计已有**约 2.5 万只 Zee 被铸造**，团队希望把链上 Zee 做成有限供应的收藏。这个数字是会上对历史铸造量的估计。会前可独立确认的市场改动是 1.18.2 移除了游戏 Marketplace 的 **Zee** 标签，并将已挂售的 Zee 退还给原主人。Jackal 在后半场仍用「一旦限铸实施」来描述这项变化，并称已有的链上 Zee 仍可练级后出售。限铸是否已生效、确切数量上限和各链执行方式仍待正式公告核实。（[22:58–24:37](#t=1378)、[39:09–40:06](#t=2349)） [1.18.2 更新日志](https://zeeverse.com/news/1-18-2-release-notes) · [Zeeverse Wallet 游戏文档](https://whitepaper.zee-verse.com/economy/zeeverse-wallet)
+Euler 回顾当时估计已有**约 2.5 万只 Zee 被铸造**，团队希望把链上 Zee 做成有限供应的收藏。这个数字是会上对历史铸造量的估计。会前可独立确认的市场改动是 1.18.2 移除了游戏 Marketplace 的 **Zee** 标签，并将已挂售的 Zee 退还给原主人。Jackal 在后半场仍用「一旦限铸实施」来描述这项变化，并称已有的链上 Zee 仍可练级后出售。限铸是否已生效、确切数量上限和各链执行方式仍待正式公告核实。（[22:58–24:37](#t=1378)、[39:09–40:06](#t=2349)） [1.18.2 更新日志](https://zeeverse.com/news/1-18-2-release-notes) · [Zeeverse Wallet 游戏文档](https://gamedocs.zeeverse.com/economy/zeeverse-wallet)
 
 团队希望新玩家可在野外获得更多蛋。会上用**打约 20–30 只野生 Zee，就有不错机会拿到一枚蛋**说明目标体验，未给单次掉率、保底或正式配置。Euler 希望让普通蛋主要服务于游戏内培养，让道具承担更多玩家交易。拓宽蛋的用途也在讨论中，例如把多余的蛋换额外 Spirit。旧版已经会在 Zee 献祭时给 Souls of Ruin。这次聊的是改善 Umbra 祭坛的奖励，例如把有用资源放进掉落表，换经验和具体新奖励仍在讨论。（[24:32–26:52](#t=1472)、[39:09–40:44](#t=2349)） [1.7.7 献祭奖励调整](https://zeeverse.com/news/1-7-7-release-notes)
 
@@ -147,9 +147,9 @@ Euler 回顾当时估计已有**约 2.5 万只 Zee 被铸造**，团队希望把
 
 [46:31](#t=2791)
 
-**Heist** 原本是玩家之间的金库攻防，1.7.3 公告曾宣布为重做而暂时关闭。Jackal 在抽奖间隙说新版开发已到后段，他正在测试，希望玩家很快能试用。团队计划在发布时开 Discord 专用频道收集机制与改动建议。重开日期、新版规则和奖励尚未公布。（[46:31–47:28](#t=2791)、[54:05–54:14](#t=3245)） [1.7.3 暂停公告](https://zeeverse.com/news/1-7-3-release-notes) · [Heist 游戏文档](https://whitepaper.zee-verse.com/gameplay/pvp/heist-under-construction)
+**Heist** 原本是玩家之间的金库攻防，1.7.3 公告曾宣布为重做而暂时关闭。Jackal 在抽奖间隙说新版开发已到后段，他正在测试，希望玩家很快能试用。团队计划在发布时开 Discord 专用频道收集机制与改动建议。重开日期、新版规则和奖励尚未公布。（[46:31–47:28](#t=2791)、[54:05–54:14](#t=3245)） [1.7.3 暂停公告](https://zeeverse.com/news/1-7-3-release-notes) · [Heist 游戏文档](https://gamedocs.zeeverse.com/gameplay/pvp/heist-under-construction)
 
-**钓鱼 Boss** 仍是 Jackal 想看到的一套群体活动。他回顾了钓鱼早期与能量药的关系，希望鱼能在战斗和多人活动里派上更多用场。1.16.0 已移除用熟鱼制作能量药的路径。地图边缘可以放新鱼点和营火，玩家在同一个小聚点钓鱼、烤鱼，新鱼可以带来小幅效果。某个人低概率钓出 Boss 后，周围玩家一起打，打完接着钓。奖励设想是一只放得下 **20 条生鱼**的鱼篮，延长两次去仓库之间的钓鱼时间。这个思路给鱼的恢复和战斗用途增添一个可日常参与的场景，会上没有把它列进近期版本。（[42:31–44:14](#t=2551)） [钓鱼游戏文档](https://whitepaper.zee-verse.com/gameplay/skills/fishing) · [1.16.0 更新日志](https://zeeverse.com/news/1-16-0-release-notes)
+**钓鱼 Boss** 仍是 Jackal 想看到的一套群体活动。他回顾了钓鱼早期与能量药的关系，希望鱼能在战斗和多人活动里派上更多用场。1.16.0 已移除用熟鱼制作能量药的路径。地图边缘可以放新鱼点和营火，玩家在同一个小聚点钓鱼、烤鱼，新鱼可以带来小幅效果。某个人低概率钓出 Boss 后，周围玩家一起打，打完接着钓。奖励设想是一只放得下 **20 条生鱼**的鱼篮，延长两次去仓库之间的钓鱼时间。这个思路给鱼的恢复和战斗用途增添一个可日常参与的场景，会上没有把它列进近期版本。（[42:31–44:14](#t=2551)） [钓鱼游戏文档](https://gamedocs.zeeverse.com/gameplay/skills/fishing) · [1.16.0 更新日志](https://zeeverse.com/news/1-16-0-release-notes)
 
 Jackal 设想在地图边缘加鱼点和营火，让原本在同一处钓鱼、烤鱼的人能临时组起一场战斗。
 

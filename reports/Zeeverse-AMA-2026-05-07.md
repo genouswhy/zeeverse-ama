@@ -20,9 +20,9 @@ Jackal 说团队计划当周提交构建，目标在下一周推出，Euler 当�
 
 [15:36](#t=936)
 
-主线免费提供的 Zee，按 Jackal 的说法此前有九种初始选择。许多其他 Zee 来自合作或特别版本。新的浣熊外形 **Rako** 是他所称的第十种可由常规游戏取得的 Zee，类型为 **Dark Matter**。按现场介绍，第一形态的主动能力会使对手致盲，主持以 Zoomba 系能力作类比，Rako 的这个技能只有致盲效果。进化形态的能力则会提供隐匿，现场类比 Chomp 的进化系。具体技能名、命中率和数值未披露。 [Zeedex（既有 Zee 名称与进化参考）](https://whitepaper.zee-verse.com/gameplay/zee/zeedex) [6 月 11 日 1.13.0 更新日志（会后确认 Rako Egg 拼写）](https://zeeverse.com/news/1-13-0-release-notes)
+主线免费提供的 Zee，按 Jackal 的说法此前有九种初始选择。许多其他 Zee 来自合作或特别版本。新的浣熊外形 **Rako** 是他所称的第十种可由常规游戏取得的 Zee，类型为 **Dark Matter**。按现场介绍，第一形态的主动能力会使对手致盲，主持以 Zoomba 系能力作类比，Rako 的这个技能只有致盲效果。进化形态的能力则会提供隐匿，现场类比 Chomp 的进化系。具体技能名、命中率和数值未披露。 [Zeedex（既有 Zee 名称与进化参考）](https://gamedocs.zeeverse.com/gameplay/zee/zeedex) [6 月 11 日 1.13.0 更新日志（会后确认 Rako Egg 拼写）](https://zeeverse.com/news/1-13-0-release-notes)
 
-主线计划先放出初始形态，进化形态预计再等约一周。团队愿意把两者错开发布，让初次拿到 Rako 的人先训练。Euler 在会上特意指出，每位玩家完成任务只领一只，进化要**总计三只 Rako**，其中一只是进化对象。玩家得联系愿意让出另两只的人，并把参与进化的 Zee 培养到门槛。被问到会不会有第二次进化，Jackal 以当时游戏内的 **99 级上限**作答，玩家近期只需考虑一次进化。官方通用文档解释了到 50 级后以两只同类作为进化材料的规则，等级上限及 Rako 获取安排以当期现场描述为准。 [Zee 进化文档](https://whitepaper.zee-verse.com/gameplay/zee)
+主线计划先放出初始形态，进化形态预计再等约一周。团队愿意把两者错开发布，让初次拿到 Rako 的人先训练。Euler 在会上特意指出，每位玩家完成任务只领一只，进化要**总计三只 Rako**，其中一只是进化对象。玩家得联系愿意让出另两只的人，并把参与进化的 Zee 培养到门槛。被问到会不会有第二次进化，Jackal 以当时游戏内的 **99 级上限**作答，玩家近期只需考虑一次进化。官方通用文档解释了到 50 级后以两只同类作为进化材料的规则，等级上限及 Rako 获取安排以当期现场描述为准。 [Zee 进化文档](https://gamedocs.zeeverse.com/gameplay/zee)
 
 两人聊到 Rako 的进化版拟稍后推出。Euler 接着说明为什么光把任务送的那一只练好还不够。
 
@@ -72,9 +72,9 @@ Jackal 准备把「**3v3 还是 5v5**」作为第一个讨论题。之后的提�
 
 有玩家希望从 **Stash** 批量卖 Relic，另提出「卖给 Hoarder 时可以直接从 Stash 取货」的窄范围方案。Jackal 说完整的 Stash 批量出售当时未排期，凭票据处理部分物品的提议可能在待办。团队说，现有 **20 格背包**和约 **两分钟的掉落相关等待**给异常转移留出反应时间。Euler 认为只让 Hoarder 从仓库卖可能是一种折中，Jackal 提醒捡起、带回和换钱本身也是 Relic 奖励体验的一部分。会上没有定案。 [1.3.0 更新日志（Relic 与 Hoarder 机制）](https://zeeverse.com/news/1-3-0-release-notes)
 
-**$VEE 的卖压从哪里来？** Euler 最近一个月还没重新细查，推测是历史质押奖励合约仍在释放归属。Jackal 提到大使计划 1 月 29 日结束，Euler 说该批奖励已空投，讨论重点是另一份 Legacy 质押合约。现场对后者停止奖励的年份和日期没有形成一致结论，「1 月 19 日后 45 天」和「3 月 5 日」属于待核记录。Euler 认为旧提款批次已结清。他还说，团队观察到玩家利用存提路径在 **Arbitrum 和 Ronin** 间移动，正考虑小额提现费，费率和生效日期未定。 [官方 $VEE 文档（用途与存提机制）](https://whitepaper.zee-verse.com/economy/utility-tokens/usdvee)
+**$VEE 的卖压从哪里来？** Euler 最近一个月还没重新细查，推测是历史质押奖励合约仍在释放归属。Jackal 提到大使计划 1 月 29 日结束，Euler 说该批奖励已空投，讨论重点是另一份 Legacy 质押合约。现场对后者停止奖励的年份和日期没有形成一致结论，「1 月 19 日后 45 天」和「3 月 5 日」属于待核记录。Euler 认为旧提款批次已结清。他还说，团队观察到玩家利用存提路径在 **Arbitrum 和 Ronin** 间移动，正考虑小额提现费，费率和生效日期未定。 [官方 $VEE 文档（用途与存提机制）](https://gamedocs.zeeverse.com/economy/utility-tokens/usdvee)
 
-**打金者把道具卖进 GEX 再抛出 $VEE，会有多大影响？** Euler 说目前看见的这种活动有限。因为道具各有独立的流动性池，大量卖进某一池首先会拉低那个道具的价格，经济影响取决于池子规模和交易量。会上没有公布监测报告、交易额或合约流向。 [GEX 官方文档](https://whitepaper.zee-verse.com/economy/game-exchange-gex)
+**打金者把道具卖进 GEX 再抛出 $VEE，会有多大影响？** Euler 说目前看见的这种活动有限。因为道具各有独立的流动性池，大量卖进某一池首先会拉低那个道具的价格，经济影响取决于池子规模和交易量。会上没有公布监测报告、交易额或合约流向。 [GEX 官方文档](https://gamedocs.zeeverse.com/economy/game-exchange-gex)
 
 ## 六、FOREST：Stack 查榜，SDK 从读取余额走向游戏内结算
 

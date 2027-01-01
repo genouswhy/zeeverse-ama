@@ -13,7 +13,7 @@ summary: Everything a new Shaman needs: wallet setup, Energy regen, accessible s
 
 ## 1. Account Setup, Wallets & Platform Limits
 
-- **Recommended sign-up flow**: Create your account with email on [zee-verse.com](https://zee-verse.com/) first, then link your self-custody wallet (MetaMask / OKX Wallet) under `Account > Connected Wallets` rather than starting unlinked inside the mobile app.
+- **Recommended sign-up flow**: Create your account with email on [zeeverse.com](https://zeeverse.com/) first, then link your self-custody wallet (MetaMask / OKX Wallet) under `Account > Connected Wallets` rather than starting unlinked inside the mobile app.
 - **Custodial Zeeverse Wallet vs. Self-Custody**: Registering creates an in-game **Zeeverse Wallet** for seamless on-chain actions (platform-custodied). Keep high-value NFTs (Genesis Masks, Lands) in your self-custody wallet. Equipment, Zees, Masks, and Lands work directly in-game whether stored off-chain, in the Zeeverse Wallet, or in a linked self-custody wallet.
 - **Mobile (Android / iOS) Web3 Restriction**: Mobile builds **do not include Web3 wallet connection or on-chain transfer screens**. If an on-chain item appears greyed out in `Stash`, log in on **desktop Web or Epic Games**, select the right network, and `Deposit` / `Transfer`.
 - **Mint / Deposit Prerequisite**: Always move items into your **Stash** (not Backpack) before calling `Mint` (off-chain → on-chain) or `Deposit` (on-chain → game), and keep a small Gas balance (e.g., `RON` on Ronin to deploy your wallet).
@@ -64,7 +64,7 @@ summary: Everything a new Shaman needs: wallet setup, Energy regen, accessible s
 | **Browse all 27 Zees with Lv.1–99 stat sliders, compare & 7-Element Wheel** | [🐉 Zeedex & Element Matchups](db:zees) |
 | **Browse 9 Sets, Key Weapons/Masks/Shields, 408 items & `$VEE / Gold / Spirit`** | [🛡️ Items & Gear DB](db:items) · [💰 Token Economy Hub](economy:) |
 | **Master all 8 Life Skills (Fishing/Woodcutting/Mining/Farming) & Shamanism/Taming** | [🎣 Life Skills Guide](guide:life-skills) · [🔮 Shamanism & Taming Guide](guide:shaman-skills) |
-| **Plan Lv.1→50 / Lv.51→99 dungeon runs & Energy budgets** | [⚡ XP & Energy Calculator](tool:xp-calculator) · [Fast Leveling Guide](guide:leveling) |
+| **Plan Lv.1→50 / Lv.51→99 dungeon runs & Energy budgets** | [⚡ XP & Energy Calculator](tool:xp-calculator) · [⚡ Fast Leveling Guide](guide:leveling) |
 
 ---
 

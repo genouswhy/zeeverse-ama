@@ -32,7 +32,7 @@ Jackal 说明近期伐木改动，并对照了单次判定之前玩家必须等�
 
 把 **Taka 设为 Active Follower**，去砍树时能看见它参与。Jackal 说它在后台小幅提高 **Woodcutting Power**，这个属性关系到伐木成功率。拟在后续版本把被动详情显示在 Zee 详情页，其他 Zee 也会获得相应的被动。会上未公布 Taka 具体加多少成功率，也没有逐种列出其他 Zee 的效果。 [6 月 11 日 1.13.0 更新日志](https://zeeverse.com/news/1-13-0-release-notes)
 
-有人问进化后是否还会协助伐木。Jackal 的起始设计是让进化后保留功能并增强它，以免进化后失去玩家喜欢的用途。玩家口述用 Chaka 举例，当前已上线的伐木案例是 **Taka**。 [官方 Zeedex（Taka 与 Chaka）](https://whitepaper.zee-verse.com/gameplay/zee/zeedex)
+有人问进化后是否还会协助伐木。Jackal 的起始设计是让进化后保留功能并增强它，以免进化后失去玩家喜欢的用途。玩家口述用 Chaka 举例，当前已上线的伐木案例是 **Taka**。 [官方 Zeedex（Taka 与 Chaka）](https://gamedocs.zeeverse.com/gameplay/zee/zeedex)
 
 技能还拟增加一个**总榜**，把账号各项技能合起来展示，给多项生活技能都有积累的玩家一个比较位置。当时已有工作项被接手，正式计算公式、显示值和发布时间仍待确认。
 
@@ -76,7 +76,7 @@ Jackal 说自己在做 **Battle Simulator**，测试 5v5 阵容及装备，希�
 | **Draxotl** | 玩家想恢复过去的强度，Jackal 举以前能打出约 8,000 甚至破万伤害为例。他说，模拟里不含 Legendary 的头部 5v5 阵容都能看到 Draxotl，他仍认为它是最强的坦克之一。 |
 | **Legendary Zee / 物品** | 团队会复查强度，尤其在锦标赛恢复前减少极端压制的阵容。他也提到自己持有很强的 Matoka。 |
 
-这些是在测试条件下给出的方向和观察。对玩家最直接的意义，是老阵容和单件装备的强度可能各有调整，现阶段仍没有正式数值和生效日。 [官方 Zeedex（Draxotl、Matoka）](https://whitepaper.zee-verse.com/gameplay/zee/zeedex) [Genesis 装备文档（Shield of Souls、Soulkeeper）](https://whitepaper.zee-verse.com/economy/nft-assets/items-erc-1155/collection-genesis/legendary-items) [The Forge 官方文档（Nina Wach’a）](https://whitepaper.zee-verse.com/gameplay/pve/the-forge-locked)
+这些是在测试条件下给出的方向和观察。对玩家最直接的意义，是老阵容和单件装备的强度可能各有调整，现阶段仍没有正式数值和生效日。 [官方 Zeedex（Draxotl、Matoka）](https://gamedocs.zeeverse.com/gameplay/zee/zeedex) [Genesis 装备文档（Shield of Souls、Soulkeeper）](https://gamedocs.zeeverse.com/economy/nft-assets/items-erc-1155/collection-genesis/legendary-items) [The Forge 官方文档（Nina Wach’a）](https://gamedocs.zeeverse.com/gameplay/pve/the-forge-locked)
 
 ## 五、Heist 先按三只 Zee 恢复，能量药水制作拟取消两条途径
 
@@ -94,7 +94,7 @@ Jackal 说 Heist UI 已交给美术，UI 好了之后就接近能发。片尾被
 
 团队拟同时移除**熟鱼制能量药水**和 **HRT 制能量药水**。前者原是给钓鱼增加用途的过渡做法，后者准备改在 GEX 出售。Jackal 估计现有能量供给减少会推高药水的成本，也希望打野生 Zee 的行为回报更有意义，会上没有报价或掉率。**会后核对**，8 月 12 日 1.16.0 正式公告列出两条配方移除。 [8 月 12 日 1.16.0 更新日志](https://zeeverse.com/news/1-16-0-release-notes)
 
-他还重申对宏或自动化的处理，团队近期对涉嫌自动卖 **Chipped Mug** 的玩家用了临时封禁。Jackal 同时认为重复搬运和出售的负担值得团队改善。会上没有公布判定标准或账号范围。 [Relic 官方文档（Chipped Mug 拼写及用途）](https://whitepaper.zee-verse.com/economy/relics)
+他还重申对宏或自动化的处理，团队近期对涉嫌自动卖 **Chipped Mug** 的玩家用了临时封禁。Jackal 同时认为重复搬运和出售的负担值得团队改善。会上没有公布判定标准或账号范围。 [Relic 官方文档（Chipped Mug 拼写及用途）](https://gamedocs.zeeverse.com/economy/relics)
 
 ## 六、每日任务、Zee 献祭和新的 PvP 区域还在设计中
 

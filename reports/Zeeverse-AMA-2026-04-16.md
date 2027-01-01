@@ -8,7 +8,7 @@
 
 [09:18](#t=558)
 
-玩家指出现阶段新内容多为引导，担心既有社区被忽略。团队会上口述约九成人手仍在 Zeeverse，引导和续接主线占主要工时。他认可老玩家的疲劳，想找能不推倒重建、又足以让社区参与的方案。Heist 原先出现过高资源玩家重复刷收益、低练度玩家认为规则不公平的矛盾，改动又使投入较多的人质疑收益。1.7.3 公告曾因重做暂停 Heist，原玩法是玩家之间的金库攻防。 [1.7.3 更新日志](https://zeeverse.com/news/1-7-3-release-notes) · [Heist 游戏文档](https://whitepaper.zee-verse.com/gameplay/pvp/heist-under-construction)
+玩家指出现阶段新内容多为引导，担心既有社区被忽略。团队会上口述约九成人手仍在 Zeeverse，引导和续接主线占主要工时。他认可老玩家的疲劳，想找能不推倒重建、又足以让社区参与的方案。Heist 原先出现过高资源玩家重复刷收益、低练度玩家认为规则不公平的矛盾，改动又使投入较多的人质疑收益。1.7.3 公告曾因重做暂停 Heist，原玩法是玩家之间的金库攻防。 [1.7.3 更新日志](https://zeeverse.com/news/1-7-3-release-notes) · [Heist 游戏文档](https://gamedocs.zeeverse.com/gameplay/pvp/heist-under-construction)
 
 设想是 **先恢复可运行的旧模式，再每周或隔周改一轮**。玩家可在周二直播等场合提交想法，Jackal 归纳后发投票，团队实施通过且在现有技术范围内的调整。讨论例子包括每周重置排名、停战 24 小时后开始掉排名并可能影响收益、先修保护范围的一些问题。排名衰减如何对应新版 HRT 奖励，要等规则确定。Jackal 拿禁止自己参赛开玩笑。投票参与资格、适用范围、上线规则和具体更新频率未定。当被问时间，Euler 说后续版本有机会，估计一两周，仍需问开发是否有阻碍。4 月 20 日公布的 1.10.0 是当时较近的服务更新，其中未公告 Heist 重开。 [1.10.0 更新日志](https://zeeverse.com/news/1-10-0-release-notes)
 
@@ -56,7 +56,7 @@ Jackal 在预览下一段主线时，把失误导致出局的时间限定在单�
 
 [17:40](#t=1060)
 
-有人因为 Land 久未实装要求给可追责的日期。团队对此反应强烈，请有疑问的玩家上麦或私下讨论。Euler 解释已开放生成器，批量生成个性化地形与资源布局是为避免手工制作大量岛屿；Woodcutting、Firemaking、Mining、Crafting、Summoning 和 Soulcrafting 一类技能也要与 Land 玩法接上。已有生成工具和世界内可访问 Land 属于两个交付问题。本场没有给出实际开放日期、Tribe Wars 状态或进入方式的新承诺。 [Land Generator 官方介绍](https://zeeverse.medium.com/zeeverse-worlds-from-words-159920ecb2f3) · [Land 游戏文档](https://whitepaper.zee-verse.com/lands/overview)
+有人因为 Land 久未实装要求给可追责的日期。团队对此反应强烈，请有疑问的玩家上麦或私下讨论。Euler 解释已开放生成器，批量生成个性化地形与资源布局是为避免手工制作大量岛屿；Woodcutting、Firemaking、Mining、Crafting、Summoning 和 Soulcrafting 一类技能也要与 Land 玩法接上。已有生成工具和世界内可访问 Land 属于两个交付问题。本场没有给出实际开放日期、Tribe Wars 状态或进入方式的新承诺。 [Land Generator 官方介绍](https://zeeverse.medium.com/zeeverse-worlds-from-words-159920ecb2f3) · [Land 游戏文档](https://gamedocs.zeeverse.com/lands/overview)
 
 围绕「已经能生成地块，为什么还没法进游戏玩」的争论，Euler 说到 Land 要用上哪些技能。
 

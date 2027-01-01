@@ -46,7 +46,7 @@ Euler 说，主线交付后，**既有玩家也要从头完成新主线**，过�
 
 [11:44](#t=704)
 
-Euler 再提了独立于材料 GEX 的**游戏内链下挂单市场**。市场类似 OpenSea 的固定价挂牌，玩家标出 $VEE 价格，买方选择成交。会上列了 Zee、装备以及目前无法在 GEX 池中交易、又能存进游戏的 ERC-1155 道具。**Mask 与 Land 无法按该方案存入游戏挂牌**，所以继续用各自现有交易渠道。他预计在教程完成后引入，现场说还要复核交付，具体上线日、交易手续费和资产支持表没有公布。已有链下 GEX 自 2025 年 12 月具备材料交易，会上讨论的市场针对其他物品。 [原链下 GEX 更新日志（1.7.5，2025-12-15）](https://zeeverse.com/news/1-7-5-release-notes) · [GEX 机制说明](https://whitepaper.zee-verse.com/economy/game-exchange-gex) · [本期转录，off-chain marketplace 与挂牌范围](transcription/2026-02-19.txt)
+Euler 再提了独立于材料 GEX 的**游戏内链下挂单市场**。市场类似 OpenSea 的固定价挂牌，玩家标出 $VEE 价格，买方选择成交。会上列了 Zee、装备以及目前无法在 GEX 池中交易、又能存进游戏的 ERC-1155 道具。**Mask 与 Land 无法按该方案存入游戏挂牌**，所以继续用各自现有交易渠道。他预计在教程完成后引入，现场说还要复核交付，具体上线日、交易手续费和资产支持表没有公布。已有链下 GEX 自 2025 年 12 月具备材料交易，会上讨论的市场针对其他物品。 [原链下 GEX 更新日志（1.7.5，2025-12-15）](https://zeeverse.com/news/1-7-5-release-notes) · [GEX 机制说明](https://gamedocs.zeeverse.com/economy/game-exchange-gex) · [本期转录，off-chain marketplace 与挂牌范围](transcription/2026-02-19.txt)
 
 有人追问 Zee 能不能放进拟推出的固定价市场挂牌，Euler 在回答时解释了哪些资产不能进这个市场。
 
@@ -60,7 +60,7 @@ Euler 再提了独立于材料 GEX 的**游戏内链下挂单市场**。市场�
 
 [26:40](#t=1600)
 
-- **生活技能加成。** Euler 举 Trumpy 帮助钓鱼的假设来说明用途。即使某些 Zee 在战斗中上场较少，跟随玩家采集时也能有价值。会上没有技能对应表、触发概率和属性值。Jackal 查了高阶工具工单，确认已有排期但还没完成，能不能和 UI 一起发未知。 [Trumpy 官方 Zeedex](https://whitepaper.zee-verse.com/gameplay/zee/zeedex#trumpy) · [本期转录，Trumpy 钓鱼和工具状态](transcription/2026-02-19.txt)
+- **生活技能加成。** Euler 举 Trumpy 帮助钓鱼的假设来说明用途。即使某些 Zee 在战斗中上场较少，跟随玩家采集时也能有价值。会上没有技能对应表、触发概率和属性值。Jackal 查了高阶工具工单，确认已有排期但还没完成，能不能和 UI 一起发未知。 [Trumpy 官方 Zeedex](https://gamedocs.zeeverse.com/gameplay/zee/zeedex#trumpy) · [本期转录，Trumpy 钓鱼和工具状态](transcription/2026-02-19.txt)
 - **Shiny Zee。** Euler 希望留下像稀有 Glooper 那样的超稀有外观，主要给收藏玩家追求。极小的属性变化被提出讨论，两位主持人也担心它变成必须追的战斗提升。会上没有正式加成、掉率或时间。 [本期转录，Shiny Zee 与属性讨论](transcription/2026-02-19.txt)
 - **服饰制作。** 团队想让萨满的装备更符合世界风格，讨论为服装及皮料加入类似 Tanning 的加工方式，原有 Crafting 可以更聚焦矿物等固体材料。构想可让 Farming 等技能也供应服饰制造。技能叫什么、所用材料和训练结构仍没定。 [本期转录，装备外观、Crafting 与 tanning](transcription/2026-02-19.txt)
 

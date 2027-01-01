@@ -53,9 +53,9 @@ Jackal 在会前准备了新手过场和过去的 **Joran、Nomu** 草图。团�
 
 [24:15](#t=1455)
 
-有玩家问，生活技能现在除了过任务还有什么用。Euler 的答复是，**技能等级控制玩家何时可以采某种资源、做某种装备**。当不同玩家擅长不同技能时，交易才会形成需求，稀有资源的供给也有节奏。团队希望以后持续把新区域、材料和配方加到这套进度里。 [Zeeverse 官方技能文档](https://whitepaper.zee-verse.com/gameplay/skills)
+有玩家问，生活技能现在除了过任务还有什么用。Euler 的答复是，**技能等级控制玩家何时可以采某种资源、做某种装备**。当不同玩家擅长不同技能时，交易才会形成需求，稀有资源的供给也有节奏。团队希望以后持续把新区域、材料和配方加到这套进度里。 [Zeeverse 官方技能文档](https://gamedocs.zeeverse.com/gameplay/skills)
 
-他把技能经济和发行策略连起来解释。Zeeverse 要与大型手游竞争同一批广告展示机会，希望通过促成玩家间的交易、收平台费，获得可持续的收入来源。**GEX** 的道具池与 **Marketplace** 的具体挂售是玩家能理解的例子。5 月的补丁已公开链下 Marketplace 功能，会上谈的是扩大市场后能否形成足够交易、让交易费再支撑获客。Euler 举 RuneScape 和 Counter-Strike 说明长期玩家经济的潜力，两款游戏的收入构成并非本场已验证的材料。 [GEX 官方机制文档](https://whitepaper.zee-verse.com/economy/game-exchange-gex) [5 月 22 日 1.12.0 更新日志（链下 Marketplace）](https://zeeverse.com/news/1-12-0-release-notes)
+他把技能经济和发行策略连起来解释。Zeeverse 要与大型手游竞争同一批广告展示机会，希望通过促成玩家间的交易、收平台费，获得可持续的收入来源。**GEX** 的道具池与 **Marketplace** 的具体挂售是玩家能理解的例子。5 月的补丁已公开链下 Marketplace 功能，会上谈的是扩大市场后能否形成足够交易、让交易费再支撑获客。Euler 举 RuneScape 和 Counter-Strike 说明长期玩家经济的潜力，两款游戏的收入构成并非本场已验证的材料。 [GEX 官方机制文档](https://gamedocs.zeeverse.com/economy/game-exchange-gex) [5 月 22 日 1.12.0 更新日志（链下 Marketplace）](https://zeeverse.com/news/1-12-0-release-notes)
 
 ## 四、主线第三段是倒数第二章，通关后还有可反复挑战的新副本
 

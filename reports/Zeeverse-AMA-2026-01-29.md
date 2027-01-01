@@ -40,7 +40,7 @@
 >
 > “我们没有安排补偿。\[…\] 当初的说法是，这个计划会在接下来一年给质押用户发奖励。一年过后，我们\[…\]又把这段时间延长了将近一年。”
 
-团队希望减少 $VEE 的被动流出，同时保留游戏内的使用需求。Euler 粗估**每月只计 Zee 进化就消耗约 2,000 万枚 $VEE**。官方文档也将进化列为消耗场景，会上没有给这项月估算的日期区间和链上汇总。单个游戏内用途的消耗也不足以由此算出整个代币的净供给。 [Zeeverse $VEE 文档](https://whitepaper.zee-verse.com/economy/utility-tokens/usdvee) · [本期转录，evolutions alone 段](transcription/2026-01-29.txt)
+团队希望减少 $VEE 的被动流出，同时保留游戏内的使用需求。Euler 粗估**每月只计 Zee 进化就消耗约 2,000 万枚 $VEE**。官方文档也将进化列为消耗场景，会上没有给这项月估算的日期区间和链上汇总。单个游戏内用途的消耗也不足以由此算出整个代币的净供给。 [Zeeverse $VEE 文档](https://gamedocs.zeeverse.com/economy/utility-tokens/usdvee) · [本期转录，evolutions alone 段](transcription/2026-01-29.txt)
 
 ## 三、Heist 拟改成部族周赛，报名与增益都可能抬高奖池
 
@@ -63,7 +63,7 @@ Euler 说现有 Heist 缺少一轮比赛的开始和结束，Elo 排位容易被
 | 一周结束按部族排名结算 | Euler 设想得分最高的部族获胜后分奖，当时没有说明成员之间怎么分。 |
 | 入场与增益拟使用 $VEE | Jackal 认为低档增益未来也许能用 Coins。后者只是补充想法。 |
 
-这是一份待收反馈的设计。团队尤其想知道玩家是否愿意承担报名风险、有无兴趣约队打部族周赛。会上没有报名费、队伍人数、匹配、防操纵或分奖公式。若增益直接影响强度，买得起增益的部族既会让奖池变大，也可能提高普通部族的参赛门槛。 [Heist 游戏文档，供既有玩法名称对照](https://whitepaper.zee-verse.com/gameplay/pvp/heist-under-construction) · [本期转录，Tribe Heist 草案及片尾 $VEE 补充](transcription/2026-01-29.txt)
+这是一份待收反馈的设计。团队尤其想知道玩家是否愿意承担报名风险、有无兴趣约队打部族周赛。会上没有报名费、队伍人数、匹配、防操纵或分奖公式。若增益直接影响强度，买得起增益的部族既会让奖池变大，也可能提高普通部族的参赛门槛。 [Heist 游戏文档，供既有玩法名称对照](https://gamedocs.zeeverse.com/gameplay/pvp/heist-under-construction) · [本期转录，Tribe Heist 草案及片尾 $VEE 补充](transcription/2026-01-29.txt)
 
 ## 四、公开版本承担软启动测试，现有玩家也可帮验新教程
 
@@ -87,7 +87,7 @@ Euler 给出的规模感是，当时通常为每天几百活跃用户，有时�
 
 团队展示了 UI 整理过程中的效果图。新 **Stash** 预计能同时看到约 **45 个物品**，带可收起的筛选区域，并连同全局字体、字号和移动端可读性一起改。图里部分细节仍是美术稿；会后 3 月 9 日的 1.8.0 更新记录了 Stash、字体、小地图与教程重做，但未以 45 格作为公告参数。 [会后 1.8.0 更新日志（2026-03-09）](https://zeeverse.com/news/1-8-0-release-notes) · [本期转录，Stash 设计图与字号](transcription/2026-01-29.txt)
 
-Jackal 分享火部族 **Chayara** 萨满和铁匠的概念图。他说 **完成 Great Tree 后才会走 Forge 任务**，玩家会前往 Forge 所在的腐化区域，遇到从火部族来的萨满，进而了解他们为什么在那里。世界观文档将 Chayara、Sinoru 和 Takanuwa 列作三族，会上借造型差异说明玩家在村里看到的形象只是其中一部分。两项任务都未报开放日。 [Zeeverse 三族世界观](https://whitepaper.zee-verse.com/lore/three-nations) · [本期转录，Forge 场景与 Chayara 概念图](transcription/2026-01-29.txt)
+Jackal 分享火部族 **Chayara** 萨满和铁匠的概念图。他说 **完成 Great Tree 后才会走 Forge 任务**，玩家会前往 Forge 所在的腐化区域，遇到从火部族来的萨满，进而了解他们为什么在那里。世界观文档将 Chayara、Sinoru 和 Takanuwa 列作三族，会上借造型差异说明玩家在村里看到的形象只是其中一部分。两项任务都未报开放日。 [Zeeverse 三族世界观](https://gamedocs.zeeverse.com/lore/three-nations) · [本期转录，Forge 场景与 Chayara 概念图](transcription/2026-01-29.txt)
 
 ## 六、Mr. Block 新箱计划带来戒指和项链，Genesis 装备保留稀缺性
 
@@ -103,13 +103,13 @@ Jackal 分享火部族 **Chayara** 萨满和铁匠的概念图。他说 **完成
 >
 > “推出戒指和项链的同时，我们也会增加戒指槽和项链槽。这也预示着不同活动里还会出现更多可制作的物品和掉落。”
 
-社区接着确认可制作的 Legendary 会不会包含旧 Genesis。Jackal 明确表示 **Genesis 装备不开放制作**。团队考虑把现有 Genesis Legendary 调成 Mythic 并可能加一些属性，让玩家制造的新 Legendary 有空间，又能保留 Genesis 这一来源的稀缺性。有人问新人值不值得立刻买 Soul Shard，Euler 建议到理解需要什么内容时再决定。官方文档今天把初版终身 Genesis Soul Shard 和限时 Premium Pass 分开说明，会上谈到以后更多内容走高级权限，只给了方向。 [Soul Shard / Premium Pass 文档](https://whitepaper.zee-verse.com/economy/nft-assets/soul-shards-erc-721s) · [本期转录，Soul Shard 与 Genesis 装备制作问答](transcription/2026-01-29.txt)
+社区接着确认可制作的 Legendary 会不会包含旧 Genesis。Jackal 明确表示 **Genesis 装备不开放制作**。团队考虑把现有 Genesis Legendary 调成 Mythic 并可能加一些属性，让玩家制造的新 Legendary 有空间，又能保留 Genesis 这一来源的稀缺性。有人问新人值不值得立刻买 Soul Shard，Euler 建议到理解需要什么内容时再决定。官方文档今天把初版终身 Genesis Soul Shard 和限时 Premium Pass 分开说明，会上谈到以后更多内容走高级权限，只给了方向。 [Soul Shard / Premium Pass 文档](https://gamedocs.zeeverse.com/economy/nft-assets/soul-shards-erc-721s) · [本期转录，Soul Shard 与 Genesis 装备制作问答](transcription/2026-01-29.txt)
 
 ## 七、传奇 Land 可能纳入场外交易，两张独一无二的地也可能自留
 
 [06:00](#t=360)
 
-Euler 表示，如果与投资人谈妥剩余 Land 的批量场外交易，Legendary Land 也可能被纳入，并可能锁定约 **一年或两年**，避免近期转手。这只是正在谈的方向。Jackal 进一步问玩家如何接触此前没有铸出的两张 1-of-1 土地 **Corrupted 与 Celestial**。Euler 给出另一种可能，即团队留在金库，将它们用于特别任务或游戏体验。会上未定两张地的最终归属、访问条件、供给和锁期。 [Land 生态文档](https://whitepaper.zee-verse.com/lands/biomes) · [本期转录，Legendary Land、Celestial 与 Corrupted 问答](transcription/2026-01-29.txt)
+Euler 表示，如果与投资人谈妥剩余 Land 的批量场外交易，Legendary Land 也可能被纳入，并可能锁定约 **一年或两年**，避免近期转手。这只是正在谈的方向。Jackal 进一步问玩家如何接触此前没有铸出的两张 1-of-1 土地 **Corrupted 与 Celestial**。Euler 给出另一种可能，即团队留在金库，将它们用于特别任务或游戏体验。会上未定两张地的最终归属、访问条件、供给和锁期。 [Land 生态文档](https://gamedocs.zeeverse.com/lands/biomes) · [本期转录，Legendary Land、Celestial 与 Corrupted 问答](transcription/2026-01-29.txt)
 
 ## 八、其余问答与片尾
 

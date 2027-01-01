@@ -30,7 +30,7 @@ Players said tapping to water a seed right after planting it can trigger a messa
 
 Set **Taka as the Active Follower** and it visibly helps when you chop trees. Jackal said Taka also provides a small increase to **Woodcutting Power** behind the scenes, affecting the success rate. A later update is expected to put passive ability details on the Zee information screen, and other Zees will receive passive abilities of their own. The call gave no exact increase to Taka's success rate or full list of other effects. [June 11 version 1.13.0 release notes](https://zeeverse.com/news/1-13-0-release-notes)
 
-Someone asked whether Taka would keep helping with woodcutting after evolving. Jackal's starting design was for evolution to preserve and strengthen the ability so players could keep using a feature they liked. The player gave Chaka as an example, and **Taka** was the example of woodcutting assistance already available in the game. [Official Zeedex entries for Taka and Chaka](https://whitepaper.zee-verse.com/gameplay/zee/zeedex)
+Someone asked whether Taka would keep helping with woodcutting after evolving. Jackal's starting design was for evolution to preserve and strengthen the ability so players could keep using a feature they liked. The player gave Chaka as an example, and **Taka** was the example of woodcutting assistance already available in the game. [Official Zeedex entries for Taka and Chaka](https://gamedocs.zeeverse.com/gameplay/zee/zeedex)
 
 The team also planned an **overall skills leaderboard** that combines an account's individual skills and gives players who have built up several life skills a way to compare progress. Someone had taken on the work item, with the formula, displayed value, and release date still to be confirmed.
 
@@ -70,7 +70,7 @@ While introducing his Battle Simulator, Jackal explained how the results would i
 | **Draxotl** | Players wanted its old power back. Jackal recalled it dealing around 8,000 damage and sometimes topping 10,000. He said it appeared in every top-performing simulated 5v5 lineup that excluded Legendaries and still considered it one of the strongest tanks. |
 | **Legendary Zees and items** | The team would review their power, especially to rein in extremely dominant lineups before tournaments returned. Jackal also mentioned having a very strong Matoka himself. |
 
-These were observations and possible changes under test conditions. The practical takeaway for players was that established lineups and individual pieces of gear could change, with no official numbers or effective date yet. [Official Zeedex entries for Draxotl and Matoka](https://whitepaper.zee-verse.com/gameplay/zee/zeedex) [Genesis gear documentation for Shield of Souls and Soulkeeper](https://whitepaper.zee-verse.com/economy/nft-assets/items-erc-1155/collection-genesis/legendary-items) [Official Forge documentation for Nina Wach’a](https://whitepaper.zee-verse.com/gameplay/pve/the-forge-locked)
+These were observations and possible changes under test conditions. The practical takeaway for players was that established lineups and individual pieces of gear could change, with no official numbers or effective date yet. [Official Zeedex entries for Draxotl and Matoka](https://gamedocs.zeeverse.com/gameplay/zee/zeedex) [Genesis gear documentation for Shield of Souls and Soulkeeper](https://gamedocs.zeeverse.com/economy/nft-assets/items-erc-1155/collection-genesis/legendary-items) [Official Forge documentation for Nina Wach’a](https://gamedocs.zeeverse.com/gameplay/pve/the-forge-locked)
 
 ## 5. Heist is set to reopen with three Zees, and two energy potion recipes are slated for removal
 
@@ -86,7 +86,7 @@ Just before the raffle, a player asked whether Heist would return with three or 
 
 The team planned to remove both **energy potions made with cooked fish** and **energy potions made with HRT**. Cooked fish had been a temporary way to give fishing another use, while HRT was meant to become sellable on GEX. Jackal estimated that a smaller energy supply would push potion costs up. He also hoped that fighting wild Zees would feel more rewarding. The call gave no prices or drop rates. **Post-call verification.** The official version 1.16.0 announcement on August 12 listed both recipe removals. [August 12 version 1.16.0 release notes](https://zeeverse.com/news/1-16-0-release-notes)
 
-He reiterated the team's approach to macros and automation. The team had recently issued temporary bans to players suspected of automatically selling **Chipped Mug**. Jackal also felt the team should make repetitive hauling and selling less burdensome. The call gave no criteria for the bans or details on affected accounts. [Official Relic documentation for the Chipped Mug name and use](https://whitepaper.zee-verse.com/economy/relics)
+He reiterated the team's approach to macros and automation. The team had recently issued temporary bans to players suspected of automatically selling **Chipped Mug**. Jackal also felt the team should make repetitive hauling and selling less burdensome. The call gave no criteria for the bans or details on affected accounts. [Official Relic documentation for the Chipped Mug name and use](https://gamedocs.zeeverse.com/economy/relics)
 
 ## 6. Daily Quests, Zee Sacrifice, and new PvP areas are still being designed
 

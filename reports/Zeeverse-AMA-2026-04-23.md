@@ -46,7 +46,7 @@ Jackal 介绍，这段主线会继续讲 Aka 引发的事件，加入 **两个 D
 
 Heist 在此前版本暂停开放。Jackal 说，曾由部分部族玩家试过的改版评价分歧，团队资源也得先保证新手主线。当前做法是先按他当时所说的**五只 Zee** 形式恢复，再由他把社区提议整理成可表决的问题，例如 **Elo 是否每周重置、单位时间积分是否调高**。投票可按两周一轮或有足够参与人数时发起。Euler 允许社区讨论是否上链，只要落在既有开发能力内。若规则让部分玩家优势过大，团队保留平衡调整的空间。失衡严重且无法修正时，Jackal 提到可能再次停用。 [2025 年 10 月 22 日 1.7.3 更新日志](https://zeeverse.com/news/1-7-3-release-notes)
 
-奖励方面，团队愿意按月拨出一部分 **$VEE**，放入 **GEX 的 Heist Token 流动性池**。玩家先依社区决定的规则获得 Heist Token，再按池中条件换取 $VEE。分配给谁、何时分配，以及流动性一次投入还是分批注入，都可讨论。会上举了「每月一次投入一千万」作为讨论节奏的例子，实际拨款数额和回购频率仍待定。GEX 文档说明，交易基于道具与 $VEE 的独立池进行，兑换受池中价格和流动性影响。 [GEX 官方文档](https://whitepaper.zee-verse.com/economy/game-exchange-gex)
+奖励方面，团队愿意按月拨出一部分 **$VEE**，放入 **GEX 的 Heist Token 流动性池**。玩家先依社区决定的规则获得 Heist Token，再按池中条件换取 $VEE。分配给谁、何时分配，以及流动性一次投入还是分批注入，都可讨论。会上举了「每月一次投入一千万」作为讨论节奏的例子，实际拨款数额和回购频率仍待定。GEX 文档说明，交易基于道具与 $VEE 的独立池进行，兑换受池中价格和流动性影响。 [GEX 官方文档](https://gamedocs.zeeverse.com/economy/game-exchange-gex)
 
 玩家追问 Heist 会不会恢复 VEE 奖励。Euler 说明团队拟为 GEX 池提供什么，以及哪些发放决定留给社区。
 
@@ -64,9 +64,9 @@ Heist 在此前版本暂停开放。Jackal 说，曾由部分部族玩家试过�
 
 Euler 希望通过 Facebook、TikTok、Instagram 等渠道招来被角色和玩法吸引的普通移动端用户。他看重美国和英语市场，也提到韩国本地游戏生态的进入门槛。Jackal 用自己玩《Whiteout Survival》的经历解释，玩家会为进度和游戏内社交付费。会上对整个手游市场、消费地区以及付费意愿的讨论属于团队获客判断，Zeeverse 自己的付费转化仍要用投放结果验证。
 
-**移动端内购。** 团队希望让玩家在应用内购买会上所称的 «gold»，用于购买 GEX 等系统里的物品。Euler 提到内购可能退款，而链上交易已经结算，支付与发放的方案要能处理这两种状态。Jackal 进一步追问 Zee 进化，Euler 当场想到要先把 Zee 带上链，随即提出研究链下进化。购买路径、进化路径和排期都还没有敲定。官方文档把日常消耗的 Coins 和用于进化、GEX 流动性等用途的链上 $VEE 分列，会上提到的应用内金币商品还需看正式规则。 [$VEE 与 Coins 官方文档](https://whitepaper.zee-verse.com/economy/utility-tokens/usdvee)
+**移动端内购。** 团队希望让玩家在应用内购买会上所称的 «gold»，用于购买 GEX 等系统里的物品。Euler 提到内购可能退款，而链上交易已经结算，支付与发放的方案要能处理这两种状态。Jackal 进一步追问 Zee 进化，Euler 当场想到要先把 Zee 带上链，随即提出研究链下进化。购买路径、进化路径和排期都还没有敲定。官方文档把日常消耗的 Coins 和用于进化、GEX 流动性等用途的链上 $VEE 分列，会上提到的应用内金币商品还需看正式规则。 [$VEE 与 Coins 官方文档](https://gamedocs.zeeverse.com/economy/utility-tokens/usdvee)
 
-**为什么有 GEX 还要探索？** 玩家担心所有东西都有市场后，野外没人自己找资源。Euler 想让拾取物成为起步资产，例如零余额的新人可以找苹果、卖掉换来第一笔 $VEE，再买缺少的装备。他口中的「10 个苹果换 50 $VEE」是为了解释循环设定的例子。团队预计 GEX 对刚入门的玩家仍有学习门槛，前几天可能先靠地图探索积累物品。 [GEX 官方文档](https://whitepaper.zee-verse.com/economy/game-exchange-gex)
+**为什么有 GEX 还要探索？** 玩家担心所有东西都有市场后，野外没人自己找资源。Euler 想让拾取物成为起步资产，例如零余额的新人可以找苹果、卖掉换来第一笔 $VEE，再买缺少的装备。他口中的「10 个苹果换 50 $VEE」是为了解释循环设定的例子。团队预计 GEX 对刚入门的玩家仍有学习门槛，前几天可能先靠地图探索积累物品。 [GEX 官方文档](https://gamedocs.zeeverse.com/economy/game-exchange-gex)
 
 玩家担心道具都有市场后就没人主动探索。Euler 用零余额新手的第一笔交易作了假设。
 
@@ -105,7 +105,7 @@ Euler 说明即将发布的 Forest SDK 设想，举例讲代币如何用于升�
 - **3× 战斗速度看起来变慢了吗？** Jackal 说重构后主要加快出招动作，过去是整段一起加速。他打算用自己早前记录的副本均时做对照，会上还没给出实测结果。
 - **Hollow Trials 能加倒计时或直达入口吗？** 团队倾向保持界面简洁，讨论在洞口显示倒计时，也可先检查重置推送覆盖。对只服务一小群玩家的 Zee 专属直达建议，讨论倾向为所有人设计入口。此前已有领取奖励后从 Hollow Cave 离开的单次传送门。**会后核对**，5 月 22 日发布的 1.12.1 把冷却计时器加到洞口上方。 [2 月 16 日 1.7.8 更新日志](https://zeeverse.com/news/1-7-8-release-notes) [5 月 22 日 1.12.1 更新日志](https://zeeverse.com/news/1-12-1-release-notes)
 - **Mr. Block 的宝箱会抽奖吗？** Euler 认为可在宝箱正式上线时考虑，奖品数量和领取方式待定。
-- **Binance Land 什么时候更新？** Jackal 说完成 **Just One More Thing** 可解锁这块公共 Land，正在重做泡池，玩家泡过后可获得有时限的 Buff。「流动性池」是他对泡池的玩笑说法。玩家反馈口令仍不对，Jackal 答应检查入口是否还有阻塞，会上没有确认修复。Euler 顺势提到 Binance 上币，属于玩笑。 [官方任务文档（任务名）](https://whitepaper.zee-verse.com/gameplay/quests)
+- **Binance Land 什么时候更新？** Jackal 说完成 **Just One More Thing** 可解锁这块公共 Land，正在重做泡池，玩家泡过后可获得有时限的 Buff。「流动性池」是他对泡池的玩笑说法。玩家反馈口令仍不对，Jackal 答应检查入口是否还有阻塞，会上没有确认修复。Euler 顺势提到 Binance 上币，属于玩笑。 [官方任务文档（任务名）](https://gamedocs.zeeverse.com/gameplay/quests)
 - **低画质和 Rako 造型。** 团队在优化低分辨率设备的光照，Jackal 另分享了 Umbra 新 Zee 的一阶段概念造型。讨论中还有未经批准的创意图，发布版本以实际更新为准。
 - **散会与抽奖。** Jackal 抽出 **三份一个月的 Premium Pass**，得主通过 Discord 工单找 Cherry 领码。他说因休假会缺席下周二的 Zeeverse 直播和下一场 Community Call。录音里用户名没有完整的文字确认。 [Premium Pass 官方页面](https://zeeverse.com/app/premium)
 

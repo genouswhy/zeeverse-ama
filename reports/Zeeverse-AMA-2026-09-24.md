@@ -10,7 +10,7 @@
 
 Jackal 说主线第三章正在积极开发，估算还要两到三周，宁愿按至少三周看，因为 QA 还会找出问题。任务是修复 **Metal Totem**，开启靠近熔炉区域的传送，并引入 **The Ship** 与 **The Wicker**。他口头说两座副本合计约三个 Boss，和上次介绍 The Ship 单独一位、The Wicker 同场双 Boss 相符。本场给的是 The Ship 实战画面，船上能看到幽灵 Zee，The Wicker 和剧情过场有意留给实际体验。[9 月 10 日转录｜两座副本首轮预告](transcription/2026-09-10.txt) · [本期转录｜第三章与实战预览](transcription/2026-09-24.txt)
 
-**Treasure Maps** 的流程是拿到地图，看上面的图，再去世界里找位置挖宝箱。会上的设计是大约 **20 处地点**，地图可能从 Stronghold of Umbra 等来源出现，也提到稀有 Zee 的可能性。Jackal 预计第三章会解锁 Ring 和 Necklace 槽，任务过程中能拿到基础首饰。他还顺着首饰话题提到 Land 的宝石资源和 Mr. Block 宝箱，现场没有公布全部箱内物品或开启时间。[Stronghold of Umbra 官方玩法文档](https://whitepaper.zee-verse.com/gameplay/pve/stronghold-of-umbra) · [本期转录｜装备槽与藏宝图](transcription/2026-09-24.txt)
+**Treasure Maps** 的流程是拿到地图，看上面的图，再去世界里找位置挖宝箱。会上的设计是大约 **20 处地点**，地图可能从 Stronghold of Umbra 等来源出现，也提到稀有 Zee 的可能性。Jackal 预计第三章会解锁 Ring 和 Necklace 槽，任务过程中能拿到基础首饰。他还顺着首饰话题提到 Land 的宝石资源和 Mr. Block 宝箱，现场没有公布全部箱内物品或开启时间。[Stronghold of Umbra 官方玩法文档](https://gamedocs.zeeverse.com/gameplay/pve/stronghold-of-umbra) · [本期转录｜装备槽与藏宝图](transcription/2026-09-24.txt)
 
 当时给出的两个数字适用在不同环节。Jackal 说宝箱里第一枚传奇戒指的设计掉率为 **1/5,000（0.02%）**。这枚戒指的效果是有 **20% 概率再掷一次掉落表**，举例是在 Stronghold of Umbra 通关时可能拿到第二份结算。团队没确认首枚会多久被挖出，会上提到三天带有打趣。**会后**，11 月 2 日 1.18.0 正式将第三章命名为 **Third Time’s the Charm**，记录 The Ship 和 The Wicker 掉藏宝图、持铲可在 20 个地点之一挖箱。11 月 16 日 1.18.3 再把 Umbra Boss 列作地图来源。这两份日志未给出戒指的掉率和效果确认。[本期转录｜传奇戒指的设计口径](transcription/2026-09-24.txt) · [Zeeverse 1.18.0 发布说明｜会后，11 月 2 日](https://zeeverse.com/news/1-18-0-release-notes) · [Zeeverse 1.18.3 发布说明｜会后，11 月 16 日](https://zeeverse.com/news/1-18-3-release-notes)
 
@@ -26,7 +26,7 @@ Jackal 先说如何按图找地点，再区分开箱取得传奇戒指的概率�
 
 [28:21](#t=1701)
 
-Euler 计划重做首页和账户后台。首页会更像交互式 3D 游戏展示，让 Web2 和 Web3 用户都能快速明白游戏是什么。登录后的应用则集中放 **Collector Profile**、任务、质押和领取入口。团队当时已有预览，因页面文案仍是占位而没有在会中展示。另一项明确方向是把 **GEX** 接到网页，支持直接交易以及以基础 Trading Bot 设置限价单。官方游戏文档解释了 GEX 原有的资源交易和流动性机制。[Zeeverse GEX 文档](https://whitepaper.zee-verse.com/economy/game-exchange-gex) · [本期转录｜官网及 GEX](transcription/2026-09-24.txt)
+Euler 计划重做首页和账户后台。首页会更像交互式 3D 游戏展示，让 Web2 和 Web3 用户都能快速明白游戏是什么。登录后的应用则集中放 **Collector Profile**、任务、质押和领取入口。团队当时已有预览，因页面文案仍是占位而没有在会中展示。另一项明确方向是把 **GEX** 接到网页，支持直接交易以及以基础 Trading Bot 设置限价单。官方游戏文档解释了 GEX 原有的资源交易和流动性机制。[Zeeverse GEX 文档](https://gamedocs.zeeverse.com/economy/game-exchange-gex) · [本期转录｜官网及 GEX](transcription/2026-09-24.txt)
 
 Shaman Rank 的想法是把收藏换算成 Shaman Points，再按 Rank 发 Perks。会上讨论了 Mask 数量、Land、特定收藏组合和徽章，也希望给新玩家在没持有资产时达到 Rank I 的路径。有人问十张 Mask 的旧用户会怎样，Euler 说需要看分数，部分等级可能改变。用“三张合适的 Mask 加徽章可能胜过五张凑不出组合的 Mask”来举例，说明他们想让组合本身有价值。
 

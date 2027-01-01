@@ -26,7 +26,7 @@ Jackal 说会在每轮调整中继续引入新人，观察实际体验，社区�
 
 [12:21](#t=741)
 
-会上目标是**下周推出第一段**，接续新手引导，打第一座副本、带回图腾碎片、重建村庄图腾。Jackal 说计划在完成前关闭村庄通往外部的两座桥和出村传送，对存量玩家也适用。他估计老玩家走完大约需要 3 分钟，随即保留可能略长的余地。会上提到首座副本约七层。现场分享的是制作中的动画片段。4 月 2 日的 1.9.0 才公开确认新引导任务替换 Shaman's Journey、Grass Dungeon 重做。公告未逐项列出老玩家门槛。 [会后 1.9.0 更新日志](https://zeeverse.com/news/1-9-0-release-notes) · [任务游戏文档](https://whitepaper.zee-verse.com/gameplay/quests)
+会上目标是**下周推出第一段**，接续新手引导，打第一座副本、带回图腾碎片、重建村庄图腾。Jackal 说计划在完成前关闭村庄通往外部的两座桥和出村传送，对存量玩家也适用。他估计老玩家走完大约需要 3 分钟，随即保留可能略长的余地。会上提到首座副本约七层。现场分享的是制作中的动画片段。4 月 2 日的 1.9.0 才公开确认新引导任务替换 Shaman's Journey、Grass Dungeon 重做。公告未逐项列出老玩家门槛。 [会后 1.9.0 更新日志](https://zeeverse.com/news/1-9-0-release-notes) · [任务游戏文档](https://gamedocs.zeeverse.com/gameplay/quests)
 
 Euler 把游戏更新交给 Jackal 介绍后，Jackal 先提醒老玩家，接上教程的这段主线也会影响他们怎么出村。
 
@@ -43,8 +43,8 @@ Euler 把游戏更新交给 Jackal 介绍后，Jackal 先提醒老玩家，接�
 [07:43](#t=463)
 
 - **能量显示。** 玩家希望找回一直可见的能量提示。团队希望界面干净，讨论过把提示放到相关界面、做可选开关或在 Zee 标签显示。将来普通副本、Umbra 与 Forge 可能有各自的能量要求和回复时间，避免同一天只能挑一个内容。该拆分尚在研究。
-- **Coins → Spirit。** Jackal 预计下一次更新把 Coins 换名为 Spirit 并更换图标，现有获取和升级用途保持同一口径。团队想让击败 Zee 或通过 Hoarder 换取资源后继续用于成长的过程更符合世界设定。Spirit 这里指已有的游戏内升级资源，$VEE 是 GEX 等环节使用的代币。 [GEX 游戏文档](https://whitepaper.zee-verse.com/economy/game-exchange-gex)
-- **GEX 流动性。** Euler 称团队重新平衡了池子，多数可交易物品的深度增加，大额买入或卖出有望更方便。该段未列具体池、增加量、滑点或链上和链下各自的变化。现行文档可核实物品与 $VEE 的流动性池机制。 [GEX 游戏文档](https://whitepaper.zee-verse.com/economy/game-exchange-gex)
+- **Coins → Spirit。** Jackal 预计下一次更新把 Coins 换名为 Spirit 并更换图标，现有获取和升级用途保持同一口径。团队想让击败 Zee 或通过 Hoarder 换取资源后继续用于成长的过程更符合世界设定。Spirit 这里指已有的游戏内升级资源，$VEE 是 GEX 等环节使用的代币。 [GEX 游戏文档](https://gamedocs.zeeverse.com/economy/game-exchange-gex)
+- **GEX 流动性。** Euler 称团队重新平衡了池子，多数可交易物品的深度增加，大额买入或卖出有望更方便。该段未列具体池、增加量、滑点或链上和链下各自的变化。现行文档可核实物品与 $VEE 的流动性池机制。 [GEX 游戏文档](https://gamedocs.zeeverse.com/economy/game-exchange-gex)
 
 会后 1.9.0 确认将能量计时重新放回主界面，把 Coins 改为 Spirit、链下 VEE 改名为 Gold。公告没有按玩法拆分能量。 [4 月 2 日 1.9.0 更新日志](https://zeeverse.com/news/1-9-0-release-notes)
 

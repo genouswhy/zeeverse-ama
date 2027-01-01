@@ -26,7 +26,7 @@ Jackal 问为什么拉长前期流程。Euler 举例说明，地下城有一套�
 
 [17:46](#t=1066)
 
-Euler 认为当时的 Tribe 主要有名称和专属聊天频道，能一起做的事有限。他提出让 **Land 所有者消耗并销毁 $VEE 来升级土地**。土地等级提高后，所有者和同部落成员会得到更好的 Perks，例如经验加成、加快体力恢复。土地类型及稀有度也可能影响 Perks 的种类或强度。“50 级”用于解释逐级加成，会上没有公布最终等级与成本表。游戏文档另有抵押 Genesis Mask 到 Land Altar 获取 Blessings 的机制，升级加成与既有祝福怎么共同生效还没有说明。[Land 概览](https://whitepaper.zee-verse.com/lands/overview) · [Land Blessings](https://whitepaper.zee-verse.com/lands/blessings)
+Euler 认为当时的 Tribe 主要有名称和专属聊天频道，能一起做的事有限。他提出让 **Land 所有者消耗并销毁 $VEE 来升级土地**。土地等级提高后，所有者和同部落成员会得到更好的 Perks，例如经验加成、加快体力恢复。土地类型及稀有度也可能影响 Perks 的种类或强度。“50 级”用于解释逐级加成，会上没有公布最终等级与成本表。游戏文档另有抵押 Genesis Mask 到 Land Altar 获取 Blessings 的机制，升级加成与既有祝福怎么共同生效还没有说明。[Land 概览](https://gamedocs.zeeverse.com/lands/overview) · [Land Blessings](https://gamedocs.zeeverse.com/lands/blessings)
 
 玩家问这个系统会不会排在主线第三章之后。Euler 说，大部分升级流程可以放在 Zeeverse 网站的 Dashboard，游戏端只需实现权益，网页团队因此有机会独立推进。他倾向升级较早推出，同时保留了先后不确定性。另有人询问能拿多少 Seeds，会上让玩家先看 **Collector’s Profile** 的实际计算结果，并提到 Mask 和 Land 组合可能相关。这里的 Seeds 查询与 Land 升级设想是两段讨论。[本期转录｜Land、Perks 与 Collector’s Profile](transcription/2026-08-27.txt)
 
@@ -60,7 +60,7 @@ Euler 认为当时的 Tribe 主要有名称和专属聊天频道，能一起做�
 
 8 月 12 日的 1.16.0 已加入每天四项 Daily Quests。Jackal 形容当时的任务对所有人相同，接下来想让任务跟技能走，例如挖矿达到相应等级后接到挖煤，完成后还有 XP。仍在讨论的是先做三个日常，再解锁第四个抽奖任务，奖励可试更高阶的矿石或进化碎片。会上用 **100 个碎片换 1 枚进化石、换一次免费进化**说明免费玩家也可以用时间换取进度，未给定最终兑换率或获取速度。[Zeeverse 1.16.0 发布说明｜8 月 12 日](https://zeeverse.com/news/1-16-0-release-notes) · [本期转录｜Daily Quests](transcription/2026-08-27.txt)
 
-玩家问 Taming 99 级有没有标志。Jackal 想给技能满级玩家一个可见的外观奖励，谈到 Skillcapes，也用紫色光环、身上带火举例。具体视觉仍未定，日常改版的设计则更主动在推进。他还提到总技能等级和总等级排行榜，考虑在昵称附近显示综合等级，同时担心和部落标签挤在一起。会上表扬 Boyman 的 Karu，官方会后日志列出两座纪念雕像，分别纪念首个升满 Karu 全部 Traits 的玩家，以及首个把四项 Traits 提到 20 级的玩家。转录前后谈到不止一个“首个”，应按各自范围理解。[技能文档｜99 级上限](https://whitepaper.zee-verse.com/gameplay/skills) · [Zeeverse 1.17.0 发布说明｜会后，8 月 31 日](https://zeeverse.com/news/1-17-0-release-notes)
+玩家问 Taming 99 级有没有标志。Jackal 想给技能满级玩家一个可见的外观奖励，谈到 Skillcapes，也用紫色光环、身上带火举例。具体视觉仍未定，日常改版的设计则更主动在推进。他还提到总技能等级和总等级排行榜，考虑在昵称附近显示综合等级，同时担心和部落标签挤在一起。会上表扬 Boyman 的 Karu，官方会后日志列出两座纪念雕像，分别纪念首个升满 Karu 全部 Traits 的玩家，以及首个把四项 Traits 提到 20 级的玩家。转录前后谈到不止一个“首个”，应按各自范围理解。[技能文档｜99 级上限](https://gamedocs.zeeverse.com/gameplay/skills) · [Zeeverse 1.17.0 发布说明｜会后，8 月 31 日](https://zeeverse.com/news/1-17-0-release-notes)
 
 ## 五、生活技能的首要问题是手感，背包规划仍是玩法的一部分
 
@@ -81,7 +81,7 @@ Jackal 用几名玩家同时添柴、烤鱼来说明共享篝火的用途。人�
 另外几项属于向玩家征求意见的方案。
 
 - **Dungeon Chests**。当时战利品会自动进入 Stash，Jackal 因此追问随身背包的用途。他设想副本里超出随身栏位的战利品先放在地下城箱子，再运回村里的 Stash，或消耗 Spirit 远程转运。拿空背包能刷约 40 波、溢出箱暂存 20 格只是例子，任务扩容也是配套设想。值不值得让挂机玩家折返仍是公开问题。
-- **Teleport Tablets 和 Soul Pouches**。玩家抱怨施法要带多种 Souls。回应之一是把黏土和几种 Soul 预制成一块传送石板，让传送只占一个格子，并考虑让石板可回收。另一种思路是制作可选装若干种 Soul 的袋子，再靠任务或 Crafting 升级。Jackal 说团队通常希望保留 20 格背包，让玩家挣到减轻占格的工具。官方文档解释了施法为何牵涉多类 Souls。[Shamanism 技能文档](https://whitepaper.zee-verse.com/gameplay/skills/shamanism)
+- **Teleport Tablets 和 Soul Pouches**。玩家抱怨施法要带多种 Souls。回应之一是把黏土和几种 Soul 预制成一块传送石板，让传送只占一个格子，并考虑让石板可回收。另一种思路是制作可选装若干种 Soul 的袋子，再靠任务或 Crafting 升级。Jackal 说团队通常希望保留 20 格背包，让玩家挣到减轻占格的工具。官方文档解释了施法为何牵涉多类 Souls。[Shamanism 技能文档](https://gamedocs.zeeverse.com/gameplay/skills/shamanism)
 - **Stash 和动作改良**。面对右键装备问题，他提出自订分页，把农具或外观装备分开存、打开 Stash 时直接换装，也希望研究能否边走边转化物品、一次连续装水、缩短上坐骑的操作。玩家遇到类似卡顿可以直接提供具体动作。
 
 ## 六、FOREST 已部署云端托管，下一步要把生成成本降下来

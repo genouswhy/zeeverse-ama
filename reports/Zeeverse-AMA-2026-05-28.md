@@ -44,7 +44,7 @@ Jackal 说团队准备当天或次日提交一个构建。玩家拿手机走近�
 
 任务仍由 **Joran** 引入。他准备下一座 **Metal Totem**，位置在 **Umbra 附近的熔炉区**。修通后，即使还没有 Umbra 专属传送的玩家，也可更快到这侧地图。两座副本的解锁靠任务和谜题，会上未设普通钥匙作为门槛。 [6 月 11 日 1.13.0 更新日志（会后资料，用于核对 Joran 拼写）](https://zeeverse.com/news/1-13-0-release-notes)
 
-- **第四座，Ghost Ship Dungeon。** Jackal 展示概念图和已经建模的 Boss，并提醒留意朗姆酒瓶，保留了战斗的正式机制。按当时方案，先完成 **Mask of Roots** 才能解锁。团队希望支线里练过的采集与制作能用在主线。 [官方任务文档（Mask of Roots）](https://whitepaper.zee-verse.com/gameplay/quests)
+- **第四座，Ghost Ship Dungeon。** Jackal 展示概念图和已经建模的 Boss，并提醒留意朗姆酒瓶，保留了战斗的正式机制。按当时方案，先完成 **Mask of Roots** 才能解锁。团队希望支线里练过的采集与制作能用在主线。 [官方任务文档（Mask of Roots）](https://gamedocs.zeeverse.com/gameplay/quests)
 - **第五座，Wicker Dungeon。** 会上展示的是巨大的 Wicker Man 入口，剧情继续触及 Aka 的影响。开门过程会有一段过场动画。两名稻草主题 Boss 的联动是开发中的设想，数量和机制仍可变。 [7 月 23 日 1.15.1 更新日志（会后资料，用于核对 Aka 拼写）](https://zeeverse.com/news/1-15-1-release-notes)
 
 **会后核对**，11 月 2 日的 1.18.0 正式发布第三段主线 **Third Time’s the Charm**，公告用 **The Ship** 和 **The Wicker** 指两座新副本。 [11 月 2 日 1.18.0 更新日志](https://zeeverse.com/news/1-18-0-release-notes)
@@ -73,7 +73,7 @@ Jackal 说团队准备当天或次日提交一个构建。玩家拿手机走近�
 
 Jackal 希望 6 月能恢复 Heist，也明确排期还有变数。团队计划先换成适配当前游戏的 UI、改善寻找对手等流程，再让社区投票定规则。Jackal 会从直播和建议板里汇总讨论度高的问题，例如防守方是否需要增强。两周一轮是可能的讨论节奏，改动的规模要受开发资源限制。 [2025 年 10 月 22 日 1.7.3 停用公告](https://zeeverse.com/news/1-7-3-release-notes)
 
-玩家问 **HRT** 会不会被拿掉。Jackal 说拟保留 HRT，改为可在 **GEX** 卖出，并计划停止用它做能量药水。团队拟按月拨出 **$VEE** 买回或注入专用池，具体预算未公布。在这套方式下，社区可决定 HRT 发放和奖励大小，实际兑换要看流动性和成交。Euler 明确倾向至少做**链下 GEX 池**，让移动用户更容易使用。链上池也被讨论过，会上的措辞有来回，最终上哪些池需要等实际开放。Jackal 查看开发事项后还提到会支持 **HRT 链下领取**，是从 Heist 拿到奖励的步骤。 [GEX 官方文档（道具池机制）](https://whitepaper.zee-verse.com/economy/game-exchange-gex)
+玩家问 **HRT** 会不会被拿掉。Jackal 说拟保留 HRT，改为可在 **GEX** 卖出，并计划停止用它做能量药水。团队拟按月拨出 **$VEE** 买回或注入专用池，具体预算未公布。在这套方式下，社区可决定 HRT 发放和奖励大小，实际兑换要看流动性和成交。Euler 明确倾向至少做**链下 GEX 池**，让移动用户更容易使用。链上池也被讨论过，会上的措辞有来回，最终上哪些池需要等实际开放。Jackal 查看开发事项后还提到会支持 **HRT 链下领取**，是从 Heist 拿到奖励的步骤。 [GEX 官方文档（道具池机制）](https://gamedocs.zeeverse.com/economy/game-exchange-gex)
 
 玩家追问 HRT 会不会取消。Jackal 先说拟把它改成可在 GEX 卖出，再交代团队出资方式。
 

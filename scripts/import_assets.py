@@ -5,7 +5,7 @@ Sources:
 1. Local scraped official asset cache (E:\\zeeverse-assets\\zee & items)
 2. Official Zeeverse GitBook Zeedex images (for Curve Llama, Funky Curve Llama, Inaji, Sacred Inaji)
 3. Existing report art (mulcher-evo-line.webp -> Moku / Molko / Mulcher crops)
-4. Official metadata CDN (https://metadata.zee-verse.com/items/images/<id>.png) for items not yet in local cache
+4. Official metadata CDN (https://metadata.zeeverse.com/items/images/<id>.png) for items not yet in local cache
 
 Outputs lightweight WebP icons under assets/media/{zees,items}/ and writes data/media_manifest.json.
 """
@@ -173,7 +173,7 @@ def import_items(assets_dir: Path, items_data: dict, fetch_missing: bool = True)
     if fetch_missing and missing_items:
         def _download_one(it: dict) -> tuple[str, bool]:
             iid = it["id"]
-            url = f"https://metadata.zee-verse.com/items/images/{iid}.png"
+            url = f"https://metadata.zeeverse.com/items/images/{iid}.png"
             im = fetch_image(url, timeout=8)
             if im is not None:
                 dest = ITEM_OUT / f"{iid}.webp"

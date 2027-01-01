@@ -12,7 +12,7 @@
 
 **开场有一段关于 FOREST 市场的简短寒暄。** 录音从交谈中段开始，Euler 谈到尽管近期整体加密市场偏弱、不少代币单日下跌 10%–15%，且 FOREST 的大部分流动性绑定在 BNB 上，FOREST 依然保持活跃并呈上涨态势。他口头提到平时每天交易量“在几十万到 100 万之间”（未明说计价单位），并明确加注“不构成投资建议”。这组交易量与涨跌表述属于主持人口头描述，未在会上出示链上或交易所截图。（[00:00–01:15](#t=0)）
 
-**Heist 已在会前 1.20.0 回归，迭代方向交给社区。** 11 月 23 日的 1.19.0 先交付了上一期预告的野生 Zee 主动攻击、地图路标自动行走以及钓鱼／伐木／采矿重做；12 月 1 日的 1.20.0 正式重开 **Heist**，重置全员 League Points、将匹配改为优先寻找积分相近的金库、仅在找到目标后消耗 Heist Tokens，并把 **$HRT** 上线至 Game Exchange（GEX）供兑换 Gold，同时上线了 Sirel’s Gifts、移动端双指缩放、坐骑提速以及单次最多持有 1 张藏宝图（宝箱无上限）等改动。 [1.19.0 更新日志](https://zeeverse.com/news/1-19-0-release-notes) · [1.20.0 更新日志](https://zeeverse.com/news/1-20-0-release-notes) · [Heist 游戏文档](https://whitepaper.zee-verse.com/gameplay/pvp/heist-under-construction)
+**Heist 已在会前 1.20.0 回归，迭代方向交给社区。** 11 月 23 日的 1.19.0 先交付了上一期预告的野生 Zee 主动攻击、地图路标自动行走以及钓鱼／伐木／采矿重做；12 月 1 日的 1.20.0 正式重开 **Heist**，重置全员 League Points、将匹配改为优先寻找积分相近的金库、仅在找到目标后消耗 Heist Tokens，并把 **$HRT** 上线至 Game Exchange（GEX）供兑换 Gold，同时上线了 Sirel’s Gifts、移动端双指缩放、坐骑提速以及单次最多持有 1 张藏宝图（宝箱无上限）等改动。 [1.19.0 更新日志](https://zeeverse.com/news/1-19-0-release-notes) · [1.20.0 更新日志](https://zeeverse.com/news/1-20-0-release-notes) · [Heist 游戏文档](https://gamedocs.zeeverse.com/gameplay/pvp/heist-under-construction)
 
 Jackal 介绍，团队专门开设了 Heist 讨论频道，不仅欢迎吐槽，也收集具体改进提案。例如当天有玩家 Casey 提议加入 Mystery Boxes 作为周榜与月榜奖励，Jackal 表示不反对，也欢迎更多新道具进入游戏。Euler 表示自己会先克制个人意见，因为过去 Heist 在线时社区对改法意见非常多，这次先把方向盘交给玩家，由团队挑选可行方案落地。（[01:30–03:26](#t=90)、[05:04–05:39](#t=304)）
 
@@ -24,7 +24,7 @@ Jackal 介绍，团队专门开设了 Heist 讨论频道，不仅欢迎吐槽，
 >
 > “提醒一下，当初说好的是我们把 Heist 几乎按原先那个不太完善的样子先带回来，然后由你们掌舵，提出具体怎么改的建议。”
 
-**配合 Heist 回归，Jackal 在频道贴出了装备平衡补丁预览。** 这轮调整基于团队进行的**约 200 万场战斗模拟**（口头估算），用来排查各类装备的实际强度位置。公开文档显示，**The Shield of Souls** 与 **The Mace of Souls** 均为 Genesis 传说装备，其中 The Mace of Souls 现行效果同时带有“对半血以下敌人增伤 40%”与“降低敌方全队 50% 治疗效果”两项机制；**Nina Wach’a** 为 The Forge 掉落的传说副手，**Judicator’s Staff** 为 Simulacrum Umbra 传说副手。Jackal 指出模拟结果显示 Nina Wach’a 和 Judicator’s Staff 已经压过了 Shield of Souls，因此 Shield of Souls 需要加强；同时团队打算压缩部分装备臃肿的双重特效，例如移除 Mace of Souls 的减疗效果，换取更高的伤害递增加成。完整数值表与上线版本尚待正式公告。（[03:27–05:04](#t=207)） [Genesis 传说装备文档](https://whitepaper.zee-verse.com/economy/nft-assets/items-erc-1155/collection-genesis/legendary-items) · [The Forge 文档（Nina Wach’a）](https://whitepaper.zee-verse.com/gameplay/pve/the-forge-locked) · [Simulacrum Umbra 装备文档](https://whitepaper.zee-verse.com/economy/nft-assets/items-erc-1155/collection-simulacrum-umbra)
+**配合 Heist 回归，Jackal 在频道贴出了装备平衡补丁预览。** 这轮调整基于团队进行的**约 200 万场战斗模拟**（口头估算），用来排查各类装备的实际强度位置。公开文档显示，**The Shield of Souls** 与 **The Mace of Souls** 均为 Genesis 传说装备，其中 The Mace of Souls 现行效果同时带有“对半血以下敌人增伤 40%”与“降低敌方全队 50% 治疗效果”两项机制；**Nina Wach’a** 为 The Forge 掉落的传说副手，**Judicator’s Staff** 为 Simulacrum Umbra 传说副手。Jackal 指出模拟结果显示 Nina Wach’a 和 Judicator’s Staff 已经压过了 Shield of Souls，因此 Shield of Souls 需要加强；同时团队打算压缩部分装备臃肿的双重特效，例如移除 Mace of Souls 的减疗效果，换取更高的伤害递增加成。完整数值表与上线版本尚待正式公告。（[03:27–05:04](#t=207)） [Genesis 传说装备文档](https://gamedocs.zeeverse.com/economy/nft-assets/items-erc-1155/collection-genesis/legendary-items) · [The Forge 文档（Nina Wach’a）](https://gamedocs.zeeverse.com/gameplay/pve/the-forge-locked) · [Simulacrum Umbra 装备文档](https://gamedocs.zeeverse.com/economy/nft-assets/items-erc-1155/collection-simulacrum-umbra)
 
 Jackal 结合约 200 万场战斗模拟的结果，举了两个具体例子说明这轮装备平衡既会补强掉队的装备，也会精简过于臃肿的双重特效。
 
@@ -108,7 +108,7 @@ Jackal 结合约 200 万场战斗模拟的结果，举了两个具体例子说�
 >
 > “这套设计妙的地方在于 Mulcher 不会是独立副本。它是所有人都能实时看到、进入并共享的；而说到底，整个世界本身就是一个实例。一旦当前世界满员，我们就直接新开一个世界。这就是我们从几百名玩家扩展到数万甚至更多玩家的方式。”
 
-**第四段主线采用“双副本迷你团本”，让 Shaman 亲自用魔法介入战斗。** 第四段主线正在积极制作中，将收束草原岛的阶段性故事线（后续仍有更多篇章）。与前几段“打两座普通副本拿碎片”不同，这次尾声设计成串联的双副本：玩家先打重做后的 **Dungeon of Eternal Slumber**（团队称它是唯一还没重做过的旧遗留副本；新版流程更短，但敌人会施加棘手的新 Debuff，任务线会教玩家如何应对），通关后才解锁重做后的 **Pyramid（金字塔）**。团队自嘲目前金字塔占了地图很大一块地却几乎只能“给草泥马喂土豆”，且承载着 Zeeverse 历史，理应作为主线高潮。新版金字塔**每次复刷都必须先过一间解谜房**才能进 Boss 战，而 Boss 战要求 **Shaman 主动施放对应法术**，否则无法造成伤害——这直接扩展了玩家在 **Soulchain** 任务中学过的“用土系法术破除元素护盾”机制，新增多种需要对应法术破解的元素护盾。两位主持人也提到，第一座岛收尾目前剩余的核心工作包括 Great Tree 任务线与主线尾段，而 The Forge 理论上会设在腐化生物群系中并留给玩家寻找进入路径。（[14:41–14:51](#t=881)、[30:22–34:35](#t=1822)） [任务文档（Soulchain / A Cut Made）](https://whitepaper.zee-verse.com/gameplay/quests) · [Shamanism 法术文档](https://whitepaper.zee-verse.com/gameplay/skills/shamanism)
+**第四段主线采用“双副本迷你团本”，让 Shaman 亲自用魔法介入战斗。** 第四段主线正在积极制作中，将收束草原岛的阶段性故事线（后续仍有更多篇章）。与前几段“打两座普通副本拿碎片”不同，这次尾声设计成串联的双副本：玩家先打重做后的 **Dungeon of Eternal Slumber**（团队称它是唯一还没重做过的旧遗留副本；新版流程更短，但敌人会施加棘手的新 Debuff，任务线会教玩家如何应对），通关后才解锁重做后的 **Pyramid（金字塔）**。团队自嘲目前金字塔占了地图很大一块地却几乎只能“给草泥马喂土豆”，且承载着 Zeeverse 历史，理应作为主线高潮。新版金字塔**每次复刷都必须先过一间解谜房**才能进 Boss 战，而 Boss 战要求 **Shaman 主动施放对应法术**，否则无法造成伤害——这直接扩展了玩家在 **Soulchain** 任务中学过的“用土系法术破除元素护盾”机制，新增多种需要对应法术破解的元素护盾。两位主持人也提到，第一座岛收尾目前剩余的核心工作包括 Great Tree 任务线与主线尾段，而 The Forge 理论上会设在腐化生物群系中并留给玩家寻找进入路径。（[14:41–14:51](#t=881)、[30:22–34:35](#t=1822)） [任务文档（Soulchain / A Cut Made）](https://gamedocs.zeeverse.com/gameplay/quests) · [Shamanism 法术文档](https://gamedocs.zeeverse.com/gameplay/skills/shamanism)
 
 谈到新版金字塔为什么加入解谜房和元素护盾时，Jackal 明确表达了团队想提升 Shaman 战斗存在感的想法。
 
@@ -138,7 +138,7 @@ Euler 解释了为何坚持只给一份掉落，以及如何把“如何分赃�
 
 - **长期投入与公平边界**：Euler 质疑如果老玩家花了好几年练 Zee，刚进游戏的新人却能平分同样掉落，那变强和肝进度的意义何在？他明确表示不想做成“人人结果完全相同”的游戏（原话调侃不想做 `Wokeverse`）。Jackal 随后坦言 MMORPG 本质上自带“氪金变强”成分，但 Euler 更愿意称之为 **Play-to-Win**——游玩时间理应转化为进度优势，同时 Jackal 明确回应聊天区质疑称 **Epic（史诗）装备同样有竞争力**，并非只有 Legendary 才能上场。
 - **不靠事前设死，靠多 Boss 与先上线再调优**：两位主持人给出四条现实缓冲——第一，虽然不设击杀上限，但哪怕大户也要睡觉，不可能 24 小时连守几周；第二，Zeeverse 战斗带有闪避和随机命中波动（被戏称为 `RNGverse`），顶级玩家打空时中小玩家连击也有机会抢到最高输出；第三，Mulcher 只是**第一只**世界 Boss，等未来有 2 只、10 只开放世界 Boss（外加 Great Tree 等副本化 Boss 分流玩家精力）时，强队无法同时分身霸占所有刷新点；第四，团队一贯坚持**先用最简单版本上线验证，再按真实情况调整**，而不是发布前把所有假设都堵死。
-- **拿过往争议作参照，并顺带预告下一次 The Forge 改制**：Jackal 回忆当初推出 **Coral Rocks** 时争议极大，甚至有人在聊天区喊着要开除他，结果热度过去后矿点现在空空荡荡；他也提到自己非常喜欢过去 40 层竞速版的 **The Forge**（靠暴击运气中小玩家也有机会冲第一），并顺带透露**下一次 The Forge 将不再是固定 40 层，而是改成类似 Hollow Trials 的无尽爬层模式（“看你能走多远”）**。另外，针对聊天区调侃“百万玩家都在地下副本里看不见”，Jackal 承认“玩家长期窝在副本里”确实是团队下一步打算解决的问题。 [The Forge 文档](https://whitepaper.zee-verse.com/gameplay/pve/the-forge-locked) · [Hollow Trials 文档](https://whitepaper.zee-verse.com/gameplay/pve/hollow-trials)
+- **拿过往争议作参照，并顺带预告下一次 The Forge 改制**：Jackal 回忆当初推出 **Coral Rocks** 时争议极大，甚至有人在聊天区喊着要开除他，结果热度过去后矿点现在空空荡荡；他也提到自己非常喜欢过去 40 层竞速版的 **The Forge**（靠暴击运气中小玩家也有机会冲第一），并顺带透露**下一次 The Forge 将不再是固定 40 层，而是改成类似 Hollow Trials 的无尽爬层模式（“看你能走多远”）**。另外，针对聊天区调侃“百万玩家都在地下副本里看不见”，Jackal 承认“玩家长期窝在副本里”确实是团队下一步打算解决的问题。 [The Forge 文档](https://gamedocs.zeeverse.com/gameplay/pve/the-forge-locked) · [Hollow Trials 文档](https://gamedocs.zeeverse.com/gameplay/pve/hollow-trials)
 
 听到聊天区抛出 Pay-to-Win 质疑后，Euler 接过话头，反问了“人人平分掉落到底公不公平”。
 
@@ -170,9 +170,9 @@ Euler 解释了为何坚持只给一份掉落，以及如何把“如何分赃�
 
 **Euler 因下一场会议于 [49:33](#t=2973) 提前离场，Jackal 留下来揭晓了下一版的三项实用更新**（[48:19–53:22](#t=2899)）：
 
-- **Taming 二期（Taming Phase 2）**：官方白皮书曾说明 Taming 一期特意不设门槛，给老玩家留出练级宽限期。Jackal 宣布 Taming 终于要补成完整体系，带来两项改动：一是加入**温和的装备／道具门槛（general item gating）**，对常来听 AMA 的老玩家基本无感，但能防止新号建号立刻直接穿上高阶道具、保证成长递进感；二是赋予实质战斗收益——**大约每升 10 级获得一次小幅伤害加成，99 级累计最高 +10% PvE 伤害**。Jackal 明确限定**该加成不会带入 Heist**，以保持 PvP 环境干净。 [Taming 一期游戏文档](https://whitepaper.zee-verse.com/gameplay/skills/taming-phase-1)
+- **Taming 二期（Taming Phase 2）**：官方白皮书曾说明 Taming 一期特意不设门槛，给老玩家留出练级宽限期。Jackal 宣布 Taming 终于要补成完整体系，带来两项改动：一是加入**温和的装备／道具门槛（general item gating）**，对常来听 AMA 的老玩家基本无感，但能防止新号建号立刻直接穿上高阶道具、保证成长递进感；二是赋予实质战斗收益——**大约每升 10 级获得一次小幅伤害加成，99 级累计最高 +10% PvE 伤害**。Jackal 明确限定**该加成不会带入 Heist**，以保持 PvP 环境干净。 [Taming 一期游戏文档](https://gamedocs.zeeverse.com/gameplay/skills/taming-phase-1)
 - **自动战斗中自动施放法术（Spell Auto-Cast in Auto-Battle）**：团队预告已久的功能，终于会在下一次更新实装。
-- **GEX 搜索与排序（Search & Sort）**：Game Exchange 市场将新增搜索与排序功能，方便玩家在道具和资源交易中筛选目标。 [Game Exchange (GEX) 文档](https://whitepaper.zee-verse.com/economy/game-exchange-gex)
+- **GEX 搜索与排序（Search & Sort）**：Game Exchange 市场将新增搜索与排序功能，方便玩家在道具和资源交易中筛选目标。 [Game Exchange (GEX) 文档](https://gamedocs.zeeverse.com/economy/game-exchange-gex)
 
 Euler 道别后，Jackal 紧接着交代了 Taming 二期的 PvE 增伤曲线，以及为什么把它排除在 Heist 之外。
 

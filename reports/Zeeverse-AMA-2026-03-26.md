@@ -34,7 +34,7 @@ Euler 回答为什么继续用菲律宾软启动时，先说需要有足够多�
 >
 > “第一座副本会从六十层改成七层，第七层是 Boss。你打完这七层的同时会收集图腾碎片，用它们重建第一座图腾，然后才能解锁 Zeeverse 的其他区域。”
 
-方案对既有玩家也设首区门槛。Euler 提到个别传送手段可能绕过，未把它当作开放的跳关入口。给练度较高玩家的首通用时估计是 **5–10 分钟**。上线时序说法是周五晚送审，争取周六、最迟希望到周一，然后拉新观察并紧跟几轮修正。会后的正式日志日期为 **4 月 2 日**，确认上线全新引导任务、重做 Grass Dungeon 和关卡选择，不足以确认全部门槛细节。 [1.9.0 更新日志](https://zeeverse.com/news/1-9-0-release-notes) · [任务游戏文档](https://whitepaper.zee-verse.com/gameplay/quests)
+方案对既有玩家也设首区门槛。Euler 提到个别传送手段可能绕过，未把它当作开放的跳关入口。给练度较高玩家的首通用时估计是 **5–10 分钟**。上线时序说法是周五晚送审，争取周六、最迟希望到周一，然后拉新观察并紧跟几轮修正。会后的正式日志日期为 **4 月 2 日**，确认上线全新引导任务、重做 Grass Dungeon 和关卡选择，不足以确认全部门槛细节。 [1.9.0 更新日志](https://zeeverse.com/news/1-9-0-release-notes) · [任务游戏文档](https://gamedocs.zeeverse.com/gameplay/quests)
 
 ## 三、同版本拟换两种图标，升级资源与交易货币各有用途
 
@@ -45,7 +45,7 @@ Euler 回答为什么继续用菲律宾软启动时，先说需要有足够多�
 | 原本用于 Zee 升级的 **Coins** → **Spirit** | 换名称和图标，击败 Zee、卖遗物等来路以及已持余额按原逻辑延续。 |
 | 游戏内 GEX 的 $VEE 图标和名称 → **Gold** | 游戏内用金币显示链下交易余额。团队称可按 **1 比 1** 充值为 Gold、提回 $VEE，已有功能维持，并考虑网页端保留 $VEE 名称。 |
 
-Euler 将 Gold 的界面命名归因于应用商店渠道要求。这是团队对改动动机的口述，会议没有展开政策条文。2025 年 1.7.5 已上线 GEX 的链下市场和链下 $VEE，也把移动客户端的链上功能与 WebGL／Epic 分开。4 月 2 日 1.9.0 确认两个名称变更。玩家核对更新后的余额时，可以先确认看到的是升级用 Spirit，还是用于交换的 Gold。 [1.7.5 更新日志](https://zeeverse.com/news/1-7-5-release-notes) · [1.9.0 更新日志](https://zeeverse.com/news/1-9-0-release-notes) · [$VEE 游戏文档](https://whitepaper.zee-verse.com/economy/utility-tokens/usdvee)
+Euler 将 Gold 的界面命名归因于应用商店渠道要求。这是团队对改动动机的口述，会议没有展开政策条文。2025 年 1.7.5 已上线 GEX 的链下市场和链下 $VEE，也把移动客户端的链上功能与 WebGL／Epic 分开。4 月 2 日 1.9.0 确认两个名称变更。玩家核对更新后的余额时，可以先确认看到的是升级用 Spirit，还是用于交换的 Gold。 [1.7.5 更新日志](https://zeeverse.com/news/1-7-5-release-notes) · [1.9.0 更新日志](https://zeeverse.com/news/1-9-0-release-notes) · [$VEE 游戏文档](https://gamedocs.zeeverse.com/economy/utility-tokens/usdvee)
 
 Euler 先讲升级用的余额怎样改名，再用一进一出两步说明交易用的 Gold 和 VEE 的关系。
 
@@ -69,7 +69,7 @@ Euler 先讲升级用的余额怎样改名，再用一进一出两步说明交�
 >
 > “那 25 项列出来是给大家作示例的。已经有一个方法，你可以查到每种物品、每个交易池。”
 
-Euler 当时的目标是本周补上 **物品和 $VEE 的程序化充提**。原稿未披露实际**上线日**。Euler 的用意是让使用者能更连续地处理两边价差。新的游戏内 Marketplace 则准备放在 GEX 旁边，用来挂售高等级装备和 Zee 等低同质性的物品，拟同时给接口。这延续了 2 月会上的方向，具体上线时间、物品范围及交易限制仍要等成品。游戏文档给出了 GEX 标准物品池、交易与加流动性的机制。 [GEX 游戏文档](https://whitepaper.zee-verse.com/economy/game-exchange-gex)
+Euler 当时的目标是本周补上 **物品和 $VEE 的程序化充提**。原稿未披露实际**上线日**。Euler 的用意是让使用者能更连续地处理两边价差。新的游戏内 Marketplace 则准备放在 GEX 旁边，用来挂售高等级装备和 Zee 等低同质性的物品，拟同时给接口。这延续了 2 月会上的方向，具体上线时间、物品范围及交易限制仍要等成品。游戏文档给出了 GEX 标准物品池、交易与加流动性的机制。 [GEX 游戏文档](https://gamedocs.zeeverse.com/economy/game-exchange-gex)
 
 此前在游戏里用交易池交换的多是大量供应的标准物品。Euler 拿高阶装备和 Zee 说明为什么还想加一个挂单市场。
 

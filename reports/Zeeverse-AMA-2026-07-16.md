@@ -52,7 +52,7 @@ Euler 提到先试每日任务。Jackal 补充什么时候才会从全员同题�
 >
 > “上线时，每日任务先给所有人同一套，内容会从非常简单的任务开始。如果证明有效，而且我们有资源继续投入，最终目标就是按用户当前的进度安排任务。”
 
-**游戏内 Zeedex** 在短期路线图上，希望玩家可以直接查 Zee 信息，顺便追踪收藏进度。Jackal 设想显示 **Encountered** 和 **Owned** 两类记录，图鉴条目需要真正遇到，单看别人带着的一只 Follower 不计入。他举收藏稀有 Zee 的玩家或会被多人邀战的例子。触发范围、是否需要赢和奖励还未细化。官方网页 Zeedex 已可查部分 Zee，这次讨论的是整合进游戏。 [官方网页 Zeedex](https://whitepaper.zee-verse.com/gameplay/zee/zeedex)
+**游戏内 Zeedex** 在短期路线图上，希望玩家可以直接查 Zee 信息，顺便追踪收藏进度。Jackal 设想显示 **Encountered** 和 **Owned** 两类记录，图鉴条目需要真正遇到，单看别人带着的一只 Follower 不计入。他举收藏稀有 Zee 的玩家或会被多人邀战的例子。触发范围、是否需要赢和奖励还未细化。官方网页 Zeedex 已可查部分 Zee，这次讨论的是整合进游戏。 [官方网页 Zeedex](https://gamedocs.zeeverse.com/gameplay/zee/zeedex)
 
 ## 四、生活技能要让等级、工具和随行 Zee 都发挥作用
 

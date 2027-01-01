@@ -78,7 +78,7 @@ Euler 回答，初版有意留出之后调整的空间，希望 Rank 最后同�
 
 [55:20](#t=3320)
 
-- **GEX 网页端**。玩家问订单、买家卖家名称和历史。Euler 说网页已可直接交易，有几个基础 Trading Bot，早些时候也提供过 API 供玩家写机器人，但使用不多。10 月 13 日官网公告还将 Market 标为即将开放，10 月 22 日的可用性以现场口述为依据。新增交易历史字段等仍是反馈，Euler 倾向先把基础流程跑顺。转录 [55:20–57:46](#t=3320)。[10 月 13 日网站更新](https://zeeverse.com/news/zeeverse-website-update-shaman-ranks-collector-profile-more) · [GEX 游戏文档｜市场基础](https://whitepaper.zee-verse.com/economy/game-exchange-gex)
+- **GEX 网页端**。玩家问订单、买家卖家名称和历史。Euler 说网页已可直接交易，有几个基础 Trading Bot，早些时候也提供过 API 供玩家写机器人，但使用不多。10 月 13 日官网公告还将 Market 标为即将开放，10 月 22 日的可用性以现场口述为依据。新增交易历史字段等仍是反馈，Euler 倾向先把基础流程跑顺。转录 [55:20–57:46](#t=3320)。[10 月 13 日网站更新](https://zeeverse.com/news/zeeverse-website-update-shaman-ranks-collector-profile-more) · [GEX 游戏文档｜市场基础](https://gamedocs.zeeverse.com/economy/game-exchange-gex)
 - **背包、工具腰带与 Souls**。Jackal 认为准备出门要带哪些工具仍是玩法，Toolbelt 当前未排入范围。Euler 更想研究不同 Zee 如何在战斗外替玩家带工具或 Souls、节省伐木时间或帮助过河，也保留 Soul Pouch 的可能性。Jackal 提到曾建议通过活动送 Fishing Barrel。片尾说 Zee Passives 已在开发，细项留待之后。转录 [49:09–52:28](#t=2949)、[59:19–59:33](#t=3559)。
 - **献祭 Zee 帮另一只升级**。团队愿意研究。Euler 指出现有 Umbra 献祭收益有限，若可交易 Zee 变成升级材料，机器人刷 Zee 再卖给想加速升级的玩家可能影响平衡。Jackal 说计划新增 Zee 多了之后，养成时间会更需要考虑。会上没有承诺新献祭功能或替代配方。转录 [52:28–55:15](#t=3148)。
 - **副本镜头**。当场没有按玩家提议提交具体功能，方向是减少拖长的动画、给镜头更多灵活性，逐步改善流畅度。转录 [57:50–58:54](#t=3470)。

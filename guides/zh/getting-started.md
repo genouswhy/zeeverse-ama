@@ -13,7 +13,7 @@ summary: 从注册绑钱包、能量恢复到平民起手阵容、10 大避坑�
 
 ## 一、账号注册、钱包边界与跨端注意
 
-- **推荐注册顺序**：先在官网（[zee-verse.com](https://zee-verse.com/)）用邮箱注册账号，再到 `Account > Connected Wallets` 绑定自己的自托管钱包（如 MetaMask / OKX Wallet），不建议在手机端裸注册。
+- **推荐注册顺序**：先在官网（[zeeverse.com](https://zeeverse.com/)）用邮箱注册账号，再到 `Account > Connected Wallets` 绑定自己的自托管钱包（如 MetaMask / OKX Wallet），不建议在手机端裸注册。
 - **游戏内托管钱包 vs 自托管钱包**：账号会自动创建一个游戏内 **Zeeverse Wallet**（用于便捷链上交互，但私钥托管在平台）；贵重 NFT（如 Genesis Mask、Land）建议留在自托管钱包。无论装备、Zee、面具或土地放在链下账号、托管钱包还是绑定后的自托管钱包中，都可直接在游戏内生效。
 - **移动端（Android / iOS）限制**：移动版客户端**不提供 Web3 钱包连接与链上交易入口**。若在仓库（`Stash`）中看到灰显的链上资产，需切换至**桌面浏览器 Web 端或 Epic Games 端**，选择正确网络后执行 `Deposit` / `Transfer`。
 - **资产上下链前提**：执行链下转链上（`Mint`）或链上存入游戏（`Deposit`）前，物品必须先放进 **Stash 仓库**（不能留在随身背包），并确认对应链上有少量 Gas（如 Ronin 需少量 `RON`，否则部署钱包会报 Gas 不足）。
@@ -66,7 +66,7 @@ summary: 从注册绑钱包、能量恢复到平民起手阵容、10 大避坑�
 | **查全部 27 种 Zee 原画、Lv.1–99 滑块面板与 7 属性克制盘** | [🐉 Zee 全图鉴 & 属性克制](db:zees) |
 | **查 9 大套装、核心武器面具盾牌、408 物品与 `$VEE / Gold / Spirit` 互转** | [🛡️ 装备与物品库](db:items) · [💰 代币与经济专区](economy:) |
 | **查 8 大生活技能（钓鱼/伐木/采矿/农耕/炼药）与萨满法术/制魂/驯服** | [🎣 生活技能全指南](guide:life-skills) · [🔮 萨满技能与驯服指南](guide:shaman-skills) |
-| **算 Lv.1→50 / Lv.51→99 刷本场次与体力天数** | [⚡ 升级经验与体力计算器](tool:xp-calculator) · [快速升级攻略](guide:leveling) |
+| **算 Lv.1→50 / Lv.51→99 刷本场次与体力天数** | [⚡ 升级经验与体力计算器](tool:xp-calculator) · [⚡ 快速升级攻略](guide:leveling) |
 
 ---
 
