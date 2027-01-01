@@ -36,7 +36,7 @@ Higher difficulty does not mean faster leveling. Follow your campaign dungeon un
 - **🚀 Best All-Around Grinder (Post-Part 3)**:
   - **`The Wicker` Floor 14** is the undisputed best XP & side-drop farm in v1.21.2. If your team isn't ready for Floor 14 yet, **`The Ship` Floor 12** is a smooth stepping stone.
 
-| In-Game Dungeon Name | Unlock / Max Floor | Rank 0 Base XP / Run (per alive Zee) | IX Jade (+90%) Live Ref | Geared Clear Time | Base XP/min (Rank 0) | Live Assessment |
+| Dungeon | Unlock / Cap | Rank 0 XP | IX Jade (+90%) | Clear Time | XP/min (R0) | Assessment |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | **The Well** | Main Quest Pt.2 · F10 | — | — | — | — | Early 5v5 campaign stepping stone |
 | **The Ship · F12** | Main Quest Pt.3 · F12 | `~430` | `816` | ~15–20s | ~1,290–1,720 | Smooth mid-game transition; drops Treasure Maps |
