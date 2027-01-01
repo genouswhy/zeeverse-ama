@@ -9663,7 +9663,13 @@
       "desc": "Better than nothing!",
       "name_zh": "青铜面具",
       "slot": "mask",
-      "stats_pending": true,
+      "stats": [
+        {
+          "stat": "hp",
+          "unit": "flat",
+          "value": 25
+        }
+      ],
       "flavor": "Better than nothing!",
       "source_short_zh": "Crafting 锻造 (无驯服门槛)",
       "source_short_en": "Crafting (Zero Taming Req)",
@@ -9952,7 +9958,13 @@
       "desc": "Should survive a hit or two.",
       "name_zh": "青铜盾牌",
       "slot": "offhand",
-      "stats_pending": true,
+      "stats": [
+        {
+          "stat": "dmg",
+          "unit": "flat",
+          "value": 4
+        }
+      ],
       "flavor": "Should survive a hit or two.",
       "source_short_zh": "Crafting 锻造 (无驯服门槛)",
       "source_short_en": "Crafting (Zero Taming Req)",

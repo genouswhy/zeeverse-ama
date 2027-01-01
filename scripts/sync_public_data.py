@@ -707,12 +707,8 @@ _LIVE_ITEM_NAME_OVERRIDES: dict[str, str] = {
     "103070013": "Steel Mace",
 }
 
-# Equipment known to carry in-game combat stats not yet recorded in this repo (never fabricate numbers;
-# renders a neutral "stats pending" message instead of falsely claiming zero base stats).
-_STATS_PENDING_IDS: frozenset[str] = frozenset({
-    "103070000",  # Bronze Mask
-    "103070010",  # Bronze Shield
-})
+# Equipment known to carry in-game combat stats not yet recorded in this repo (empty: all Bronze/Iron/Steel & Gold jewelry verified 2027-01-01).
+_STATS_PENDING_IDS: frozenset[str] = frozenset()
 
 # Structured AMA-disclosed item drop rates (single source of truth for item detail pages & audits).
 # status: "active" (live drop table), "ama_target" (target odds cited in AMA), "ended_event" (historical limited-supply event).
@@ -874,6 +870,7 @@ _LIVE_ITEM_STATS_OVERRIDES: dict[str, list[dict]] = {
     "103010009": [{"stat": "dmg", "unit": "flat", "value": 16}],
     "103010010": [{"stat": "hp", "unit": "flat", "value": 100}],
     # Bronze / Iron / Steel forged gear (verified from live in-game item cards, 2027-01-01)
+    "103070000": [{"stat": "hp", "unit": "flat", "value": 25}],
     "103070001": [{"stat": "hp", "unit": "flat", "value": 25}, {"stat": "def", "unit": "flat", "value": 4}],
     "103070002": [{"stat": "hp", "unit": "flat", "value": 25}],
     "103070003": [{"stat": "hp", "unit": "flat", "value": 50}],
@@ -883,6 +880,7 @@ _LIVE_ITEM_STATS_OVERRIDES: dict[str, list[dict]] = {
     "103070007": [{"stat": "hp", "unit": "flat", "value": 75}, {"stat": "def", "unit": "flat", "value": 12}],
     "103070008": [{"stat": "hp", "unit": "flat", "value": 75}],
     "103070009": [{"stat": "dmg", "unit": "flat", "value": 8}],
+    "103070010": [{"stat": "dmg", "unit": "flat", "value": 4}],
     "103070011": [{"stat": "dmg", "unit": "flat", "value": 16}],
     "103070012": [{"stat": "dmg", "unit": "flat", "value": 8}],
     "103070013": [{"stat": "dmg", "unit": "flat", "value": 24}],
