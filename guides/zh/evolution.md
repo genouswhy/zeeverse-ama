@@ -17,7 +17,7 @@ summary: 详解链下进化最新流程、两处已核验进化 NPC、各类 Zee
 
 1. **第一步（如资产还在钱包里，先官网 `Deposit` 进游戏）**：
    - 打开官网 `Items / Zees` 页签 → **`Deposit to game`（Wallet → Game）**，按类别存入 `Zees`、`Items`（如进化宝石）或 `Lamas`（反向提回钱包走同页 `Mint to wallet`，支持 Arbitrum / Ronin）。
-   - 打开官网 `VEE` 页签 → **`Deposit`**，将链上 `$VEE` 按 `1:1` 充为游戏内 **`Gold`**（或把 `CRV` 充为 `Curly Fries` 供 Curve Llama 进化）。
+   - 打开官网 `VEE` 页签 → **`Deposit`**，将链上 `$VEE` 按 `1:1` 充为游戏内 **`Gold`**（或把 `CRV` 充为 `Curly Fries` 供 Curve Llama 进化）。代币流转详情见 [代币经济中心](economy:)。
 2. **第二步（进游戏找对应进化 NPC）**：
    - **常规 Zee 进化**：位于南方主城 **`WAKATLAN` 右侧出口附近的 `Coyote`**（大地图底部绿沙漏图标）。
    - **`Lapsa` / 狐狸进化**：位于中部紫色山地 **`PEAK` 偏东樱花树旁「狐狸宝箱（Mr. Block 宝箱）」边上**（大地图 `PEAK` 区域 `Well` 左上方绿沙漏图标）。
@@ -28,21 +28,21 @@ summary: 详解链下进化最新流程、两处已核验进化 NPC、各类 Zee
 | Zee 类型 | 进化 NPC | 等级与本体要求 | 材料 / 货币费用 | 备注 |
 | --- | --- | --- | --- | --- |
 | **常规 Zee**（Zoomba、Chomp、Taka 等） | `WAKATLAN` 右侧 `Coyote` | 主体 **Lv.50** + 献祭 **2 只 Lv.50 同属性 Zee**（同元素即可，无需完全同物种；不可逆销毁） | **`150,000 Gold`**（即 15 万 `$VEE`） | 进化后升至 Lv.51 并解锁新技能与第 2 生活被动；保留原词条与强化等级。**平民规划提醒**：第一笔 15 万 Gold 门槛不低，优先留给 5v5 核心 `Zoomba` 或常用主力 `Chomp / Taka / Drax`，切勿先给 `Chaka` 浪费！ |
-| **`Lapsa`（白板狐狸）** | `PEAK` 樱花树旁狐狸宝箱处 | 白板 `Lapsa` ×1（**无需献祭 2 只 Zee！**） | **0 Gold** + 对应属性 **`Spirit Blossom Gem` ×1** | 出自限量绝版 `Mr. Block` 盲盒（总量 666），由宝石决定进化属性。⚠️ 注意：虽然进化步骤免 15 万 Gold，但白板狐狸与宝石本身二级市场价格昂贵，切勿误以为比常规宠便宜。 |
+| **`Lapsa`（白板狐狸）** | `PEAK` 樱花树旁狐狸宝箱处 | 白板 `Lapsa` ×1（**无需献祭 2 只 Zee！**） | **0 Gold** + 对应属性 **`Spirit Blossom Gem` ×1**（见下表直链） | 出自限量绝版 [Mr.Block’s Chest of Wondrous Oddities](db:item?id=100910000) 盲盒（总量 666），由宝石决定进化属性。⚠️ 注意：虽然进化步骤免 15 万 Gold，但白板狐狸与宝石本身二级市场价格昂贵，切勿误以为比常规宠便宜。 |
 | **`Rako`（暗物质）** | 常规进化路径（`Coyote`） | 主体 **Lv.50 `Rako`** + 献祭 **2 只 Lv.50 暗物质 Zee**（常规池无廉价替代，实战通常另收 2 只 `Rako`） | **`150,000 Gold`**（15 万 `$VEE`） | 主线每号只送 1 只，另 2 只须向其他玩家交易凑齐，进化为 **`Rakoru`**。 |
 | **`Curve Llama`** | 羊驼进化入口 | 满足等级要求 | 链下 CRV（`Curly Fries`，按 AMA 公布 **420 CRV**） | 1.17.9 起改为链下消耗 `Curly Fries`，无需链上逐笔交互。 |
-| **`Moku → Molko`** | `WAKATLAN` 右侧 `Coyote` | 主体 **Lv.50 `Moku`** + 献祭 **任意 2 只 Lv.50 草系 Zee**（如常见 `Drax` / `Gongo` / `Taka`，**无需刷 3 颗 Moku 蛋！**） | **`150,000 Gold`**（15 万 `$VEE`） | 世界 Boss Mulcher 1.00% 掉蛋产出；进化为 Lv.51 **`Molko`**（裸装 1,980 HP / 315 DMG / 308 DEF / 15% CRT / 201 SPD），解锁 **`Fall Back`**（化作落叶堆并嘲讽，下回合前免伤，下回合起身攻击敌方全体代替常规行动），并新增 **`Firemaking`** 随从被动。 |
+| **`Moku → Molko`** | `WAKATLAN` 右侧 `Coyote` | 主体 **Lv.50 `Moku`** + 献祭 **任意 2 只 Lv.50 草系 Zee**（如常见 `Drax` / `Gongo` / `Taka`，**无需刷 3 颗 [Moku Egg](db:item?id=101120010)！**） | **`150,000 Gold`**（15 万 `$VEE`） | 世界 Boss Mulcher 1.00% 掉 [Moku Egg](db:item?id=101120010) 产出；进化为 Lv.51 **`Molko`**（裸装 1,980 HP / 315 DMG / 308 DEF / 15% CRT / 201 SPD），解锁 **`Fall Back`**（化作落叶堆并嘲讽，下回合前免伤，下回合起身攻击敌方全体代替常规行动），并新增 **`Firemaking`** 随从被动。 |
 
 ### Lapsa 狐狸 6 色宝石进化分支对照
 
-| 消耗宝石（`Spirit Blossom Gem`） | 进化后形态 | 属性 |
+| 消耗宝石（点击直达物品详情） | 进化后形态 | 属性 |
 | --- | --- | --- |
-| `Spirit Blossom Gem (Fire)` | **Fipsa** | 火（Fire） |
-| `Spirit Blossom Gem (Water)` | **Wapsa** | 水（Water） |
-| `Spirit Blossom Gem (Grass)` | **Grapsa** | 草（Grass） |
-| `Spirit Blossom Gem (Radiant)` | **Gaisma** | 光辉（Radiant） |
-| `Spirit Blossom Gem (Dark Matter)` | **Tumsa** | 暗物质（Dark Matter） |
-| `Spirit Blossom Gem (Astral)` | **Kosma** | 星界（Astral） |
+| [Spirit Blossom Gem (Fire)](db:item?id=100710001) | **Fipsa** | 火（Fire） |
+| [Spirit Blossom Gem (Water)](db:item?id=100710002) | **Wapsa** | 水（Water） |
+| [Spirit Blossom Gem (Grass)](db:item?id=100710003) | **Grapsa** | 草（Grass） |
+| [Spirit Blossom Gem (Radiant)](db:item?id=100710004) | **Gaisma** | 光辉（Radiant） |
+| [Spirit Blossom Gem (Dark Matter)](db:item?id=100710005) | **Tumsa** | 暗物质（Dark Matter） |
+| [Spirit Blossom Gem (Astral)](db:item?id=100710006) | **Kosma** | 星界（Astral） |
 
 ## 三、进化收益、10 项随行被动与 EVO3 权威辟谣
 

@@ -17,7 +17,7 @@ Since `v1.17.7 / v1.17.9`, standard Zees, Lapsas (Foxes), and Curve Llamas evolv
 
 1. **Step 1 — Deposit assets on the website (if still in your wallet)**:
    - Open `Items / Zees` → **`Deposit to game` (Wallet → Game)** for your `Zees`, `Items` (e.g., Spirit Blossom Gems), or `Lamas` (use `Mint to wallet` on Arbitrum/Ronin to withdraw later).
-   - Open `VEE` → **`Deposit`** to convert on-chain `$VEE` 1:1 into in-game **`Gold`** (or `CRV` into `Curly Fries` for Curve Llama).
+   - Open `VEE` → **`Deposit`** to convert on-chain `$VEE` 1:1 into in-game **`Gold`** (or `CRV` into `Curly Fries` for Curve Llama). See the [Token Economy Hub](economy:) for deposit/withdrawal flows.
 2. **Step 2 — Visit the evolution NPC in-game**:
    - **Standard Zees**: **`Coyote`** near the east/right exit of southern hub **`WAKATLAN`** (green hourglass icon on the map).
    - **`Lapsa` / Foxes**: Next to the cherry tree and **Mr. Block chest in east-central `PEAK`** (green hourglass northwest of Peak's Well).
@@ -28,21 +28,21 @@ Since `v1.17.7 / v1.17.9`, standard Zees, Lapsas (Foxes), and Curve Llamas evolv
 | Zee Type | Evolution NPC | Requirements | Cost | Notes |
 | --- | --- | --- | --- | --- |
 | **Standard Zees** (Zoomba, Chomp, Taka, etc.) | `Coyote` (`WAKATLAN`) | Main **Lv.50** + sacrifice **2× Lv.50 Zees of the same element** (same type suffices, exact species duplicates not required; burned) | **`150,000 Gold`** (150k `$VEE`) | Jumps to Lv.51, unlocks evolution ability + 2nd follower perk; keeps traits & upgrades. **Budget tip**: 150k Gold is a major milestone—save your first evolution for core staples (`Zoomba`, `Chomp`, `Taka`, `Drax`), not `Chaka`. |
-| **`Lapsa` (Blank Fox)** | `PEAK` cherry-tree chest | 1× Blank `Lapsa` (**no Zee sacrifices!**) | **0 Gold** + 1× matching **`Spirit Blossom Gem`** | Limited 666-supply `Mr. Block` chest series; gem chooses element. ⚠️ Note: even though the NPC step costs 0 Gold, both blank Lapsa and Gems are scarce secondary-market NFTs—not a cheaper shortcut for new players. |
+| **`Lapsa` (Blank Fox)** | `PEAK` cherry-tree chest | 1× Blank `Lapsa` (**no Zee sacrifices!**) | **0 Gold** + 1× matching **`Spirit Blossom Gem`** (linked below) | Limited 666-supply [Mr.Block’s Chest of Wondrous Oddities](db:item?id=100910000) series; gem chooses element. ⚠️ Note: even though the NPC step costs 0 Gold, both blank Lapsa and Gems are scarce secondary-market NFTs—not a cheaper shortcut for new players. |
 | **`Rako` (Dark Matter)** | Standard evolution (`Coyote`) | Main **Lv.50 `Rako`** + sacrifice **2× Lv.50 Dark Matter Zees** (practically 2 traded `Rako`s since Dark Matter has no cheap standard fodder) | **`150,000 Gold`** (150k `$VEE`) | Storyline grants 1 per account; trade with players for 2 more to evolve into **`Rakoru`**. |
 | **`Curve Llama`** | Llama evolution | Required level | Off-chain CRV (`Curly Fries`, **420 CRV** per AMA) | Moved off-chain in v1.17.9. |
-| **`Moku → Molko`** | `Coyote` (`WAKATLAN`) | Main **Lv.50 `Moku`** + sacrifice **any 2× Lv.50 Grass Zees** (e.g., common `Drax` / `Gongo` / `Taka` — **no need to farm 3 Moku Eggs!**) | **`150,000 Gold`** (150k `$VEE`) | 1.00% Egg drop from World Boss Mulcher; evolves into Lv.51 **`Molko`** (naked 1,980 HP / 315 DMG / 308 DEF / 15% CRT / 201 SPD), unlocking **`Fall Back`** (crumbles into its leaf pile and taunts, taking no damage until its next turn, when it rises and hits all enemies instead of acting) plus the **`Firemaking`** follower perk. |
+| **`Moku → Molko`** | `Coyote` (`WAKATLAN`) | Main **Lv.50 `Moku`** + sacrifice **any 2× Lv.50 Grass Zees** (e.g., common `Drax` / `Gongo` / `Taka` — **no need to farm 3 [Moku Eggs](db:item?id=101120010)!**) | **`150,000 Gold`** (150k `$VEE`) | 1.00% [Moku Egg](db:item?id=101120010) drop from World Boss Mulcher; evolves into Lv.51 **`Molko`** (naked 1,980 HP / 315 DMG / 308 DEF / 15% CRT / 201 SPD), unlocking **`Fall Back`** (crumbles into its leaf pile and taunts, taking no damage until its next turn, when it rises and hits all enemies instead of acting) plus the **`Firemaking`** follower perk. |
 
 ### Lapsa Six-Gem Evolution Branches
 
-| Spirit Blossom Gem | Evolved Form | Element |
+| Spirit Blossom Gem (Item DB Link) | Evolved Form | Element |
 | --- | --- | --- |
-| `Spirit Blossom Gem (Fire)` | **Fipsa** | Fire |
-| `Spirit Blossom Gem (Water)` | **Wapsa** | Water |
-| `Spirit Blossom Gem (Grass)` | **Grapsa** | Grass |
-| `Spirit Blossom Gem (Radiant)` | **Gaisma** | Radiant |
-| `Spirit Blossom Gem (Dark Matter)` | **Tumsa** | Dark Matter |
-| `Spirit Blossom Gem (Astral)` | **Kosma** | Astral |
+| [Spirit Blossom Gem (Fire)](db:item?id=100710001) | **Fipsa** | Fire |
+| [Spirit Blossom Gem (Water)](db:item?id=100710002) | **Wapsa** | Water |
+| [Spirit Blossom Gem (Grass)](db:item?id=100710003) | **Grapsa** | Grass |
+| [Spirit Blossom Gem (Radiant)](db:item?id=100710004) | **Gaisma** | Radiant |
+| [Spirit Blossom Gem (Dark Matter)](db:item?id=100710005) | **Tumsa** | Dark Matter |
+| [Spirit Blossom Gem (Astral)](db:item?id=100710006) | **Kosma** | Astral |
 
 ## 3. Benefits, All 10 Follower Perks & EVO3 Verdict
 

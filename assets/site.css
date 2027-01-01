@@ -2812,6 +2812,104 @@ tbody tr:last-child td { border-bottom: 0; }
   background: rgba(235, 178, 82, .14);
   color: #f4c87a;
 }
+
+/* ---------- Zeedex Evolution Strip & Evolution Tab ---------- */
+#zeedex-tabs {
+  scroll-margin-top: 5.5rem;
+}
+.zee-evo-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .32rem .38rem;
+  padding: .38rem .6rem;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px dashed var(--line);
+  font-size: .78rem;
+}
+.zee-evo-strip.is-special {
+  border-style: solid;
+  border-color: rgba(180, 118, 30, .28);
+  background: rgba(180, 118, 30, .06);
+}
+.evo-pill {
+  color: var(--ink);
+  font-size: .76rem;
+  line-height: 1.35;
+}
+.evo-pill.is-none {
+  color: var(--muted);
+}
+.evo-item-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .24rem;
+  padding: .12rem .46rem;
+  border-radius: 999px;
+  border: 1px solid rgba(34, 120, 74, .32);
+  background: rgba(34, 120, 74, .09);
+  color: var(--green);
+  font-size: .75rem;
+  font-weight: 600;
+  text-decoration: none;
+  line-height: 1.35;
+  transition: filter .15s ease;
+}
+.evo-item-link:hover {
+  filter: brightness(0.94);
+  text-decoration: underline;
+}
+.evo-item-icon {
+  width: 15px;
+  height: 15px;
+  object-fit: contain;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+.evo-guide-link {
+  margin-left: auto;
+  padding: .12rem .48rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--soft);
+  color: var(--green);
+  font-size: .74rem;
+  font-weight: 700;
+  cursor: pointer;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+.evo-guide-link:hover {
+  border-color: var(--green);
+  background: var(--hover);
+}
+[data-theme="dark"] .zee-evo-strip.is-special {
+  border-color: rgba(235, 178, 82, .32);
+  background: rgba(235, 178, 82, .08);
+}
+[data-theme="dark"] .evo-item-link {
+  border-color: rgba(96, 200, 144, .38);
+  background: rgba(96, 200, 144, .14);
+  color: #8ee5b3;
+}
+.evo-tab-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: .8rem;
+  margin-bottom: .9rem;
+}
+.evo-tab-head h2 {
+  margin: 0;
+}
+.evo-tab-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+}
 .perk-zee-list {
   display: flex;
   flex-wrap: wrap;

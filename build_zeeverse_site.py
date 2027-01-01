@@ -1317,13 +1317,26 @@ def portal_home_page(locale: str, guides: list[dict], latest_ama: tuple, ama_cou
 </main>"""
 
 
-def zeedex_db_page(locale: str, zees_data: dict, elements_data: dict, media_manifest: dict, rel_path: str) -> str:
+def zeedex_db_page(
+    locale: str,
+    zees_data: dict,
+    elements_data: dict,
+    media_manifest: dict,
+    rel_path: str,
+    evo_guide: dict | None = None,
+) -> str:
     is_zh = locale == "zh"
     root = root_prefix_for(rel_path)
+    evo_item_ids = (
+        "100710001", "100710002", "100710003", "100710004", "100710005", "100710006",
+        "100910000", "101120010",
+    )
+    items_media_all = media_manifest.get("items", {})
+    evo_items_media = {iid: items_media_all[iid] for iid in evo_item_ids if iid in items_media_all}
     payload_obj = {
         **zees_data,
         "elements_data": elements_data,
-        "media": {"zees": media_manifest.get("zees", {})},
+        "media": {"zees": media_manifest.get("zees", {}), "items": evo_items_media},
         "_root": root,
     }
     payload = json.dumps(payload_obj, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
@@ -1361,12 +1374,36 @@ def zeedex_db_page(locale: str, zees_data: dict, elements_data: dict, media_mani
         f'<li><strong>{escape(n["zee"])}</strong>{note_sep}{escape(n["zh"] if is_zh else n["en"])}</li>'
         for n in zees_data.get("localization_notes", [])
     )
+    evo_panel_html = ""
+    if evo_guide:
+        assert root_prefix_for(evo_guide["rel_path"]) == root, (
+            f"Relative depth mismatch between {evo_guide['rel_path']} and {rel_path}"
+        )
+        v_patch = evo_guide["meta"].get("verified_patch", CURRENT_PATCH)
+        v_date = evo_guide["meta"].get("verified_date", VERIFIED_DATE)
+        words = COPY[locale]
+        credit_banner = render_guide_credit_banner(locale, "evolution")
+        standalone_lbl = "独立页面阅读 ↗" if is_zh else "Open Standalone Guide ↗"
+        evo_panel_html = f"""<section id="zpanel-evolution" class="portal-section" hidden>
+    <div class="evo-tab-head">
+      <div>
+        <h2>{escape(evo_guide["title"])}</h2>
+        <p class="panel-sub" style="margin:.25rem 0 0">{escape(evo_guide["subtitle"])}</p>
+      </div>
+      <div class="evo-tab-actions">
+        <span class="badge badge-official">{escape(words["verified_on"].format(patch=v_patch, date=v_date))}</span>
+        <a class="btn-link" href="{root}{locale_prefix_for(locale)}guides/evolution.html">{standalone_lbl}</a>
+      </div>
+    </div>
+    {credit_banner}
+    <div class="report-body">{evo_guide["body"]}</div>
+  </section>"""
     return f"""<main class="wrap tool-page" id="main">
 <section class="hero">
   <div class="hero-top"><p class="kicker">Zeeverse · {"Zee 全图鉴、随从被动与属性克制" if is_zh else "Interactive Zeedex, Follower Perks & Elements"}</p>
   <span class="patch-pill">v{CURRENT_PATCH} · {zees_data["count"]} Zees</span></div>
   <h1>{"Zee 全图鉴、随从副职业被动与 7 属性克制盘" if is_zh else "Zeedex Artwork, Follower Perks & 7-Element Wheel"}</h1>
-  <p class="intro">{"收录全部 27 种 Zee 的一阶/二阶实机原画、Lv.1–99 等级与 4 词条加点面板、官方完整随从副职业被动（支持按采集/制造技能一键筛选），以及 7 属性双向克制盘。" if is_zh else "Browse all 27 Zees with real EVO1/EVO2 portraits, Lv.1–99 & 4-Trait Power Up stats, official per-Zee follower life-skill perks (filterable by skill), and the 7-element matchup wheel."}</p>
+  <p class="intro">{"收录全部 27 种 Zee 的一阶/二阶实机原画、Lv.1–99 等级与 4 词条加点面板、官方完整随从副职业被动（支持按采集/制造技能一键筛选）、7 属性双向克制盘，以及完整进化攻略与所需道具直链。" if is_zh else "Browse all 27 Zees with real EVO1/EVO2 portraits, Lv.1–99 & 4-Trait Power Up stats, official per-Zee follower life-skill perks (filterable by skill), the 7-element matchup wheel, and the full Evolution Guide with item links."}</p>
 </section>
 
 <div id="zeedex-app">
@@ -1374,6 +1411,7 @@ def zeedex_db_page(locale: str, zees_data: dict, elements_data: dict, media_mani
     <button type="button" role="tab" data-ztab="species" aria-selected="true">{f"Zee 全图鉴与对比 ({zees_data['count']})" if is_zh else f"All Zees & Compare ({zees_data['count']})"}</button>
     <button type="button" role="tab" data-ztab="perks" aria-selected="false">{"10 项随从被动速查" if is_zh else "10 Follower Perks"}</button>
     <button type="button" role="tab" data-ztab="matchups" aria-selected="false">{"7 属性克制盘 & 鸟人套检测" if is_zh else "Element Wheel & Bird Set"}</button>
+    <button type="button" role="tab" data-ztab="evolution" aria-selected="false">{"进化攻略" if is_zh else "Evolution Guide"}</button>
   </div>
 
   <section id="zpanel-species">
@@ -1479,6 +1517,8 @@ def zeedex_db_page(locale: str, zees_data: dict, elements_data: dict, media_mani
       </section>
     </div>
   </section>
+
+  {evo_panel_html}
 </div>
 
 <section class="portal-section">
@@ -2982,10 +3022,11 @@ def build(reports, output, embed_origin=None, media_base=None, image_base=None):
             active_nav="economy", include_tools_js=True,
         )
 
+        evo_guide = next((g for g in glist if g["slug"] == "evolution"), None)
         rel_zees = f"{prefix}db/zees.html"
         files[rel_zees] = html_page(
             locale, rel_zees, f"{words['nav_zees']} · {SITE_NAME}",
-            zeedex_db_page(locale, datasets["zees"], datasets["elements"], datasets["media"], rel_zees),
+            zeedex_db_page(locale, datasets["zees"], datasets["elements"], datasets["media"], rel_zees, evo_guide=evo_guide),
             active_nav="zees", include_engine_js=True, include_tools_js=True,
         )
 

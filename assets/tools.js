@@ -74,14 +74,27 @@
       species: document.getElementById("zpanel-species"),
       perks: document.getElementById("zpanel-perks"),
       matchups: document.getElementById("zpanel-matchups"),
+      evolution: document.getElementById("zpanel-evolution"),
     };
-    const showZTab = (name) => {
+    const showZTab = (name, syncHash = false) => {
+      if (!zTabPanels[name]) return;
       for (const b of zTabButtons) b.setAttribute("aria-selected", String(b.dataset.ztab === name));
       for (const [k, p] of Object.entries(zTabPanels)) if (p) p.hidden = k !== name;
+      if (syncHash) {
+        const nextHash = name === "species" ? "" : `#${name}`;
+        if (location.hash !== nextHash) {
+          history.replaceState(null, "", nextHash || location.pathname + location.search);
+        }
+      }
     };
-    zTabButtons.forEach((b) => b.addEventListener("click", () => showZTab(b.dataset.ztab)));
-    if (location.hash === "#matchups") showZTab("matchups");
-    else if (location.hash === "#perks") showZTab("perks");
+    const applyZTabFromHash = () => {
+      const h = location.hash.replace(/^#/, "");
+      if (h && zTabPanels[h]) showZTab(h, false);
+      else showZTab("species", false);
+    };
+    zTabButtons.forEach((b) => b.addEventListener("click", () => showZTab(b.dataset.ztab, true)));
+    window.addEventListener("hashchange", applyZTabFromHash);
+    applyZTabFromHash();
 
     const PERK_BY_KEY = Object.fromEntries((DATA.follower_perks || []).map((p) => [p.key, p]));
     const perkLabel = (key) => {
@@ -480,6 +493,79 @@
       }
     }
 
+    const LAPSA_GEMS = {
+      fipsa: { id: "100710001", name: "Spirit Blossom Gem (Fire)", shortZh: "火属性狐狸宝石", shortEn: "Fire Gem" },
+      wapsa: { id: "100710002", name: "Spirit Blossom Gem (Water)", shortZh: "水属性狐狸宝石", shortEn: "Water Gem" },
+      grapsa: { id: "100710003", name: "Spirit Blossom Gem (Grass)", shortZh: "草属性狐狸宝石", shortEn: "Grass Gem" },
+      gaisma: { id: "100710004", name: "Spirit Blossom Gem (Radiant)", shortZh: "光辉狐狸宝石", shortEn: "Radiant Gem" },
+      tumsa: { id: "100710005", name: "Spirit Blossom Gem (Dark Matter)", shortZh: "暗物质狐狸宝石", shortEn: "Dark Matter Gem" },
+      kosma: { id: "100710006", name: "Spirit Blossom Gem (Astral)", shortZh: "星界狐狸宝石", shortEn: "Astral Gem" },
+    };
+    const makeEvoItemLink = (itemId, label, titleText) => {
+      const icon = itemImg(itemId);
+      return el("a", {
+        class: "evo-item-link",
+        href: `item.html?id=${encodeURIComponent(itemId)}`,
+        title: titleText || label,
+      }, [
+        icon ? el("img", { class: "evo-item-icon", src: icon, alt: "", width: "16", height: "16", loading: "lazy" }) : null,
+        document.createTextNode(label),
+      ]);
+    };
+    const jumpToEvoTab = () => {
+      showZTab("evolution", true);
+      const tabsEl = document.getElementById("zeedex-tabs");
+      if (tabsEl) tabsEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+    function buildZeeEvoStrip(z) {
+      const items = [];
+      const elemName = isZh ? (ELEM_ZH[z.element] || z.element) : z.element;
+      let isSpecial = false;
+      if (LAPSA_GEMS[z.id]) {
+        isSpecial = true;
+        const g = LAPSA_GEMS[z.id];
+        items.push(
+          el("span", { class: "evo-pill", text: isZh ? "PEAK 宝箱 · 0 Gold 免献祭" : "PEAK Chest · 0 Gold" }),
+          makeEvoItemLink(g.id, isZh ? g.shortZh : g.shortEn, g.name),
+          makeEvoItemLink("100910000", isZh ? "Mr. Block 盲盒" : "Mr. Block Chest", "Mr.Block’s Chest of Wondrous Oddities"),
+        );
+      } else if (z.id === "moku") {
+        isSpecial = true;
+        items.push(
+          makeEvoItemLink("101120010", isZh ? "Moku Egg" : "Moku Egg", "Moku Egg (Mulcher 1.00%)"),
+          el("span", { class: "evo-pill", text: isZh ? "任意 2× 草系 Lv.50 + 150k Gold" : "Any 2× Grass Lv.50 + 150k Gold" }),
+        );
+      } else if (z.id === "rako") {
+        isSpecial = true;
+        items.push(
+          el("span", { class: "evo-pill", text: isZh ? "WAKATLAN Coyote · 主线送 1 只，另凑 2× 暗物质 Lv.50 + 150k Gold" : "Coyote · 1 free from quest + 2× Dark Matter Lv.50 + 150k Gold" }),
+        );
+      } else if (z.id === "curve-llama") {
+        isSpecial = true;
+        items.push(
+          el("span", { class: "evo-pill", text: isZh ? "链下 420 CRV（Curly Fries）" : "Off-chain 420 CRV (Curly Fries)" }),
+        );
+      } else if (z.evo2 && z.evo2 !== z.name) {
+        items.push(
+          el("span", { class: "evo-pill", text: isZh ? `WAKATLAN Coyote · 2× ${elemName} Lv.50 + 150k Gold` : `Coyote · 2× ${elemName} Lv.50 + 150k Gold` }),
+        );
+      } else {
+        items.push(
+          el("span", { class: "evo-pill is-none", text: isZh ? "单阶形态 · 暂无常规进化路径" : "Single-stage · no standard evolution" }),
+        );
+      }
+      return el("div", { class: `zee-evo-strip${isSpecial ? " is-special" : ""}` }, [
+        el("span", { class: "zee-perk-lbl", text: isZh ? "进化" : "Evolve" }),
+        ...items,
+        el("button", {
+          type: "button",
+          class: "evo-guide-link",
+          text: isZh ? "攻略 →" : "Guide →",
+          onclick: jumpToEvoTab,
+        }),
+      ]);
+    }
+
     function buildZeePerkStrip(z, level) {
       const fp = z.follower_perks;
       if (!fp) return null;
@@ -690,6 +776,7 @@
               }),
             ]),
             buildZeePerkStrip(z, curLv),
+            buildZeeEvoStrip(z),
             hasStats(stats)
               ? el("div", { class: "zee-lv-bar" }, [
                   el("div", { class: "zee-lv-head" }, [
@@ -1976,8 +2063,8 @@
             document.createTextNode(
               s === 50 && t === 51
                 ? isZh
-                  ? "✨ Lv.50 → Lv.51 为进化节点，无法通过常规地牢 XP 升级：需在 NPC 处完成进化（常规 Zee 需主体 Lv.50 + 2 只 Lv.50 同类 + 150,000 Gold）直接跃升至 Lv.51。"
-                  : "✨ Lv.50 → Lv.51 is an Evolution step—not dungeon XP! Evolve at the NPC (standard Zees need Lv.50 main + 2× Lv.50 duplicates + 150,000 Gold) to advance to Lv.51. "
+                  ? "✨ Lv.50 → Lv.51 为进化节点，无法通过常规地牢 XP 升级：需在 NPC 处完成进化（常规 Zee 需主体 Lv.50 + 2 只 Lv.50 同属性 + 150,000 Gold）直接跃升至 Lv.51。"
+                  : "✨ Lv.50 → Lv.51 is an Evolution step—not dungeon XP! Evolve at the NPC (standard Zees need Lv.50 main + 2× Lv.50 same-element Zees + 150,000 Gold) to advance to Lv.51. "
                 : isZh
                   ? "✨ 本区间跨越 Lv.50 → Lv.51 进化节点：该级需在 NPC 处进化升级，已从上方刷本 XP 与场次中排除（不含进化材料成本）。"
                   : "✨ This range crosses the Lv.50 → Lv.51 Evolution step, which is excluded from dungeon XP & runs above (evolution cost is separate). "
