@@ -705,8 +705,6 @@ _LIVE_ITEM_TYPE_OVERRIDES: dict[str, str] = {
 # Equipment known to carry in-game combat stats not yet recorded in this repo (never fabricate numbers;
 # renders a neutral "stats pending" message instead of falsely claiming zero base stats).
 _STATS_PENDING_IDS: frozenset[str] = frozenset({
-    "103010006",  # Gold Ring
-    "103010007",  # Gold Necklace
     "103070000", "103070001", "103070002",  # Bronze Mask / Top / Pants
     "103070003", "103070004", "103070005",  # Iron Mask / Top / Bottoms
     "103070006", "103070007", "103070008",  # Steel Mask / Top / Bottoms
@@ -868,8 +866,10 @@ _LIVE_ITEM_STATS_OVERRIDES: dict[str, list[dict]] = {
     "100740004": [{"stat": "hp", "unit": "flat", "value": 100}, {"stat": "hp", "unit": "pct", "value": 5}, {"stat": "dmg", "unit": "flat", "value": 16}, {"stat": "dmg", "unit": "pct", "value": 5}],
     # Nina Wach'a (0 base stats)
     "100620000": [],
-    # Decorated Bone, Twisted Gold Ring, Spiral Gold Necklace (live stats omitted from metadata desc)
+    # Decorated Bone, Gold Ring, Gold Necklace, Twisted Gold Ring, Spiral Gold Necklace
     "100730006": [{"stat": "hp", "unit": "flat", "value": 100}, {"stat": "spd", "unit": "flat", "value": 8}],
+    "103010006": [{"stat": "dmg", "unit": "flat", "value": 8}],
+    "103010007": [{"stat": "hp", "unit": "flat", "value": 50}],
     "103010009": [{"stat": "dmg", "unit": "flat", "value": 16}],
     "103010010": [{"stat": "hp", "unit": "flat", "value": 100}],
 }
