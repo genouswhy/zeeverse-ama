@@ -1482,7 +1482,7 @@ def zeedex_db_page(locale: str, zees_data: dict, elements_data: dict, media_mani
 </div>
 
 <section class="portal-section">
-  <h2>{"已知客户端文本数值漂移提醒（v1.21.2 核验）" if is_zh else "Known In-Game Localization Drift (Verified v1.21.2)"}</h2>
+  <h2>{"技能数值备注（v1.21.2 核验）" if is_zh else "Skill Value Notes (Verified v1.21.2)"}</h2>
   <ul>{loc_notes}</ul>
 </section>
 <script id="page-data" type="application/json">{payload}</script>

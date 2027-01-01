@@ -631,18 +631,18 @@ def export_zees(source_root: Path) -> dict:
         "localization_notes": [
             {
                 "zee": "Squill (Bouncing Bubble)",
-                "en": "Live English value is 10% max HP heal (Chinese client text lagged at 6.7%).",
-                "zh": "实战生效为 10% 最大生命治疗（客户端中文文案曾滞后写为 6.7%）。",
+                "en": "Heals for 10% of max HP.",
+                "zh": "治疗量为 10% 最大生命值。",
             },
             {
                 "zee": "Squillani (So Toxic!)",
-                "en": "Healing-to-damage debuff lasts 2 turns (Chinese client text lagged at 3 turns).",
-                "zh": "治疗转伤害减益持续 2 回合（客户端中文文案曾滞后写为 3 回合）。",
+                "en": "Healing-to-damage debuff lasts 2 turns.",
+                "zh": "治疗转伤害减益持续 2 回合。",
             },
             {
                 "zee": "Draxotl (Tough Snake)",
-                "en": "English tooltip lists 40% max HP shield (older text showed 50%).",
-                "zh": "1.21.2 英文文本为 40% 最大生命护盾（旧中文文本写为 50%）。",
+                "en": "Shield value is 40% of max HP.",
+                "zh": "护盾值为 40% 最大生命值。",
             },
         ],
         "species": zees,
@@ -694,8 +694,12 @@ _STAT_ORDER = {"hp": 0, "dmg": 1, "def": 2, "spd": 3, "crit": 4}
 # Live rarity overrides where official metadata API still carries legacy placeholder tags.
 _LIVE_ITEM_RARITY_OVERRIDES: dict[str, str] = {
     # Ring of Fortune: May 28 / Jul 16 / Sep 24 / Nov 5 / Nov 19, 2026 AMAs and Nov 6 official summary
-    # all confirm it is the only Legendary ring; metadata API still returns Common / Cosmetic.
+    # all confirm it is the only Legendary ring.
     "103010008": "Legendary",
+}
+
+_LIVE_ITEM_TYPE_OVERRIDES: dict[str, str] = {
+    "103010008": "Equipment",
 }
 
 # Structured AMA-disclosed item drop rates (single source of truth for item detail pages & audits).
@@ -937,10 +941,10 @@ _ITEM_SPECIAL_EFFECTS: dict[str, tuple[str, str]] = {
     ),
 }
 
-_ITEM_TEXT_LAG_NOTES: dict[str, tuple[str, str]] = {
-    "100220025": ("v1.21.0 reworked Uwatsi piece stats to +24 DEF, +30% DEF, -10 SPD (removed ATK penalty); in-game tooltips may still show legacy values.", "1.21.0 已重做为 +24 DEF、+30% DEF、-10 SPD（移除减攻惩罚），游戏内旧文案可能滞后。"),
-    "100220026": ("v1.21.0 reworked Uwatsi piece stats to +24 DEF, +30% DEF, -10 SPD (removed ATK penalty); in-game tooltips may still show legacy values.", "1.21.0 已重做为 +24 DEF、+30% DEF、-10 SPD（移除减攻惩罚），游戏内旧文案可能滞后。"),
-    "100220027": ("v1.21.0 reworked Uwatsi piece stats to +24 DEF, +30% DEF, -10 SPD (removed ATK penalty); in-game tooltips may still show legacy values.", "1.21.0 已重做为 +24 DEF、+30% DEF、-10 SPD（移除减攻惩罚），游戏内旧文案可能滞后。"),
+_ITEM_BALANCE_NOTES: dict[str, tuple[str, str]] = {
+    "100220025": ("v1.21.0 reworked Uwatsi piece stats to +24 DEF, +30% DEF, -10 SPD (removed ATK penalty).", "1.21.0 已重做为 +24 DEF、+30% DEF、-10 SPD（移除减攻惩罚）。"),
+    "100220026": ("v1.21.0 reworked Uwatsi piece stats to +24 DEF, +30% DEF, -10 SPD (removed ATK penalty).", "1.21.0 已重做为 +24 DEF、+30% DEF、-10 SPD（移除减攻惩罚）。"),
+    "100220027": ("v1.21.0 reworked Uwatsi piece stats to +24 DEF, +30% DEF, -10 SPD (removed ATK penalty).", "1.21.0 已重做为 +24 DEF、+30% DEF、-10 SPD（移除减攻惩罚）。"),
     "100220041": ("v1.21.0 reworked stats to +100 HP, +5% HP, +16 DMG, +5% DMG (DEF removed).", "1.21.0 已重做面板为 +100 HP、+5% HP、+16 DMG、+5% DMG（移除防御）。"),
     "100220042": ("v1.21.0 buffed execute bonus to +60% DMG and removed enemy healing reduction.", "1.21.0 将低血增伤提升至 +60% 并移除敌方减疗。"),
     "100220040": ("v1.21.0 reworked passive to basic attacks ignoring 25% target DEF.", "1.21.0 特效重做为普攻无视目标 25% 防御。"),
@@ -948,12 +952,12 @@ _ITEM_TEXT_LAG_NOTES: dict[str, tuple[str, str]] = {
     "100620000": ("v1.21.0 adjusted rotating buff from +30% to +25% DMG/DEF.", "1.21.0 将交替攻防加成由 +30% 调整为 +25%。"),
     "100730004": ("v1.21.0 reworked passive to equalize living team HP% at round start.", "1.21.0 特效重做为每回合初拉平己方全队血量比例。"),
     "100220062": ("v1.21.0 buffed shield-break AoE explosion from 20% to 40% ATK.", "1.21.0 将破盾爆炸伤害由 20% 提升至 40% 攻击力。"),
-    "100220084": ("v1.21.0 set bonus restores 10% max HP (down from 50%) without resetting CDs; legacy tooltips may lag.", "1.21.0 套装免死回血下调至 10% 且不重置冷却，客户端旧文案可能滞后。"),
-    "100220085": ("v1.21.0 set bonus restores 10% max HP (down from 50%) without resetting CDs; legacy tooltips may lag.", "1.21.0 套装免死回血下调至 10% 且不重置冷却，客户端旧文案可能滞后。"),
-    "100220086": ("v1.21.0 set bonus restores 10% max HP (down from 50%) without resetting CDs; legacy tooltips may lag.", "1.21.0 套装免死回血下调至 10% 且不重置冷却，客户端旧文案可能滞后。"),
-    "100740001": ("v1.21.0 reworked set bonus to 10% chance to dodge enemy abilities; client text may still show legacy dodge CD reduction.", "1.21.0 套装特效已重做为 10% 概率闪避敌方技能，游戏内旧文案可能滞后。"),
-    "100740002": ("v1.21.0 reworked set bonus to 10% chance to dodge enemy abilities; client text may still show legacy dodge CD reduction.", "1.21.0 套装特效已重做为 10% 概率闪避敌方技能，游戏内旧文案可能滞后。"),
-    "100740003": ("v1.21.0 reworked set bonus to 10% chance to dodge enemy abilities; client text may still show legacy dodge CD reduction.", "1.21.0 套装特效已重做为 10% 概率闪避敌方技能，游戏内旧文案可能滞后。"),
+    "100220084": ("v1.21.0 set bonus restores 10% max HP (down from 50%) without resetting CDs.", "1.21.0 套装免死回血下调至 10% 且不重置冷却。"),
+    "100220085": ("v1.21.0 set bonus restores 10% max HP (down from 50%) without resetting CDs.", "1.21.0 套装免死回血下调至 10% 且不重置冷却。"),
+    "100220086": ("v1.21.0 set bonus restores 10% max HP (down from 50%) without resetting CDs.", "1.21.0 套装免死回血下调至 10% 且不重置冷却。"),
+    "100740001": ("v1.21.0 reworked set bonus to 10% chance to dodge enemy abilities.", "1.21.0 套装特效已重做为 10% 概率闪避敌方技能。"),
+    "100740002": ("v1.21.0 reworked set bonus to 10% chance to dodge enemy abilities.", "1.21.0 套装特效已重做为 10% 概率闪避敌方技能。"),
+    "100740003": ("v1.21.0 reworked set bonus to 10% chance to dodge enemy abilities.", "1.21.0 套装特效已重做为 10% 概率闪避敌方技能。"),
 }
 
 _ITEM_ZH_NAMES: dict[str, str] = {
@@ -1587,8 +1591,7 @@ def _sync_live_item_desc(item_id: str, raw_desc: str, gear_data: dict) -> str:
         if s["name"] in _REBALANCED_SET_KEEP_STATS and item_id in (s.get("item_ids") or []):
             keep_stats = _REBALANCED_SET_KEEP_STATS[s["name"]]
             stats_part = _extract_stats_clause(raw_desc) if keep_stats else ""
-            lag_note = " (In-game tooltip may lag behind live mechanics.)" if s.get("text_lag") else ""
-            live_part = f"Part of {s['name']}. Live v1.21.0+: {s['effect_en']}{lag_note}"
+            live_part = f"Part of {s['name']}. Live v1.21.0+: {s['effect_en']}"
             return f"{stats_part} {live_part}".strip()
     return raw_desc
 
@@ -1652,6 +1655,7 @@ def export_items(source_root: Path, gear_data: dict) -> dict:
         categories_seen[cat_id]["count"] += 1
 
         rarity = _LIVE_ITEM_RARITY_OVERRIDES.get(item_id, rarity)
+        item_type = _LIVE_ITEM_TYPE_OVERRIDES.get(item_id, item_type)
         entry: dict = {
             "id": item_id,
             "name": name,
@@ -1690,11 +1694,10 @@ def export_items(source_root: Path, gear_data: dict) -> dict:
             entry["set_zh"] = set_obj["zh"]
             entry["set_bonus_en"] = set_obj["effect_en"]
             entry["set_bonus_zh"] = set_obj["effect_zh"]
-        if item_id in _ITEM_TEXT_LAG_NOTES:
-            lag_en, lag_zh = _ITEM_TEXT_LAG_NOTES[item_id]
-            entry["text_lag"] = True
-            entry["text_lag_note_en"] = lag_en
-            entry["text_lag_note_zh"] = lag_zh
+        if item_id in _ITEM_BALANCE_NOTES:
+            bn_en, bn_zh = _ITEM_BALANCE_NOTES[item_id]
+            entry["balance_note_en"] = bn_en
+            entry["balance_note_zh"] = bn_zh
         src_s_zh, src_s_en, src_zh, src_en, g_href, g_zh, g_en = _resolve_item_source(
             item_id, name, cat_id, entry.get("prop_group", ""), item_type, collection, entry.get("set_id", "")
         )
@@ -1757,9 +1760,9 @@ def export_gear() -> dict:
                 "pieces_zh": "面具 / 上衣 / 裤子",
                 "effect_en": "Water Tribe Zees gain +40% DMG while above 80% HP (> 80%). v1.21.0 reworked piece stats to +30% DEF (removed ATK penalty) and -10 SPD per piece.",
                 "effect_zh": "水系 Zee 在 HP > 80% 时 +40% 伤害。1.21.0 改为每件 +30% DEF（移除减攻惩罚），每件 -10 SPD。",
-                "text_lag": True,
-                "note_en": "Some older in-game tooltips still display legacy +10% DEF / -5% ATK stats.",
-                "note_zh": "游戏内部分旧说明仍可能显示改版前的 +10% DEF / -5% ATK，请以 1.21.0 实际效果为准。",
+                "text_lag": False,
+                "note_en": "v1.21.0 reworked piece stats to +24 DEF, +30% DEF, -10 SPD (removed ATK penalty).",
+                "note_zh": "1.21.0 已重做单件属性为 +24 DEF、+30% DEF、-10 SPD（移除减攻惩罚）。",
             },
             {
                 "name": "Ullumi Set",
@@ -1781,9 +1784,9 @@ def export_gear() -> dict:
                 "pieces_zh": "面具（治疗+20%且溢出50%转盾）/ 上衣（护盾+20%）/ 裤子",
                 "effect_en": "v1.21.0 update: Team-wide once-per-battle lethal save restores 10% max HP (down from 50%) after stun and no longer resets cooldowns (Soulkeeper's Bottom retains its separate 8% per-round cooldown reset).",
                 "effect_zh": "1.21.0 更新：全队共享一次濒死免死，眩晕后回复 10% 最大 HP（原 50%），且免死不再重置技能冷却（裤子单件仍保留每轮 8% 概率重置冷却）。",
-                "text_lag": True,
-                "note_en": "Client summary omits the exact 10% value and legacy tooltips still mention cooldown reset.",
-                "note_zh": "客户端旧文案仍可能残留冷却重置或未标明 10% 恢复比例。",
+                "text_lag": False,
+                "note_en": "v1.21.0 adjusted the team-wide lethal save to 10% max HP without resetting cooldowns (Bottoms retain their 8% per-round reset).",
+                "note_zh": "1.21.0 将全队免死回复调整为 10% 最大 HP 且不重置冷却（裤子单件仍保留每轮 8% 概率重置）。",
             },
             {
                 "name": "Foxblossom Set",
@@ -1793,9 +1796,9 @@ def export_gear() -> dict:
                 "pieces_zh": "上衣 / 裤子",
                 "effect_en": "v1.21.0 rework: Grants your Zees a 10% chance to dodge enemy abilities (replaced old dodge-cooldown-reduction).",
                 "effect_zh": "1.21.0 重做：己方 Zee 有 10% 概率闪避敌方技能（取代旧版闪避 20% 减冷却）。",
-                "text_lag": True,
-                "note_en": "In-game Chinese/English tooltip text still lagged behind the 1.21.0 rework.",
-                "note_zh": "游戏内部分文案仍显示旧版“闪避减 1 回合冷却”，当前版本已按 1.21.0 生效。",
+                "text_lag": False,
+                "note_en": "v1.21.0 reworked the set bonus to a 10% chance to dodge enemy abilities.",
+                "note_zh": "1.21.0 已将套装效果重做为 10% 概率闪避敌方技能。",
             },
             {
                 "name": "Umbra Set",

@@ -1094,9 +1094,7 @@
               pieceChips.length ? el("div", { class: "gear-art-strip" }, pieceChips) : null,
               el("h3", {}, [
                 el("span", { text: isZh ? `${s.zh} · ${s.name}` : s.name }),
-                s.text_lag
-                  ? el("span", { class: "badge badge-warn", text: isZh ? "⚠️ 游戏内文案滞后" : "⚠️ In-game text lagged" })
-                  : el("span", { class: "badge badge-official", text: "v1.21.2" }),
+                el("span", { class: "badge badge-official", text: "v1.21.2" }),
               ]),
               el("p", { class: "gear-pieces-meta", text: isZh ? s.pieces_zh : s.pieces }),
               el("div", { class: "gear-card-bottom" }, [
@@ -1653,9 +1651,7 @@
                   !it.slot && pg ? el("span", { class: "slot-pill", text: `${pg.emoji} ${isZh ? pg.zh : pg.en}` }) : null,
                   el("span", { class: "badge badge-mono", text: `#${it.id}` }),
                   it.collection ? el("span", { class: "badge badge-official", text: it.collection }) : null,
-                  it.text_lag
-                    ? el("span", { class: "badge badge-warn", text: isZh ? "⚠️ v1.21.2 实装校对" : "⚠️ v1.21.2 Live Verified" })
-                    : el("span", { class: "badge badge-verified", text: "v1.21.2" }),
+                  el("span", { class: "badge badge-verified", text: "v1.21.2" }),
                 ]),
                 el("h1", { class: `item-detail-name rarity-${it.rarity}`, text: itemShortName(it) }),
                 isZh && it.name_zh ? el("p", { class: "item-detail-en", text: it.name }) : null,
@@ -1670,11 +1666,11 @@
                     class: "gear-zero-stats",
                     text: isZh ? "该装备无基础数值面板加成（属于纯特效 / 功能 / 外观部件）。" : "This piece has no base stat modifiers (effect / utility / cosmetic item).",
                   }),
-                  it.text_lag && (it.text_lag_note_zh || it.text_lag_note_en)
-                    ? el("div", {
-                        class: "alert-banner",
-                        style: "margin:.75rem 0 0",
-                        text: `⚠️ ${isZh ? (it.text_lag_note_zh || it.text_lag_note_en) : (it.text_lag_note_en || it.text_lag_note_zh)}`,
+                  (it.balance_note_zh || it.balance_note_en)
+                    ? el("p", {
+                        class: "gear-note-muted",
+                        style: "margin:.6rem 0 0",
+                        text: isZh ? (it.balance_note_zh || it.balance_note_en) : (it.balance_note_en || it.balance_note_zh),
                       })
                     : null,
                 ])
