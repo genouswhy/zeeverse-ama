@@ -74,6 +74,22 @@ FORBIDDEN_PUBLIC_TERMS = (
     "cave_3",
     "cave_4",
     "cave_5",
+    "双账号",
+    "实机录屏",
+    "账号日志",
+    "[daily-rewards]",
+    "account claim logs",
+    "gameplay capture",
+    "live capture",
+    "A/B 实测",
+    "A/B testing",
+    "实测反推",
+    "据历史战斗日志",
+    "from battle logs",
+    "Battle logs confirm",
+    "logged drops",
+    "次全为 Boss 层",
+    "HP 锚点",
 )
 
 COPY = {
@@ -369,7 +385,7 @@ def html_page(
             "keys": {"sim", "xp"},
             "items": [
                 ("sim", words["nav_sim"], "3v3/5v5、单刷世界 BOSS 与伤害试算" if is_zh else "3v3/5v5, Solo World Boss & damage calc", root + loc + "tools/battle-simulator.html"),
-                ("xp", words["nav_xp"], "Lv.1–99 经验、场次与回体测算" if is_zh else "Lv.1–99 runs & energy calculator", root + loc + "tools/xp-calculator.html"),
+                ("xp", words["nav_xp"], "宠物 Zee 与全 11 项生活技能 Lv.1–99 升级测算" if is_zh else "Zee & all 11 life skills Lv.1–99 XP calculator", root + loc + "tools/xp-calculator.html"),
             ],
         },
         {"kind": "link", "key": "ama", "label": words["nav_ama"], "href": root + loc + "ama/index.html"},
@@ -1195,9 +1211,9 @@ def portal_home_page(locale: str, guides: list[dict], latest_ama: tuple, ama_cou
         ("items", f"装备与 {items_count} 物品原画库" if is_zh else f"Gear & {items_count} Items Art DB",
          f"9 套套装效果、1.21 核心武器与全部 {items_count} 官方物品均配实机原画图标。" if is_zh else f"9 official sets, v1.21 weapons & all {items_count} official items with real artwork.",
          f"9 Sets · {items_count} Art Icons", f"{root}{loc}db/items.html"),
-        ("xp", "升级与体力计算器" if is_zh else "XP & Energy Calculator",
-         "支持 Lv.1–99 自由测算，自动识别 Lv.50→51 进化节点并提示升级溢出清空。" if is_zh else "Lv.1–99 XP, runs & regen days with automatic Lv.50→51 Evolution step handling.",
-         "Lv.1–99 · Evo Aware", f"{root}{loc}tools/xp-calculator.html"),
+        ("xp", "升级与生活技能计算器" if is_zh else "Zee & Life Skills XP Calculator",
+         "支持宠物 Zee 与全 11 项生活技能 Lv.1–99 自由测算，自动识别 Lv.50→51 进化节点与生活技能动作次数。" if is_zh else "Lv.1–99 XP, runs, regen days & life-skill action counts across Zees and all 11 skills.",
+         "Zee · 11 Skills · Lv.1–99", f"{root}{loc}tools/xp-calculator.html"),
         ("sim", "3v3 / 5v5 / 单刷世界 BOSS 模拟器" if is_zh else "3v3 / 5v5 / Solo World Boss Simulator",
          "自选 7 槽装备、4 词条与 3v3/5v5 或 1–5 宠车轮战单刷 Mulcher，含伤害公式试算、批量推演与逐手战报。" if is_zh else "Pick 7-slot gear, 4-trait power-ups & 3v3/5v5 or 1–5 Zee Solo Mulcher relay with damage calculator, batch runs & turn logs.",
          "3v3 / 5v5 / Mulcher · Replay", f"{root}{loc}tools/battle-simulator.html"),
@@ -1713,12 +1729,21 @@ def xp_calculator_page(locale: str, xp_data: dict) -> str:
         f'<option value="{escape(d["id"])}">{escape(d["zh"] if is_zh else d["en"])}</option>'
         for d in xp_data["dungeons"]
     )
+    ls_actions = (xp_data.get("living_skills") or {}).get("skill_actions") or []
+    action_opts = "".join(
+        f'<option value="{escape(a["id"])}">{escape(a["zh"] if is_zh else a["en"])}</option>'
+        for a in ls_actions
+    )
     return f"""<main class="wrap tool-page" id="main">
 <section class="hero">
-  <div class="hero-top"><p class="kicker">Zeeverse · {"练级计算器" if is_zh else "Leveling Calculator"}</p>
+  <div class="hero-top"><p class="kicker">Zeeverse · {"升级经验计算器" if is_zh else "XP Calculator"}</p>
   <span class="patch-pill">v{CURRENT_PATCH}</span></div>
-  <h1>{"Zee 升级经验、场次与体力计算器" if is_zh else "Zee Leveling XP & Energy Calculator"}</h1>
-  <p class="intro">{"按目标等级与所刷地牢测算单只 Zee 所需经验、场次、自然回体天数与预计耗时（队友不平分经验，上场存活均拿全额）。" if is_zh else "Calculate XP, runs, Energy, regen days, and time for any target level and dungeon (XP is never split across surviving teammates)."}</p>
+  <h1>{"Zee 与生活技能升级经验计算器" if is_zh else "Zee & Life Skills XP Calculator"}</h1>
+  <p class="intro">{"一站式测算宠物 Zee 副本练级场次/体力，以及钓鱼、锻造、采矿、伐木等全部 11 项生活技能 Lv.1–99 所需经验与操作次数。" if is_zh else "Calculate dungeon runs & Energy for Zees, or exact XP & action counts across all 11 life skills from Lv.1 to Lv.99."}</p>
+  <div class="report-tabs" role="tablist" aria-label="{"计算器模式" if is_zh else "Calculator mode"}">
+    <button type="button" role="tab" id="xp-tab-zee" aria-selected="true" data-xp-tab="zee">{"🐾 宠物 Zee 升级" if is_zh else "🐾 Zee Leveling"}</button>
+    <button type="button" role="tab" id="xp-tab-skills" aria-selected="false" data-xp-tab="skills">{"🎣 生活技能升级（全 11 项）" if is_zh else "🎣 Life Skills (All 11)"}</button>
+  </div>
 </section>
 
 <div id="xp-calc-app" class="calc-layout">
@@ -1739,7 +1764,7 @@ def xp_calculator_page(locale: str, xp_data: dict) -> str:
       <input id="xp-rank" type="range" min="0" max="100" step="10" value="0">
     </div>
     <div class="alert-banner info" style="margin-bottom:.7rem">
-      {"📊 所有地牢默认按 0 阶无加成基础 XP 测算（例如 The Wicker 14F 基础 590 XP；II 阶 +20% 实测 708；IX 阶 Jade +90% 实测 1,120；单怪逐个取整可能存在 ±1–2 XP 浮动）。" if is_zh else "📊 All dungeon numbers use Rank 0 (0% bonus) Base XP (e.g., The Wicker F14 = 590 base; II Bone +20% = 708; IX Jade +90% = 1,120; per-monster rounding adds ±1–2 XP variance)."}
+      {"📊 所有地牢默认按 0 阶无加成基础 XP 测算（例如 The Wicker 14F 基础 590 XP；II 阶 +20% 约 708；IX 阶 Jade +90% 约 1,120；单怪逐个取整可能存在 ±1–2 XP 浮动）。" if is_zh else "📊 All dungeon numbers use Rank 0 (0% bonus) Base XP (e.g., The Wicker F14 = 590 base; II Bone +20% ≈ 708; IX Jade +90% ≈ 1,120; per-monster rounding adds ±1–2 XP variance)."}
     </div>
     <div class="alert-banner" style="margin-bottom:0">
       {"⚠️ 升级会直接把溢出经验清零！请每升一级立刻点升级，切勿囤积大量 XP。" if is_zh else "⚠️ Leveling up resets overflow XP to 0! Upgrade immediately at each level threshold."}
@@ -1764,6 +1789,56 @@ def xp_calculator_page(locale: str, xp_data: dict) -> str:
             <th style="text-align:right">{"溢出清空" if is_zh else "Overflow"}</th>
           </tr></thead>
           <tbody id="xp-breakdown-body"></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+</div>
+
+<div id="skill-calc-app" class="calc-layout" hidden>
+  <section class="calc-panel">
+    <div class="preset-row">
+      <button type="button" class="pill-btn" data-skill-preset="1-30">Lv.1 → 30</button>
+      <button type="button" class="pill-btn" data-skill-preset="1-50">Lv.1 → 50</button>
+      <button type="button" class="pill-btn" data-skill-preset="50-99">Lv.50 → 99</button>
+      <button type="button" class="pill-btn" data-skill-preset="1-99">Lv.1 → 99</button>
+    </div>
+    <div class="field-row">
+      <div class="field"><label for="sk-start">{"当前等级" if is_zh else "Current Lv"}</label><input id="sk-start" type="number" min="1" max="99" step="1" value="1"></div>
+      <div class="field"><label for="sk-end">{"目标等级" if is_zh else "Target Lv"}</label><input id="sk-end" type="number" min="1" max="99" step="1" value="50"></div>
+    </div>
+    <div class="field">
+      <label for="sk-cur-xp"><span>{"当前级已有经验（选填，对照技能条分子）" if is_zh else "Current XP in Level (optional)"}</span><strong id="sk-cur-cap"></strong></label>
+      <input id="sk-cur-xp" type="number" min="0" step="1" value="0">
+    </div>
+    <div class="field"><label for="sk-action">{"选择生活技能动作" if is_zh else "Skill Action Preset"}</label><select id="sk-action">{action_opts}</select></div>
+    <div class="field">
+      <label for="sk-xp-per">{"单次动作基础 XP（可自由修改）" if is_zh else "Base XP per Action (editable)"}</label>
+      <input id="sk-xp-per" type="number" min="1" step="1" value="72">
+    </div>
+    <label class="check-field"><input id="sk-potion" type="checkbox"><span>{"使用采集经验药水 (+30% XP · 钓/伐/矿生效)" if is_zh else "Gathering XP Potion (+30% XP · Fish/WC/Mine)"}</span></label>
+    <div class="alert-banner info" style="margin-bottom:0">
+      {"🎣 全部 11 项生活技能（Shamanism / Crafting / Mining / Soulcrafting / Firemaking / Woodcutting / Herbalism / Farming / Taming / Cooking / Fishing）共用同一曲线，每 7 级翻一倍，Lv.1 → 99 累计 10,557,506 XP。" if is_zh else "🎣 All 11 skills (Shamanism, Crafting, Mining, Soulcrafting, Firemaking, Woodcutting, Herbalism, Farming, Taming, Cooking, Fishing) share one curve: XP doubles every 7 levels, totaling 10,557,506 XP for Lv.1 → 99."}
+    </div>
+  </section>
+
+  <section class="calc-output">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.85rem;flex-wrap:wrap">
+      <h2 style="margin:0;font-size:1.1rem">{"生活技能测算结果" if is_zh else "Skill XP Budget"}</h2>
+    </div>
+    <div id="sk-validation" class="alert-banner" role="alert" style="margin-top:0" hidden></div>
+    <div id="sk-kpis" class="kpi-grid"></div>
+    <details open>
+      <summary style="cursor:pointer;font-weight:700;color:var(--green)">{"展开 / 收起逐级经验与次数明细表" if is_zh else "Toggle level-by-level XP & action table"}</summary>
+      <div class="table-scroll" style="margin-top:.7rem">
+        <table>
+          <thead><tr>
+            <th>{"等级" if is_zh else "Level"}</th>
+            <th style="text-align:right">{"本级所需 XP" if is_zh else "Step XP"}</th>
+            <th style="text-align:right">{"区间累计 XP" if is_zh else "Range Cumul."}</th>
+            <th style="text-align:right">{"所需次数" if is_zh else "Actions"}</th>
+          </tr></thead>
+          <tbody id="sk-breakdown-body"></tbody>
         </table>
       </div>
     </details>
@@ -2788,6 +2863,15 @@ def build_global_search_index(datasets: dict, guides: dict, quest_guides: dict, 
             ]),
         })
 
+    db_entries.append({
+        "title_en": "Life Skills XP Calculator (All 11 Skills, Lv.1–99)",
+        "title_zh": "生活技能升级经验计算器（锻造、钓鱼等全 11 项 Lv.1–99）",
+        "sub_en": "Calculate exact Lv.1–99 XP and action counts for Fishing, Crafting, Mining, Woodcutting, Farming, Herbalism, Cooking, Firemaking, Soulcrafting, Shamanism & Taming.",
+        "sub_zh": "一键计算钓鱼、锻造、采矿、伐木、烹饪、生火、农耕、草药、制魂、萨满术与驯服 Lv.1–99 所需经验、操作次数与逐级明细。",
+        "badge": "Tool",
+        "path": "tools/xp-calculator.html#skills",
+        "search": "life skills living skills xp calculator level 99 fishing crafting smithing mining woodcutting cooking firemaking farming herbalism soulcrafting shamanism taming 生活技能 升级经验 计算器 锻造 钓鱼 采矿 伐木 烹饪 生火 农耕 草药 制魂 驯服 萨满术",
+    })
     db_entries.append({
         "title_en": "3v3 / 5v5 / Solo World Boss Simulator (Panels, Formula Calc & Replay)",
         "title_zh": "3v3 / 5v5 / 单刷世界 BOSS 战斗模拟器（面板、公式试算与战报）",

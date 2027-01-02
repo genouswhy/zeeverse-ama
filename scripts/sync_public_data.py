@@ -845,12 +845,12 @@ _MULCHER_SHARED_SOURCES: dict[str, tuple[str, str, str, str, str]] = {
     "101710029": ("种植 / 暗影掉落 / Mulcher 6.12%", "Farming / Umbra / Mulcher 6.12%", "通过 Farming 农田种植收获，或从 5v5 暗影地牢（Stronghold of Umbra，实测 ×2–6，Boss 与普通层均有）、世界 Boss Mulcher（6.12%）及 GEX 市场获取；官方 Sirel 每日礼物奖池亦含种子。", "Harvested via Farming, dropped by 5v5 Stronghold of Umbra (observed ×2–6, Boss & normal floors) or World Boss Mulcher (6.12%), or traded on GEX. Sirel's Daily Gifts pool also includes Seeds.", "6.12%"),
     "101710030": ("种植 / Mulcher 0.88%", "Farming / Mulcher 0.88%", "通过 Farming 农田种植收获，或击败世界 Boss Mulcher（0.88%）及 GEX 市场获取；官方 Sirel 每日礼物奖池亦含种子。", "Harvested via Farming, dropped by World Boss Mulcher (0.88%), or traded on GEX. Sirel's Daily Gifts pool also includes Seeds.", "0.88%"),
     "101710002": ("炼制 / Mulcher 11.20%", "Herbalism / Mulcher 11.20%", "将空瓶拖至任意水域装水制作，或击败世界 Boss Mulcher（11.20%，×1–2）及 GEX 市场获取。", "Filled from Empty Vial at any water source, dropped by World Boss Mulcher (11.20%, ×1–2), or bought on GEX.", "11.20%"),
-    "101710009": ("暗影 Boss 层 / Mulcher 11.20%", "Umbra Boss / Mulcher 11.20%", "实测可从 5v5 暗影地牢（Stronghold of Umbra）Boss 层（18–30F 中 21/24/27F 实测 ×1–4，23 次全为 Boss 层）、世界 Boss Mulcher（11.20%）或 GEX 市场获取。", "Confirmed dropping from 5v5 Stronghold of Umbra Boss floors (observed ×1–4 on 21/24/27F; all 23 logged drops were Boss floors), World Boss Mulcher (11.20%), or GEX.", "11.20%"),
+    "101710009": ("暗影 Boss 层 / Mulcher 11.20%", "Umbra Boss / Mulcher 11.20%", "实测可从 5v5 暗影地牢（Stronghold of Umbra）Boss 层（18–30F 中 21/24/27F 常见 ×1–4，仅 Boss 层掉落）、世界 Boss Mulcher（11.20%）或 GEX 市场获取。", "Confirmed dropping from 5v5 Stronghold of Umbra Boss floors (×1–4 on 21/24/27F, Boss floors only), World Boss Mulcher (11.20%), or GEX.", "11.20%"),
     "101710007": ("野外 / 副本 / Mulcher 11.20%", "Wild / Dungeon / Mulcher 11.20%", "击败野外 Zee、通关副本，或击败世界 Boss Mulcher（11.20%）概率掉落，多用于草药学炼药副料或任务提交。", "Dropped by wild Zees, dungeons, or World Boss Mulcher (11.20%); used in Herbalism brewing and quests.", "11.20%"),
     "101710033": ("野外 / 副本 / Mulcher 11.20%", "Wild / Dungeon / Mulcher 11.20%", "官方目录中与 #101710007 同名的 Stray Teeth 条目；可通过野外 Zee、副本或世界 Boss Mulcher（11.20%）掉落。", "Catalog entry sharing the name Stray Teeth with #101710007; dropped by wild Zees, dungeons, or World Boss Mulcher (11.20%).", "11.20%"),
     "101710008": ("野外 / 副本 / Mulcher 11.20%", "Wild / Dungeon / Mulcher 11.20%", "击败野外 Zee、通关副本，或击败世界 Boss Mulcher（11.20%）概率掉落，用于炼制防御药水等副料。", "Dropped by wild Zees, dungeons, or World Boss Mulcher (11.20%); used in Herbalism brewing.", "11.20%"),
     "101710010": ("野外 / 副本 / Mulcher 1.75%", "Wild / Dungeon / Mulcher 1.75%", "击败野外 Zee、通关副本，或击败世界 Boss Mulcher（1.75%）概率掉落，用于炼制力量药水等高阶副料。", "Dropped by wild Zees, dungeons, or World Boss Mulcher (1.75%); used in Potion of Power brewing.", "1.75%"),
-    "101710011": ("野外 / 暗影 Boss 层 / Mulcher 8.75%", "Wild / Umbra Boss / Mulcher 8.75%", "击败野外 Zee、通关 5v5 暗影地牢（Stronghold of Umbra）Boss 层（18/21/24/27F 实测 ×1–3，17 次全为 Boss 层），或击败世界 Boss Mulcher（8.75%）概率掉落，多用于草药学炼药副料。", "Dropped by wild Zees, 5v5 Stronghold of Umbra Boss floors (observed ×1–3 on 18/21/24/27F; all 17 logged drops were Boss floors), or World Boss Mulcher (8.75%); used in Herbalism brewing.", "8.75%"),
+    "101710011": ("野外 / 暗影 Boss 层 / Mulcher 8.75%", "Wild / Umbra Boss / Mulcher 8.75%", "击败野外 Zee、通关 5v5 暗影地牢（Stronghold of Umbra）Boss 层（18/21/24/27F 常见 ×1–3，仅 Boss 层掉落），或击败世界 Boss Mulcher（8.75%）概率掉落，多用于草药学炼药副料。", "Dropped by wild Zees, 5v5 Stronghold of Umbra Boss floors (×1–3 on 18/21/24/27F, Boss floors only), or World Boss Mulcher (8.75%); used in Herbalism brewing.", "8.75%"),
 }
 
 # Live v1.21.2 verified stat overrides where in-game metadata tooltip lags behind or omits live values.
@@ -1202,8 +1202,8 @@ def _resolve_item_source(
     if item_id == "101710017":
         return (
             "草药学炼制 / Sirel 每日礼物 / GEX", "Herbalism / Sirel Gifts / GEX",
-            "实测可从 Sirel 每日礼物（Gift 2/5 实拍 ×1）获取，也可通过草药学 Herbalism 炼制（Sunflare Mix + Frozen Scales）或在 GEX 交易所直接购入。",
-            "Confirmed dropping from Sirel's Daily Gifts (live capture: Gift 2/5 ×1), brewed via Herbalism (Sunflare Mix + Frozen Scales), or bought on GEX.",
+            "可从 Sirel 每日礼物（Gift 2/5 ×1 等）获取，也可通过草药学 Herbalism 炼制（Sunflare Mix + Frozen Scales）或在 GEX 交易所直接购入。",
+            "Drops from Sirel's Daily Gifts (e.g., Gift 2/5 ×1), brewed via Herbalism (Sunflare Mix + Frozen Scales), or bought on GEX.",
             "../guides/daily-rewards.html", "查看每日奖励与 Sirel 礼物指南 →", "Daily Rewards & Sirel Gifts →",
         )
     if item_id in ("101710016", "101710035", "101710018", "101710019", "101710020"):
@@ -1345,8 +1345,8 @@ def _resolve_item_source(
     if item_id == "135200009":
         return (
             "5v5 暗影 Boss 层掉落 (卖 The Hoarder)", "5v5 Umbra Boss Drop (Sell to The Hoarder)",
-            "实测掉落自 5v5 暗影地牢（Stronghold of Umbra）Boss 层（18–30F，41 次全为 Boss 层），前往村庄或野外据点的 NPC The Hoarder 出售换取 Spirit（按萨满收藏家段位享 +10%～+100% 加成）。",
-            "Observed dropping from 5v5 Stronghold of Umbra Boss floors (18–30F; all 41 logged drops were Boss floors); sell to The Hoarder NPC for Spirit (scales +10% to +100% with Shaman Collector Rank).",
+            "实测掉落自 5v5 暗影地牢（Stronghold of Umbra）Boss 层（18–30F，仅 Boss 层掉落），前往村庄或野外据点的 NPC The Hoarder 出售换取 Spirit（按萨满收藏家段位享 +10%～+100% 加成）。",
+            "Observed dropping from 5v5 Stronghold of Umbra Boss floors (18–30F, Boss floors only); sell to The Hoarder NPC for Spirit (scales +10% to +100% with Shaman Collector Rank).",
             "../economy/index.html", "查看商人收购与打金指南 →", "Hoarder & Economy Guide →",
         )
     if item_id in ("133800002", "133800003"):

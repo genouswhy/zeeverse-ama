@@ -52,7 +52,7 @@ summary: 完整梳理 5v5 暗影地牢 Stronghold of Umbra：解锁与一键传�
 | **高阶生活工具矿与锭** | **`Mithril / Adamantite / Oceanite Ore & Ingot`** | 目前同样仅在暗影 Boss 层（3 的整数倍层，关底有暗影萨满）掉落；分别用于制作 **Crafting Lv.30 / Lv.40 / Lv.50** 顶级矿镐与伐木斧 |
 | **传送解锁石板** | **`Tablet of Ritual Site Teleport`** | 解锁萨满 Lv.35 传送法术，永久省去跑图去西北 `RUINS` 的脚力 |
 | **藏宝图** | **`Treasure Map`** | 暗影 Boss 同样概率掉落藏宝图（上限 **1 张**，挖完再刷；开箱 **5%** 概率再出一张，见 [2026-11-05 AMA](ama:2026-11-05)；传奇戒指 `Ring of Fortune` 目标掉率约 **1 / 5,000（0.02%）**，见 [藏宝图点位](tool:treasure-maps)） |
-| **常规补给与炼药材料** | **`Fishing Bait` / `Heist Token` / 种子与副料** | 实测日常稳定产出 **`Fishing Bait`（×10–50）**、**`Heist Token`（×10–50）**、**`Moonbloom Seed`（×2–6）** 与 **`Crimsoncap Spore`（×2–6）**（Boss 与普通层均有）；**`Strange Cake`（×1–4）** 与 **`Tickly Feather`（×1–3）** 实测仅出在 Boss 层（3 的整数倍层） |
+| **常规补给与炼药材料** | **`Fishing Bait` / `Heist Token` / 种子与副料** | 日常稳定产出 **`Fishing Bait`（×10–50）**、**`Heist Token`（×10–50）**、**`Moonbloom Seed`（×2–6）** 与 **`Crimsoncap Spore`（×2–6）**（Boss 与普通层均有）；**`Strange Cake`（×1–4）** 与 **`Tickly Feather`（×1–3）** 实测仅出在 Boss 层（3 的整数倍层） |
 
 ---
 

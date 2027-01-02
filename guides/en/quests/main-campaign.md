@@ -37,7 +37,7 @@ Many returning or new players follow older 2024–2025 guides straight into **Du
 ## Part 1: Finding Your Feet / Back in One Piece {#part-1}
 
 - **Key Unlock**: 1st campaign dungeon — **`The Mountainside` (5 stages in live `v1.21.2`, `Stage 1–5`)**.
-- **Verified `v1.21.2` Walkthrough (2026-12-26 gameplay capture)**:
+- **Part 1 Walkthrough (`v1.21.2`)**:
   1. **Hatchery start**: Light the Hatchery with **Tulek** to hatch **Zoomba** (Fire Lv.1; squad already has Water **Chomp** Lv.1, and TEAM slots 4–5 show `Soul Shard required!`).
   2. **`Finding Your Feet: Gathering`**: Speak to **Ukkob** → pick **`3× Dawnberry`** (triggers `Collect 5 Berries`) → gather **`3× Sunshroom`** near **Berrek** → return to **Ukkob** (compost bin intro). Rewards: **`50 Spirit`, `50 Farming XP`, `×2 Dawnberry`, `Keystone Shard`**.
   3. **`Finding Your Feet: Taming`**: Start with **Coyote** → defeat 3 guarding Zees → open chest (**`500 Spirit`** + 1 item) → `Feed your Zee` → return to **Coyote**. Rewards: **`100 Spirit`, `50 Taming XP`, `Keystone Shard`**.

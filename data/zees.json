@@ -713,7 +713,7 @@
         "spd": null
       },
       "note_en": "Dark Matter striker unlocked through storyline (1 per account; evolving requires 2 extra copies from players). Shadows into AoE burst. Base HP verified (Lv.1=300 / Lv.51=1,892); DMG/DEF/SPD pending.",
-      "note_zh": "暗物质输出，主线每人赠送 1 只（进化同样需要凑齐 3 只，另 2 只须向玩家交易获取）。技能兼具单体致盲与潜影转全体爆发（HP 锚点已核实，攻防速待补全）。",
+      "note_zh": "暗物质输出，主线每人赠送 1 只（进化同样需要凑齐 3 只，另 2 只须向玩家交易获取）。技能兼具单体致盲与潜影转全体爆发（HP 数值已确认，攻防速待补全）。",
       "abilities": [
         "Hex Shot — Single-target strike that inflicts Blind.",
         "Fade Out — Slips into shadow so the next offensive ability hits all enemies."

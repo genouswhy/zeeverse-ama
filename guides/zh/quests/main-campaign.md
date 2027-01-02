@@ -46,7 +46,7 @@ summary: 拆解 Zeeverse 三章主线战役与对应解锁的 5 座主线地牢�
   5. **`Back in One Piece`（修复 Waka 图腾）**：随 **Sirel** 查看 **Waka** 图腾残骸（**Kaya** 现身对话），随后进入 **`The Mountainside`** 打通全 **5 关**（每关耗 `1 Energy`），集齐 **3 块 `Totem Piece`**。完工交回 **Sirel** 奖励：**`150 Taming XP`（可直达 Taming Lv.8）、`×3 Ancient Jug`、`Old Staff`**。
   6. **顺手支线与升级提醒**：同期可把村内零门槛支线 [Crooked, But Standing](quests:crooked-but-standing) 与 [Root of the Problem](quests:root-of-the-problem) 接掉；每升一级记得立刻手动点升级，避免溢出经验清零（详见 [快速升级机制](guide:leveling)）。
 
-### `The Mountainside` 实拍 5 关奖励表（`v1.21.2`）
+### `The Mountainside` 5 关奖励表（`v1.21.2`）
 
 | 关卡 | 卡面等级 / 波次 | Spirit | 关键掉落 | 单宠经验 | 备注 |
 | --- | --- | ---: | --- | ---: | --- |
@@ -105,7 +105,7 @@ summary: 拆解 Zeeverse 三章主线战役与对应解锁的 5 座主线地牢�
 | Part 2 | `The Overgrowth` | 8 | — | 前中期过渡 |
 | Part 2 | `The Well` | 10 | `Cragoth` + `Crog` | 破 80% 分摊蛇头机制教学 |
 | Part 3 | `The Ship` | 12 | `Dredger` | 中期速刷过渡（0 阶基础 ~430 XP / 掉藏宝图） |
-| Part 3 | `The Wicker` | 14 | `Thatch & Thresh` | **全版本综合最优练级与刷资地牢（0 阶基础 590 XP，9 阶实测 1,120）** |
+| Part 3 | `The Wicker` | 14 | `Thatch & Thresh` | **全版本综合最优练级与刷资地牢（0 阶基础 590 XP，9 阶约 1,120）** |
 
 ## 1.21.x 版本变化与防卡关问答
 

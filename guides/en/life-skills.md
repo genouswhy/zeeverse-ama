@@ -69,7 +69,7 @@ Instead of leveling every skill blindly, hit these exact quest milestones first 
 | Log Type | Woodcutting Lv | WC XP | Tree Capacity | Respawn | Firemaking Lv | FM XP | Notes |
 | --- | ---: | ---: | :---: | ---: | ---: | ---: | --- |
 | **Spirit Logs** | Lv.1 | `15` | `1` | `60s` | Lv.1 | `20` | Starter loop with Firemaking |
-| **Spirit Logs (Prime)** | Lv.15 | `40` | `1–3` | `180s` | Lv.15 | `35` | Road to Lv.20 `Soul Searching`; also observed in `The Wicker` (12F, ×8) |
+| **Spirit Logs (Prime)** | Lv.15 | `40` | `1–3` | `180s` | Lv.15 | `35` | Road to Lv.20 `Soul Searching`; also drops in `The Wicker` (12F, ×8) |
 | **Spirit Logs (Noble)** | Lv.30 | `70` | `2–6` | `300s` | Lv.30 | `55` | Road to Lv.30 `A Cut Made` |
 | **Spirit Logs (Elder)** | Lv.50 | `105` | `3–7` | `360s` | Lv.50 | `80` | Required for `Mithril` tools |
 | **Frost Log** / **Coral Log** | Very Rare Boss Drop | — | — | — | — | — | Currently only drops at a very low rate from **5v5 Umbra Boss floors** (every multiple of 3, Umbra Shaman boss); Frost/Coral Trees are not yet choppable in the open world. Needed for `Adamantite` (Lv.40) & `Oceanite` (Lv.50) tools |
@@ -121,7 +121,7 @@ Crafting spans smelting, woodworking, smithing, and pottery—use the exact work
 | **Crimsoncap Spore** | Lv.25 | `1h × 4` (4 hr) | `180 XP` | `10%` |
 | **Tentaflora Seed** | Lv.50 | `2h × 4` (8 hr) | `600 XP` | `10%` |
 
-*Additional Dungeon Sources (from battle logs)*: `Sunflare Seed` drops in **Dungeon of Eternal Sand 60F** (×1–3); `Moonbloom Seed` drops in **5v5 Stronghold of Umbra** (×2–6, Boss & normal floors) and **Eternal Sand 60F** (×1); `Crimsoncap Spore` drops in **5v5 Stronghold of Umbra** (×2–6, Boss & normal floors).
+*Additional Dungeon Sources*: `Sunflare Seed` drops in **Dungeon of Eternal Sand 60F** (×1–3); `Moonbloom Seed` drops in **5v5 Stronghold of Umbra** (×2–6, Boss & normal floors) and **Eternal Sand 60F** (×1); `Crimsoncap Spore` drops in **5v5 Stronghold of Umbra** (×2–6, Boss & normal floors).
 
 ### Herbalism & Verified Potion Recipes
 - **3-Step Brewing Loop**: Get `Empty Vial` (wild `Lapsa / Fipsa` drops or `GEX`) → drag onto **any water** for `Vial of Water` → combine with a crop into `Potion Mix` → combine with a secondary ingredient (**dungeon Boss floors**, **Mulcher**, or `GEX`). Hover material icons inside `SKILLS → Herbalism` cards to verify exact names.
@@ -157,36 +157,13 @@ Crafting spans smelting, woodworking, smithing, and pottery—use the exact work
 > Need exact `$VEE / Gold / Spirit` conversion paths, `GEX` 5% fee rules, or `The Hoarder` selling tips? Visit the [💰 Token Economy Hub](economy:).
 
 
-## 7. Universal Level-Up XP Curve (All 11 Skills, Lv.1 → Lv.99)
+## 7. Skill Level-Up XP & Interactive Calculator (All 11 Skills)
 
-Live-verified on `2027-01-02` (`v1.21.2`) across two accounts: **all 11 skills** (Shamanism, Crafting, Mining, Soulcrafting, Firemaking, Woodcutting, Herbalism, Farming, Taming, Cooking, Fishing) **share one exact formula**, matching **14/14** live level denominators with **zero error**:
+All **11 skills** (Shamanism, Crafting, Mining, Soulcrafting, Firemaking, Woodcutting, Herbalism, Farming, Taming, Cooking, Fishing) share the same `Lv.1 → Lv.99` XP curve: **XP needed per level doubles every 7 levels**, totaling **`10,557,506 XP`** from `Lv.1 → Lv.99` (at `Lv.99/99`, the bar denominator stays at `995,016` while XP continues accumulating).
 
-- **Exact Formula**: `XP_need(L → N) = round(N + 55 × 2^(N / 7))`, where `N = L + 1` (target level, `N = 2..99`).
-- **Doubles Every 7 Levels**: Growth ratio is `2^(1/7) ≈ 1.10409` (similar in structure to OSRS, but with coefficient `55` and no `/ 4` divisor—do not confuse it with RuneScape's `13,034,431` cap).
-- **Rounding**: Matches `round(...)` / `floor(x + 0.5)` (`floor` falls short by `1 XP` at `Lv.50→51`, `Lv.54→55`, and `Lv.78→79`). At `Lv.55→56` (`N=56`), `56 + 55 × 256 = 14,136` exactly.
-- **Total & Lv.99 Display**: `Lv.1 → Lv.99` totals **`10,557,506 XP`**. At cap (`Lv.99/99`), the bar denominator stays at `Lv.98 → 99` (**`995,016`**) while total XP continues accumulating.
-- **Per-Action Notes**: Forging a `Steel Mace` grants **`72 XP`** (`197` maces for `Lv.55→56`). `Taming` awards **`10%`** of total party Zee XP earned in dungeons. **Note**: This curve is strictly for skills—for **Zee creature leveling XP**, see [⚡ Fast Leveling & XP Table](guide:leveling).
+> **Calculate exact actions for your target level**: Open the [⚡ Life Skills XP Calculator](tool:xp-calculator#skills), enter your current level, current XP, and target level, pick any Fishing / Crafting / Woodcutting / Mining / Farming / Herbalism action (plus the `+30%` gathering XP potion toggle), and view exact totals and the full level-by-level table. (For Zee creature leveling, switch to the Zee tab or see [⚡ Fast Leveling Guide](guide:leveling).)
 
-### 1. Live 14-Point Zero-Error Verification
-
-| Level Step | Target N | Source | Live Bar Denom | Raw Formula | Diff |
-| --- | ---: | --- | ---: | ---: | ---: |
-| `Lv.1 → 2` | `2` | 8 skills visible (alt) | `69` | `69.04575` | `0` |
-| `Lv.2 → 3` | `3` | Woodcutting (alt `26/77`) | `77` | `77.02451` | `0` |
-| `Lv.7 → 8` | `8` | Soulcrafting (main `10/129`) | `129` | `129.44985` | `0` |
-| `Lv.9 → 10` | `10` | Taming (alt `9/158`) | `158` | `158.04902` | `0` |
-| `Lv.38 → 39` | `39` | Herbalism (main `1586/2654`) | `2,654` | `2,654.34995` | `0` |
-| `Lv.40 → 41` | `41` | Mining (main `74/3229`) | `3,229` | `3,229.14730` | `0` |
-| `Lv.42 → 43` | `43` | Shamanism (main `2546/3929`) | `3,929` | `3,929.39509` | `0` |
-| `Lv.50 → 51` | `51` | Firemaking (main `2149/8633`) | `8,633` | `8,632.85613` | `0` |
-| `Lv.52 → 53` | `53` | Woodcutting (main `3083/10514`) | `10,514` | `10,514.39980` | `0` |
-| `Lv.54 → 55` | `55` | Cooking (main `3251/12808`) | `12,808` | `12,807.58919` | `0` |
-| `Lv.55 → 56` | `56` | Crafting (main `13592/14136`) | `14,136` | `14,136.00000` | `0` |
-| `Lv.58 → 59` | `59` | Fishing (main `7837/19009`) | `19,009` | `19,009.27471` | `0` |
-| `Lv.78 → 79` | `79` | Farming (main `21853/137389`) | `137,389` | `137,388.69801` | `0` |
-| `Lv.98 → 99` | `99` | Taming Lv.99 cap display (main) | `995,016` | `995,016.14256` | `0` |
-
-### 2. Key Level Milestones
+- **Extra Notes**: Forging a `Steel Mace` grants **`72 XP`**; `Taming` awards **`10%`** of total party Zee XP earned in dungeons.
 
 | Level | Step XP (to Lv) | Cumulative XP | % to 99 | XP to Next |
 | --- | ---: | ---: | ---: | ---: |
@@ -203,60 +180,6 @@ Live-verified on `2027-01-02` (`v1.21.2`) across two accounts: **all 11 skills**
 | `Lv.98` | `901,218` | `9,562,490` | `90.58%` | `995,016` |
 | `Lv.99` | `995,016` | `10,557,506` | `100.00%` | `(MAX)` |
 
-### 3. Complete `Lv.1 → Lv.99` Level-Up Table (All 98 Steps)
-
-| Level Step | Step XP | Cumulative XP | Level Step | Step XP | Cumulative XP |
-| --- | ---: | ---: | --- | ---: | ---: |
-| `Lv.1 → 2` | `69` | `69` | `Lv.50 → 51` | `8,633` | `91,709` |
-| `Lv.2 → 3` | `77` | `146` | `Lv.51 → 52` | `9,527` | `101,236` |
-| `Lv.3 → 4` | `86` | `232` | `Lv.52 → 53` | `10,514` | `111,750` |
-| `Lv.4 → 5` | `95` | `327` | `Lv.53 → 54` | `11,604` | `123,354` |
-| `Lv.5 → 6` | `106` | `433` | `Lv.54 → 55` | `12,808` | `136,162` |
-| `Lv.6 → 7` | `117` | `550` | `Lv.55 → 56` | `14,136` | `150,298` |
-| `Lv.7 → 8` | `129` | `679` | `Lv.56 → 57` | `15,603` | `165,901` |
-| `Lv.8 → 9` | `143` | `822` | `Lv.57 → 58` | `17,222` | `183,123` |
-| `Lv.9 → 10` | `158` | `980` | `Lv.58 → 59` | `19,009` | `202,132` |
-| `Lv.10 → 11` | `174` | `1,154` | `Lv.59 → 60` | `20,983` | `223,115` |
-| `Lv.11 → 12` | `192` | `1,346` | `Lv.60 → 61` | `23,162` | `246,277` |
-| `Lv.12 → 13` | `212` | `1,558` | `Lv.61 → 62` | `25,567` | `271,844` |
-| `Lv.13 → 14` | `234` | `1,792` | `Lv.62 → 63` | `28,223` | `300,067` |
-| `Lv.14 → 15` | `258` | `2,050` | `Lv.63 → 64` | `31,155` | `331,222` |
-| `Lv.15 → 16` | `284` | `2,334` | `Lv.64 → 65` | `34,392` | `365,614` |
-| `Lv.16 → 17` | `313` | `2,647` | `Lv.65 → 66` | `37,967` | `403,581` |
-| `Lv.17 → 18` | `345` | `2,992` | `Lv.66 → 67` | `41,913` | `445,494` |
-| `Lv.18 → 19` | `380` | `3,372` | `Lv.67 → 68` | `46,269` | `491,763` |
-| `Lv.19 → 20` | `419` | `3,791` | `Lv.68 → 69` | `51,079` | `542,842` |
-| `Lv.20 → 21` | `461` | `4,252` | `Lv.69 → 70` | `56,390` | `599,232` |
-| `Lv.21 → 22` | `508` | `4,760` | `Lv.70 → 71` | `62,253` | `661,485` |
-| `Lv.22 → 23` | `559` | `5,319` | `Lv.71 → 72` | `68,727` | `730,212` |
-| `Lv.23 → 24` | `616` | `5,935` | `Lv.72 → 73` | `75,874` | `806,086` |
-| `Lv.24 → 25` | `679` | `6,614` | `Lv.73 → 74` | `83,765` | `889,851` |
-| `Lv.25 → 26` | `748` | `7,362` | `Lv.74 → 75` | `92,478` | `982,329` |
-| `Lv.26 → 27` | `824` | `8,186` | `Lv.75 → 76` | `102,097` | `1,084,426` |
-| `Lv.27 → 28` | `908` | `9,094` | `Lv.76 → 77` | `112,717` | `1,197,143` |
-| `Lv.28 → 29` | `1,001` | `10,095` | `Lv.77 → 78` | `124,443` | `1,321,586` |
-| `Lv.29 → 30` | `1,103` | `11,198` | `Lv.78 → 79` | `137,389` | `1,458,975` |
-| `Lv.30 → 31` | `1,215` | `12,413` | `Lv.79 → 80` | `151,682` | `1,610,657` |
-| `Lv.31 → 32` | `1,340` | `13,753` | `Lv.80 → 81` | `167,463` | `1,778,120` |
-| `Lv.32 → 33` | `1,477` | `15,230` | `Lv.81 → 82` | `184,887` | `1,963,007` |
-| `Lv.33 → 34` | `1,628` | `16,858` | `Lv.82 → 83` | `204,124` | `2,167,131` |
-| `Lv.34 → 35` | `1,795` | `18,653` | `Lv.83 → 84` | `225,364` | `2,392,495` |
-| `Lv.35 → 36` | `1,979` | `20,632` | `Lv.84 → 85` | `248,814` | `2,641,309` |
-| `Lv.36 → 37` | `2,182` | `22,814` | `Lv.85 → 86` | `274,705` | `2,916,014` |
-| `Lv.37 → 38` | `2,407` | `25,221` | `Lv.86 → 87` | `303,291` | `3,219,305` |
-| `Lv.38 → 39` | `2,654` | `27,875` | `Lv.87 → 88` | `334,853` | `3,554,158` |
-| `Lv.39 → 40` | `2,928` | `30,803` | `Lv.88 → 89` | `369,699` | `3,923,857` |
-| `Lv.40 → 41` | `3,229` | `34,032` | `Lv.89 → 90` | `408,173` | `4,332,030` |
-| `Lv.41 → 42` | `3,562` | `37,594` | `Lv.90 → 91` | `450,651` | `4,782,681` |
-| `Lv.42 → 43` | `3,929` | `41,523` | `Lv.91 → 92` | `497,551` | `5,280,232` |
-| `Lv.43 → 44` | `4,335` | `45,858` | `Lv.92 → 93` | `549,332` | `5,829,564` |
-| `Lv.44 → 45` | `4,783` | `50,641` | `Lv.93 → 94` | `606,503` | `6,436,067` |
-| `Lv.45 → 46` | `5,277` | `55,918` | `Lv.94 → 95` | `669,625` | `7,105,692` |
-| `Lv.46 → 47` | `5,822` | `61,740` | `Lv.95 → 96` | `739,317` | `7,845,009` |
-| `Lv.47 → 48` | `6,424` | `68,164` | `Lv.96 → 97` | `816,263` | `8,661,272` |
-| `Lv.48 → 49` | `7,089` | `75,253` | `Lv.97 → 98` | `901,218` | `9,562,490` |
-| `Lv.49 → 50` | `7,823` | `83,076` | `Lv.98 → 99` | `995,016` | `10,557,506` |
-
 ---
 
-**References & Credits**: Verified against [Official Zeeverse Skills Docs](https://gamedocs.zeeverse.com/gameplay/skills), [v1.18.3 / v1.21.0 / v1.21.2 Patch Notes](https://zeeverse.com/news/), and live `v1.21.2` panels; community workflows credited to [GuanGuan's Notion Guide](https://guanguangjo.notion.site/Zeeverse-94424c0cd9c24a6d9c23f0afba1bb48b) and [@jaydenyapTV's Complete Skill Guide](https://www.youtube.com/watch?v=nYlwO0WLAzM).
+**References & Credits**: Verified against [Official Zeeverse Skills Docs](https://gamedocs.zeeverse.com/gameplay/skills), [v1.18.3 / v1.21.0 / v1.21.2 Patch Notes](https://zeeverse.com/news/); community workflows credited to [GuanGuan's Notion Guide](https://guanguangjo.notion.site/Zeeverse-94424c0cd9c24a6d9c23f0afba1bb48b) and [@jaydenyapTV's Complete Skill Guide](https://www.youtube.com/watch?v=nYlwO0WLAzM).

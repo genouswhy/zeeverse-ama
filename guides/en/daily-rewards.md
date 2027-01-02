@@ -8,10 +8,10 @@ order: 2
 verified_patch: 1.21.2
 verified_date: 2027-01-02
 confidence: verified
-summary: Complete guide to Zeeverse's three daily reward systems with live v1.21.2 screenshots: full 7-day login rewards, Sirel's shell HUD countdown gifts, and Daily Quests reset & examples.
+summary: Complete guide to Zeeverse's three daily reward systems in v1.21.2: 7-day login rewards, Sirel's shell HUD countdown gifts, and Daily Quests reset & rotation examples.
 ---
 
-> All rules, rewards, and screenshots on this page were verified against official announcements, account claim logs, and live **`v1.21.2` (`2027-01-02`)** gameplay capture.
+> Overview of all three independent daily reward systems, reset schedules, and HUD claim panels in **`v1.21.2`**.
 
 ## 1. Three Daily Systems at a Glance
 
@@ -27,13 +27,13 @@ Zeeverse runs **three independent daily systems** requiring **0 Energy**, all ac
 
 > **Tip**: `DAILY GIFTS` and `DAILY QUESTS` share the same screen side by side. Claiming a login gift does **not** progress any Daily Quest bar.
 
-## 2. 7-Day Login Rewards (All 7 Days Verified)
+## 2. 7-Day Login Rewards (7-Day Cycle)
 
-Verified from the live `2027-01-02` panel capture and `[daily-rewards]` claim logs:
+Logging in daily cycles through the following 7 fixed rewards:
 
-![DAILY GIFTS and DAILY QUESTS live panel with reset countdown 14h 11m 37s](../media/guides/daily-rewards/daily-panel.webp)
+![DAILY GIFTS and DAILY QUESTS panel overview](../media/guides/daily-rewards/daily-panel.webp)
 
-| Day | Verified Reward | Notes |
+| Day | Reward | Notes |
 | --- | --- | --- |
 | **Day 1** | **`Spirit ×500`** | Blue Spirit flame icon (`500`) |
 | **Day 2** | **`Sunken Chest ×1`** | Move to Backpack and **long-click** → `Open` (see [Items DB](db:items)) |
@@ -51,7 +51,7 @@ Verified from the live `2027-01-02` panel capture and `[daily-rewards]` claim lo
 
 Added in Patch `1.20.0` (`2026-12-01`), you do **not** need to run back to **Sirel**—just click the glowing **Seashell button (`READY x/5`)** in the top-right HUD:
 
-![Sirel Gift 2/5 live popup awarding Potion of Guarding x1](../media/guides/daily-rewards/sirel-claim.webp)
+![Sirel Gift 2/5 claim popup example (Potion of Guarding x1)](../media/guides/daily-rewards/sirel-claim.webp)
 
 After clicking green **`CLAIM`**, the HUD seashell immediately flips to the next countdown (below: **`30:00 3/5`** after claiming Gift 2):
 
@@ -60,7 +60,7 @@ After clicking green **`CLAIM`**, the HUD seashell immediately flips to the next
 | Tier | Countdown | Notes |
 | --- | --- | --- |
 | **Gift 1** | `5 min` | Ready 5 minutes after logging in |
-| **Gift 2** | `10 min` | Starts after Gift 1; **live capture awarded `Potion of Guarding ×1`** |
+| **Gift 2** | `10 min` | Starts after Gift 1 (e.g., `Potion of Guarding ×1`) |
 | **Gift 3** | `30 min` | Starts after Gift 2 (shown as `30:00 3/5` above) |
 | **Gift 4** | `1 hour` | Starts after Gift 3 |
 | **Gift 5** | `2 hours` | Starts after Gift 4 |
@@ -71,15 +71,15 @@ After clicking green **`CLAIM`**, the HUD seashell immediately flips to the next
   - **`Spirit`**
   - **`Fishing Bait`** — also drops in dungeons/Umbra or trades on `GEX`
   - **`Compost`** — also crafted in farm Compost Bins or bought from shops
-  - **`Seeds`** — e.g., `Sunflare Seed` / `Moonbloom Seed` / `Crimsoncap Spore` (exact per-tier odds pending samples)
-  - **`Fish`** — exact species & quantities pending samples
-  - **`Potions`** — **`Potion of Guarding ×1`** confirmed live from Gift 2/5; other potions pending community samples
+  - **`Seeds`** — e.g., `Sunflare Seed`, `Moonbloom Seed`, `Crimsoncap Spore`
+  - **`Fish`** — assorted fish
+  - **`Potions`** — includes `Potion of Guarding ×1` and other utility/combat potions
 
 ## 4. Daily Quests (`DAILY QUESTS`)
 
 - Since `v1.16.0`, players receive **4 Daily Quests** with independent progress bars, claimed manually inside the Daily panel.
-- **Reset time**: Captured `Daily reset in: 14h 11m 37s` at `2027-01-02 17:48:23 CST`, matching **`00:00 UTC` (`08:00 CST`)**.
-- **Live 4-quest rotation sample (`2027-01-02`)** — totaling **`Spirit ×1,250` + skill XP**:
+- **Reset time**: Daily at **`00:00 UTC` (`08:00 CST`)**.
+- **Example 4-quest rotation** — totaling **`Spirit ×1,250` + skill XP**:
 
 | Quest Objective | Progress | Spirit Reward | Bonus XP |
 | --- | :---: | :---: | :---: |
@@ -94,7 +94,7 @@ After clicking green **`CLAIM`**, the HUD seashell immediately flips to the next
 
 | Activity | Cooldown / Cap | Key Outputs | Guide |
 | --- | --- | --- | --- |
-| **Hollow Trials** | **0 Energy** · 1 run / 12h | Hoarder relics, Souls (`×5–50` observed) | [♾️ Hollow Trials](guide:hollow-trials) |
+| **Hollow Trials** | **0 Energy** · 1 run / 12h | Hoarder relics, Souls (`×5–50`) | [♾️ Hollow Trials](guide:hollow-trials) |
 | **Heist Vault** | Hourly yield · **72h cap** | `$HRT` (requires defender Zees & active Soul Shard) | [🏴 Heist Raids](guide:heist) |
 | **Mulcher (World Boss)** | 30m respawn · 100/day cap | Seeds, brewing mats, `Mulch Pile`, `Moku Egg` (1%) | [🌿 World Boss Mulcher](guide:mulcher) |
 

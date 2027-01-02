@@ -211,26 +211,252 @@
     "total_xp_1_to_99": 10557506,
     "cap_bar_denominator": 995016,
     "formula": {
-      "expression": "round(N + 55 * 2^(N / 7)) where N = L + 1 (target level, N = 2..99)",
+      "expression": "round(N + 55 * 2^(N / 7))",
       "coef": 55,
       "divisor": 7,
       "rounding": "round"
     },
-    "verified_anchors": {
-      "1": 69,
-      "2": 77,
-      "7": 129,
-      "9": 158,
-      "38": 2654,
-      "40": 3229,
-      "42": 3929,
-      "50": 8633,
-      "52": 10514,
-      "54": 12808,
-      "55": 14136,
-      "58": 19009,
-      "78": 137389,
-      "98": 995016
-    }
+    "skill_actions": [
+      {
+        "id": "custom",
+        "skill": "custom",
+        "zh": "自定义每次动作 XP（手动填写下方数值）",
+        "en": "Custom XP per action (edit below)",
+        "xp": 50,
+        "potion_ok": false
+      },
+      {
+        "id": "craft_steel_mace",
+        "skill": "crafting",
+        "zh": "锻造 Crafting · Steel Mace（72 XP）",
+        "en": "Crafting · Steel Mace (72 XP)",
+        "xp": 72,
+        "potion_ok": false
+      },
+      {
+        "id": "fish_gloop",
+        "skill": "fishing",
+        "zh": "钓鱼 Fishing · Gloop / Snork（7 XP）",
+        "en": "Fishing · Gloop / Snork (7 XP)",
+        "xp": 7,
+        "potion_ok": true
+      },
+      {
+        "id": "fish_glooper",
+        "skill": "fishing",
+        "zh": "钓鱼 Fishing · Glooper / Snorker（15 XP）",
+        "en": "Fishing · Glooper / Snorker (15 XP)",
+        "xp": 15,
+        "potion_ok": true
+      },
+      {
+        "id": "fish_lumigloop",
+        "skill": "fishing",
+        "zh": "钓鱼 Fishing · Lumigloop / Snorklum（25 XP）",
+        "en": "Fishing · Lumigloop / Snorklum (25 XP)",
+        "xp": 25,
+        "potion_ok": true
+      },
+      {
+        "id": "fish_luminara",
+        "skill": "fishing",
+        "zh": "钓鱼 Fishing · Luminara Surge / Snorkara Spark（40 XP）",
+        "en": "Fishing · Luminara Surge / Snorkara Spark (40 XP)",
+        "xp": 40,
+        "potion_ok": true
+      },
+      {
+        "id": "cook_gloop",
+        "skill": "cooking",
+        "zh": "烹饪 Cooking · Gloop / Snork（20 XP）",
+        "en": "Cooking · Gloop / Snork (20 XP)",
+        "xp": 20,
+        "potion_ok": false
+      },
+      {
+        "id": "cook_glooper",
+        "skill": "cooking",
+        "zh": "烹饪 Cooking · Glooper / Snorker（30 XP）",
+        "en": "Cooking · Glooper / Snorker (30 XP)",
+        "xp": 30,
+        "potion_ok": false
+      },
+      {
+        "id": "cook_lumigloop",
+        "skill": "cooking",
+        "zh": "烹饪 Cooking · Lumigloop / Snorklum（40 XP）",
+        "en": "Cooking · Lumigloop / Snorklum (40 XP)",
+        "xp": 40,
+        "potion_ok": false
+      },
+      {
+        "id": "cook_luminara",
+        "skill": "cooking",
+        "zh": "烹饪 Cooking · Luminara Surge / Snorkara Spark（70 XP）",
+        "en": "Cooking · Luminara Surge / Snorkara Spark (70 XP)",
+        "xp": 70,
+        "potion_ok": false
+      },
+      {
+        "id": "wc_spirit",
+        "skill": "woodcutting",
+        "zh": "伐木 Woodcutting · Spirit Logs（15 XP）",
+        "en": "Woodcutting · Spirit Logs (15 XP)",
+        "xp": 15,
+        "potion_ok": true
+      },
+      {
+        "id": "wc_prime",
+        "skill": "woodcutting",
+        "zh": "伐木 Woodcutting · Prime Spirit Logs（40 XP）",
+        "en": "Woodcutting · Prime Spirit Logs (40 XP)",
+        "xp": 40,
+        "potion_ok": true
+      },
+      {
+        "id": "wc_noble",
+        "skill": "woodcutting",
+        "zh": "伐木 Woodcutting · Noble Spirit Logs（70 XP）",
+        "en": "Woodcutting · Noble Spirit Logs (70 XP)",
+        "xp": 70,
+        "potion_ok": true
+      },
+      {
+        "id": "wc_elder",
+        "skill": "woodcutting",
+        "zh": "伐木 Woodcutting · Elder Spirit Logs（105 XP）",
+        "en": "Woodcutting · Elder Spirit Logs (105 XP)",
+        "xp": 105,
+        "potion_ok": true
+      },
+      {
+        "id": "fm_spirit",
+        "skill": "firemaking",
+        "zh": "生火 Firemaking · Spirit Logs（20 XP）",
+        "en": "Firemaking · Spirit Logs (20 XP)",
+        "xp": 20,
+        "potion_ok": false
+      },
+      {
+        "id": "fm_prime",
+        "skill": "firemaking",
+        "zh": "生火 Firemaking · Prime Spirit Logs（35 XP）",
+        "en": "Firemaking · Prime Spirit Logs (35 XP)",
+        "xp": 35,
+        "potion_ok": false
+      },
+      {
+        "id": "fm_noble",
+        "skill": "firemaking",
+        "zh": "生火 Firemaking · Noble Spirit Logs（55 XP）",
+        "en": "Firemaking · Noble Spirit Logs (55 XP)",
+        "xp": 55,
+        "potion_ok": false
+      },
+      {
+        "id": "fm_elder",
+        "skill": "firemaking",
+        "zh": "生火 Firemaking · Elder Spirit Logs（80 XP）",
+        "en": "Firemaking · Elder Spirit Logs (80 XP)",
+        "xp": 80,
+        "potion_ok": false
+      },
+      {
+        "id": "mine_tin",
+        "skill": "mining",
+        "zh": "采矿 Mining · Tin / Copper Ore（5 XP）",
+        "en": "Mining · Tin / Copper Ore (5 XP)",
+        "xp": 5,
+        "potion_ok": true
+      },
+      {
+        "id": "mine_iron",
+        "skill": "mining",
+        "zh": "采矿 Mining · Iron Ore（8 XP）",
+        "en": "Mining · Iron Ore (8 XP)",
+        "xp": 8,
+        "potion_ok": true
+      },
+      {
+        "id": "mine_coal",
+        "skill": "mining",
+        "zh": "采矿 Mining · Coal Ore（11 XP）",
+        "en": "Mining · Coal Ore (11 XP)",
+        "xp": 11,
+        "potion_ok": true
+      },
+      {
+        "id": "farm_sunflare",
+        "skill": "farming",
+        "zh": "农耕 Farming · Sunflare（30 XP/株）",
+        "en": "Farming · Sunflare (30 XP/crop)",
+        "xp": 30,
+        "potion_ok": false
+      },
+      {
+        "id": "farm_moonbloom",
+        "skill": "farming",
+        "zh": "农耕 Farming · Moonbloom（75 XP/株）",
+        "en": "Farming · Moonbloom (75 XP/crop)",
+        "xp": 75,
+        "potion_ok": false
+      },
+      {
+        "id": "farm_crimsoncap",
+        "skill": "farming",
+        "zh": "农耕 Farming · Crimsoncap（180 XP/株）",
+        "en": "Farming · Crimsoncap (180 XP/crop)",
+        "xp": 180,
+        "potion_ok": false
+      },
+      {
+        "id": "farm_tentaflora",
+        "skill": "farming",
+        "zh": "农耕 Farming · Tentaflora（600 XP/株）",
+        "en": "Farming · Tentaflora (600 XP/crop)",
+        "xp": 600,
+        "potion_ok": false
+      },
+      {
+        "id": "herb_cure",
+        "skill": "herbalism",
+        "zh": "草药 Herbalism · Cure Sickness Potion（20 XP）",
+        "en": "Herbalism · Cure Sickness Potion (20 XP)",
+        "xp": 20,
+        "potion_ok": false
+      },
+      {
+        "id": "herb_guard",
+        "skill": "herbalism",
+        "zh": "草药 Herbalism · Potion of Guarding（29 XP）",
+        "en": "Herbalism · Potion of Guarding (29 XP)",
+        "xp": 29,
+        "potion_ok": false
+      },
+      {
+        "id": "herb_fortuity",
+        "skill": "herbalism",
+        "zh": "草药 Herbalism · Potion of Fortuity（40 XP）",
+        "en": "Herbalism · Potion of Fortuity (40 XP)",
+        "xp": 40,
+        "potion_ok": false
+      },
+      {
+        "id": "herb_swift",
+        "skill": "herbalism",
+        "zh": "草药 Herbalism · Potion of Swiftness（74 XP）",
+        "en": "Herbalism · Potion of Swiftness (74 XP)",
+        "xp": 74,
+        "potion_ok": false
+      },
+      {
+        "id": "herb_power",
+        "skill": "herbalism",
+        "zh": "草药 Herbalism · Potion of Power（120 XP）",
+        "en": "Herbalism · Potion of Power (120 XP)",
+        "xp": 120,
+        "potion_ok": false
+      }
+    ]
   }
 }

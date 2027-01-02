@@ -11,7 +11,7 @@ confidence: verified
 summary: Live-verified leveling rules (no XP split, overflow reset on level-up, Shaman Rank I–X scaling), Rank 0 base dungeon efficiency comparison, plus exact XP thresholds.
 ---
 
-> Want exact run counts and energy budgets tailored to your target level, dungeon, and Shaman Collector Rank (Rank 0 – X Obsidian)? Open the [Zee Leveling XP & Energy Calculator](tool:xp-calculator). For dungeon mechanics and endgame combat guides, see [🏰 Classic & Campaign Dungeons](guide:dungeons), [🌑 5v5 Umbra](guide:umbra), and [♾️ Hollow Trials](guide:hollow-trials). Looking for the **11-skill life-skill XP curve** (Fishing, Crafting, Mining, etc., `10,557,506 XP` for `Lv.1 → 99`)? See the [🎣 Complete Life Skills Guide](guide:life-skills).
+> Want exact run counts and energy budgets tailored to your target level, dungeon, and Shaman Collector Rank (Rank 0 – X Obsidian)? Open the [Zee Leveling XP & Energy Calculator](tool:xp-calculator). For dungeon mechanics and endgame combat guides, see [🏰 Classic & Campaign Dungeons](guide:dungeons), [🌑 5v5 Umbra](guide:umbra), and [♾️ Hollow Trials](guide:hollow-trials). Looking for the **11-skill life-skill XP curve** (Fishing, Crafting, Mining, etc., `10,557,506 XP` for `Lv.1 → 99`)? Open the [⚡ Life Skills XP Calculator](tool:xp-calculator#skills) or see the [🎣 Complete Life Skills Guide](guide:life-skills).
 
 ## 1. Three Core Leveling Rules (Essential for Every Player)
 
@@ -47,7 +47,7 @@ Higher difficulty does not mean faster leveling. Follow your campaign dungeon un
 | **Stronghold of Umbra · F27** | 5v5 Boss Floor | `~837` | `1,590` | ~360s | ~140 | 6 min/run; trainees die easily |
 | **Stronghold of Umbra · F30** | 5v5 Boss Floor | `~995` | `1,890` | ~540s | ~111 | Endgame boss floor, unsuitable for XP |
 
-*(Note: `The Wicker F14` base `590 XP` is cross-verified via Rank 0 vs. Rank IX A/B testing plus live Rank II `+20%` (`708 XP`) & Rank IX `+90%` (`1,120 XP`) clears; other Rank 0 base values are normalized from Rank IX live clears (`÷ 1.9`, ±1–2 XP per-monster rounding variance). Your live XP per run scales as `Base XP × (1 + Shaman Rank Bonus + Curve Llama Mask)`. Clear times reflect developed squads, and relative efficiency stays identical for earlier teams.)*
+*(Note: Rank 0 Base XP values reflect unboosted clears; your actual XP per run scales as `Base XP × (1 + Shaman Rank Bonus + Curve Llama Mask)` with ±1–2 XP per-monster rounding variance. Clear times reflect developed squads, and relative efficiency remains consistent for earlier teams.)*
 
 ## 3. `The Wicker` Side Drops & Shaman Collector Rank Multipliers (Ranks I–X)
 
@@ -61,8 +61,8 @@ Higher difficulty does not mean faster leveling. Follow your campaign dungeon un
 | --- | ---: | ---: | ---: | --- | ---: | ---: | ---: |
 | **Rank 0 (Unranked)** | `< 500` | `+0%` (`1.0×`) | **`~590`** | **VI · Gold** | `15,000` | `+60%` (`1.6×`) | `~944` |
 | **I · Clay** | `500` | `+10%` (`1.1×`) | `~649` | **VII · Amber** | `20,000` | `+70%` (`1.7×`) | `~1,003` |
-| **II · Bone** | `1,000` | `+20%` (`1.2×`) | **`708`** (live) | **VIII · Turquoise** | `40,000` | `+80%` (`1.8×`) | `~1,062` |
-| **III · Shell** | `2,500` | `+30%` (`1.3×`) | `~767` | **IX · Jade** | `100,000` | `+90%` (`1.9×`) | **`1,120`** (live) |
+| **II · Bone** | `1,000` | `+20%` (`1.2×`) | **`708`** | **VIII · Turquoise** | `40,000` | `+80%` (`1.8×`) | `~1,062` |
+| **III · Shell** | `2,500` | `+30%` (`1.3×`) | `~767` | **IX · Jade** | `100,000` | `+90%` (`1.9×`) | **`1,120`** |
 | **IV · Copper** | `5,000` | `+40%` (`1.4×`) | `~826` | **X · Obsidian** | `150,000` | `+100%` (`2.0×`) | `~1,180` |
 | **V · Silver** | `10,000` | `+50%` (`1.5×`) | `~885` | | | | |
 

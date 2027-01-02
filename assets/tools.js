@@ -2132,6 +2132,267 @@
   }
 
   /* ============================================================
+   * 3b. LIFE SKILLS XP CALCULATOR (ALL 11 SKILLS, LV.1-99)
+   * ============================================================ */
+  const skillApp = document.getElementById("skill-calc-app");
+  const tabZee = document.getElementById("xp-tab-zee");
+  const tabSkills = document.getElementById("xp-tab-skills");
+  if (xpApp && skillApp && tabZee && tabSkills) {
+    function setXpTab(mode, updateHash) {
+      const isSkills = mode === "skills";
+      xpApp.hidden = isSkills;
+      skillApp.hidden = !isSkills;
+      tabZee.setAttribute("aria-selected", String(!isSkills));
+      tabSkills.setAttribute("aria-selected", String(isSkills));
+      if (updateHash) {
+        const nextHash = isSkills ? "#skills" : "#zee";
+        if (window.location.hash !== nextHash) {
+          history.replaceState(null, "", nextHash);
+        }
+      }
+    }
+    tabZee.addEventListener("click", () => setXpTab("zee", true));
+    tabSkills.addEventListener("click", () => setXpTab("skills", true));
+    const applyHashTab = () => {
+      const h = (window.location.hash || "").toLowerCase();
+      setXpTab(h === "#skills" || h === "#living" || h === "#life-skills" ? "skills" : "zee", false);
+    };
+    window.addEventListener("hashchange", applyHashTab);
+    applyHashTab();
+  }
+
+  if (skillApp && DATA.living_skills) {
+    const lsCfg = DATA.living_skills;
+    const actions = Array.isArray(lsCfg.skill_actions) ? lsCfg.skill_actions : [];
+    const skStartEl = document.getElementById("sk-start");
+    const skEndEl = document.getElementById("sk-end");
+    const skCurXpEl = document.getElementById("sk-cur-xp");
+    const skCurCapEl = document.getElementById("sk-cur-cap");
+    const skActionEl = document.getElementById("sk-action");
+    const skXpPerEl = document.getElementById("sk-xp-per");
+    const skPotionEl = document.getElementById("sk-potion");
+    const skValidation = document.getElementById("sk-validation");
+    const skKpiBox = document.getElementById("sk-kpis");
+    const skTableBody = document.getElementById("sk-breakdown-body");
+
+    const coef = Number(lsCfg.formula?.coef || 55);
+    const divisor = Number(lsCfg.formula?.divisor || 7);
+
+    function skillStepXp(fromLv) {
+      const n = fromLv + 1;
+      return Math.round(n + coef * Math.pow(2, n / divisor));
+    }
+
+    const totalTo99 = (() => {
+      let sum = 0;
+      for (let lv = 1; lv < 99; lv++) sum += skillStepXp(lv);
+      return sum;
+    })();
+
+    function cumSkillXp(targetLv) {
+      let sum = 0;
+      for (let lv = 1; lv < targetLv; lv++) sum += skillStepXp(lv);
+      return sum;
+    }
+
+    function parseStrictSkillLv(raw) {
+      const text = String(raw ?? "").trim();
+      if (!/^\d+$/.test(text)) return null;
+      const n = Number(text);
+      if (!Number.isInteger(n) || n < 1 || n > 99) return null;
+      return n;
+    }
+
+    function renderSkillKpis(items) {
+      skKpiBox.replaceChildren(
+        ...items.map(([lbl, val, sub]) =>
+          el("div", { class: "kpi-card" }, [
+            el("span", { text: lbl }),
+            el("strong", { text: val }),
+            el("small", { text: sub }),
+          ])
+        )
+      );
+    }
+
+    // Default to Steel Mace (index 1) if available so first view shows realistic action counts immediately.
+    if (skActionEl && actions.length > 1) {
+      skActionEl.value = actions[1].id;
+      if (skXpPerEl) skXpPerEl.value = String(actions[1].xp);
+    }
+
+    skActionEl?.addEventListener("change", () => {
+      const found = actions.find((a) => a.id === skActionEl.value);
+      if (found && found.id !== "custom" && skXpPerEl) {
+        skXpPerEl.value = String(found.xp);
+      }
+      recalcSkill();
+    });
+
+    skXpPerEl?.addEventListener("input", () => {
+      if (skActionEl) {
+        const curAct = actions.find((a) => a.id === skActionEl.value);
+        if (curAct && curAct.id !== "custom" && Number(skXpPerEl.value) !== curAct.xp) {
+          skActionEl.value = "custom";
+        }
+      }
+      recalcSkill();
+    });
+
+    skillApp.addEventListener("click", (e) => {
+      const preset = e.target.closest("button[data-skill-preset]");
+      if (!preset) return;
+      const [s, t] = preset.dataset.skillPreset.split("-").map(Number);
+      skStartEl.value = String(s);
+      skEndEl.value = String(t);
+      if (skCurXpEl) skCurXpEl.value = "0";
+      recalcSkill();
+    });
+
+    function recalcSkill() {
+      const s = parseStrictSkillLv(skStartEl?.value);
+      const t = parseStrictSkillLv(skEndEl?.value);
+      const rawXpPer = Number(skXpPerEl?.value);
+      const baseXpPer = Number.isFinite(rawXpPer) && rawXpPer > 0 ? rawXpPer : 1;
+      const potionMult = skPotionEl?.checked ? 1.3 : 1.0;
+      const effXpPer = baseXpPer * potionMult;
+
+      if (s !== null && skCurCapEl) {
+        const cap = s < 99 ? skillStepXp(s) : skillStepXp(98);
+        skCurCapEl.textContent = isZh ? `本级门槛 ${fmtNum(cap)} XP` : `Lv cap ${fmtNum(cap)} XP`;
+      } else if (skCurCapEl) {
+        skCurCapEl.textContent = "";
+      }
+
+      if (s === null || t === null) {
+        if (skValidation) {
+          skValidation.className = "alert-banner";
+          skValidation.textContent = isZh
+            ? "请输入 1–99 之间的整数等级后再查看测算结果。"
+            : "Enter integer levels between 1 and 99 to calculate.";
+          skValidation.hidden = false;
+        }
+        renderSkillKpis([
+          [isZh ? "净需总经验" : "Total XP Needed", "—", isZh ? "等待有效整数等级" : "Waiting for valid integer levels"],
+          [isZh ? "预计所需次数" : "Est. Actions", "—", ""],
+          [isZh ? "目标级单级门槛" : "Target Level Step", "—", ""],
+          [isZh ? "Lv.1 → 99 满级总经验" : "Total XP (Lv.1→99)", fmtNum(totalTo99), isZh ? "每 7 级翻一倍" : "Doubles every 7 levels"],
+        ]);
+        skTableBody.replaceChildren();
+        return;
+      }
+
+      if (s > t) {
+        if (skValidation) {
+          skValidation.className = "alert-banner";
+          skValidation.textContent = isZh
+            ? `目标等级（Lv.${t}）低于当前等级（Lv.${s}），无需升级，请检查输入。`
+            : `Target level (Lv.${t}) is lower than current level (Lv.${s}). Check your inputs.`;
+          skValidation.hidden = false;
+        }
+        renderSkillKpis([
+          [isZh ? `净需总经验 (Lv.${s}→${t})` : `Total XP (Lv.${s}→${t})`, "0", isZh ? "当前等级已高于目标" : "Current level exceeds target"],
+          [isZh ? "预计所需次数" : "Est. Actions", "0", ""],
+          [isZh ? `Lv.${t} 累计经验` : `Cumulative at Lv.${t}`, fmtNum(cumSkillXp(t)), ""],
+          [isZh ? "Lv.1 → 99 满级总经验" : "Total XP (Lv.1→99)", fmtNum(totalTo99), isZh ? "Lv.98→99 为 995,016 XP" : "Lv.98→99 is 995,016 XP"],
+        ]);
+        skTableBody.replaceChildren();
+        return;
+      }
+
+      if (s === t) {
+        if (skValidation) {
+          skValidation.className = "alert-banner info";
+          skValidation.textContent = isZh
+            ? `当前等级已达到 Lv.${t}（Lv.1 → ${t} 累计 ${fmtNum(cumSkillXp(t))} XP，占满级 ${((cumSkillXp(t) / totalTo99) * 100).toFixed(2)}%）。`
+            : `Already at Lv.${t} (${fmtNum(cumSkillXp(t))} cumulative XP, ${((cumSkillXp(t) / totalTo99) * 100).toFixed(2)}% of Lv.99).`;
+          skValidation.hidden = false;
+        }
+        renderSkillKpis([
+          [isZh ? `净需总经验 (Lv.${s}→${t})` : `Total XP (Lv.${s}→${t})`, "0", isZh ? "已达目标等级" : "Target already reached"],
+          [isZh ? "预计所需次数" : "Est. Actions", "0", ""],
+          [isZh ? `Lv.${t} 累计经验` : `Cumulative at Lv.${t}`, fmtNum(cumSkillXp(t)), `${((cumSkillXp(t) / totalTo99) * 100).toFixed(2)}%`],
+          [isZh ? "Lv.1 → 99 满级总经验" : "Total XP (Lv.1→99)", fmtNum(totalTo99), isZh ? "Lv.98→99 为 995,016 XP" : "Lv.98→99 is 995,016 XP"],
+        ]);
+        skTableBody.replaceChildren();
+        return;
+      }
+
+      if (skValidation) skValidation.hidden = true;
+
+      const curStepCap = skillStepXp(s);
+      const rawCurXp = Math.max(0, Math.floor(Number(skCurXpEl?.value) || 0));
+      const curXpClamped = Math.min(rawCurXp, curStepCap);
+
+      let rangeXp = 0;
+      const rows = [];
+      for (let lv = s; lv < t; lv++) {
+        const fullStep = skillStepXp(lv);
+        const stepNeeded = lv === s ? Math.max(0, fullStep - curXpClamped) : fullStep;
+        rangeXp += stepNeeded;
+        rows.push({
+          lv,
+          stepXp: stepNeeded,
+          cumXp: rangeXp,
+          actions: Math.ceil(stepNeeded / effXpPer),
+          partial: lv === s && curXpClamped > 0,
+        });
+      }
+
+      const totalActions = Math.ceil(rangeXp / effXpPer);
+      const targetStep = skillStepXp(t - 1);
+      const pctOf99 = ((rangeXp / totalTo99) * 100).toFixed(2);
+      const effLabel = Number.isInteger(effXpPer) ? fmtNum(effXpPer) : effXpPer.toFixed(1);
+
+      renderSkillKpis([
+        [
+          isZh ? `净需总经验 (Lv.${s}→${t})` : `Total XP (Lv.${s}→${t})`,
+          fmtNum(rangeXp),
+          isZh
+            ? (curXpClamped > 0 ? `已扣除当前级 ${fmtNum(curXpClamped)} XP · 占满级 ${pctOf99}%` : `占 Lv.1→99 总经验的 ${pctOf99}%`)
+            : (curXpClamped > 0 ? `After ${fmtNum(curXpClamped)} current XP · ${pctOf99}% of 99` : `${pctOf99}% of Lv.1→99 total`),
+        ],
+        [
+          isZh ? "预计所需操作次数" : "Est. Actions Needed",
+          fmtNum(totalActions),
+          isZh
+            ? `按每次 ${effLabel} XP 测算${skPotionEl?.checked ? "（含 +30% 药水）" : ""}`
+            : `At ${effLabel} XP / action${skPotionEl?.checked ? " (+30% potion)" : ""}`,
+        ],
+        [
+          isZh ? `最后一级门槛 (Lv.${t - 1}→${t})` : `Final Step (Lv.${t - 1}→${t})`,
+          fmtNum(targetStep),
+          isZh ? `Lv.1→${t} 累计 ${fmtNum(cumSkillXp(t))} XP` : `Lv.1→${t} total: ${fmtNum(cumSkillXp(t))} XP`,
+        ],
+        [
+          isZh ? "满级总量 (Lv.1→99)" : "Max Total (Lv.1→99)",
+          fmtNum(totalTo99),
+          isZh ? "满级分母固定 995,016 XP" : "Lv.99 bar cap: 995,016 XP",
+        ],
+      ]);
+
+      skTableBody.replaceChildren(
+        ...rows.map((r) =>
+          el("tr", {}, [
+            el("td", {
+              style: "font-family:var(--mono)",
+              text: r.partial
+                ? (isZh ? `Lv.${r.lv} → ${r.lv + 1}（余）` : `Lv.${r.lv} → ${r.lv + 1} (rem)`)
+                : `Lv.${r.lv} → ${r.lv + 1}`,
+            }),
+            el("td", { style: "text-align:right;font-family:var(--mono)", text: fmtNum(r.stepXp) }),
+            el("td", { style: "text-align:right;font-family:var(--mono)", text: fmtNum(r.cumXp) }),
+            el("td", { style: "text-align:right;font-family:var(--mono);color:var(--muted)", text: fmtNum(r.actions) }),
+          ])
+        )
+      );
+    }
+
+    [skStartEl, skEndEl, skCurXpEl, skPotionEl].forEach((n) => n?.addEventListener("input", recalcSkill));
+    recalcSkill();
+  }
+
+  /* ============================================================
    * 4. ELEMENT MATCHUP WHEEL + BIRD SET CHECKER (IN ZEEDEX & TOOLBOX)
    * ============================================================ */
   const picker = document.getElementById("elem-picker");

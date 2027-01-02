@@ -52,7 +52,7 @@ summary: Dedicated endgame guide to 5v5 Stronghold of Umbra: unlock & fast trave
 | **Endgame Tool Ores & Ingots** | **`Mithril / Adamantite / Oceanite Ore & Ingot`** | Also currently only drop from Umbra Boss floors (every multiple of 3, Umbra Shaman boss). Used to craft **Crafting Lv.30 / Lv.40 / Lv.50** axes & pickaxes |
 | **Teleport Unlock Tablet** | **`Tablet of Ritual Site Teleport`** | Permanently unlocks Shamanism Lv.35 `Ritual Site Teleport` straight to `RUINS` |
 | **Treasure Maps** | **`Treasure Map`** | Umbra bosses also drop Treasure Maps (**1 held cap**; **5%** chance to re-drop another map per [Nov 5, 2026 AMA](ama:2026-11-05); Legendary `Ring of Fortune` target odds **~1 in 5,000 / 0.02%** — [Dig Spots](tool:treasure-maps)) |
-| **Routine Supplies & Seeds** | **`Fishing Bait` / `Heist Token` / Seeds & Brewing Mats** | Battle logs confirm **`Fishing Bait` (×10–50)**, **`Heist Token` (×10–50)**, **`Moonbloom Seed` (×2–6)**, and **`Crimsoncap Spore` (×2–6)** across Boss and normal floors; **`Strange Cake` (×1–4)** and **`Tickly Feather` (×1–3)** dropped exclusively on Boss floors (multiples of 3) |
+| **Routine Supplies & Seeds** | **`Fishing Bait` / `Heist Token` / Seeds & Brewing Mats** | Regularly drops **`Fishing Bait` (×10–50)**, **`Heist Token` (×10–50)**, **`Moonbloom Seed` (×2–6)**, and **`Crimsoncap Spore` (×2–6)** across Boss and normal floors; **`Strange Cake` (×1–4)** and **`Tickly Feather` (×1–3)** dropped exclusively on Boss floors (multiples of 3) |
 
 ---
 
