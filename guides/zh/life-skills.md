@@ -137,7 +137,9 @@ summary: 一页查全 Fishing / Cooking / Woodcutting / Firemaking / Mining / Cr
 | **Potion of Swiftness** | Lv.20 | `74` | `Crimsoncap Mix` + `Tickly Feather` | 战斗 **+12% SPD**（随回合衰减）；冲 `A Cut Made` Lv.25 常用 |
 | **Potion of Truth** | Lv.25 | 任务 | `Vial of Water` + `Tuno` 发放紫色任务料 | `A Cut Made` 任务专属药水 |
 | **Potion of Power** | Lv.36 | `120` | `Tentaflora Mix` + `Vulcan's Coal` | 战斗 **+12% DMG**（随回合衰减）；原料昂贵，日常慎用 |
-| **3 种采集经验药（1.21.2 新增）** | 生活药水 | — | 采集稀有 Spirit 材料合成 | **钓 / 伐 / 矿 XP +30%（30 分钟）**，三种可同时叠加 |
+| **Weak Fishing Potion** | 生活药水 | — | 钓鱼稀有掉落 `Spirit Gloop` 等合成 | **钓鱼 XP +30%（30 分钟）**，3 种采集药可同时生效 |
+| **Weak Woodcutting Potion** | 生活药水 | — | 伐木稀有掉落 `Spirit Bark` 等合成 | **伐木 XP +30%（30 分钟）**，3 种采集药可同时生效 |
+| **Weak Mining Potion** | 生活药水 | — | 采矿稀有掉落 `Spirit Stone` 等合成 | **采矿 XP +30%（30 分钟）**，3 种采集药可同时生效 |
 
 *数据校正说明：旧版 GitBook 文档仍写着早期的 `100% / 30%` 增益文案，当前游戏内标准战斗药水效果统一以官方物品目录的 **12%** 为准。*
 

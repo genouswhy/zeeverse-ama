@@ -135,7 +135,9 @@ Crafting spans smelting, woodworking, smithing, and pottery—use the exact work
 | **Potion of Swiftness** | Lv.20 | `74` | `Crimsoncap Mix` + `Tickly Feather` | **+12% SPD** (decays over time); helps push Lv.25 `A Cut Made` |
 | **Potion of Truth** | Lv.25 | Quest | `Vial of Water` + `Tuno` purple powder | Required for `A Cut Made` |
 | **Potion of Power** | Lv.36 | `120` | `Tentaflora Mix` + `Vulcan's Coal` | **+12% DMG** (decays over time); pricey for routine farming |
-| **3 Gathering XP Potions (`v1.21.2`)** | Utility | — | Rare gathering Spirit materials | **+30% Fishing / Woodcutting / Mining XP (30m)**, all stackable |
+| **Weak Fishing Potion** | Utility | — | Crafted with `Spirit Gloop` (Fishing drop) | **+30% Fishing XP (30m)**; all 3 gathering potions stack |
+| **Weak Woodcutting Potion** | Utility | — | Crafted with `Spirit Bark` (Woodcutting drop) | **+30% Woodcutting XP (30m)**; all 3 gathering potions stack |
+| **Weak Mining Potion** | Utility | — | Crafted with `Spirit Stone` (Mining drop) | **+30% Mining XP (30m)**; all 3 gathering potions stack |
 
 *Catalog Correction: Legacy GitBook pages still print outdated `100% / 30%` numbers; live stat potions follow the current **12%** catalog values.*
 

@@ -2215,17 +2215,34 @@
       );
     }
 
+    function syncPotionAvailability() {
+      if (!skPotionEl || !skActionEl) return;
+      const act = actions.find((a) => a.id === skActionEl.value);
+      const allowed = !act || act.id === "custom" || Boolean(act.potion_ok);
+      skPotionEl.disabled = !allowed;
+      if (!allowed) skPotionEl.checked = false;
+      const wrap = skPotionEl.closest("label");
+      if (wrap) {
+        wrap.style.opacity = allowed ? "" : "0.52";
+        wrap.title = allowed
+          ? ""
+          : (isZh ? "仅钓鱼 / 伐木 / 采矿或自定义动作支持 +30% 采集经验药水" : "Only Fishing, Woodcutting, Mining, or Custom actions support +30% Gathering XP Potions");
+      }
+    }
+
     // Default to Steel Mace (index 1) if available so first view shows realistic action counts immediately.
     if (skActionEl && actions.length > 1) {
       skActionEl.value = actions[1].id;
       if (skXpPerEl) skXpPerEl.value = String(actions[1].xp);
     }
+    syncPotionAvailability();
 
     skActionEl?.addEventListener("change", () => {
       const found = actions.find((a) => a.id === skActionEl.value);
       if (found && found.id !== "custom" && skXpPerEl) {
         skXpPerEl.value = String(found.xp);
       }
+      syncPotionAvailability();
       recalcSkill();
     });
 
@@ -2234,6 +2251,7 @@
         const curAct = actions.find((a) => a.id === skActionEl.value);
         if (curAct && curAct.id !== "custom" && Number(skXpPerEl.value) !== curAct.xp) {
           skActionEl.value = "custom";
+          syncPotionAvailability();
         }
       }
       recalcSkill();

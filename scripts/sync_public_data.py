@@ -1065,6 +1065,47 @@ _ITEM_ZH_NAMES: dict[str, str] = {
     "103070012": "铁质护符",
     "103070013": "精钢钉头锤",
     "103070014": "精钢盾牌",
+    "101020003": "常青面具",
+    "101710037": "弱效钓鱼经验药水",
+    "101710038": "弱效伐木经验药水",
+    "101710039": "弱效采矿经验药水",
+    "101710040": "灵液胶球",
+    "101710041": "灵木树皮",
+    "101710042": "灵石",
+    "101120001": "Chaka 宠物蛋",
+    "101120002": "Hotpot 宠物蛋",
+    "101120003": "Zoomba 宠物蛋",
+    "101120004": "Chomp 宠物蛋",
+    "101120005": "Squill 宠物蛋",
+    "101120006": "Trumpy 宠物蛋",
+    "101120007": "Drax 宠物蛋",
+    "101120008": "Gongo 宠物蛋",
+    "101120009": "Taka 宠物蛋",
+    "100420108": "Reel 的鱼竿",
+    "100920031": "烤糊的鱼",
+    "135300096": "藏宝图",
+    "135300124": "藏宝图宝箱",
+    "135300134": "野兽利齿",
+    "135300135": "黏土",
+    "135300136": "湿黏土",
+    "135300137": "黏土面具",
+    "135300138": "光滑黏土面具",
+    "135300139": "精致黏土面具",
+    "135300092": "图腾碎片",
+    "135300093": "图腾碎片",
+    "135300094": "图腾碎片",
+    "135300095": "图腾碎片",
+    "135300097": "瓶中船",
+    "135300099": "Willaq 的常备料",
+    "135300100": "Willaq 的配方",
+    "135300101": "Willaq 的特调",
+    "135300102": "宝箱钥匙",
+    "135300103": "仪式号角",
+    "135300104": "仪式石板",
+    "135300130": "基石碎片",
+    "135300131": "基石碎片",
+    "135300132": "基石碎片",
+    "135300133": "基石",
 }
 
 # Wearable Bronze/Iron/Steel starter gear & Watcher's Crescent whose catalog type is "Item"
@@ -1356,6 +1397,74 @@ def _resolve_item_source(
             f"地牢通关常见可售遗物，出售给 NPC The Hoarder 换取 Spirit（0 阶基础收购价 {base_price} Spirit，按萨满收藏家段位最高 +100% 加成；不受 Klein Staff 影响）。",
             f"Dungeon relic sold to The Hoarder for Spirit ({base_price} Spirit at Rank 0, scaling up to +100% with Shaman Collector Rank; unaffected by Klein Staff).",
             "../economy/index.html", "查看商人收购与经济指南 →", "Hoarder & Economy Guide →",
+        )
+    if item_id == "101020003":
+        return (
+            "v1.21.2 节日回馈 (Genesis Mask 快照)", "v1.21.2 Festive Gift (Genesis Mask Snapshot)",
+            "v1.21.2 冬季/圣诞限定外观面具；在 2026-12-18 快照时持有至少 1 个 Genesis Mask 的玩家获赠，亦可于二级市场流通。",
+            "v1.21.2 festive cosmetic mask gifted to holders of at least 1 Genesis Mask at the Dec 18, 2026 snapshot; also tradeable on secondary markets.",
+            "../guides/getting-started.html", "查看新手与装备导览 →", "Getting Started Guide →",
+        )
+    if item_id in ("101710037", "101710038", "101710039"):
+        p_map = {
+            "101710037": ("钓鱼 Fishing", "Fishing", "Spirit Gloop"),
+            "101710038": ("伐木 Woodcutting", "Woodcutting", "Spirit Bark"),
+            "101710039": ("采矿 Mining", "Mining", "Spirit Stone"),
+        }
+        sk_zh, sk_en, mat = p_map[item_id]
+        return (
+            f"Herbalism 炼制 ({mat})", f"Herbalism ({mat})",
+            f"v1.21.2 新增采集经验药水：在 Herbalism 使用 {sk_zh} 掉落的稀有材料 {mat} 炼制；饮用后 {sk_zh} XP +30%，持续 30 分钟，三种采集经验药可同时生效。",
+            f"v1.21.2 gathering XP potion crafted in Herbalism with {mat} from {sk_en}; grants +30% {sk_en} XP for 30 minutes (all three gathering XP potions stack simultaneously).",
+            "../guides/life-skills.html", "查看生活技能与草药炼药指南 →", "Life Skills & Herbalism Guide →",
+        )
+    if item_id in ("101710040", "101710041", "101710042"):
+        m_map = {
+            "101710040": ("钓鱼 Fishing", "Fishing", "Weak Fishing Potion"),
+            "101710041": ("伐木 Woodcutting", "Woodcutting", "Weak Woodcutting Potion"),
+            "101710042": ("采矿 Mining", "Mining", "Weak Mining Potion"),
+        }
+        sk_zh, sk_en, pot = m_map[item_id]
+        return (
+            f"{sk_zh} 稀有掉落 (炼制 {pot})", f"{sk_en} Rare Drop ({pot})",
+            f"v1.21.2 新增稀有 Spirit 采集材料，在进行 {sk_zh} 时概率掉落，用于在 Herbalism 合成 {pot}（+30% 经验，持续 30 分钟）。",
+            f"v1.21.2 rare Spirit gathering material dropped while {sk_en}; used in Herbalism to craft {pot} (+30% XP for 30m).",
+            "../guides/life-skills.html", "查看生活技能与草药炼药指南 →", "Life Skills & Herbalism Guide →",
+        )
+    if item_id in ("101120001", "101120002", "101120003", "101120004", "101120005", "101120006", "101120007", "101120008", "101120009"):
+        return (
+            "地牢 / 野外掉落 (孵化所孵化)", "Dungeon / Wild Drop (Hatchery)",
+            "通关对应地牢或击败对应野生 Zee 概率掉落的宠物蛋；带回村庄孵化所（Hatchery）即可孵化对应 Zee，亦可在市场交易。",
+            "Zee Egg dropped from dungeons or wild Zees; hatch at the village Hatchery or trade on player markets.",
+            "../db/zees.html", "查看 Zee 全图鉴 →", "Open Zeedex →",
+        )
+    if item_id == "135300096":
+        return (
+            "The Ship / The Wicker / 暗影 Boss 掉落", "The Ship / The Wicker / Umbra Boss Drop",
+            "通关 The Ship、The Wicker 及 5v5 暗影 Boss 概率掉落（最多同时持有 1 张，不可交易）；背包携带铲子（Shovel）前往对应点位挖掘宝箱。",
+            "Drops from The Ship, The Wicker, and 5v5 Umbra Bosses (carry cap: 1 map at a time, untradeable); carry a Shovel to dig up the Treasure Chest.",
+            "../tools/treasure-maps.html", "查看藏宝图挖宝点位图鉴 →", "Treasure Map Dig Spots →",
+        )
+    if item_id == "135300124":
+        return (
+            "藏宝图挖宝产出", "Treasure Map Dig Reward",
+            "使用铲子挖掘藏宝图点位获得的宝箱；放入背包开启，可获得烤鱼、遗物、药水、种子与花，并有极低概率产出传说戒指 Ring of Fortune。",
+            "Chest dug up from a Treasure Map spot with a Shovel; open for cooked fish, relics, potions, seeds, and a rare chance at Ring of Fortune.",
+            "../tools/treasure-maps.html", "查看藏宝图挖宝点位图鉴 →", "Treasure Map Dig Spots →",
+        )
+    if item_id in ("135300135", "135300136", "135300137", "135300138", "135300139"):
+        return (
+            "采矿挖黏土 / 制陶轮制作 (卖 The Hoarder)", "Mine Clay / Throwing Wheel (Sell to Hoarder)",
+            "采矿采集 Clay 并加水制成 Wet Clay，在主城 Wakatlan 制陶轮（Throwing Wheel）制作黏土面具，卖给 The Hoarder 换取 Spirit。",
+            "Mine Clay, wet it into Wet Clay, and shape Clay Masks on the Wakatlan Throwing Wheel to sell to The Hoarder for Spirit.",
+            "../guides/life-skills.html", "查看采矿与制陶指南 →", "Mining & Crafting Guide →",
+        )
+    if item_id in ("135300092", "135300093", "135300094", "135300095", "135300097", "135300099", "135300100", "135300101", "135300102", "135300103", "135300104", "135300130", "135300131", "135300132", "135300133"):
+        return (
+            "主线 / 支线任务专用道具", "Main / Side Quest Item",
+            "推进 Zeeverse 主线或支线剧情时获取与交付的专用任务道具。",
+            "Story or side quest item obtained and turned in during Zeeverse quest progression.",
+            "../quests/index.html", "查看任务攻略专区 →", "Open Quests Hub →",
         )
 
     # 2. Equipment by collection / series

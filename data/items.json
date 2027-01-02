@@ -1,15 +1,15 @@
 {
   "verified_patch": "1.21.2",
   "verified_date": "2027-01-01",
-  "count": 409,
-  "equipment_count": 168,
-  "props_count": 241,
+  "count": 450,
+  "equipment_count": 169,
+  "props_count": 281,
   "categories": [
     {
       "id": "fishing_poles",
       "en": "Fishing Poles",
       "zh": "鱼竿（钓鱼工具）",
-      "count": 7
+      "count": 8
     },
     {
       "id": "tools",
@@ -27,19 +27,19 @@
       "id": "equipment",
       "en": "Equipment & Cosmetics",
       "zh": "穿戴装备与饰品",
-      "count": 168
+      "count": 169
     },
     {
       "id": "eggs_relics",
       "en": "Eggs & Awakening Relics",
       "zh": "宠物蛋与创世圣物",
-      "count": 7
+      "count": 16
     },
     {
       "id": "recipes_keys",
       "en": "Recipes, Tablets & Keys",
       "zh": "图纸、石板、钥匙与图腾",
-      "count": 23
+      "count": 39
     },
     {
       "id": "farming_herbalism",
@@ -51,19 +51,19 @@
       "id": "fish_potions",
       "en": "Fish, Food, Potions & Bait",
       "zh": "鱼类、食物、药水与鱼饵",
-      "count": 51
+      "count": 55
     },
     {
       "id": "materials",
       "en": "Ores, Logs, Souls & Gems",
       "zh": "矿石、原木、灵魂与材料",
-      "count": 51
+      "count": 57
     },
     {
       "id": "relics_misc",
       "en": "Chests, Relics & Emotes",
       "zh": "宝箱、遗物、表情与其他",
-      "count": 47
+      "count": 51
     }
   ],
   "prop_groups": [
@@ -72,21 +72,21 @@
       "emoji": "🧪",
       "zh": "药水、食物与鱼饵",
       "en": "Potions, Food & Bait",
-      "count": 51
+      "count": 55
     },
     {
       "id": "tools",
       "emoji": "⛏️",
       "zh": "采集工具与鱼竿",
       "en": "Tools & Fishing Poles",
-      "count": 28
+      "count": 29
     },
     {
       "id": "souls_mats",
       "emoji": "🔮",
       "zh": "灵魂、矿石、原木与素材",
       "en": "Souls, Ores, Logs & Mats",
-      "count": 70
+      "count": 76
     },
     {
       "id": "farming",
@@ -100,28 +100,28 @@
       "emoji": "🥚",
       "zh": "宠物蛋与创世圣物",
       "en": "Eggs & Awakening Relics",
-      "count": 7
+      "count": 16
     },
     {
       "id": "lootpods_relics",
       "emoji": "🎁",
       "zh": "宝箱、盲盒与可售遗物",
       "en": "Lootpods, Chests & Relics",
-      "count": 16
+      "count": 17
     },
     {
       "id": "recipes_quest",
       "emoji": "📜",
       "zh": "图纸、石板与任务道具",
       "en": "Recipes, Tablets & Quests",
-      "count": 39
+      "count": 55
     },
     {
       "id": "social_misc",
       "emoji": "💃",
       "zh": "表情、代币与杂项",
       "en": "Emotes, Tokens & Misc",
-      "count": 15
+      "count": 18
     }
   ],
   "items": [
@@ -259,6 +259,27 @@
       "source_short_en": "Crafting / GEX Market",
       "source_zh": "使用对应金属锭与木杆通过 Crafting 制作，亦可直接在 GEX 交易所购买；用于各水域钓鱼。",
       "source_en": "Crafted via Crafting using metal ingots and wood rods, or bought on GEX; used for Fishing.",
+      "source_guide": {
+        "href": "../guides/life-skills.html",
+        "zh": "查看钓鱼与生活技能指南 →",
+        "en": "Fishing & Life Skills Guide →"
+      }
+    },
+    {
+      "id": "100420108",
+      "name": "Reel's Fishing Rod",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "fishing_poles",
+      "desc": "A fishing rod tied to Reel and Fishing progression.",
+      "name_zh": "Reel 的鱼竿",
+      "prop_group": "tools",
+      "flavor": "A fishing rod tied to Reel and Fishing progression.",
+      "source_short_zh": "新手赠送 / 活动 / 市场",
+      "source_short_en": "Starter / Event / Market",
+      "source_zh": "经典系列鱼竿（新手基础杆或高阶稀有鱼竿），可用于大世界各水域钓鱼，高阶款可通过活动或官方市场获取。",
+      "source_en": "Classic fishing pole series for open-world Fishing; higher tiers obtainable via events or Official Market.",
       "source_guide": {
         "href": "../guides/life-skills.html",
         "zh": "查看钓鱼与生活技能指南 →",
@@ -6112,6 +6133,27 @@
       }
     },
     {
+      "id": "101020003",
+      "name": "Evergreen Mask",
+      "rarity": "Epic",
+      "type": "Cosmetic",
+      "collection": "Special",
+      "category": "equipment",
+      "desc": "A festive tree you can wear, candles and all.",
+      "name_zh": "常青面具",
+      "slot": "mask",
+      "flavor": "A festive tree you can wear, candles and all.",
+      "source_short_zh": "v1.21.2 节日回馈 (Genesis Mask 快照)",
+      "source_short_en": "v1.21.2 Festive Gift (Genesis Mask Snapshot)",
+      "source_zh": "v1.21.2 冬季/圣诞限定外观面具；在 2026-12-18 快照时持有至少 1 个 Genesis Mask 的玩家获赠，亦可于二级市场流通。",
+      "source_en": "v1.21.2 festive cosmetic mask gifted to holders of at least 1 Genesis Mask at the Dec 18, 2026 snapshot; also tradeable on secondary markets.",
+      "source_guide": {
+        "href": "../guides/getting-started.html",
+        "zh": "查看新手与装备导览 →",
+        "en": "Getting Started Guide →"
+      }
+    },
+    {
       "id": "101110000",
       "name": "Fiery Genesis Egg",
       "rarity": "Legendary",
@@ -6263,6 +6305,195 @@
           "note_en": "Hatches Grass tank Moku (evolves into Molko at Lv.50 using any 2 Lv.50 Grass Zees)."
         }
       ]
+    },
+    {
+      "id": "101120001",
+      "name": "Chaka Egg",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "eggs_relics",
+      "desc": "A Zee Egg that hatches into Chaka at the Hatchery.",
+      "name_zh": "Chaka 宠物蛋",
+      "prop_group": "eggs",
+      "flavor": "A Zee Egg that hatches into Chaka at the Hatchery.",
+      "source_short_zh": "地牢 / 野外掉落 (孵化所孵化)",
+      "source_short_en": "Dungeon / Wild Drop (Hatchery)",
+      "source_zh": "通关对应地牢或击败对应野生 Zee 概率掉落的宠物蛋；带回村庄孵化所（Hatchery）即可孵化对应 Zee，亦可在市场交易。",
+      "source_en": "Zee Egg dropped from dungeons or wild Zees; hatch at the village Hatchery or trade on player markets.",
+      "source_guide": {
+        "href": "../db/zees.html",
+        "zh": "查看 Zee 全图鉴 →",
+        "en": "Open Zeedex →"
+      }
+    },
+    {
+      "id": "101120002",
+      "name": "Hotpot Egg",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "eggs_relics",
+      "desc": "A Zee Egg that hatches into Hotpot at the Hatchery.",
+      "name_zh": "Hotpot 宠物蛋",
+      "prop_group": "eggs",
+      "flavor": "A Zee Egg that hatches into Hotpot at the Hatchery.",
+      "source_short_zh": "地牢 / 野外掉落 (孵化所孵化)",
+      "source_short_en": "Dungeon / Wild Drop (Hatchery)",
+      "source_zh": "通关对应地牢或击败对应野生 Zee 概率掉落的宠物蛋；带回村庄孵化所（Hatchery）即可孵化对应 Zee，亦可在市场交易。",
+      "source_en": "Zee Egg dropped from dungeons or wild Zees; hatch at the village Hatchery or trade on player markets.",
+      "source_guide": {
+        "href": "../db/zees.html",
+        "zh": "查看 Zee 全图鉴 →",
+        "en": "Open Zeedex →"
+      }
+    },
+    {
+      "id": "101120003",
+      "name": "Zoomba Egg",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "eggs_relics",
+      "desc": "A Zee Egg that hatches into Zoomba at the Hatchery.",
+      "name_zh": "Zoomba 宠物蛋",
+      "prop_group": "eggs",
+      "flavor": "A Zee Egg that hatches into Zoomba at the Hatchery.",
+      "source_short_zh": "地牢 / 野外掉落 (孵化所孵化)",
+      "source_short_en": "Dungeon / Wild Drop (Hatchery)",
+      "source_zh": "通关对应地牢或击败对应野生 Zee 概率掉落的宠物蛋；带回村庄孵化所（Hatchery）即可孵化对应 Zee，亦可在市场交易。",
+      "source_en": "Zee Egg dropped from dungeons or wild Zees; hatch at the village Hatchery or trade on player markets.",
+      "source_guide": {
+        "href": "../db/zees.html",
+        "zh": "查看 Zee 全图鉴 →",
+        "en": "Open Zeedex →"
+      }
+    },
+    {
+      "id": "101120004",
+      "name": "Chomp Egg",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "eggs_relics",
+      "desc": "A Zee Egg that hatches into Chomp at the Hatchery.",
+      "name_zh": "Chomp 宠物蛋",
+      "prop_group": "eggs",
+      "flavor": "A Zee Egg that hatches into Chomp at the Hatchery.",
+      "source_short_zh": "地牢 / 野外掉落 (孵化所孵化)",
+      "source_short_en": "Dungeon / Wild Drop (Hatchery)",
+      "source_zh": "通关对应地牢或击败对应野生 Zee 概率掉落的宠物蛋；带回村庄孵化所（Hatchery）即可孵化对应 Zee，亦可在市场交易。",
+      "source_en": "Zee Egg dropped from dungeons or wild Zees; hatch at the village Hatchery or trade on player markets.",
+      "source_guide": {
+        "href": "../db/zees.html",
+        "zh": "查看 Zee 全图鉴 →",
+        "en": "Open Zeedex →"
+      }
+    },
+    {
+      "id": "101120005",
+      "name": "Squill Egg",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "eggs_relics",
+      "desc": "A Zee Egg that hatches into Squill at the Hatchery.",
+      "name_zh": "Squill 宠物蛋",
+      "prop_group": "eggs",
+      "flavor": "A Zee Egg that hatches into Squill at the Hatchery.",
+      "source_short_zh": "地牢 / 野外掉落 (孵化所孵化)",
+      "source_short_en": "Dungeon / Wild Drop (Hatchery)",
+      "source_zh": "通关对应地牢或击败对应野生 Zee 概率掉落的宠物蛋；带回村庄孵化所（Hatchery）即可孵化对应 Zee，亦可在市场交易。",
+      "source_en": "Zee Egg dropped from dungeons or wild Zees; hatch at the village Hatchery or trade on player markets.",
+      "source_guide": {
+        "href": "../db/zees.html",
+        "zh": "查看 Zee 全图鉴 →",
+        "en": "Open Zeedex →"
+      }
+    },
+    {
+      "id": "101120006",
+      "name": "Trumpy Egg",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "eggs_relics",
+      "desc": "A Zee Egg that hatches into Trumpy at the Hatchery.",
+      "name_zh": "Trumpy 宠物蛋",
+      "prop_group": "eggs",
+      "flavor": "A Zee Egg that hatches into Trumpy at the Hatchery.",
+      "source_short_zh": "地牢 / 野外掉落 (孵化所孵化)",
+      "source_short_en": "Dungeon / Wild Drop (Hatchery)",
+      "source_zh": "通关对应地牢或击败对应野生 Zee 概率掉落的宠物蛋；带回村庄孵化所（Hatchery）即可孵化对应 Zee，亦可在市场交易。",
+      "source_en": "Zee Egg dropped from dungeons or wild Zees; hatch at the village Hatchery or trade on player markets.",
+      "source_guide": {
+        "href": "../db/zees.html",
+        "zh": "查看 Zee 全图鉴 →",
+        "en": "Open Zeedex →"
+      }
+    },
+    {
+      "id": "101120007",
+      "name": "Drax Egg",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "eggs_relics",
+      "desc": "A Zee Egg that hatches into Drax at the Hatchery.",
+      "name_zh": "Drax 宠物蛋",
+      "prop_group": "eggs",
+      "flavor": "A Zee Egg that hatches into Drax at the Hatchery.",
+      "source_short_zh": "地牢 / 野外掉落 (孵化所孵化)",
+      "source_short_en": "Dungeon / Wild Drop (Hatchery)",
+      "source_zh": "通关对应地牢或击败对应野生 Zee 概率掉落的宠物蛋；带回村庄孵化所（Hatchery）即可孵化对应 Zee，亦可在市场交易。",
+      "source_en": "Zee Egg dropped from dungeons or wild Zees; hatch at the village Hatchery or trade on player markets.",
+      "source_guide": {
+        "href": "../db/zees.html",
+        "zh": "查看 Zee 全图鉴 →",
+        "en": "Open Zeedex →"
+      }
+    },
+    {
+      "id": "101120008",
+      "name": "Gongo Egg",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "eggs_relics",
+      "desc": "A Zee Egg that hatches into Gongo at the Hatchery.",
+      "name_zh": "Gongo 宠物蛋",
+      "prop_group": "eggs",
+      "flavor": "A Zee Egg that hatches into Gongo at the Hatchery.",
+      "source_short_zh": "地牢 / 野外掉落 (孵化所孵化)",
+      "source_short_en": "Dungeon / Wild Drop (Hatchery)",
+      "source_zh": "通关对应地牢或击败对应野生 Zee 概率掉落的宠物蛋；带回村庄孵化所（Hatchery）即可孵化对应 Zee，亦可在市场交易。",
+      "source_en": "Zee Egg dropped from dungeons or wild Zees; hatch at the village Hatchery or trade on player markets.",
+      "source_guide": {
+        "href": "../db/zees.html",
+        "zh": "查看 Zee 全图鉴 →",
+        "en": "Open Zeedex →"
+      }
+    },
+    {
+      "id": "101120009",
+      "name": "Taka Egg",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "eggs_relics",
+      "desc": "A Zee Egg that hatches into Taka at the Hatchery.",
+      "name_zh": "Taka 宠物蛋",
+      "prop_group": "eggs",
+      "flavor": "A Zee Egg that hatches into Taka at the Hatchery.",
+      "source_short_zh": "地牢 / 野外掉落 (孵化所孵化)",
+      "source_short_en": "Dungeon / Wild Drop (Hatchery)",
+      "source_zh": "通关对应地牢或击败对应野生 Zee 概率掉落的宠物蛋；带回村庄孵化所（Hatchery）即可孵化对应 Zee，亦可在市场交易。",
+      "source_en": "Zee Egg dropped from dungeons or wild Zees; hatch at the village Hatchery or trade on player markets.",
+      "source_guide": {
+        "href": "../db/zees.html",
+        "zh": "查看 Zee 全图鉴 →",
+        "en": "Open Zeedex →"
+      }
     },
     {
       "id": "135000001",
@@ -6707,6 +6938,342 @@
         "href": "../quests/main-campaign.html",
         "zh": "查看主线战役三章攻略 →",
         "en": "Main Campaign Guide →"
+      }
+    },
+    {
+      "id": "135300092",
+      "name": "Totem Piece",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "recipes_keys",
+      "desc": "Quest totem fragment collected during campaign/side quests.",
+      "name_zh": "图腾碎片",
+      "prop_group": "recipes_quest",
+      "flavor": "Quest totem fragment collected during campaign/side quests.",
+      "source_short_zh": "主线 / 支线任务专用道具",
+      "source_short_en": "Main / Side Quest Item",
+      "source_zh": "推进 Zeeverse 主线或支线剧情时获取与交付的专用任务道具。",
+      "source_en": "Story or side quest item obtained and turned in during Zeeverse quest progression.",
+      "source_guide": {
+        "href": "../quests/index.html",
+        "zh": "查看任务攻略专区 →",
+        "en": "Open Quests Hub →"
+      }
+    },
+    {
+      "id": "135300093",
+      "name": "Totem Piece",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "recipes_keys",
+      "desc": "Quest totem fragment collected during campaign/side quests.",
+      "name_zh": "图腾碎片",
+      "prop_group": "recipes_quest",
+      "flavor": "Quest totem fragment collected during campaign/side quests.",
+      "source_short_zh": "主线 / 支线任务专用道具",
+      "source_short_en": "Main / Side Quest Item",
+      "source_zh": "推进 Zeeverse 主线或支线剧情时获取与交付的专用任务道具。",
+      "source_en": "Story or side quest item obtained and turned in during Zeeverse quest progression.",
+      "source_guide": {
+        "href": "../quests/index.html",
+        "zh": "查看任务攻略专区 →",
+        "en": "Open Quests Hub →"
+      }
+    },
+    {
+      "id": "135300094",
+      "name": "Totem Piece",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "recipes_keys",
+      "desc": "Quest totem fragment collected during campaign/side quests.",
+      "name_zh": "图腾碎片",
+      "prop_group": "recipes_quest",
+      "flavor": "Quest totem fragment collected during campaign/side quests.",
+      "source_short_zh": "主线 / 支线任务专用道具",
+      "source_short_en": "Main / Side Quest Item",
+      "source_zh": "推进 Zeeverse 主线或支线剧情时获取与交付的专用任务道具。",
+      "source_en": "Story or side quest item obtained and turned in during Zeeverse quest progression.",
+      "source_guide": {
+        "href": "../quests/index.html",
+        "zh": "查看任务攻略专区 →",
+        "en": "Open Quests Hub →"
+      }
+    },
+    {
+      "id": "135300095",
+      "name": "Totem Piece",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "recipes_keys",
+      "desc": "Quest totem fragment collected during campaign/side quests.",
+      "name_zh": "图腾碎片",
+      "prop_group": "recipes_quest",
+      "flavor": "Quest totem fragment collected during campaign/side quests.",
+      "source_short_zh": "主线 / 支线任务专用道具",
+      "source_short_en": "Main / Side Quest Item",
+      "source_zh": "推进 Zeeverse 主线或支线剧情时获取与交付的专用任务道具。",
+      "source_en": "Story or side quest item obtained and turned in during Zeeverse quest progression.",
+      "source_guide": {
+        "href": "../quests/index.html",
+        "zh": "查看任务攻略专区 →",
+        "en": "Open Quests Hub →"
+      }
+    },
+    {
+      "id": "135300096",
+      "name": "Treasure Map",
+      "rarity": "Rare",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "recipes_keys",
+      "desc": "A parchment treasure map pointing to a hidden dig spot in Zeme (carry cap: 1 map at a time; dig with a Shovel).",
+      "name_zh": "藏宝图",
+      "prop_group": "recipes_quest",
+      "flavor": "A parchment treasure map pointing to a hidden dig spot in Zeme (carry cap: 1 map at a time; dig with a Shovel).",
+      "source_short_zh": "The Ship / The Wicker / 暗影 Boss 掉落",
+      "source_short_en": "The Ship / The Wicker / Umbra Boss Drop",
+      "source_zh": "通关 The Ship、The Wicker 及 5v5 暗影 Boss 概率掉落（最多同时持有 1 张，不可交易）；背包携带铲子（Shovel）前往对应点位挖掘宝箱。",
+      "source_en": "Drops from The Ship, The Wicker, and 5v5 Umbra Bosses (carry cap: 1 map at a time, untradeable); carry a Shovel to dig up the Treasure Chest.",
+      "source_guide": {
+        "href": "../tools/treasure-maps.html",
+        "zh": "查看藏宝图挖宝点位图鉴 →",
+        "en": "Treasure Map Dig Spots →"
+      }
+    },
+    {
+      "id": "135300097",
+      "name": "Ship in a Bottle",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "recipes_keys",
+      "desc": "Quest item used during Zeeverse story quests.",
+      "name_zh": "瓶中船",
+      "prop_group": "recipes_quest",
+      "flavor": "Quest item used during Zeeverse story quests.",
+      "source_short_zh": "主线 / 支线任务专用道具",
+      "source_short_en": "Main / Side Quest Item",
+      "source_zh": "推进 Zeeverse 主线或支线剧情时获取与交付的专用任务道具。",
+      "source_en": "Story or side quest item obtained and turned in during Zeeverse quest progression.",
+      "source_guide": {
+        "href": "../quests/index.html",
+        "zh": "查看任务攻略专区 →",
+        "en": "Open Quests Hub →"
+      }
+    },
+    {
+      "id": "135300099",
+      "name": "Willaq's Usual",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "recipes_keys",
+      "desc": "Quest item associated with Willaq.",
+      "name_zh": "Willaq 的常备料",
+      "prop_group": "recipes_quest",
+      "flavor": "Quest item associated with Willaq.",
+      "source_short_zh": "主线 / 支线任务专用道具",
+      "source_short_en": "Main / Side Quest Item",
+      "source_zh": "推进 Zeeverse 主线或支线剧情时获取与交付的专用任务道具。",
+      "source_en": "Story or side quest item obtained and turned in during Zeeverse quest progression.",
+      "source_guide": {
+        "href": "../quests/index.html",
+        "zh": "查看任务攻略专区 →",
+        "en": "Open Quests Hub →"
+      }
+    },
+    {
+      "id": "135300100",
+      "name": "Willaq's Recipe",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "recipes_keys",
+      "desc": "Quest recipe associated with Willaq.",
+      "name_zh": "Willaq 的配方",
+      "prop_group": "recipes_quest",
+      "flavor": "Quest recipe associated with Willaq.",
+      "source_short_zh": "主线 / 支线任务专用道具",
+      "source_short_en": "Main / Side Quest Item",
+      "source_zh": "推进 Zeeverse 主线或支线剧情时获取与交付的专用任务道具。",
+      "source_en": "Story or side quest item obtained and turned in during Zeeverse quest progression.",
+      "source_guide": {
+        "href": "../quests/index.html",
+        "zh": "查看任务攻略专区 →",
+        "en": "Open Quests Hub →"
+      }
+    },
+    {
+      "id": "135300101",
+      "name": "Willaq's Brew",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "recipes_keys",
+      "desc": "Quest brew prepared for Willaq.",
+      "name_zh": "Willaq 的特调",
+      "prop_group": "recipes_quest",
+      "flavor": "Quest brew prepared for Willaq.",
+      "source_short_zh": "主线 / 支线任务专用道具",
+      "source_short_en": "Main / Side Quest Item",
+      "source_zh": "推进 Zeeverse 主线或支线剧情时获取与交付的专用任务道具。",
+      "source_en": "Story or side quest item obtained and turned in during Zeeverse quest progression.",
+      "source_guide": {
+        "href": "../quests/index.html",
+        "zh": "查看任务攻略专区 →",
+        "en": "Open Quests Hub →"
+      }
+    },
+    {
+      "id": "135300102",
+      "name": "Chest Key",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "recipes_keys",
+      "desc": "Quest key used to unlock a quest chest.",
+      "name_zh": "宝箱钥匙",
+      "prop_group": "recipes_quest",
+      "flavor": "Quest key used to unlock a quest chest.",
+      "source_short_zh": "主线 / 支线任务专用道具",
+      "source_short_en": "Main / Side Quest Item",
+      "source_zh": "推进 Zeeverse 主线或支线剧情时获取与交付的专用任务道具。",
+      "source_en": "Story or side quest item obtained and turned in during Zeeverse quest progression.",
+      "source_guide": {
+        "href": "../quests/index.html",
+        "zh": "查看任务攻略专区 →",
+        "en": "Open Quests Hub →"
+      }
+    },
+    {
+      "id": "135300103",
+      "name": "Ritual Horn",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "recipes_keys",
+      "desc": "Ritual quest item used during Zeeverse story progression.",
+      "name_zh": "仪式号角",
+      "prop_group": "recipes_quest",
+      "flavor": "Ritual quest item used during Zeeverse story progression.",
+      "source_short_zh": "主线 / 支线任务专用道具",
+      "source_short_en": "Main / Side Quest Item",
+      "source_zh": "推进 Zeeverse 主线或支线剧情时获取与交付的专用任务道具。",
+      "source_en": "Story or side quest item obtained and turned in during Zeeverse quest progression.",
+      "source_guide": {
+        "href": "../quests/index.html",
+        "zh": "查看任务攻略专区 →",
+        "en": "Open Quests Hub →"
+      }
+    },
+    {
+      "id": "135300104",
+      "name": "Ritual Tablet",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "recipes_keys",
+      "desc": "Ritual quest tablet used during Zeeverse story progression.",
+      "name_zh": "仪式石板",
+      "prop_group": "recipes_quest",
+      "flavor": "Ritual quest tablet used during Zeeverse story progression.",
+      "source_short_zh": "主线 / 支线任务专用道具",
+      "source_short_en": "Main / Side Quest Item",
+      "source_zh": "推进 Zeeverse 主线或支线剧情时获取与交付的专用任务道具。",
+      "source_en": "Story or side quest item obtained and turned in during Zeeverse quest progression.",
+      "source_guide": {
+        "href": "../quests/index.html",
+        "zh": "查看任务攻略专区 →",
+        "en": "Open Quests Hub →"
+      }
+    },
+    {
+      "id": "135300130",
+      "name": "Keystone Shard",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "recipes_keys",
+      "desc": "Quest keystone shard combined to assemble a Keystone.",
+      "name_zh": "基石碎片",
+      "prop_group": "recipes_quest",
+      "flavor": "Quest keystone shard combined to assemble a Keystone.",
+      "source_short_zh": "主线 / 支线任务专用道具",
+      "source_short_en": "Main / Side Quest Item",
+      "source_zh": "推进 Zeeverse 主线或支线剧情时获取与交付的专用任务道具。",
+      "source_en": "Story or side quest item obtained and turned in during Zeeverse quest progression.",
+      "source_guide": {
+        "href": "../quests/index.html",
+        "zh": "查看任务攻略专区 →",
+        "en": "Open Quests Hub →"
+      }
+    },
+    {
+      "id": "135300131",
+      "name": "Keystone Shard",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "recipes_keys",
+      "desc": "Quest keystone shard combined to assemble a Keystone.",
+      "name_zh": "基石碎片",
+      "prop_group": "recipes_quest",
+      "flavor": "Quest keystone shard combined to assemble a Keystone.",
+      "source_short_zh": "主线 / 支线任务专用道具",
+      "source_short_en": "Main / Side Quest Item",
+      "source_zh": "推进 Zeeverse 主线或支线剧情时获取与交付的专用任务道具。",
+      "source_en": "Story or side quest item obtained and turned in during Zeeverse quest progression.",
+      "source_guide": {
+        "href": "../quests/index.html",
+        "zh": "查看任务攻略专区 →",
+        "en": "Open Quests Hub →"
+      }
+    },
+    {
+      "id": "135300132",
+      "name": "Keystone Shard",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "recipes_keys",
+      "desc": "Quest keystone shard combined to assemble a Keystone.",
+      "name_zh": "基石碎片",
+      "prop_group": "recipes_quest",
+      "flavor": "Quest keystone shard combined to assemble a Keystone.",
+      "source_short_zh": "主线 / 支线任务专用道具",
+      "source_short_en": "Main / Side Quest Item",
+      "source_zh": "推进 Zeeverse 主线或支线剧情时获取与交付的专用任务道具。",
+      "source_en": "Story or side quest item obtained and turned in during Zeeverse quest progression.",
+      "source_guide": {
+        "href": "../quests/index.html",
+        "zh": "查看任务攻略专区 →",
+        "en": "Open Quests Hub →"
+      }
+    },
+    {
+      "id": "135300133",
+      "name": "Keystone",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "recipes_keys",
+      "desc": "Assembled quest keystone used to unlock progression gates.",
+      "name_zh": "基石",
+      "prop_group": "recipes_quest",
+      "flavor": "Assembled quest keystone used to unlock progression gates.",
+      "source_short_zh": "主线 / 支线任务专用道具",
+      "source_short_en": "Main / Side Quest Item",
+      "source_zh": "推进 Zeeverse 主线或支线剧情时获取与交付的专用任务道具。",
+      "source_en": "Story or side quest item obtained and turned in during Zeeverse quest progression.",
+      "source_guide": {
+        "href": "../quests/index.html",
+        "zh": "查看任务攻略专区 →",
+        "en": "Open Quests Hub →"
       }
     },
     {
@@ -8099,6 +8666,90 @@
       }
     },
     {
+      "id": "100920031",
+      "name": "Burnt Fish",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "fish_potions",
+      "desc": "Charred result of a failed Cooking attempt at a campfire.",
+      "name_zh": "烤糊的鱼",
+      "prop_group": "potions_food",
+      "flavor": "Charred result of a failed Cooking attempt at a campfire.",
+      "source_short_zh": "营火烹饪 Cooking 烤制",
+      "source_short_en": "Cooking (Campfire)",
+      "source_zh": "将对应生鱼拖至营火通过 Cooking 烹饪制成；可在战斗/冒险中为 Zee 回复生命值（v1.16.0 起不可兑换能量药）。",
+      "source_en": "Cooked from raw fish over a campfire via Cooking; restores Zee HP (no longer exchangeable for Energy Potions since v1.16.0).",
+      "source_guide": {
+        "href": "../guides/life-skills.html",
+        "zh": "查看烹饪指南 →",
+        "en": "Cooking Guide →"
+      }
+    },
+    {
+      "id": "101710037",
+      "name": "Weak Fishing Potion",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "fish_potions",
+      "desc": "Increases Fishing XP by 30% for 30 minutes.",
+      "name_zh": "弱效钓鱼经验药水",
+      "prop_group": "potions_food",
+      "flavor": "Increases Fishing XP by 30% for 30 minutes.",
+      "source_short_zh": "Herbalism 炼制 (Spirit Gloop)",
+      "source_short_en": "Herbalism (Spirit Gloop)",
+      "source_zh": "v1.21.2 新增采集经验药水：在 Herbalism 使用 钓鱼 Fishing 掉落的稀有材料 Spirit Gloop 炼制；饮用后 钓鱼 Fishing XP +30%，持续 30 分钟，三种采集经验药可同时生效。",
+      "source_en": "v1.21.2 gathering XP potion crafted in Herbalism with Spirit Gloop from Fishing; grants +30% Fishing XP for 30 minutes (all three gathering XP potions stack simultaneously).",
+      "source_guide": {
+        "href": "../guides/life-skills.html",
+        "zh": "查看生活技能与草药炼药指南 →",
+        "en": "Life Skills & Herbalism Guide →"
+      }
+    },
+    {
+      "id": "101710038",
+      "name": "Weak Woodcutting Potion",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "fish_potions",
+      "desc": "Increases Woodcutting XP by 30% for 30 minutes.",
+      "name_zh": "弱效伐木经验药水",
+      "prop_group": "potions_food",
+      "flavor": "Increases Woodcutting XP by 30% for 30 minutes.",
+      "source_short_zh": "Herbalism 炼制 (Spirit Bark)",
+      "source_short_en": "Herbalism (Spirit Bark)",
+      "source_zh": "v1.21.2 新增采集经验药水：在 Herbalism 使用 伐木 Woodcutting 掉落的稀有材料 Spirit Bark 炼制；饮用后 伐木 Woodcutting XP +30%，持续 30 分钟，三种采集经验药可同时生效。",
+      "source_en": "v1.21.2 gathering XP potion crafted in Herbalism with Spirit Bark from Woodcutting; grants +30% Woodcutting XP for 30 minutes (all three gathering XP potions stack simultaneously).",
+      "source_guide": {
+        "href": "../guides/life-skills.html",
+        "zh": "查看生活技能与草药炼药指南 →",
+        "en": "Life Skills & Herbalism Guide →"
+      }
+    },
+    {
+      "id": "101710039",
+      "name": "Weak Mining Potion",
+      "rarity": "Common",
+      "type": "Consumable",
+      "collection": "Zee Items",
+      "category": "fish_potions",
+      "desc": "Increases Mining XP by 30% for 30 minutes.",
+      "name_zh": "弱效采矿经验药水",
+      "prop_group": "potions_food",
+      "flavor": "Increases Mining XP by 30% for 30 minutes.",
+      "source_short_zh": "Herbalism 炼制 (Spirit Stone)",
+      "source_short_en": "Herbalism (Spirit Stone)",
+      "source_zh": "v1.21.2 新增采集经验药水：在 Herbalism 使用 采矿 Mining 掉落的稀有材料 Spirit Stone 炼制；饮用后 采矿 Mining XP +30%，持续 30 分钟，三种采集经验药可同时生效。",
+      "source_en": "v1.21.2 gathering XP potion crafted in Herbalism with Spirit Stone from Mining; grants +30% Mining XP for 30 minutes (all three gathering XP potions stack simultaneously).",
+      "source_guide": {
+        "href": "../guides/life-skills.html",
+        "zh": "查看生活技能与草药炼药指南 →",
+        "en": "Life Skills & Herbalism Guide →"
+      }
+    },
+    {
       "id": "100710001",
       "name": "Spirit Blossom Gem (Fire)",
       "rarity": "Epic",
@@ -9203,6 +9854,132 @@
         "href": "../guides/umbra.html",
         "zh": "查看 5v5 暗影地牢攻略 →",
         "en": "5v5 Umbra Dungeon Guide →"
+      }
+    },
+    {
+      "id": "101710040",
+      "name": "Spirit Gloop",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "materials",
+      "desc": "Not edible, cooked or not.",
+      "name_zh": "灵液胶球",
+      "prop_group": "souls_mats",
+      "flavor": "Not edible, cooked or not.",
+      "source_short_zh": "钓鱼 Fishing 稀有掉落 (炼制 Weak Fishing Potion)",
+      "source_short_en": "Fishing Rare Drop (Weak Fishing Potion)",
+      "source_zh": "v1.21.2 新增稀有 Spirit 采集材料，在进行 钓鱼 Fishing 时概率掉落，用于在 Herbalism 合成 Weak Fishing Potion（+30% 经验，持续 30 分钟）。",
+      "source_en": "v1.21.2 rare Spirit gathering material dropped while Fishing; used in Herbalism to craft Weak Fishing Potion (+30% XP for 30m).",
+      "source_guide": {
+        "href": "../guides/life-skills.html",
+        "zh": "查看生活技能与草药炼药指南 →",
+        "en": "Life Skills & Herbalism Guide →"
+      }
+    },
+    {
+      "id": "101710041",
+      "name": "Spirit Bark",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "materials",
+      "desc": "Too thin to burn.",
+      "name_zh": "灵木树皮",
+      "prop_group": "souls_mats",
+      "flavor": "Too thin to burn.",
+      "source_short_zh": "伐木 Woodcutting 稀有掉落 (炼制 Weak Woodcutting Potion)",
+      "source_short_en": "Woodcutting Rare Drop (Weak Woodcutting Potion)",
+      "source_zh": "v1.21.2 新增稀有 Spirit 采集材料，在进行 伐木 Woodcutting 时概率掉落，用于在 Herbalism 合成 Weak Woodcutting Potion（+30% 经验，持续 30 分钟）。",
+      "source_en": "v1.21.2 rare Spirit gathering material dropped while Woodcutting; used in Herbalism to craft Weak Woodcutting Potion (+30% XP for 30m).",
+      "source_guide": {
+        "href": "../guides/life-skills.html",
+        "zh": "查看生活技能与草药炼药指南 →",
+        "en": "Life Skills & Herbalism Guide →"
+      }
+    },
+    {
+      "id": "101710042",
+      "name": "Spirit Stone",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "materials",
+      "desc": "No metal in this one.",
+      "name_zh": "灵石",
+      "prop_group": "souls_mats",
+      "flavor": "No metal in this one.",
+      "source_short_zh": "采矿 Mining 稀有掉落 (炼制 Weak Mining Potion)",
+      "source_short_en": "Mining Rare Drop (Weak Mining Potion)",
+      "source_zh": "v1.21.2 新增稀有 Spirit 采集材料，在进行 采矿 Mining 时概率掉落，用于在 Herbalism 合成 Weak Mining Potion（+30% 经验，持续 30 分钟）。",
+      "source_en": "v1.21.2 rare Spirit gathering material dropped while Mining; used in Herbalism to craft Weak Mining Potion (+30% XP for 30m).",
+      "source_guide": {
+        "href": "../guides/life-skills.html",
+        "zh": "查看生活技能与草药炼药指南 →",
+        "en": "Life Skills & Herbalism Guide →"
+      }
+    },
+    {
+      "id": "135300134",
+      "name": "Wild Teeth",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "materials",
+      "desc": "Material dropped by wild creatures.",
+      "name_zh": "野兽利齿",
+      "prop_group": "souls_mats",
+      "flavor": "Material dropped by wild creatures.",
+      "source_short_zh": "野外 Zee / 副本素材掉落",
+      "source_short_en": "Wild Zee / Dungeon Material",
+      "source_zh": "击败野外 Zee 或通关副本概率掉落的素材，多用于草药学（Herbalism）炼药副料或任务提交。",
+      "source_en": "Material dropped by wild Zees or dungeons, commonly used as secondary Herbalism brewing ingredients or quest items.",
+      "source_guide": {
+        "href": "../guides/life-skills.html",
+        "zh": "查看炼药与生活技能指南 →",
+        "en": "Herbalism & Life Skills Guide →"
+      }
+    },
+    {
+      "id": "135300135",
+      "name": "Clay",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "materials",
+      "desc": "Mined clay; combine with water to make Wet Clay for the Throwing Wheel.",
+      "name_zh": "黏土",
+      "prop_group": "souls_mats",
+      "flavor": "Mined clay; combine with water to make Wet Clay for the Throwing Wheel.",
+      "source_short_zh": "采矿挖黏土 / 制陶轮制作 (卖 The Hoarder)",
+      "source_short_en": "Mine Clay / Throwing Wheel (Sell to Hoarder)",
+      "source_zh": "采矿采集 Clay 并加水制成 Wet Clay，在主城 Wakatlan 制陶轮（Throwing Wheel）制作黏土面具，卖给 The Hoarder 换取 Spirit。",
+      "source_en": "Mine Clay, wet it into Wet Clay, and shape Clay Masks on the Wakatlan Throwing Wheel to sell to The Hoarder for Spirit.",
+      "source_guide": {
+        "href": "../guides/life-skills.html",
+        "zh": "查看采矿与制陶指南 →",
+        "en": "Mining & Crafting Guide →"
+      }
+    },
+    {
+      "id": "135300136",
+      "name": "Wet Clay",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "materials",
+      "desc": "Shaped on the Throwing Wheel in Wakatlan to craft Clay Masks.",
+      "name_zh": "湿黏土",
+      "prop_group": "souls_mats",
+      "flavor": "Shaped on the Throwing Wheel in Wakatlan to craft Clay Masks.",
+      "source_short_zh": "采矿挖黏土 / 制陶轮制作 (卖 The Hoarder)",
+      "source_short_en": "Mine Clay / Throwing Wheel (Sell to Hoarder)",
+      "source_zh": "采矿采集 Clay 并加水制成 Wet Clay，在主城 Wakatlan 制陶轮（Throwing Wheel）制作黏土面具，卖给 The Hoarder 换取 Spirit。",
+      "source_en": "Mine Clay, wet it into Wet Clay, and shape Clay Masks on the Wakatlan Throwing Wheel to sell to The Hoarder for Spirit.",
+      "source_guide": {
+        "href": "../guides/life-skills.html",
+        "zh": "查看采矿与制陶指南 →",
+        "en": "Mining & Crafting Guide →"
       }
     },
     {
@@ -10566,6 +11343,90 @@
         "href": "../quests/index.html",
         "zh": "查看全部任务攻略汇总 →",
         "en": "All Quests Guide →"
+      }
+    },
+    {
+      "id": "135300124",
+      "name": "Treasure Chest",
+      "rarity": "Rare",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "relics_misc",
+      "desc": "Chest dug up with a Shovel from a Treasure Map spot; open from Backpack for loot and a rare chance at Ring of Fortune.",
+      "name_zh": "藏宝图宝箱",
+      "prop_group": "lootpods_relics",
+      "flavor": "Chest dug up with a Shovel from a Treasure Map spot; open from Backpack for loot and a rare chance at Ring of Fortune.",
+      "source_short_zh": "藏宝图挖宝产出",
+      "source_short_en": "Treasure Map Dig Reward",
+      "source_zh": "使用铲子挖掘藏宝图点位获得的宝箱；放入背包开启，可获得烤鱼、遗物、药水、种子与花，并有极低概率产出传说戒指 Ring of Fortune。",
+      "source_en": "Chest dug up from a Treasure Map spot with a Shovel; open for cooked fish, relics, potions, seeds, and a rare chance at Ring of Fortune.",
+      "source_guide": {
+        "href": "../tools/treasure-maps.html",
+        "zh": "查看藏宝图挖宝点位图鉴 →",
+        "en": "Treasure Map Dig Spots →"
+      }
+    },
+    {
+      "id": "135300137",
+      "name": "Clay mask",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "relics_misc",
+      "desc": "Clay mask crafted on the Throwing Wheel in Wakatlan; sell to The Hoarder for Spirit.",
+      "name_zh": "黏土面具",
+      "prop_group": "social_misc",
+      "flavor": "Clay mask crafted on the Throwing Wheel in Wakatlan; sell to The Hoarder for Spirit.",
+      "source_short_zh": "采矿挖黏土 / 制陶轮制作 (卖 The Hoarder)",
+      "source_short_en": "Mine Clay / Throwing Wheel (Sell to Hoarder)",
+      "source_zh": "采矿采集 Clay 并加水制成 Wet Clay，在主城 Wakatlan 制陶轮（Throwing Wheel）制作黏土面具，卖给 The Hoarder 换取 Spirit。",
+      "source_en": "Mine Clay, wet it into Wet Clay, and shape Clay Masks on the Wakatlan Throwing Wheel to sell to The Hoarder for Spirit.",
+      "source_guide": {
+        "href": "../guides/life-skills.html",
+        "zh": "查看采矿与制陶指南 →",
+        "en": "Mining & Crafting Guide →"
+      }
+    },
+    {
+      "id": "135300138",
+      "name": "Smooth Clay Mask",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "relics_misc",
+      "desc": "Higher-grade clay mask crafted on the Throwing Wheel in Wakatlan; sell to The Hoarder for Spirit.",
+      "name_zh": "光滑黏土面具",
+      "prop_group": "social_misc",
+      "flavor": "Higher-grade clay mask crafted on the Throwing Wheel in Wakatlan; sell to The Hoarder for Spirit.",
+      "source_short_zh": "采矿挖黏土 / 制陶轮制作 (卖 The Hoarder)",
+      "source_short_en": "Mine Clay / Throwing Wheel (Sell to Hoarder)",
+      "source_zh": "采矿采集 Clay 并加水制成 Wet Clay，在主城 Wakatlan 制陶轮（Throwing Wheel）制作黏土面具，卖给 The Hoarder 换取 Spirit。",
+      "source_en": "Mine Clay, wet it into Wet Clay, and shape Clay Masks on the Wakatlan Throwing Wheel to sell to The Hoarder for Spirit.",
+      "source_guide": {
+        "href": "../guides/life-skills.html",
+        "zh": "查看采矿与制陶指南 →",
+        "en": "Mining & Crafting Guide →"
+      }
+    },
+    {
+      "id": "135300139",
+      "name": "Fine Clay Mask",
+      "rarity": "Common",
+      "type": "Item",
+      "collection": "Zee Items",
+      "category": "relics_misc",
+      "desc": "Top-grade clay mask crafted on the Throwing Wheel in Wakatlan; sell to The Hoarder for Spirit.",
+      "name_zh": "精致黏土面具",
+      "prop_group": "social_misc",
+      "flavor": "Top-grade clay mask crafted on the Throwing Wheel in Wakatlan; sell to The Hoarder for Spirit.",
+      "source_short_zh": "采矿挖黏土 / 制陶轮制作 (卖 The Hoarder)",
+      "source_short_en": "Mine Clay / Throwing Wheel (Sell to Hoarder)",
+      "source_zh": "采矿采集 Clay 并加水制成 Wet Clay，在主城 Wakatlan 制陶轮（Throwing Wheel）制作黏土面具，卖给 The Hoarder 换取 Spirit。",
+      "source_en": "Mine Clay, wet it into Wet Clay, and shape Clay Masks on the Wakatlan Throwing Wheel to sell to The Hoarder for Spirit.",
+      "source_guide": {
+        "href": "../guides/life-skills.html",
+        "zh": "查看采矿与制陶指南 →",
+        "en": "Mining & Crafting Guide →"
       }
     }
   ]
