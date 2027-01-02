@@ -11,7 +11,7 @@ confidence: verified
 summary: Live-verified leveling rules (no XP split, overflow reset on level-up, Shaman Rank I–X scaling), Rank 0 base dungeon efficiency comparison, plus exact XP thresholds.
 ---
 
-> Want exact run counts and energy budgets tailored to your target level, dungeon, and Shaman Collector Rank (Rank 0 – X Obsidian)? Open the [Zee Leveling XP & Energy Calculator](tool:xp-calculator). For dungeon mechanics and endgame combat guides, see [🏰 Classic & Campaign Dungeons](guide:dungeons), [🌑 5v5 Umbra](guide:umbra), and [♾️ Hollow Trials](guide:hollow-trials).
+> Want exact run counts and energy budgets tailored to your target level, dungeon, and Shaman Collector Rank (Rank 0 – X Obsidian)? Open the [Zee Leveling XP & Energy Calculator](tool:xp-calculator). For dungeon mechanics and endgame combat guides, see [🏰 Classic & Campaign Dungeons](guide:dungeons), [🌑 5v5 Umbra](guide:umbra), and [♾️ Hollow Trials](guide:hollow-trials). Looking for the **11-skill life-skill XP curve** (Fishing, Crafting, Mining, etc., `10,557,506 XP` for `Lv.1 → 99`)? See the [🎣 Complete Life Skills Guide](guide:life-skills).
 
 ## 1. Three Core Leveling Rules (Essential for Every Player)
 

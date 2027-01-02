@@ -3,17 +3,94 @@
   "verified_date": "2026-12-30",
   "xp_baseline_note": "All dungeon XP values below are Rank 0 (0% Shaman Collector Bonus) base XP per surviving Zee. Actual runs scale by 1 + Shaman Collector Rank bonus + Curve Llama Mask (+50%), with ±1-2 XP rounding variance per monster.",
   "shaman_ranks": [
-    { "rank": 0, "roman": "0", "name": "Unranked", "zh": "无段位", "points": 0, "bonus_pct": 0 },
-    { "rank": 1, "roman": "I", "name": "Clay", "zh": "I · Clay", "points": 500, "bonus_pct": 10 },
-    { "rank": 2, "roman": "II", "name": "Bone", "zh": "II · Bone", "points": 1000, "bonus_pct": 20 },
-    { "rank": 3, "roman": "III", "name": "Shell", "zh": "III · Shell", "points": 2500, "bonus_pct": 30 },
-    { "rank": 4, "roman": "IV", "name": "Copper", "zh": "IV · Copper", "points": 5000, "bonus_pct": 40 },
-    { "rank": 5, "roman": "V", "name": "Silver", "zh": "V · Silver", "points": 10000, "bonus_pct": 50 },
-    { "rank": 6, "roman": "VI", "name": "Gold", "zh": "VI · Gold", "points": 15000, "bonus_pct": 60 },
-    { "rank": 7, "roman": "VII", "name": "Amber", "zh": "VII · Amber", "points": 20000, "bonus_pct": 70 },
-    { "rank": 8, "roman": "VIII", "name": "Turquoise", "zh": "VIII · Turquoise", "points": 40000, "bonus_pct": 80 },
-    { "rank": 9, "roman": "IX", "name": "Jade", "zh": "IX · Jade", "points": 100000, "bonus_pct": 90 },
-    { "rank": 10, "roman": "X", "name": "Obsidian", "zh": "X · Obsidian", "points": 150000, "bonus_pct": 100 }
+    {
+      "rank": 0,
+      "roman": "0",
+      "name": "Unranked",
+      "zh": "无段位",
+      "points": 0,
+      "bonus_pct": 0
+    },
+    {
+      "rank": 1,
+      "roman": "I",
+      "name": "Clay",
+      "zh": "I · Clay",
+      "points": 500,
+      "bonus_pct": 10
+    },
+    {
+      "rank": 2,
+      "roman": "II",
+      "name": "Bone",
+      "zh": "II · Bone",
+      "points": 1000,
+      "bonus_pct": 20
+    },
+    {
+      "rank": 3,
+      "roman": "III",
+      "name": "Shell",
+      "zh": "III · Shell",
+      "points": 2500,
+      "bonus_pct": 30
+    },
+    {
+      "rank": 4,
+      "roman": "IV",
+      "name": "Copper",
+      "zh": "IV · Copper",
+      "points": 5000,
+      "bonus_pct": 40
+    },
+    {
+      "rank": 5,
+      "roman": "V",
+      "name": "Silver",
+      "zh": "V · Silver",
+      "points": 10000,
+      "bonus_pct": 50
+    },
+    {
+      "rank": 6,
+      "roman": "VI",
+      "name": "Gold",
+      "zh": "VI · Gold",
+      "points": 15000,
+      "bonus_pct": 60
+    },
+    {
+      "rank": 7,
+      "roman": "VII",
+      "name": "Amber",
+      "zh": "VII · Amber",
+      "points": 20000,
+      "bonus_pct": 70
+    },
+    {
+      "rank": 8,
+      "roman": "VIII",
+      "name": "Turquoise",
+      "zh": "VIII · Turquoise",
+      "points": 40000,
+      "bonus_pct": 80
+    },
+    {
+      "rank": 9,
+      "roman": "IX",
+      "name": "Jade",
+      "zh": "IX · Jade",
+      "points": 100000,
+      "bonus_pct": 90
+    },
+    {
+      "rank": 10,
+      "roman": "X",
+      "name": "Obsidian",
+      "zh": "X · Obsidian",
+      "points": 150000,
+      "bonus_pct": 100
+    }
   ],
   "exact_levels": {
     "5": 1083,
@@ -125,5 +202,35 @@
       "sec": 540,
       "max_floor": 30
     }
-  ]
+  ],
+  "living_skills": {
+    "verified_patch": "1.21.2",
+    "verified_date": "2027-01-02",
+    "skills_count": 11,
+    "max_level": 99,
+    "total_xp_1_to_99": 10557506,
+    "cap_bar_denominator": 995016,
+    "formula": {
+      "expression": "round(N + 55 * 2^(N / 7)) where N = L + 1 (target level, N = 2..99)",
+      "coef": 55,
+      "divisor": 7,
+      "rounding": "round"
+    },
+    "verified_anchors": {
+      "1": 69,
+      "2": 77,
+      "7": 129,
+      "9": 158,
+      "38": 2654,
+      "40": 3229,
+      "42": 3929,
+      "50": 8633,
+      "52": 10514,
+      "54": 12808,
+      "55": 14136,
+      "58": 19009,
+      "78": 137389,
+      "98": 995016
+    }
+  }
 }

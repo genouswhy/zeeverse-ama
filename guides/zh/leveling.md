@@ -11,7 +11,7 @@ confidence: verified
 summary: 验证「队友不平分 XP」「升级清空溢出 XP」与萨满收藏家 I–X 阶倍率规则，给出 0 阶基础地牢效率对比与完整经验表。
 ---
 
-> 想直接按自己的目标等级、地牢和萨满收藏家段位（0 阶～X Obsidian）算出需要打多少场？直接打开 [Zee 升级经验与体力计算器](tool:xp-calculator)；各副本机制与进阶玩法详见 [🏰 普通地牢](guide:dungeons) · [🌑 暗影 5v5](guide:umbra) · [♾️ 无尽试炼](guide:hollow-trials)。
+> 想直接按自己的目标等级、地牢和萨满收藏家段位（0 阶～X Obsidian）算出需要打多少场？直接打开 [Zee 升级经验与体力计算器](tool:xp-calculator)；各副本机制与进阶玩法详见 [🏰 普通地牢](guide:dungeons) · [🌑 暗影 5v5](guide:umbra) · [♾️ 无尽试炼](guide:hollow-trials)；想查钓鱼、锻造等 **11 项生活技能**的精确升级经验曲线（`Lv.1 → 99` 总计 `10,557,506 XP`），请前往 [🎣 生活技能全指南](guide:life-skills)。
 
 ## 一、三大反直觉核心升级机制（平民必看）
 
