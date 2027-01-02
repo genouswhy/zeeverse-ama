@@ -1197,14 +1197,14 @@ def _resolve_item_source(
             "堆肥箱制作 / 商店 / Sirel 每日礼物", "Compost Bin / Shop / Daily Gifts",
             "在农场堆肥箱投入 10 颗种子或 5 株作物（浆果/蘑菇也可）制成；官方 1.20.0 公告确认 Sirel 每日礼物奖池亦含 Compost，也可通过商店或 GEX 获取。",
             "Crafted in a farm Compost Bin from 10 seeds or 5 crops (berries/mushrooms also work). Also listed in Sirel's Daily Gifts pool (v1.20.0), shops, or GEX.",
-            "../guides/life-skills.html", "查看种植与堆肥指南 →", "Farming & Compost Guide →",
+            "../guides/daily-rewards.html", "查看 Sirel 每日礼物奖池 →", "Sirel Daily Gifts Pool →",
         )
     if item_id == "101710017":
         return (
             "草药学炼制 / 每日奖励 / GEX", "Herbalism / Daily Rewards / GEX",
             "可通过每日奖励（含 Sirel 每日礼物奖池）获取，也可通过草药学 Herbalism 炼制（Sunflare Mix + Frozen Scales）或在 GEX 交易所直接购入。",
             "Obtainable from Daily Rewards (including Sirel's Daily Gifts potion pool), brewed via Herbalism (Sunflare Mix + Frozen Scales), or bought on GEX.",
-            "../guides/life-skills.html", "查看草药学与炼药指南 →", "Herbalism Brewing Guide →",
+            "../guides/daily-rewards.html", "查看每日奖励与 Sirel 礼物指南 →", "Daily Rewards & Sirel Gifts →",
         )
     if item_id in ("101710016", "101710035", "101710018", "101710019", "101710020"):
         return (
@@ -1281,7 +1281,7 @@ def _resolve_item_source(
             "GEX 交易所 / 每日奖励 / 掉落", "GEX Market / Dailies / Drops",
             "可通过游戏内 GEX 交易所直接购买，或通过每日登录奖励（实测 Day 3 ×5、Day 6 ×10）及活动奖励获取（使用后立刻恢复 1 点能量）。",
             "Purchase on the in-game GEX Market or earn from daily login rewards (confirmed Day 3 ×5, Day 6 ×10) & events (instantly restores 1 Energy).",
-            "../economy/index.html", "查看经济与 GEX 市场指南 →", "Economy & GEX Guide →",
+            "../guides/daily-rewards.html", "查看每日登录奖励表（Day 3/6）→", "Daily Login Rewards (Day 3/6) →",
         )
     if item_id == "100820000":
         return (
@@ -1295,7 +1295,7 @@ def _resolve_item_source(
             "地牢掉落 / 每日登录 Day 2 (背包长按开启)", "Dungeon / Daily Login Day 2 (Hold to Open)",
             "通关 The Wicker 等地牢概率掉落，亦可从 7 日每日登录奖励 Day 2（实测 ×1）领取；放入背包后长按（右键）选择 Open 开启，可开出各类道具与奖励。",
             "Drops from dungeons such as The Wicker and confirmed in Daily Login Rewards Day 2 (×1). Long-press / right-click in Backpack and select Open.",
-            "../guides/dungeons.html", "查看全地牢攻略 →", "Dungeons Guide →",
+            "../guides/daily-rewards.html", "查看每日登录奖励表（Day 2）→", "Daily Login Rewards (Day 2) →",
         )
     if item_id in ("101810005", "101810006"):
         tree_name = "Frost Tree" if item_id == "101810005" else "Coral Tree"

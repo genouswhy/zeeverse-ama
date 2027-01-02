@@ -88,6 +88,7 @@ COPY = {
         "nav_group_db": "Database",
         "nav_group_tools": "Tools",
         "nav_guides": "Start Here",
+        "nav_daily_rewards": "Daily Rewards",
         "nav_quests": "Quests",
         "nav_dungeons": "Classic & Campaign",
         "nav_umbra": "5v5 Umbra",
@@ -172,6 +173,7 @@ COPY = {
         "nav_group_db": "图鉴",
         "nav_group_tools": "工具",
         "nav_guides": "新手入门",
+        "nav_daily_rewards": "每日奖励",
         "nav_quests": "任务攻略",
         "nav_dungeons": "普通地牢",
         "nav_umbra": "暗影 5v5",
@@ -266,6 +268,7 @@ GAME_ICONS: dict[str, str] = {
     "ama": "media/ui/ama.webp",                      # Native HUD: Mail / Community Dispatch
     "links": "media/ui/links.webp",                  # Native HUD: Community Shaman+ Social
     "getting-started": "media/ui/guides.webp",
+    "daily-rewards": "media/items/135200006.webp",   # Sunken Treasure Chest (Daily Login Day 2)
     "life-skills": "media/ui/xp.webp",               # Native HUD: SKILLS / Mastery Tools
     "shaman-skills": "media/ui/guides.webp",         # Native HUD: Shaman Spell Book (Blue Magic Hand)
     "world-map": "media/ui/world-map.webp",          # Native HUD: Circular N/E/S/W World Minimap
@@ -316,9 +319,10 @@ def html_page(
             "kind": "group",
             "id": "group-guides",
             "label": words["nav_group_guides"],
-            "keys": {"guides", "quests", "economy"},
+            "keys": {"guides", "daily-rewards", "quests", "economy"},
             "items": [
                 ("guides", words["nav_guides"], "3 步开荒、世界地图与升级进化" if is_zh else "Starter roadmap, map & evolution", root + loc + "guides/index.html"),
+                ("daily-rewards", words["nav_daily_rewards"], "7 日签到、Sirel 倒计时礼物与每日任务" if is_zh else "7-day login, Sirel gifts & daily quests", root + loc + "guides/daily-rewards.html"),
                 ("quests", words["nav_quests"], "主线三章 + 10 条独立图文" if is_zh else "Campaign + 10 standalone quests", root + loc + "quests/index.html"),
                 ("economy", words["nav_economy"], "$VEE / Gold / Spirit 互转速查" if is_zh else "$VEE / Gold / Spirit pathfinder", root + loc + "economy/index.html"),
             ],
@@ -2985,7 +2989,7 @@ def build(reports, output, embed_origin=None, media_base=None, image_base=None):
 
         for g in glist:
             rel_g = g["rel_path"]
-            nav_key = g["slug"] if g["slug"] in ("dungeons", "umbra", "hollow-trials", "mulcher", "heist", "life-skills", "shaman-skills") else "guides"
+            nav_key = g["slug"] if g["slug"] in ("daily-rewards", "dungeons", "umbra", "hollow-trials", "mulcher", "heist", "life-skills", "shaman-skills") else "guides"
             files[rel_g] = html_page(
                 locale, rel_g, f"{g['title']} · {SITE_NAME}",
                 guide_page(locale, g, glist, datasets["mulcher"], rel_g),

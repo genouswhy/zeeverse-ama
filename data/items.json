@@ -6724,9 +6724,9 @@
       "source_zh": "在农场堆肥箱投入 10 颗种子或 5 株作物（浆果/蘑菇也可）制成；官方 1.20.0 公告确认 Sirel 每日礼物奖池亦含 Compost，也可通过商店或 GEX 获取。",
       "source_en": "Crafted in a farm Compost Bin from 10 seeds or 5 crops (berries/mushrooms also work). Also listed in Sirel's Daily Gifts pool (v1.20.0), shops, or GEX.",
       "source_guide": {
-        "href": "../guides/life-skills.html",
-        "zh": "查看种植与堆肥指南 →",
-        "en": "Farming & Compost Guide →"
+        "href": "../guides/daily-rewards.html",
+        "zh": "查看 Sirel 每日礼物奖池 →",
+        "en": "Sirel Daily Gifts Pool →"
       }
     },
     {
@@ -7674,9 +7674,9 @@
       "source_zh": "可通过游戏内 GEX 交易所直接购买，或通过每日登录奖励（实测 Day 3 ×5、Day 6 ×10）及活动奖励获取（使用后立刻恢复 1 点能量）。",
       "source_en": "Purchase on the in-game GEX Market or earn from daily login rewards (confirmed Day 3 ×5, Day 6 ×10) & events (instantly restores 1 Energy).",
       "source_guide": {
-        "href": "../economy/index.html",
-        "zh": "查看经济与 GEX 市场指南 →",
-        "en": "Economy & GEX Guide →"
+        "href": "../guides/daily-rewards.html",
+        "zh": "查看每日登录奖励表（Day 3/6）→",
+        "en": "Daily Login Rewards (Day 3/6) →"
       }
     },
     {
@@ -7856,9 +7856,9 @@
       "source_zh": "可通过每日奖励（含 Sirel 每日礼物奖池）获取，也可通过草药学 Herbalism 炼制（Sunflare Mix + Frozen Scales）或在 GEX 交易所直接购入。",
       "source_en": "Obtainable from Daily Rewards (including Sirel's Daily Gifts potion pool), brewed via Herbalism (Sunflare Mix + Frozen Scales), or bought on GEX.",
       "source_guide": {
-        "href": "../guides/life-skills.html",
-        "zh": "查看草药学与炼药指南 →",
-        "en": "Herbalism Brewing Guide →"
+        "href": "../guides/daily-rewards.html",
+        "zh": "查看每日奖励与 Sirel 礼物指南 →",
+        "en": "Daily Rewards & Sirel Gifts →"
       }
     },
     {
@@ -10424,9 +10424,9 @@
       "source_zh": "通关 The Wicker 等地牢概率掉落，亦可从 7 日每日登录奖励 Day 2（实测 ×1）领取；放入背包后长按（右键）选择 Open 开启，可开出各类道具与奖励。",
       "source_en": "Drops from dungeons such as The Wicker and confirmed in Daily Login Rewards Day 2 (×1). Long-press / right-click in Backpack and select Open.",
       "source_guide": {
-        "href": "../guides/dungeons.html",
-        "zh": "查看全地牢攻略 →",
-        "en": "Dungeons Guide →"
+        "href": "../guides/daily-rewards.html",
+        "zh": "查看每日登录奖励表（Day 2）→",
+        "en": "Daily Login Rewards (Day 2) →"
       }
     },
     {
