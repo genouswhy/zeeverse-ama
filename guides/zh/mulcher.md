@@ -20,6 +20,8 @@ summary: 从零传奇平民 2 波无竞争单刷（~$2 蓝装 + Chakari + Hotpot
   - **省时跑法**：不要从主城徒步北上！在南方主城 `WAKATLAN` 使用 **`Village totem`** 直接传到 `JUNGLE` 东南角的 **`Forest totem`**，再一路向北直奔红黑矿点即可。
   - **就近补给**：Mulcher 正东边不远的 `WILDS` 东北角就是完整野外据点小村（自带 `Stash` 仓库、`Sanctuary` 庇护所、`The Hoarder` 金币商人、营火与农田），方便存货与休整。详见 [1.21 大世界地图指南](guide:world-map)。
 
+<!-- widget:mulcher-video -->
+
 ## 二、100% 官方完整掉落表与 3 回合节奏卡
 
 Jackal 已在 2026-12-17 AMA 公布全部 12 项掉落概率（合计 100%），游戏内 Zeedex 界面计划于 2027 年补齐显示。参见 [2026-12-17 AMA 掉落表讨论（34:26）](transcript:2026-12-17#t-2066) 与 [本期 AMA 完整总结](ama:2026-12-17#section-2)。

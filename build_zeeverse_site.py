@@ -861,6 +861,29 @@ def render_mulcher_widget(locale: str, mulcher_data: dict) -> str:
 </section>"""
 
 
+def render_mulcher_video_widget(locale: str, mulcher_data: dict) -> str:
+    video = mulcher_data.get("video") or {}
+    video_id = video.get("youtube_id", "").strip()
+    if not video_id:
+        return ""
+    is_zh = locale == "zh"
+    title = video.get("title_zh" if is_zh else "title_en") or "Mulcher World Boss Video"
+    duration = video.get("duration", "").strip()
+    watch_label = "在 YouTube 打开 ↗" if is_zh else "Watch on YouTube ↗"
+    embed_url = f"https://www.youtube-nocookie.com/embed/{quote(video_id, safe='')}?rel=0"
+    watch_url = f"https://youtu.be/{quote(video_id, safe='')}"
+    dur_html = f'<span class="video-embed-dur">{escape(duration)}</span>' if duration else ""
+    return f"""<figure class="video-embed" aria-label="{escape(title)}">
+  <div class="video-frame">
+    <iframe src="{escape(embed_url)}" title="{escape(title)}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+  </div>
+  <figcaption class="video-embed-cap">
+    <span class="video-embed-meta"><strong>🎬 {escape(title)}</strong>{dur_html}</span>
+    <a class="video-embed-link" href="{escape(watch_url)}" target="_blank" rel="noopener">{escape(watch_label)}</a>
+  </figcaption>
+</figure>"""
+
+
 GUIDE_SOURCE_CREDITS = {
     "getting-started": {
         "zh": {
@@ -1021,6 +1044,9 @@ def guide_page(locale: str, guide: dict, all_guides: list[dict], mulcher_data: d
     body = guide["body"].replace("<!-- widget:mulcher-drops -->", render_mulcher_widget(locale, mulcher_data))
     # markdown-it with html:False escapes HTML comments inside paragraphs; handle escaped form too
     body = body.replace("<p>&lt;!-- widget:mulcher-drops --&gt;</p>", render_mulcher_widget(locale, mulcher_data))
+    mulcher_video = render_mulcher_video_widget(locale, mulcher_data)
+    body = body.replace("<!-- widget:mulcher-video -->", mulcher_video)
+    body = body.replace("<p>&lt;!-- widget:mulcher-video --&gt;</p>", mulcher_video)
 
     idx = next(i for i, g in enumerate(all_guides) if g["slug"] == guide["slug"])
     nav_links = []

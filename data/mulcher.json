@@ -13,6 +13,12 @@
     "ama_respawn_t": 93,
     "ama_drops_t": 2066
   },
+  "video": {
+    "youtube_id": "O_YBnnf96yk",
+    "title_zh": "实机视频：Mulcher - The First World Boss In Zeeverse",
+    "title_en": "Video Guide: Mulcher - The First World Boss In Zeeverse",
+    "duration": "6:42"
+  },
   "drops": [
     {
       "item": "Sunflare Seed ×3–5",

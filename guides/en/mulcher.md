@@ -20,6 +20,8 @@ summary: Zero-Legendary budget 2-wave solo tactics (~$2 Rare armor + Chakari/Hot
   - **Fastest route**: From southern hub `WAKATLAN`, teleport via **`Village totem` → `Forest totem`** (southeast `JUNGLE`), then head straight north.
   - **Nearby resupply hub**: A full outpost sits just east in northeast `WILDS` with **Stash, Sanctuary, The Hoarder, Campfire, and Farm plots**—see [1.21 World Map Guide](guide:world-map).
 
+<!-- widget:mulcher-video -->
+
 ## 2. Official 100% Drop Table & 3-Turn Pattern
 
 Jackal published the complete 12-item loot table (summing to 100%) during the Dec 17, 2026 AMA; an in-game Zeedex viewer is planned for 2027. Listen at [2026-12-17 AMA (34:26)](transcript:2026-12-17#t-2066) or read the [full AMA recap](ama:2026-12-17#section-2).
