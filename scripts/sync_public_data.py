@@ -839,18 +839,18 @@ _AMA_ITEM_DROP_RATES: dict[str, list[dict]] = {
 }
 
 _MULCHER_SHARED_SOURCES: dict[str, tuple[str, str, str, str, str]] = {
-    "101710027": ("种植 / Mulcher 17.98%", "Farming / Mulcher 17.98%", "通过 Farming 农田种植收获、商店购买，或击败世界 Boss Mulcher（17.98%，×3–5）及 GEX 市场获取。", "Harvested via Farming, bought at shops/GEX, or dropped by World Boss Mulcher (17.98%, ×3–5).", "17.98%"),
+    "101710027": ("种植 / 地牢掉落 / Mulcher 17.98%", "Farming / Dungeon / Mulcher 17.98%", "通过 Farming 农田种植收获、商店购买，或从 Dungeon of Eternal Sand 60F（实测 ×1–3）、世界 Boss Mulcher（17.98%，×3–5）及 GEX 市场获取；官方 Sirel 每日礼物奖池亦含种子。", "Harvested via Farming, bought at shops/GEX, or dropped by Dungeon of Eternal Sand 60F (observed ×1–3) and World Boss Mulcher (17.98%, ×3–5). Sirel's Daily Gifts pool also includes Seeds.", "17.98%"),
     "101710031": ("种植 / Mulcher 17.98%", "Farming / Mulcher 17.98%", "官方目录中与 #101710027 同名的 Sunflare Seed 条目；可通过 Farming、商店或世界 Boss Mulcher（17.98%，×3–5）获取。", "Catalog entry sharing the name Sunflare Seed with #101710027; obtained via Farming, shops, or World Boss Mulcher (17.98%, ×3–5).", "17.98%"),
-    "101710028": ("种植 / Mulcher 17.97%", "Farming / Mulcher 17.97%", "通过 Farming 农田种植收获、商店购买，或击败世界 Boss Mulcher（17.97%，×3–5）及 GEX 市场获取。", "Harvested via Farming, bought at shops/GEX, or dropped by World Boss Mulcher (17.97%, ×3–5).", "17.97%"),
-    "101710029": ("种植 / Mulcher 6.12%", "Farming / Mulcher 6.12%", "通过 Farming 农田种植收获，或击败世界 Boss Mulcher（6.12%）及 GEX 市场获取。", "Harvested via Farming, dropped by World Boss Mulcher (6.12%), or traded on GEX.", "6.12%"),
-    "101710030": ("种植 / Mulcher 0.88%", "Farming / Mulcher 0.88%", "通过 Farming 农田种植收获，或击败世界 Boss Mulcher（0.88%）及 GEX 市场获取。", "Harvested via Farming, dropped by World Boss Mulcher (0.88%), or traded on GEX.", "0.88%"),
+    "101710028": ("种植 / 地牢掉落 / Mulcher 17.97%", "Farming / Dungeon / Mulcher 17.97%", "通过 Farming 农田种植收获、商店购买，或从 5v5 暗影地牢（Stronghold of Umbra，实测 ×2–6，Boss 与普通层均有）、Dungeon of Eternal Sand 60F（×1）、世界 Boss Mulcher（17.97%，×3–5）及 GEX 市场获取；官方 Sirel 每日礼物奖池亦含种子。", "Harvested via Farming, bought at shops/GEX, or dropped by 5v5 Stronghold of Umbra (observed ×2–6, Boss & normal floors), Dungeon of Eternal Sand 60F (×1), and World Boss Mulcher (17.97%, ×3–5). Sirel's Daily Gifts pool also includes Seeds.", "17.97%"),
+    "101710029": ("种植 / 暗影掉落 / Mulcher 6.12%", "Farming / Umbra / Mulcher 6.12%", "通过 Farming 农田种植收获，或从 5v5 暗影地牢（Stronghold of Umbra，实测 ×2–6，Boss 与普通层均有）、世界 Boss Mulcher（6.12%）及 GEX 市场获取；官方 Sirel 每日礼物奖池亦含种子。", "Harvested via Farming, dropped by 5v5 Stronghold of Umbra (observed ×2–6, Boss & normal floors) or World Boss Mulcher (6.12%), or traded on GEX. Sirel's Daily Gifts pool also includes Seeds.", "6.12%"),
+    "101710030": ("种植 / Mulcher 0.88%", "Farming / Mulcher 0.88%", "通过 Farming 农田种植收获，或击败世界 Boss Mulcher（0.88%）及 GEX 市场获取；官方 Sirel 每日礼物奖池亦含种子。", "Harvested via Farming, dropped by World Boss Mulcher (0.88%), or traded on GEX. Sirel's Daily Gifts pool also includes Seeds.", "0.88%"),
     "101710002": ("炼制 / Mulcher 11.20%", "Herbalism / Mulcher 11.20%", "将空瓶拖至任意水域装水制作，或击败世界 Boss Mulcher（11.20%，×1–2）及 GEX 市场获取。", "Filled from Empty Vial at any water source, dropped by World Boss Mulcher (11.20%, ×1–2), or bought on GEX.", "11.20%"),
-    "101710009": ("掉落 / Mulcher 11.20%", "Drop / Mulcher 11.20%", "可通过副本/大世界掉落、世界 Boss Mulcher（11.20%）或 GEX 市场获取。", "Obtained from dungeon/open-world drops, World Boss Mulcher (11.20%), or GEX.", "11.20%"),
+    "101710009": ("暗影 Boss 层 / Mulcher 11.20%", "Umbra Boss / Mulcher 11.20%", "实测可从 5v5 暗影地牢（Stronghold of Umbra）Boss 层（18–30F 中 21/24/27F 实测 ×1–4，23 次全为 Boss 层）、世界 Boss Mulcher（11.20%）或 GEX 市场获取。", "Confirmed dropping from 5v5 Stronghold of Umbra Boss floors (observed ×1–4 on 21/24/27F; all 23 logged drops were Boss floors), World Boss Mulcher (11.20%), or GEX.", "11.20%"),
     "101710007": ("野外 / 副本 / Mulcher 11.20%", "Wild / Dungeon / Mulcher 11.20%", "击败野外 Zee、通关副本，或击败世界 Boss Mulcher（11.20%）概率掉落，多用于草药学炼药副料或任务提交。", "Dropped by wild Zees, dungeons, or World Boss Mulcher (11.20%); used in Herbalism brewing and quests.", "11.20%"),
     "101710033": ("野外 / 副本 / Mulcher 11.20%", "Wild / Dungeon / Mulcher 11.20%", "官方目录中与 #101710007 同名的 Stray Teeth 条目；可通过野外 Zee、副本或世界 Boss Mulcher（11.20%）掉落。", "Catalog entry sharing the name Stray Teeth with #101710007; dropped by wild Zees, dungeons, or World Boss Mulcher (11.20%).", "11.20%"),
     "101710008": ("野外 / 副本 / Mulcher 11.20%", "Wild / Dungeon / Mulcher 11.20%", "击败野外 Zee、通关副本，或击败世界 Boss Mulcher（11.20%）概率掉落，用于炼制防御药水等副料。", "Dropped by wild Zees, dungeons, or World Boss Mulcher (11.20%); used in Herbalism brewing.", "11.20%"),
     "101710010": ("野外 / 副本 / Mulcher 1.75%", "Wild / Dungeon / Mulcher 1.75%", "击败野外 Zee、通关副本，或击败世界 Boss Mulcher（1.75%）概率掉落，用于炼制力量药水等高阶副料。", "Dropped by wild Zees, dungeons, or World Boss Mulcher (1.75%); used in Potion of Power brewing.", "1.75%"),
-    "101710011": ("野外 / 副本 / Mulcher 8.75%", "Wild / Dungeon / Mulcher 8.75%", "击败野外 Zee、通关副本，或击败世界 Boss Mulcher（8.75%）概率掉落，多用于草药学炼药副料。", "Dropped by wild Zees, dungeons, or World Boss Mulcher (8.75%); used in Herbalism brewing.", "8.75%"),
+    "101710011": ("野外 / 暗影 Boss 层 / Mulcher 8.75%", "Wild / Umbra Boss / Mulcher 8.75%", "击败野外 Zee、通关 5v5 暗影地牢（Stronghold of Umbra）Boss 层（18/21/24/27F 实测 ×1–3，17 次全为 Boss 层），或击败世界 Boss Mulcher（8.75%）概率掉落，多用于草药学炼药副料。", "Dropped by wild Zees, 5v5 Stronghold of Umbra Boss floors (observed ×1–3 on 18/21/24/27F; all 17 logged drops were Boss floors), or World Boss Mulcher (8.75%); used in Herbalism brewing.", "8.75%"),
 }
 
 # Live v1.21.2 verified stat overrides where in-game metadata tooltip lags behind or omits live values.
@@ -1185,11 +1185,81 @@ def _resolve_item_source(
             "From Treasure Map dig chests (maps drop from The Ship, The Wicker & 5v5 Umbra bosses). May 28, Jul 16 & Sep 24, 2026 AMAs cited ~1 in 5,000 (0.02%) target odds per rare chest (the fixed first story chest excludes it; actual per-run odds also depend on map drop rate). Ring is tradeable; maps are untradeable (cap 1). Note: no confirmed community drop as of Dec 18, 2026 (unverified, not officially confirmed disabled).",
             "../tools/treasure-maps.html", "查看藏宝图挖宝点位图鉴 →", "Treasure Map Dig Spots →",
         )
-    if item_id in ("103010009", "103010010"):
+    if item_id == "100920000":
+        return (
+            "地牢掉落 / 每日礼物 / 商店 / GEX", "Dungeon / Daily Gifts / Shop / GEX",
+            "钓鱼必备消耗品。实测可从 5v5 暗影地牢（Stronghold of Umbra，×10–50，Boss 与普通层均有）、Dungeon of Eternal Sand 60F（×1–7）及 The Wicker（12F，×25）掉落；官方 1.20.0 公告确认 Sirel 每日礼物奖池亦含鱼饵，也可在商店或 GEX 交易所购买，垂钓时自动消耗。",
+            "Fishing consumable consumed while Fishing. Confirmed dropping from 5v5 Stronghold of Umbra (×10–50, Boss & normal floors), Dungeon of Eternal Sand 60F (×1–7), and The Wicker (12F, ×25). Also in Sirel's Daily Gifts pool (v1.20.0), NPC shops, and GEX.",
+            "../guides/life-skills.html", "查看钓鱼指南 →", "Fishing Guide →",
+        )
+    if item_id == "101310004":
+        return (
+            "堆肥箱制作 / 商店 / Sirel 每日礼物", "Compost Bin / Shop / Daily Gifts",
+            "在农场堆肥箱投入 10 颗种子或 5 株作物（浆果/蘑菇也可）制成；官方 1.20.0 公告确认 Sirel 每日礼物奖池亦含 Compost，也可通过商店或 GEX 获取。",
+            "Crafted in a farm Compost Bin from 10 seeds or 5 crops (berries/mushrooms also work). Also listed in Sirel's Daily Gifts pool (v1.20.0), shops, or GEX.",
+            "../guides/life-skills.html", "查看种植与堆肥指南 →", "Farming & Compost Guide →",
+        )
+    if item_id == "101710017":
+        return (
+            "草药学炼制 / 每日奖励 / GEX", "Herbalism / Daily Rewards / GEX",
+            "可通过每日奖励（含 Sirel 每日礼物奖池）获取，也可通过草药学 Herbalism 炼制（Sunflare Mix + Frozen Scales）或在 GEX 交易所直接购入。",
+            "Obtainable from Daily Rewards (including Sirel's Daily Gifts potion pool), brewed via Herbalism (Sunflare Mix + Frozen Scales), or bought on GEX.",
+            "../guides/life-skills.html", "查看草药学与炼药指南 →", "Herbalism Brewing Guide →",
+        )
+    if item_id in ("101710016", "101710035", "101710018", "101710019", "101710020"):
+        return (
+            "草药学 Herbalism 炼制 / GEX", "Herbalism Brewing / GEX",
+            "通过草药学 Herbalism 依次合成（空瓶装水 → 加研磨草药 → 加副料），亦可直接在 GEX 交易所购入成品药水；注：官方 1.20.0 公告说明 Sirel 每日礼物奖池含药水类道具（具体单品掉率待玩家实测补充）。",
+            "Brewed via Herbalism (Empty Vial → water → crushed herb → secondary mat), or purchased directly on GEX. Note: Sirel's Daily Gifts pool (v1.20.0) officially includes potions (exact per-potion pool pending community confirmation).",
+            "../guides/life-skills.html", "查看草药学与炼药指南 →", "Herbalism Brewing Guide →",
+        )
+    if item_id == "100920003":
+        return (
+            "钓鱼 Fishing 钓获 / 地牢", "Fishing / Dungeon Drops",
+            "通过大世界水域钓鱼（Fishing）或 The Ship（12F 实测固定 ×6）通关奖励掉落获得；拖至营火烹饪后成为可回血熟鱼。",
+            "Caught via Fishing or dropped in The Ship (confirmed ×6 bonus drop on 12F); drag onto a campfire to cook into HP-restoring food.",
+            "../guides/life-skills.html", "查看钓鱼与烹饪指南 →", "Fishing & Cooking Guide →",
+        )
+    if item_id == "100920011":
+        return (
+            "钓鱼 Fishing 钓获 / 地牢", "Fishing / Dungeon Drops",
+            "通过大世界水域钓鱼（Fishing）或 The Wicker（13–14F 实测 ×5–6）通关奖励掉落获得；拖至营火烹饪后成为可回血熟鱼。",
+            "Caught via Fishing or dropped in The Wicker (confirmed ×5–6 bonus drop on 13–14F); drag onto a campfire to cook into HP-restoring food.",
+            "../guides/life-skills.html", "查看钓鱼与烹饪指南 →", "Fishing & Cooking Guide →",
+        )
+    if item_id == "101810001":
+        return (
+            "伐木 Woodcutting / The Wicker 12F", "Woodcutting / The Wicker 12F",
+            "使用伐木斧砍伐大世界对应等级树木获得，亦可从 The Wicker（12F，实测 ×8）通关奖励掉落；可用于生火（Firemaking）或在锯木厂加工木杆/木板。",
+            "Chopped from trees via Woodcutting, and also observed as a bonus drop in The Wicker (12F, ×8); used for Firemaking or milled at the Sawmill for Crafting.",
+            "../guides/life-skills.html", "查看伐木与生火指南 →", "Woodcutting & Firemaking Guide →",
+        )
+    if item_id in ("103020004", "103020005", "103020006"):
+        return (
+            "制魂祭坛 / 地牢与无尽掉落 / GEX", "Soulcrafting / Dungeons / Hollow Trials / GEX",
+            "实测可从 Dungeon of Eternal Sand 60F（×1–3）及无尽试炼 Hollow Trials（55–65 波实测 ×5–50）领取掉落，也可将 Empty Soul 带至对应祭坛通过 Soulcrafting 制作或在 GEX 市场购买，用于施放萨满法术与传送。",
+            "Confirmed dropping from Dungeon of Eternal Sand 60F (×1–3) and Hollow Trials (observed ×5–50 at waves 55–65), crafted from Empty Souls at matching Soulcrafting altars, or bought on GEX; consumed by Shaman combat & teleport spells.",
+            "../guides/shaman-skills.html", "查看制魂与萨满法术指南 →", "Soulcrafting & Shaman Guide →",
+        )
+    if item_id in ("103010000", "103010001", "103010002"):
+        return (
+            "元素秘境前置 / 制作与地牢掉落", "Elemental Well / Craft & Dungeon",
+            "用于解锁或进入对应属性秘境（Well of Plains / Mirages / Mire）与仪式玩法的消耗/通行道具；实测亦可从 Dungeon of Eternal Sand 60F（×1）掉落。",
+            "Entry/ritual item used to access elemental Wells (Plains, Mirages, Mire) and rituals; also observed dropping from Dungeon of Eternal Sand 60F (×1).",
+            "../guides/dungeons.html", "查看地牢与秘境攻略 →", "Dungeons Guide →",
+        )
+    if item_id == "103010009":
         return (
             "地牢稀有掉落 / 市场", "Dungeon Rare Drop / Market",
-            "通关常规及高阶地牢（如 The Wicker / 暗影地牢）稀有掉落，无 Taming 穿戴门槛，亦可在 GEX 市场购入。",
-            "Rare dungeon drop (e.g., The Wicker / Umbra) with zero Taming requirement; also tradeable on GEX.",
+            "通关常规及高阶地牢稀有掉落（实测掉落自 The Ship 12F），无 Taming 穿戴门槛，亦可在 GEX 市场购入。",
+            "Rare dungeon drop (confirmed from The Ship 12F) with zero Taming requirement; also tradeable on GEX.",
+            "../guides/dungeons.html", "查看全地牢掉落与收益攻略 →", "All Dungeons Loot Guide →",
+        )
+    if item_id == "103010010":
+        return (
+            "地牢稀有掉落 / 市场", "Dungeon Rare Drop / Market",
+            "通关常规及高阶地牢稀有掉落（实测掉落自 The Wicker 14F），无 Taming 穿戴门槛，亦可在 GEX 市场购入。",
+            "Rare dungeon drop (confirmed from The Wicker 14F) with zero Taming requirement; also tradeable on GEX.",
             "../guides/dungeons.html", "查看全地牢掉落与收益攻略 →", "All Dungeons Loot Guide →",
         )
     if item_id in ("103010006", "103010007"):
@@ -1209,22 +1279,22 @@ def _resolve_item_source(
     if item_id == "101020001":
         return (
             "GEX 交易所 / 每日奖励 / 掉落", "GEX Market / Dailies / Drops",
-            "可通过游戏内 GEX 交易所直接购买，或通过每日任务与活动奖励获取（使用后立刻恢复 1 点能量）。",
-            "Purchase on the in-game GEX Market or earn from daily rewards & events (instantly restores 1 Energy).",
+            "可通过游戏内 GEX 交易所直接购买，或通过每日登录奖励（实测 Day 3 ×5、Day 6 ×10）及活动奖励获取（使用后立刻恢复 1 点能量）。",
+            "Purchase on the in-game GEX Market or earn from daily login rewards (confirmed Day 3 ×5, Day 6 ×10) & events (instantly restores 1 Energy).",
             "../economy/index.html", "查看经济与 GEX 市场指南 →", "Economy & GEX Guide →",
         )
     if item_id == "100820000":
         return (
-            "Heist 掠夺 / 守库产出", "Heist Raids & Vault Defense",
-            "参与 3v3 Heist 掠夺其他玩家金库或守卫己方金库结算获得，可用于兑换与社区活动。",
-            "Earned from 3v3 Heist vault raids and vault defense payouts.",
+            "地牢掉落 / Heist 掠夺与守库 / GEX", "Dungeon Drops / Heist Raids / GEX",
+            "实测可从 Dungeon of Eternal Sand 60F（×2–5）及 5v5 暗影地牢（Stronghold of Umbra，×10–50，Boss 与普通层均有）掉落，亦可通过 GEX 购买或 3v3 Heist 掠夺与守库结算获得。",
+            "Confirmed dropping from Dungeon of Eternal Sand 60F (×2–5) and 5v5 Stronghold of Umbra (×10–50, Boss & normal floors); also bought on GEX or earned from 3v3 Heist raids and vault defense.",
             "../guides/heist.html", "查看 Heist 金库掠夺攻略 →", "Heist Raids Guide →",
         )
     if item_id == "135200006":
         return (
-            "地牢掉落 (背包长按开启)", "Dungeon Drop (Hold to Open)",
-            "通关 The Wicker 等地牢概率掉落；放入背包后长按（右键）选择 Open 开启，可开出各类道具与奖励。",
-            "Drops from dungeons such as The Wicker. Long-press / right-click in Backpack and select Open.",
+            "地牢掉落 / 每日登录 Day 2 (背包长按开启)", "Dungeon / Daily Login Day 2 (Hold to Open)",
+            "通关 The Wicker 等地牢概率掉落，亦可从 7 日每日登录奖励 Day 2（实测 ×1）领取；放入背包后长按（右键）选择 Open 开启，可开出各类道具与奖励。",
+            "Drops from dungeons such as The Wicker and confirmed in Daily Login Rewards Day 2 (×1). Long-press / right-click in Backpack and select Open.",
             "../guides/dungeons.html", "查看全地牢攻略 →", "Dungeons Guide →",
         )
     if item_id in ("101810005", "101810006"):
@@ -1257,6 +1327,27 @@ def _resolve_item_source(
             "击败 5v5 暗影地牢（Stronghold of Umbra）Boss 概率掉落；消耗石板即可永久解锁对应萨满法术。",
             "Drops from 5v5 Stronghold of Umbra bosses; consume the tablet to permanently unlock the Shaman spell.",
             "../guides/shaman-skills.html", "查看萨满法术书指南 →", "Shaman Spells Guide →",
+        )
+    if item_id in ("135110011", "135110013", "135110014", "135110015"):
+        return (
+            "5v5 暗影 Boss 层掉落", "5v5 Umbra Boss Floor Drop",
+            "通关 5v5 暗影地牢（Stronghold of Umbra）Boss 层（3 的整数倍层，实测掉落于 21/24F）概率掉落的装备锻造图纸（消耗后学会对应配方，亦可交易）。",
+            "Crafting recipe dropped from 5v5 Stronghold of Umbra Boss floors (every multiple of 3; observed on 21/24F; consumed on use and tradeable).",
+            "../guides/umbra.html", "查看 5v5 暗影地牢攻略 →", "5v5 Umbra Guide →",
+        )
+    if item_id in ("133800004", "133800005", "133800006", "133800007"):
+        return (
+            "无尽试炼 / 暗影 Boss 层 (卖 The Hoarder)", "Hollow Trials / Umbra Boss (Sell to Hoarder)",
+            "实测主要产自无尽试炼 Hollow Trials（52–65 波领取奖励）以及 5v5 暗影地牢（Stronghold of Umbra）Boss 层（24/27F），前往村庄或野外据点的 NPC The Hoarder 出售换取 Spirit（按萨满收藏家段位享 +10%～+100% 加成）。",
+            "Confirmed dropping from Hollow Trials (waves 52–65) and 5v5 Stronghold of Umbra Boss floors (24/27F); sell to The Hoarder NPC for Spirit (scales +10% to +100% with Shaman Collector Rank).",
+            "../economy/index.html", "查看商人收购与打金指南 →", "Hoarder & Economy Guide →",
+        )
+    if item_id == "135200009":
+        return (
+            "5v5 暗影 Boss 层掉落 (卖 The Hoarder)", "5v5 Umbra Boss Drop (Sell to The Hoarder)",
+            "实测掉落自 5v5 暗影地牢（Stronghold of Umbra）Boss 层（18–30F，41 次全为 Boss 层），前往村庄或野外据点的 NPC The Hoarder 出售换取 Spirit（按萨满收藏家段位享 +10%～+100% 加成）。",
+            "Observed dropping from 5v5 Stronghold of Umbra Boss floors (18–30F; all 41 logged drops were Boss floors); sell to The Hoarder NPC for Spirit (scales +10% to +100% with Shaman Collector Rank).",
+            "../economy/index.html", "查看商人收购与打金指南 →", "Hoarder & Economy Guide →",
         )
     if item_id in ("133800002", "133800003"):
         base_price = "1,000" if item_id == "133800002" else "5,000"

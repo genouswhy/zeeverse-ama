@@ -46,7 +46,7 @@ summary: 一页查全 Fishing / Cooking / Woodcutting / Firemaking / Mining / Cr
 | 鱼类名称 | 稀有度 | 钓鱼解锁等级 | 钓鱼 XP | 烹饪解锁等级 | 烹饪 XP | 战斗回血 | 备注 |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
 | **Gloop** | Common | Lv.1 | `7` | Lv.1 | `20` | `+50 HP` | 新手起步首选 |
-| **Glooper** | Rare | Lv.15 | `15` | Lv.12 | `30` | `+100 HP` | 兼作 `Pink Dye` 任务原料 |
+| **Glooper** | Rare | Lv.15 | `15` | Lv.12 | `30` | `+100 HP` | 兼作 `Pink Dye` 任务原料；`The Ship` 12F 亦稳定掉落（×6） |
 | **Snork** / **Radiant Snork** | Common | Lv.20 | `7` | Lv.15 | `20` | `+100 HP` | `The Wicker` 副本亦稳定掉落 |
 | **Lumigloop** | Epic | Lv.35 | `25` | Lv.20 | `40` | `+200 HP` | 需中高阶鱼竿 |
 | **Snorker** / **Radiant Snorker** | Rare | Lv.35 | `15` | Lv.30 | `30` | `+150 HP` | 兼冲 `The Oath` 烹饪 Lv.30 |
@@ -69,7 +69,7 @@ summary: 一页查全 Fishing / Cooking / Woodcutting / Firemaking / Mining / Cr
 | 木材名称 | 伐木等级 | 伐木 XP | 单树容量 | 刷新时间 | 生火等级 | 生火 XP | 备注 |
 | --- | ---: | ---: | :---: | ---: | ---: | ---: | --- |
 | **Spirit Logs** | Lv.1 | `15` | `1` 根 | `60s` | Lv.1 | `20` | 最快入门，配生火一起练 |
-| **Spirit Logs (Prime)** | Lv.15 | `40` | `1–3` 根 | `180s` | Lv.15 | `35` | 冲伐木 Lv.20 解锁寻魂任务 |
+| **Spirit Logs (Prime)** | Lv.15 | `40` | `1–3` 根 | `180s` | Lv.15 | `35` | 冲伐木 Lv.20 解锁寻魂任务；`The Wicker` 12F 亦实测掉落（×8） |
 | **Spirit Logs (Noble)** | Lv.30 | `70` | `2–6` 根 | `300s` | Lv.30 | `55` | 冲生火 Lv.30 备战 `A Cut Made` |
 | **Spirit Logs (Elder)** | Lv.50 | `105` | `3–7` 根 | `360s` | Lv.50 | `80` | 兼作 `Mithril` 镐/斧合成原料 |
 | **Frost Log** / **Coral Log** | 副本极低概率掉落 | — | — | — | — | — | 目前仅在 **5v5 暗影地牢 Boss 层**（3 的整数倍层，关底有暗影萨满）以极低概率掉落；大世界尚未开放对应树木可砍。用于打造 `Adamantite`（Lv.40）与 `Oceanite`（Lv.50）工具 |
@@ -123,6 +123,8 @@ summary: 一页查全 Fishing / Cooking / Woodcutting / Firemaking / Mining / Cr
 | **Crimsoncap Spore** | Lv.25 | `1h × 4`（4 小时） | `180 XP` | `10%` |
 | **Tentaflora Seed** | Lv.50 | `2h × 4`（8 小时） | `600 XP` | `10%` |
 
+*补充获取来源（据历史战斗日志实测）*：`Sunflare Seed` 亦可在 **Dungeon of Eternal Sand 60F**（×1–3）掉落；`Moonbloom Seed` 在 **5v5 暗影地牢**（×2–6，Boss 与普通层均有）与 **Eternal Sand 60F**（×1）均有掉落；`Crimsoncap Spore` 在 **5v5 暗影地牢**（×2–6，Boss 与普通层均有）掉落。
+
 ### 2. 草药学与炼药（Herbalism）
 - **标准三步合成法**：获取 `Empty Vial`（野生 `Lapsa / Fipsa` 掉落或 `GEX` 购买）→ **拖到任意水域装水**得 `Vial of Water` → 与对应作物在背包互相拖拽得 `Potion Mix` → 再与副材料合并成药水（**副材料仅在副本 Boss 层、世界 Boss Mulcher 或 GEX 产出**；点 `SKILLS → Herbalism` 配方弹卡后，鼠标悬停小图标可直接看材料名字）。
 
@@ -130,7 +132,7 @@ summary: 一页查全 Fishing / Cooking / Woodcutting / Firemaking / Mining / Cr
 | --- | ---: | ---: | --- | --- |
 | **Cure Sickness Potion** | Lv.1 | `20` | `Sunflare Mix` + `Stray Teeth` | 治愈生病作物；冲前期草药级最便宜 |
 | **Unfinished Pink Dye** | Lv.1 | — | `Sunflare Mix` + `Glooper` | 任务专用（需再烤制，见烹饪 Lv.15） |
-| **Potion of Guarding** | Lv.4 | `29` | `Sunflare Mix` + `Frozen Scales` | 战斗 **+12% DEF**（随回合衰减）；平民刷本/Mulcher 性价比极高 |
+| **Potion of Guarding** | Lv.4 | `29` | `Sunflare Mix` + `Frozen Scales` | 战斗 **+12% DEF**（随回合衰减）；平民刷本/Mulcher 性价比极高，亦可从每日奖励获取 |
 | **Potion of Fortuity** | Lv.8 | `40` | `Moonbloom Mix` + `Strange Cake` | 战斗 **+12% CRT**（随回合衰减）；单刷 Mulcher 常用高性价比药 |
 | **Potion of Swiftness** | Lv.20 | `74` | `Crimsoncap Mix` + `Tickly Feather` | 战斗 **+12% SPD**（随回合衰减）；冲 `A Cut Made` Lv.25 常用 |
 | **Potion of Truth** | Lv.25 | 任务 | `Vial of Water` + `Tuno` 发放紫色任务料 | `A Cut Made` 任务专属药水 |

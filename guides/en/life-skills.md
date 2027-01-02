@@ -46,7 +46,7 @@ Instead of leveling every skill blindly, hit these exact quest milestones first 
 | Fish | Rarity | Fishing Lv | Fishing XP | Cooking Lv | Cooking XP | Battle Heal | Notes |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
 | **Gloop** | Common | Lv.1 | `7` | Lv.1 | `20` | `+50 HP` | Fastest starter fish |
-| **Glooper** | Rare | Lv.15 | `15` | Lv.12 | `30` | `+100 HP` | Used in `Pink Dye` quest recipe |
+| **Glooper** | Rare | Lv.15 | `15` | Lv.12 | `30` | `+100 HP` | Used in `Pink Dye` quest recipe; also drops steadily in `The Ship` (12F, ×6) |
 | **Snork** / **Radiant Snork** | Common | Lv.20 | `7` | Lv.15 | `20` | `+100 HP` | Also drops steadily in `The Wicker` |
 | **Lumigloop** | Epic | Lv.35 | `25` | Lv.20 | `40` | `+200 HP` | Requires higher-tier rod |
 | **Snorker** / **Radiant Snorker** | Rare | Lv.35 | `15` | Lv.30 | `30` | `+150 HP` | Great for pushing `The Oath` Lv.30 |
@@ -69,7 +69,7 @@ Instead of leveling every skill blindly, hit these exact quest milestones first 
 | Log Type | Woodcutting Lv | WC XP | Tree Capacity | Respawn | Firemaking Lv | FM XP | Notes |
 | --- | ---: | ---: | :---: | ---: | ---: | ---: | --- |
 | **Spirit Logs** | Lv.1 | `15` | `1` | `60s` | Lv.1 | `20` | Starter loop with Firemaking |
-| **Spirit Logs (Prime)** | Lv.15 | `40` | `1–3` | `180s` | Lv.15 | `35` | Road to Lv.20 `Soul Searching` |
+| **Spirit Logs (Prime)** | Lv.15 | `40` | `1–3` | `180s` | Lv.15 | `35` | Road to Lv.20 `Soul Searching`; also observed in `The Wicker` (12F, ×8) |
 | **Spirit Logs (Noble)** | Lv.30 | `70` | `2–6` | `300s` | Lv.30 | `55` | Road to Lv.30 `A Cut Made` |
 | **Spirit Logs (Elder)** | Lv.50 | `105` | `3–7` | `360s` | Lv.50 | `80` | Required for `Mithril` tools |
 | **Frost Log** / **Coral Log** | Very Rare Boss Drop | — | — | — | — | — | Currently only drops at a very low rate from **5v5 Umbra Boss floors** (every multiple of 3, Umbra Shaman boss); Frost/Coral Trees are not yet choppable in the open world. Needed for `Adamantite` (Lv.40) & `Oceanite` (Lv.50) tools |
@@ -121,6 +121,8 @@ Crafting spans smelting, woodworking, smithing, and pottery—use the exact work
 | **Crimsoncap Spore** | Lv.25 | `1h × 4` (4 hr) | `180 XP` | `10%` |
 | **Tentaflora Seed** | Lv.50 | `2h × 4` (8 hr) | `600 XP` | `10%` |
 
+*Additional Dungeon Sources (from battle logs)*: `Sunflare Seed` drops in **Dungeon of Eternal Sand 60F** (×1–3); `Moonbloom Seed` drops in **5v5 Stronghold of Umbra** (×2–6, Boss & normal floors) and **Eternal Sand 60F** (×1); `Crimsoncap Spore` drops in **5v5 Stronghold of Umbra** (×2–6, Boss & normal floors).
+
 ### Herbalism & Verified Potion Recipes
 - **3-Step Brewing Loop**: Get `Empty Vial` (wild `Lapsa / Fipsa` drops or `GEX`) → drag onto **any water** for `Vial of Water` → combine with a crop into `Potion Mix` → combine with a secondary ingredient (**dungeon Boss floors**, **Mulcher**, or `GEX`). Hover material icons inside `SKILLS → Herbalism` cards to verify exact names.
 
@@ -128,7 +130,7 @@ Crafting spans smelting, woodworking, smithing, and pottery—use the exact work
 | --- | ---: | ---: | --- | --- |
 | **Cure Sickness Potion** | Lv.1 | `20` | `Sunflare Mix` + `Stray Teeth` | Heals diseased crops; cheapest early Herbalism XP |
 | **Unfinished Pink Dye** | Lv.1 | — | `Sunflare Mix` + `Glooper` | Quest item (cook at Lv.15 Cooking) |
-| **Potion of Guarding** | Lv.4 | `29` | `Sunflare Mix` + `Frozen Scales` | **+12% DEF** (decays over time); budget PvE / Mulcher staple |
+| **Potion of Guarding** | Lv.4 | `29` | `Sunflare Mix` + `Frozen Scales` | **+12% DEF** (decays over time); budget PvE / Mulcher staple, also obtainable from Daily Rewards |
 | **Potion of Fortuity** | Lv.8 | `40` | `Moonbloom Mix` + `Strange Cake` | **+12% CRT** (decays over time); great value for Mulcher |
 | **Potion of Swiftness** | Lv.20 | `74` | `Crimsoncap Mix` + `Tickly Feather` | **+12% SPD** (decays over time); helps push Lv.25 `A Cut Made` |
 | **Potion of Truth** | Lv.25 | Quest | `Vial of Water` + `Tuno` purple powder | Required for `A Cut Made` |
