@@ -8,64 +8,87 @@ order: 2
 verified_patch: 1.21.2
 verified_date: 2027-01-02
 confidence: verified
-summary: Complete overview of Zeeverse's three daily reward systems (7-day login sequence, Sirel's 5-tier countdown gifts, and Daily Quests), verified drop records, and open slots pending confirmation.
+summary: Complete guide to Zeeverse's three daily reward systems with live v1.21.2 screenshots: full 7-day login rewards, Sirel's shell HUD countdown gifts, and Daily Quests reset & examples.
 ---
 
-> This page collects daily reward data verified from official announcements and live account claim logs as of `v1.21.2`. Unlogged slots (Day 1 / Day 7 and the exact Daily Quest pool) are explicitly marked *Pending verification*.
+> All rules, rewards, and screenshots on this page were verified against official announcements, account claim logs, and live **`v1.21.2` (`2027-01-02`)** gameplay capture.
 
 ## 1. Three Daily Systems at a Glance
 
-Zeeverse runs **three independent daily systems** that require **0 Energy**:
+Zeeverse runs **three independent daily systems** requiring **0 Energy**, all accessible directly from the **top-right HUD bar** without walking back to an NPC:
 
-| System | Where to Claim | Reset / Timer Rule | Known Reward Types |
+![Top-right HUD showing READY 2/5 seashell icon and Daily Gifts button](../media/guides/daily-rewards/hud-ready.webp)
+
+| System | Where to Claim | Reset / Timer Rule | Known Rewards |
 | --- | --- | --- | --- |
-| **7-Day Login (`DAILY GIFTS`)** | Left tab of the Daily panel | 1 claim every 24 hours (7-day cycle) | `Sunken Treasure Chest`, `Energy Potion`, `Spirit`, etc. |
-| **Sirel's Daily Gifts** | NPC **Sirel** | 5 timed tiers (`5m / 10m / 30m / 1h / 2h`), **next timer starts on claim** and runs offline | `Spirit`, fish, potions, Bait, Compost, Seeds |
-| **Daily Quests (`DAILY QUESTS`)** | Right side of the same panel | **4** independent progress-bar quests per day | Exact task pool & rewards pending verification |
+| **7-Day Login (`DAILY GIFTS`)** | Top-right **`↻★` button** → left side | Daily reset (**`00:00 UTC` / `08:00 CST`**), 7-day cycle | **`Spirit ×4,500` + `Energy Potion ×15` + `Sunken Chest ×4`** total |
+| **Sirel's Daily Gifts** | Top-right **Seashell button** (`READY x/5`) | 5 timed tiers (`5m / 10m / 30m / 1h / 2h`), **next timer starts on claim** & runs offline | `Spirit`, fish, potions, Bait, Compost, Seeds |
+| **Daily Quests (`DAILY QUESTS`)** | Right side of the same panel | **4** independent progress-bar quests reset at **`00:00 UTC`** | **`Spirit` + matching skill XP** |
 
 > **Tip**: `DAILY GIFTS` and `DAILY QUESTS` share the same screen side by side. Claiming a login gift does **not** progress any Daily Quest bar.
 
-## 2. 7-Day Login Rewards (Verified Log Data)
+## 2. 7-Day Login Rewards (All 7 Days Verified)
 
-Recorded from live `[daily-rewards]` claim logs:
+Verified from the live `2027-01-02` panel capture and `[daily-rewards]` claim logs:
+
+![DAILY GIFTS and DAILY QUESTS live panel with reset countdown 14h 11m 37s](../media/guides/daily-rewards/daily-panel.webp)
 
 | Day | Verified Reward | Notes |
 | --- | --- | --- |
-| **Day 1** | *Pending verification* | Not present in the current log window |
-| **Day 2** | **`Sunken Treasure Chest ×1`** | Move to Backpack and **long-click** → `Open` (see [Items DB](db:items)) |
+| **Day 1** | **`Spirit ×500`** | Blue Spirit flame icon (`500`) |
+| **Day 2** | **`Sunken Chest ×1`** | Move to Backpack and **long-click** → `Open` (see [Items DB](db:items)) |
 | **Day 3** | **`Energy Potion ×5`** | Restores +1 Energy per potion immediately |
 | **Day 4** | **`Spirit ×1,000`** | Off-chain bound currency (cannot withdraw) |
 | **Day 5** | **`Spirit ×3,000`** | Off-chain bound currency (cannot withdraw) |
 | **Day 6** | **`Energy Potion ×10`** | Restores +1 Energy per potion immediately |
-| **Day 7** | *Pending verification* | Not present in the current log window |
+| **Day 7** | **`Sunken Chest ×3`** | Hover tooltip: `Contains a treasure of the deep` |
+
+![Day 7 Sunken Chest x3 hover tooltip](../media/guides/daily-rewards/day7-tooltip.webp)
+
+- **Full 7-day cycle total**: `Spirit ×4,500` + `Energy Potion ×15` + `Sunken Chest ×4`.
 
 ## 3. Sirel's Timed Daily Gifts (`v1.20.0+`)
 
-Added in Patch `1.20.0` (`2026-12-01`), **Sirel** delivers timed gifts throughout the day:
+Added in Patch `1.20.0` (`2026-12-01`), you do **not** need to run back to **Sirel**—just click the glowing **Seashell button (`READY x/5`)** in the top-right HUD:
+
+![Sirel Gift 2/5 live popup awarding Potion of Guarding x1](../media/guides/daily-rewards/sirel-claim.webp)
+
+After clicking green **`CLAIM`**, the HUD seashell immediately flips to the next countdown (below: **`30:00 3/5`** after claiming Gift 2):
+
+![HUD immediately switches to 30:00 3/5 countdown after claiming Gift 2](../media/guides/daily-rewards/hud-timer.webp)
 
 | Tier | Countdown | Notes |
 | --- | --- | --- |
 | **Gift 1** | `5 min` | Ready 5 minutes after logging in |
-| **Gift 2** | `10 min` | Timer starts after claiming Gift 1 |
-| **Gift 3** | `30 min` | Timer starts after claiming Gift 2 |
-| **Gift 4** | `1 hour` | Timer starts after claiming Gift 3 |
-| **Gift 5** | `2 hours` | Timer starts after claiming Gift 4 |
+| **Gift 2** | `10 min` | Starts after Gift 1; **live capture awarded `Potion of Guarding ×1`** |
+| **Gift 3** | `30 min` | Starts after Gift 2 (shown as `30:00 3/5` above) |
+| **Gift 4** | `1 hour` | Starts after Gift 3 |
+| **Gift 5** | `2 hours` | Starts after Gift 4 |
 | **Bonus Gifts** | Random intervals | Keep spawning after Gift 5 until daily reset |
 
 - **Timer rule**: You must **claim each gift** to start the next countdown. Once started, countdowns continue **while offline**.
-- **Streak pool**: Keep logging in to unlock a wider pool; longer waits yield better rewards.
 - **Official announced pool categories** (`2026-12-01` `#announcements`):
   - **`Spirit`**
   - **`Fishing Bait`** — also drops in dungeons/Umbra or trades on `GEX`
   - **`Compost`** — also crafted in farm Compost Bins or bought from shops
-  - **`Seeds`** — e.g., `Sunflare Seed` / `Moonbloom Seed` / `Crimsoncap Spore` (exact per-tier rates pending verification)
-  - **`Fish`** — exact species & quantities pending verification
-  - **`Potions`** — **`Potion of Guarding`** is confirmed obtainable from Daily Rewards; exact eligibility of other potions (`Cure Sickness`, `Fortuity`, `Swiftness`, `Power`) pending verification
+  - **`Seeds`** — e.g., `Sunflare Seed` / `Moonbloom Seed` / `Crimsoncap Spore` (exact per-tier odds pending samples)
+  - **`Fish`** — exact species & quantities pending samples
+  - **`Potions`** — **`Potion of Guarding ×1`** confirmed live from Gift 2/5; other potions pending community samples
 
 ## 4. Daily Quests (`DAILY QUESTS`)
 
 - Since `v1.16.0`, players receive **4 Daily Quests** with independent progress bars, claimed manually inside the Daily panel.
-- **Open gap**: Local logs do not store the full quest rotation, exact UTC reset hour, or per-quest reward table. This section will be filled in as live captures are verified.
+- **Reset time**: Captured `Daily reset in: 14h 11m 37s` at `2027-01-02 17:48:23 CST`, matching **`00:00 UTC` (`08:00 CST`)**.
+- **Live 4-quest rotation sample (`2027-01-02`)** — totaling **`Spirit ×1,250` + skill XP**:
+
+| Quest Objective | Progress | Spirit Reward | Bonus XP |
+| --- | :---: | :---: | :---: |
+| **`Mine 5 Copper`** | `0/5` | **`250`** | Mining **`+50 XP`** |
+| **`Craft 1 Bucket`** | `0/1` | **`250`** | Crafting **`+40 XP`** |
+| **`Defeat 10 wild Gongo`** | `0/10` | **`500`** | Purple badge **`+100 XP`** |
+| **`Visit the Sanctuary`** | `0/1` | **`250`** | Purple badge **`+10 XP`** |
+
+> Daily Quest objectives rotate daily (gathering, crafting, defeating wild Zees, visiting facilities, etc.).
 
 ## 5. Other Periodic Rewards Worth Claiming
 

@@ -1201,9 +1201,9 @@ def _resolve_item_source(
         )
     if item_id == "101710017":
         return (
-            "草药学炼制 / 每日奖励 / GEX", "Herbalism / Daily Rewards / GEX",
-            "可通过每日奖励（含 Sirel 每日礼物奖池）获取，也可通过草药学 Herbalism 炼制（Sunflare Mix + Frozen Scales）或在 GEX 交易所直接购入。",
-            "Obtainable from Daily Rewards (including Sirel's Daily Gifts potion pool), brewed via Herbalism (Sunflare Mix + Frozen Scales), or bought on GEX.",
+            "草药学炼制 / Sirel 每日礼物 / GEX", "Herbalism / Sirel Gifts / GEX",
+            "实测可从 Sirel 每日礼物（Gift 2/5 实拍 ×1）获取，也可通过草药学 Herbalism 炼制（Sunflare Mix + Frozen Scales）或在 GEX 交易所直接购入。",
+            "Confirmed dropping from Sirel's Daily Gifts (live capture: Gift 2/5 ×1), brewed via Herbalism (Sunflare Mix + Frozen Scales), or bought on GEX.",
             "../guides/daily-rewards.html", "查看每日奖励与 Sirel 礼物指南 →", "Daily Rewards & Sirel Gifts →",
         )
     if item_id in ("101710016", "101710035", "101710018", "101710019", "101710020"):
@@ -1292,10 +1292,10 @@ def _resolve_item_source(
         )
     if item_id == "135200006":
         return (
-            "地牢掉落 / 每日登录 Day 2 (背包长按开启)", "Dungeon / Daily Login Day 2 (Hold to Open)",
-            "通关 The Wicker 等地牢概率掉落，亦可从 7 日每日登录奖励 Day 2（实测 ×1）领取；放入背包后长按（右键）选择 Open 开启，可开出各类道具与奖励。",
-            "Drops from dungeons such as The Wicker and confirmed in Daily Login Rewards Day 2 (×1). Long-press / right-click in Backpack and select Open.",
-            "../guides/daily-rewards.html", "查看每日登录奖励表（Day 2）→", "Daily Login Rewards (Day 2) →",
+            "地牢掉落 / 每日登录 Day 2 & 7 (长按开启)", "Dungeon / Daily Login Day 2 & 7",
+            "通关 The Wicker 等地牢概率掉落，亦可从 7 日每日登录奖励 Day 2（×1）与 Day 7（×3）领取；放入背包后长按（右键）选择 Open 开启，可开出各类道具与奖励。",
+            "Drops from dungeons such as The Wicker and confirmed in Daily Login Rewards Day 2 (×1) & Day 7 (×3). Long-press / right-click in Backpack and select Open.",
+            "../guides/daily-rewards.html", "查看每日登录奖励表（Day 2 / 7）→", "Daily Login Rewards (Day 2 / 7) →",
         )
     if item_id in ("101810005", "101810006"):
         tree_name = "Frost Tree" if item_id == "101810005" else "Coral Tree"

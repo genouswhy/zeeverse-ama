@@ -7851,10 +7851,10 @@
       "desc": "Increases DEF by 12%. Decreases over time.",
       "prop_group": "potions_food",
       "flavor": "Increases DEF by 12%. Decreases over time.",
-      "source_short_zh": "草药学炼制 / 每日奖励 / GEX",
-      "source_short_en": "Herbalism / Daily Rewards / GEX",
-      "source_zh": "可通过每日奖励（含 Sirel 每日礼物奖池）获取，也可通过草药学 Herbalism 炼制（Sunflare Mix + Frozen Scales）或在 GEX 交易所直接购入。",
-      "source_en": "Obtainable from Daily Rewards (including Sirel's Daily Gifts potion pool), brewed via Herbalism (Sunflare Mix + Frozen Scales), or bought on GEX.",
+      "source_short_zh": "草药学炼制 / Sirel 每日礼物 / GEX",
+      "source_short_en": "Herbalism / Sirel Gifts / GEX",
+      "source_zh": "实测可从 Sirel 每日礼物（Gift 2/5 实拍 ×1）获取，也可通过草药学 Herbalism 炼制（Sunflare Mix + Frozen Scales）或在 GEX 交易所直接购入。",
+      "source_en": "Confirmed dropping from Sirel's Daily Gifts (live capture: Gift 2/5 ×1), brewed via Herbalism (Sunflare Mix + Frozen Scales), or bought on GEX.",
       "source_guide": {
         "href": "../guides/daily-rewards.html",
         "zh": "查看每日奖励与 Sirel 礼物指南 →",
@@ -10419,14 +10419,14 @@
       "desc": "lootpod",
       "prop_group": "lootpods_relics",
       "flavor": "lootpod",
-      "source_short_zh": "地牢掉落 / 每日登录 Day 2 (背包长按开启)",
-      "source_short_en": "Dungeon / Daily Login Day 2 (Hold to Open)",
-      "source_zh": "通关 The Wicker 等地牢概率掉落，亦可从 7 日每日登录奖励 Day 2（实测 ×1）领取；放入背包后长按（右键）选择 Open 开启，可开出各类道具与奖励。",
-      "source_en": "Drops from dungeons such as The Wicker and confirmed in Daily Login Rewards Day 2 (×1). Long-press / right-click in Backpack and select Open.",
+      "source_short_zh": "地牢掉落 / 每日登录 Day 2 & 7 (长按开启)",
+      "source_short_en": "Dungeon / Daily Login Day 2 & 7",
+      "source_zh": "通关 The Wicker 等地牢概率掉落，亦可从 7 日每日登录奖励 Day 2（×1）与 Day 7（×3）领取；放入背包后长按（右键）选择 Open 开启，可开出各类道具与奖励。",
+      "source_en": "Drops from dungeons such as The Wicker and confirmed in Daily Login Rewards Day 2 (×1) & Day 7 (×3). Long-press / right-click in Backpack and select Open.",
       "source_guide": {
         "href": "../guides/daily-rewards.html",
-        "zh": "查看每日登录奖励表（Day 2）→",
-        "en": "Daily Login Rewards (Day 2) →"
+        "zh": "查看每日登录奖励表（Day 2 / 7）→",
+        "en": "Daily Login Rewards (Day 2 / 7) →"
       }
     },
     {
